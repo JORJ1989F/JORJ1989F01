@@ -16,7 +16,7 @@ body{font:500 16px/1.5 Syne,system-ui,sans-serif;color:var(--w);background:#0625
 .kit-touch #o2{bottom:auto;top:60px;width:46vw}
 #top{position:absolute;left:clamp(14px,3vw,34px);top:clamp(12px,2.6vw,28px);font-size:18px;line-height:1.25}#top b{display:block;font-weight:800;font-size:26px;letter-spacing:-.03em}
 .mk{position:absolute;left:0;top:0;margin:-13px 0 0 -20px;min-width:40px;height:26px;display:grid;place-items:center;font-weight:800;font-size:15px;color:#241300;background:var(--y);opacity:0}
-.mk.x{background:#9dffd0}.mk span{display:block}.mk span:empty{display:none}
+.mk.x{background:#9dffd0}.mk.lv{background:#ff5d4a;color:#1c0300;padding:0 6px}.mk span{display:block}.mk span:empty{display:none}
 .kit-toast{font-weight:800;font-size:clamp(17px,2.2vw,24px);line-height:1.25;letter-spacing:-.02em;text-shadow:0 2px 14px #021}
 .kit-pads button{font-weight:800;font-family:Syne}
 :root{--sd-btn:#ffb454;--sd-btn-ink:#241300}
