@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- Part of JORJ-DOS. The games in this repo are opened from https://jorj1989f.github.io/JORJ1989F/, and their "Back to DOS"
+     buttons come here, so this page passes people on to the prompt. In a copy without the front door it lists the games instead.
+     Produced by Jack Orville Rose Jr -->
+<html lang="en"><head><meta charset="utf-8"><title>JORJ1989F01</title>
+<meta name="author" content="Produced by Jack Orville Rose Jr">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+(function () {
+  var door = '../JORJ1989F/dos/index.html', go = function () { location.replace(door + location.search + location.hash); };
+  if (/\.github\.io$/i.test(location.hostname)) return go();
+  if (location.protocol !== 'file:') fetch(door, { method: 'HEAD' }).then(function (r) { if (r.ok) go(); }, function () { });
+})();
+</script>
+<style>html{background:#0b0d0e;color:#c4c3ba;font:18px/1.6 monospace}body{margin:2rem;max-width:60rem}a{color:#ffe066}</style></head>
+<body><h1>JORJ1989F01</h1>
+<p>Games and apps kept in this repo:</p>
+<ul>
+<li><a href="games/calculator-museum/index.html">Calculator Museum</a></li>
+<li><a href="games/cardboard-hero/index.html">Cardboard Hero</a></li>
+<li><a href="games/deep-current/index.html">Deep Current</a></li>
+<li><a href="games/deep-signal/index.html">Deep Signal</a></li>
+<li><a href="games/grapple-cat/index.html">Grapple Cat</a></li>
+<li><a href="games/hollowbrook-library/index.html">Hollowbrook Library</a></li>
+<li><a href="games/biosim-3d/index.html">LabSim</a></li>
+<li><a href="games/lanternwake/index.html">Lanternwake</a></li>
+<li><a href="games/melody-steps/index.html">Melody Steps</a></li>
+<li><a href="games/paint-runner/index.html">Paint Runner</a></li>
+<li><a href="games/pelagic/index.html">Pelagic</a></li>
+<li><a href="games/popfold-studio/index.html">PopFold Studio</a></li>
+<li><a href="games/popstudio-5/index.html">PopStudio05</a></li>
+<li><a href="games/3d-sims/printlab/index.html">PrintLab</a></li>
+<li><a href="games/quiet-corner/index.html">Quiet Corner</a></li>
+<li><a href="games/steeped-500-doors/index.html">Steeped · 500 Doors</a></li>
+<li><a href="games/deep-archive/index.html">The Deep Archive</a></li>
+<li><a href="games/tidewatch/index.html">Tidewatch</a></li>
+<li><a href="games/river-turns/index.html">Where the River Turns</a></li>
+</ul></body></html>

@@ -1,0 +1,36 @@
+# JORJ1989F01
+
+Part of [JORJ-DOS](https://jorj1989f.github.io/JORJ1989F/). The games and apps are spread over JORJ1989F01 to JORJ1989F09 so that each repo stays under 1 GB. The front door, the library and the instruction books are in [JORJ1989F](https://github.com/JORJ1989F/JORJ1989F).
+
+Produced by Jack Orville Rose Jr
+
+This repo holds 19 games and apps, about 857 MB in all.
+
+| Title | Folder | Extra files |
+| --- | --- | --- |
+| Calculator Museum | `games/calculator-museum/` |  |
+| Cardboard Hero | `games/cardboard-hero/` |  |
+| Deep Current | `games/deep-current/` |  |
+| Deep Signal | `games/deep-signal/` |  |
+| Grapple Cat | `games/grapple-cat/` |  |
+| Hollowbrook Library | `games/hollowbrook-library/` |  |
+| LabSim | `games/biosim-3d/` | `game-data` branch |
+| Lanternwake | `games/lanternwake/` |  |
+| Melody Steps | `games/melody-steps/` |  |
+| Paint Runner | `games/paint-runner/` |  |
+| Pelagic | `games/pelagic/` |  |
+| PopFold Studio | `games/popfold-studio/` | `game-data` branch |
+| PopStudio05 | `games/popstudio-5/` | `game-data` branch |
+| PrintLab | `games/3d-sims/` | `game-data` branch |
+| Quiet Corner | `games/quiet-corner/` |  |
+| Steeped · 500 Doors | `games/steeped-500-doors/` |  |
+| The Deep Archive | `games/deep-archive/` |  |
+| Tidewatch | `games/tidewatch/` | `game-data` branch |
+| Where the River Turns | `games/river-turns/` |  |
+
+## Good to know
+
+- `games/shared/` is code that games here share. The other repos have their own copy of `games/shared/`, so a change there has to be made in each one.
+- The `game-data` branch holds the big maps, music, books and models. Games fetch them as they need them. Do not delete it.
+- Some games load files from a neighbour in this repo, so move them together: see the front door's README.
+- Buttons that say "Back to DOS" open `index.html` here, which passes people on to the front door.
