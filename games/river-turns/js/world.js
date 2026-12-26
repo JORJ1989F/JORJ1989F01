@@ -363,7 +363,8 @@ function placeMechanics(M,L,R,ri){
   if (L.secret) { const s=freeSpot(M,R,{offPath:true, far:true}); if (s) addObj(M,{kind:"secret", item:L.secret, x:s[0], y:s[1], solid:false, label:"Something glints"}); }
 
   // Story characters and the 160 residents are spread along the route.
-  for (const id of L.npcs) { if (id==="comp") continue; const s = freeSpot(M,R,{xmin:Math.floor(W*0.15), xmax:Math.floor(W*0.65), minEntry:5}); if(s)addObj(M,{kind:"npc",npc:id,x:s[0],y:s[1],solid:false}); }
+  for (const id of L.npcs) { if (id==="comp") continue; // Lake maps leave only a narrow near bank, so fall back to any reachable ground.
+    const s = freeSpot(M,R,{xmin:Math.floor(W*0.15), xmax:Math.floor(W*0.65), minEntry:5}) || freeSpot(M,R,{minEntry:3}) || freeSpot(M,R,{minEntry:1}); if(s)addObj(M,{kind:"npc",npc:id,x:s[0],y:s[1],solid:false}); }
   const residentStart = M.n<=79 ? (M.n-1)*2 : 158+(M.n-80), residentCount = M.n<=79 ? 2 : M.n<=81 ? 1 : 0;
   for (let i=residentStart;i<residentStart+residentCount;i++) {
     const resident = AMBIENT_NPCS[i];

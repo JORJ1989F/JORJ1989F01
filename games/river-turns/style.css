@@ -214,3 +214,12 @@ h1,h2,h3,.logo,#dlgName,#bossName,#banner .t,#cue,.guideRegion,.transitionPlace{
 @media(max-width:640px){ .pausemenu{ grid-template-columns:1fr; } }
 @media(max-width:640px){ .hud-top{ top:124px; } #sandboxBar{ bottom:auto; top:84px; left:auto; right:10px; transform:none; } #sandboxBar #sandboxToggle,#sandboxBar #sandboxCraft{ min-height:36px; } #toasts{ top:180px; } #sandboxBar #pauseBtn{ display:none; } }
 @media (pointer:coarse){button[aria-label^="hair"],button[title^="hair"],button[aria-label^="skin"],button[aria-label^="shirt"]{min-width:42px;min-height:42px}}
+
+/* square edges everywhere */
+*,*::before,*::after{ border-radius:0 !important; }
+#track{ color:var(--acc); font-weight:700; margin-top:2px; }
+.pic{ float:left; width:36px; height:36px; margin:2px 10px 2px 0; image-rendering:pixelated; background:#14121c; border:1px solid var(--line); }
+.pic.small-pic{ float:none; width:24px; height:24px; margin:0 6px; vertical-align:middle; }
+.mthumb{ display:block; width:100%; height:auto; aspect-ratio:5/3; image-rendering:pixelated; border:1px solid var(--line); background:#10131a; }
+.mthumb.unseen{ display:flex; align-items:center; justify-content:center; color:var(--ink2); }
+.levelGuide p.turning{ color:var(--acc); }

@@ -1,4 +1,5 @@
 // The first 81 authored levels are followed by a second 81-level pass through new regions.
+import { ERRANDS, TURNING } from "./second.js";
 // mech: main objective mechanic.  hz: hazard modifiers.  en: creatures.  style: layout family.
 // land: landmark drawn on the map.  obj: HUD objective.  jr: journal entry.  scenic: optional vista text.
 const L = (n, name, o) => Object.assign({ n, name, hz:[], en:[], npcs:[], style:"path" }, o);
@@ -271,6 +272,8 @@ const SECOND_PASS_STAGES = ["First Trail","Moss Cathedral","Fernlight Crossing",
 export const LEVELS = [...CORE_LEVELS];
 for (let i=0;i<81;i++) {
   const sourceIndex=i===80?80:i===5?16:(i+9)%80, base=CORE_LEVELS[sourceIndex], n=i+82, region=SECOND_PASS_REGIONS[Math.floor(i/9)], stage=SECOND_PASS_STAGES[i%9];
-  LEVELS.push({...base,n,name:region+" · "+stage,obj:"Beyond the first turning: "+base.obj,jr:"The farther road opens into "+region.toLowerCase()+". "+base.jr,scenic:"Past the familiar valley, "+base.scenic[0].toLowerCase()+base.scenic.slice(1)});
+  const errand=ERRANDS[base.n];
+  LEVELS.push({...base,n,src:base.n,name:region+" · "+stage,obj:errand?errand.obj:base.obj,jr:errand?errand.jr:"The farther road opens into "+region.toLowerCase()+". "+base.jr,scenic:"Past the familiar valley, "+base.scenic[0].toLowerCase()+base.scenic.slice(1),
+    turn:TURNING[Math.floor(i/9)],opensRegion:i%9===0});
 }
 

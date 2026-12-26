@@ -1,5 +1,6 @@
 // Core simulation. Holds the in-memory run. Nothing is persisted anywhere.
 import { LEVELS } from "./levels.js";
+import { secondVisit, ERRANDS } from "./second.js";
 import { REGIONS, WEAPONS, CHARMS, TECHS, TECH_ORDER, ENEMIES, ITEMS, RECIPES, PRONOUNS } from "./data.js";
 import { NPCS, COMPANIONS } from "./npcs.js";
 import { buildLevel, buildSandbox, buildWalk, buildMeetGuides, T, SOLID, regionOf, pipeDirs } from "./world.js";
@@ -77,7 +78,7 @@ export class Game {
     give:(k,n=1)=>g.give(k,n), has:(k,n=1)=>(g.h.inv[k]||0)>=n, take:(k,n=1)=>g.take(k,n),
     xp:n=>g.gainXP(n), learn:t=>g.learn(t), objDone:()=>g.objDone(), giveCharm:c=>g.giveCharm(c), giveWeapon:w=>g.giveWeapon(w),
     craft:w=>g.ui.openCraft(w), respec:()=>g.ui.openRespec(), rest:()=>g.restHere(), shop:()=>g.ui.openShop(), toast:t=>g.ui.toast(t),
-    pick:arr=>arr[Math.floor(Math.random()*arr.length)], lv:()=>r.lv, heal:n=>g.heal(n),
+    pick:arr=>arr[Math.floor(Math.random()*arr.length)], lv:()=>this.L.src||r.lv, heal:n=>g.heal(n),
   }; }
   fill(text){ const h=this.h, P=PRONOUNS[h.pron]||PRONOUNS.they;
     return text.replace(/\{name\}/g,h.name).replace(/\{sub\}/g,P.sub).replace(/\{Sub\}/g,P.sub[0].toUpperCase()+P.sub.slice(1)).replace(/\{obj\}/g,P.obj).replace(/\{pos\}/g,P.pos).replace(/\{word\}/g,P.word); }
@@ -291,7 +292,12 @@ export class Game {
     if (stagger>=1 && e.state==="tele") { e.state="idle"; e.t=0.6; }
     this.float(""+d, e.x, e.y-0.8, "#fff"); A.sfx("hit"); this.addBest(e.type);
     if (e.hp<=0) this.enemyLeave(e,false); }
-  calmEnemy(e, amt){ if (e.gone||e.leaving) return; e.calm += amt; this.addBest(e.type); this.float("~", e.x, e.y-0.9, "#bfe"); if (e.calm>=e.d.calmNeed*(1+(this.run.lv/LEVELS.length))) this.enemyLeave(e,true); }
+  calmNeed(e){ return e.d.calmNeed*(1+(this.run.lv/LEVELS.length)); }
+  calmEnemy(e, amt){ if (e.gone||e.leaving) return; e.calm += amt; this.addBest(e.type); this.float("~", e.x, e.y-0.9, "#bfe"); if (e.calm>=this.calmNeed(e)) this.enemyLeave(e,true); }
+  // How a creature feels about you right now, shown beside the Calm prompt.
+  calmMood(e){ const pct=Math.round(100*Math.min(1,e.calm/this.calmNeed(e)));
+    const mood=e.state==="act"?"wound up, wait":(this.t-this.p.lastAtk)<=3?"wary of your swinging":e.vuln>0?"open now":this.p.still>1?"listening":"watching you";
+    return pct+"% settled, "+mood; }
   enemyLeave(e, calmed){ e.leaving=1; e.calmed=calmed; e.aggro=false;
     const xp = Math.round(e.d.xp*(1+this.run.lv/30)*(calmed?1.1:1)); this.gainXP(xp);
     if (calmed) { this.run.calmed++; this.log(e.d.name+" is calmed and wanders off."); A.sfx("calm"); if (e.type==="hare") this.run.flags.hares_calmed=(this.run.flags.hares_calmed||0)+1; }
@@ -328,7 +334,7 @@ export class Game {
     if (e.state==="act") { this.ui.toast("It's too wound up right now. Wait for a pause."); return; }
     this.calmEnemy(e, amt); A.sfx("calm"); if (!gentle) this.ui.toast("Your recent strikes make it wary. Calming works best when you hold back."); }
 
-  resolveEnemyDecision(e,choice){if(!e||e.gone||e.state!=="aim")return;const d=e.d?.beh||"lunge";if(choice==="observe"){e.aggro=false;e.observing=0;e.state="idle";this.ui.toast("You choose to observe. The creature comes close, then wanders away.",true);return;}e.state="act";e.aggro=true;e.t=({dart:0.35,burrow:0.25,lunge:0.42,push:0.5,tortoise:0.2,sentinel:0.25})[d]||0.45;if(d==="push")this.fx.push({kind:"gustline",x:e.x,y:e.y,fx:e.tx,fy:e.ty,t:0,dur:0.5});if(d==="tortoise"||d==="sentinel"){this.fx.push({kind:"ring",x:e.x,y:e.y,r:1.8,t:0,dur:0.3,col:d==="tortoise"?"#ff9a50":"#c0a0ff"});if(dist(e,this.p)<(d==="tortoise"?1.8:1.9))this.hurt(e.dmg);}}
+  resolveEnemyDecision(e,choice){if(!e||e.gone||e.state!=="aim")return;const d=e.d?.beh||"lunge";if(choice==="observe"){e.aggro=false;e.state="idle";e.t=3.5;const a=Math.atan2(e.y-this.p.y,e.x-this.p.x);this.moveEnt(e,Math.cos(a)*1.2,Math.sin(a)*1.2,0.3);this.ui.toast("You watch without moving. It eases.",true);this.calmEnemy(e,this.calmNeed(e)/2);return;}e.state="act";e.aggro=true;e.t=({dart:0.35,burrow:0.25,lunge:0.42,push:0.5,tortoise:0.2,sentinel:0.25})[d]||0.45;if(d==="push")this.fx.push({kind:"gustline",x:e.x,y:e.y,fx:e.tx,fy:e.ty,t:0,dur:0.5});if(d==="tortoise"||d==="sentinel"){this.fx.push({kind:"ring",x:e.x,y:e.y,r:1.8,t:0,dur:0.3,col:d==="tortoise"?"#ff9a50":"#c0a0ff"});if(dist(e,this.p)<(d==="tortoise"?1.8:1.9))this.hurt(e.dmg);}}
   // ---------- creatures ----------
   updateEnemies(dt){ const p=this.p, M=this.M;
     for (const e of M.enemies) { if (e.gone) continue; e.anim+=dt*6; e.hitT=Math.max(0,e.hitT-dt); e.vuln=Math.max(0,e.vuln-dt);
@@ -336,7 +342,7 @@ export class Game {
       const d=dist(e,p), dx=(p.x-e.x)/(d||1), dy=(p.y-e.y)/(d||1); e.t-=dt; const sp=e.d.speed;
       const go=(vx,vy)=>{ this.moveEnt(e,vx*dt,vy*dt,0.3); if (Math.abs(vx)>0.05) e.face=vx>0?1:-1; };
       if(this.run.friendly){e.aggro=false;e.state="friendly";if(d>1.05)go(dx*sp*1.35,dy*sp*1.35);else go(Math.sin(e.anim*.7)*.12,Math.cos(e.anim*.55)*.12);if(d<1.3&&!e.affirmed){const words=["You belong here!","You've got this!","Your curiosity is wonderful!","One step at a time!","You make the trail brighter!"];const id=String(e.id),seed=[...id].reduce((sum,ch)=>sum+ch.charCodeAt(0),0);e.affirmed=true;this.float(words[seed%words.length],e.x,e.y-0.8,"#c0ffe2");}continue;}
-      if(e.state==="idle"&&((e.d.beh==="drift"&&d<1.15&&e.t<=0)||(e.d.beh==="mirror"&&d<0.95&&p.moving))){e.state="tele";e.t=0.65;e.tx=dx;e.ty=dy;}
+      if(e.state==="idle"&&((e.d.beh==="drift"&&d<1.15&&e.t<=0)||(e.d.beh==="mirror"&&d<0.95&&p.moving&&e.t<=0))){e.state="tele";e.t=0.65;e.tx=dx;e.ty=dy;}
       if(e.state==="tele"){if(e.t<=0){e.state="aim";e.tx=dx;e.ty=dy;e.aggro=false;this.ui.enemyAim?.(e);}continue;}
       if(e.state==="aim")continue;
       if(e.observing!==undefined){e.observing+=dt;if(e.observing<0.9){if(d>0.62)go(dx*sp*1.25,dy*sp*1.25);else e.observing=0.9;}else{const edgeX=e.x<M.W/2?-1:1,edgeY=e.y<M.H/2?-1:1;go(edgeX*sp*2.2,edgeY*sp*1.5);if(e.x<0||e.y<0||e.x>M.W||e.y>M.H||e.observing>5)e.gone=true;}continue;}
@@ -483,7 +489,8 @@ export class Game {
   updateMeetNPCs(dt){const M=this.M;for(const o of M.objs){if(!o.roamer)continue;if(!o.walkTarget){o.walkWait-=dt;if(o.walkWait>0)continue;const b=o.roam;o.walkTarget={x:b.x0+Math.random()*(b.x1-b.x0),y:b.y0+Math.random()*(b.y1-b.y0)};o.moving=true;}const dx=o.walkTarget.x-o.x,dy=o.walkTarget.y-o.y,d=Math.hypot(dx,dy);if(d<0.1){o.walkTarget=null;o.moving=false;o.walkWait=.8+Math.random()*2.5;continue;}o.dir=Math.abs(dx)>Math.abs(dy)?dx>0?"right":"left":dy>0?"down":"up";o.anim+=dt*7;const oldTx=o.tx,oldTy=o.ty;this.moveEnt(o,dx/d*Math.min(d,0.72*dt),dy/d*Math.min(d,0.72*dt),0.22);o.tx=Math.floor(o.x);o.ty=Math.floor(o.y);updateObjectCell(M,o,oldTx,oldTy);}}
   updateGarden(dt){ for(const o of this.M.objs)if(o.kind==="garden_plot"&&o.crop&&o.wet&&o.crop.growth<1){o.crop.growth=Math.min(1,o.crop.growth+dt/75);if(o.crop.growth>=1){o.wet=false;this.ui.toast("A crop is ripe and ready to harvest.",true);A.sfx("done");}} }
   updateMech(dt){ const M=this.M, L=this.L, st=M.state, p=this.p;
-    if (L.p && L.p.multi && !st.done) { const F=this.run.flags; if (L.p.multi.every(k=>F[k]||F["talk_"+k])) this.objDone(); }
+    if (L.p && L.p.multi && !st.done) { const F=this.run.flags; if (L.p.multi.every(k=>L.src?F["again_"+L.n+"_"+k]:(F[k]||F["talk_"+k]))) this.objDone(); }
+    if ((st.checkT=(st.checkT||0)-dt)<=0) { st.checkT=1; if (this.run.mode==="story") this.keepPossible(); }
     if (L.mech==="sequence" && !st.done) { st.demoT=(st.demoT||0)-dt; if (dist(p,st.center)<8 && st.demoT<=0 && !st.input.length) { st.demoT=9; st.demoI=0; st.demoNext=0.6; }
       if (st.demoI!=null && st.demoI<st.order.length) { st.demoNext-=dt; if (st.demoNext<=0) { const o=M.objs.find(o=>o.kind==="seq"&&o.idx===st.order[st.demoI]); o.flash=0.7; A.sfx("chime",o.idx); this.fx.push({kind:L.p.kind==="echo"?"ring":"leaf", x:o.x,y:o.y,r:1.4,t:0,dur:0.7,col:"#cfe8ff"}); st.demoI++; st.demoNext=0.9; } } }
     if (L.mech==="pipes" && !st.pipesOK) { if (this.pipeFlow()) { st.pipesOK=true; A.sfx("done"); this.ui.toast("Water runs through to the field!", true); if (!L.p || L.p.also!=="push" || !M.objs.some(q=>q.kind==="socket"&&!q.filled)) this.objDone(); } }
@@ -532,7 +539,7 @@ export class Game {
     if (this.G && !this.G.done && dist(this.G,p)<2.8) { best = best && best.o && best.o.kind==="calmstone" ? best : {G:true}; }
     return best; }
   canUse(o){ return !["gate","hole","collectible","twall","mark","source","field","emitter","darktree","pushdone","gone","savedtraveler","vent","pulse","foxfire"].includes(o.kind) && !(o.kind==="cache"&&o.open) && !(o.kind==="chest"&&o.open) && !(o.kind==="pickup"&&o.taken) && !(o.kind==="secret"&&o.taken) && !(o.kind==="act"&&o.on) && !(o.kind==="calmstone"&&o.on) && !(o.kind==="checkpoint") && !(o.kind==="stranded"&&(o.saved||o.following)) && !(o.kind==="landmark"&&!o.use&&o.sub!=="leaning_tree") && !(o.kind==="bed"&&o.on) && !(o.kind==="scenic"&&o.seen); }
-  promptText(){ const b=this.prompt; if (!b) return null; if(b.resource)return b.resource.kind==="tree"?(this.run.tools.has("axe")?(this.h.selectedItem==="axe"?"Chop tree":"Select axe to chop"):"Tree · craft an axe"):b.resource.kind==="dig"?(this.h.selectedItem==="shovel"?"Dig":"Select shovel to dig"):this.run.tools.has("fishing_pole")?"Fish":"Water · craft a fishing pole"; if (b.e) return "Calm "+b.e.d.name; if (b.G) return this.G.state==="rest"||this.G.state==="stun"?"Soothe":"Soothe (wait for a pause)"; const o=b.o;
+  promptText(){ const b=this.prompt; if (!b) return null; if(b.resource)return b.resource.kind==="tree"?(this.run.tools.has("axe")?(this.h.selectedItem==="axe"?"Chop tree":"Select axe to chop"):"Tree · craft an axe"):b.resource.kind==="dig"?(this.h.selectedItem==="shovel"?"Dig":"Select shovel to dig"):this.run.tools.has("fishing_pole")?"Fish":"Water · craft a fishing pole"; if (b.e) return "Calm "+b.e.d.name+" ("+this.calmMood(b.e)+")"; if (b.G) return this.G.state==="rest"||this.G.state==="stun"?"Soothe":"Soothe (wait for a pause)"; const o=b.o;
     if(o.kind==="garden_plot")return !o.tilled?"Prepare bed":!o.crop?"Plant seed":o.crop.growth>=1?"Harvest crop":o.wet?"Growing · watered":"Water crop";
     return ({npc:"Talk", sign:"Read", chest:"Open", cache:"Open cache", pickup:"Gather", collectible:"Gather keepsake", secret:"Search", cistern:"Fill watering can", workbench:"Craft tools", campfire:"Cook", meditate:"Meditate", lever:"Pull", tlever:"Turn", act:({snag:"Untangle",lever:"Pull",marker:"Read",carving:"Read",stormmark:"Read",inscription:"Read",lantern_plant:"Wake",glowcap:"Touch",vine:"Climb",mound:"Clear",branch:"Clear",root_lock:"Wake"})[o.sub]||"Use",
       target:o.sub==="gull"?"Calm the gull":"Open", portal:this.run.mode==="hearth"?"Step outside to nature":"Return to Quiet Rooms", seq:"Ring", dial:"Turn", pipe:"Turn gate", mirror:"Turn mirror", pushable:"Nudge", resetstone:"Reset puzzle", site:"Build", rest:"Rest", scenic:"Look", landmark:o.sub==="leaning_tree"?"Shelter":"Use", nest:"Watch", calmstone:"Touch stone", bed:"Plant", water_edge:"Look out", heron:"Approach", stranded:"Guide", shelterstones:"Shelter" })[o.kind] || "Use"; }
@@ -555,7 +562,7 @@ export class Game {
         if(!o.wet){if(!this.run.tools.has("watering_can")){this.ui.toast("Craft a watering can at the workbench first.");return;}if(!this.h.inv.water){this.ui.toast("The watering can is empty. Fill it at the cistern.");return;}this.take("water",1);o.wet=true;this.ui.toast("Bed watered. It will grow while you tend the garden.");return;}
         this.ui.toast("The seed is growing. Give it a little time.");return;
       }
-      case "npc": { if(o.guru)return this.guidedMeditation(o);if(o.checkin){const N=this.npcDef(o.npc),place=LEVELS[(o.mapId||this.run.lv)-1]?.name||L.name;this.ui.dialog(nextCheckInConversation(this.run,place,N.name),N);return;}if(o.reassurer){const N=this.npcDef(o.npc),place=LEVELS[(o.mapId||this.run.lv)-1]?.name||L.name;this.ui.dialog(nextReassuranceConversation(this.run,place,N.name),N);return;}if(o.npc==="comp")return this.companions();if(o.walkNpc)return this.walkConversation(o);const N=NPCS[o.npc];this.ui.dialog([...N.talk(g),...nextNPCConversation(this.run,N.name)],N);return; }
+      case "npc": { if(o.guru)return this.guidedMeditation(o);if(o.checkin){const N=this.npcDef(o.npc),place=LEVELS[(o.mapId||this.run.lv)-1]?.name||L.name;this.ui.dialog(nextCheckInConversation(this.run,place,N.name),N);return;}if(o.reassurer){const N=this.npcDef(o.npc),place=LEVELS[(o.mapId||this.run.lv)-1]?.name||L.name;this.ui.dialog(nextReassuranceConversation(this.run,place,N.name),N);return;}if(o.npc==="comp")return this.companions();if(o.walkNpc)return this.walkConversation(o);const N=NPCS[o.npc];const again=L.src&&this.run.mode==="story"?secondVisit(this,o.npc,ITEMS):null;this.ui.dialog(again||this.withChat(N.talk(g),N.name),N);return; }
       case "sign": this.ui.dialog(["|"+o.text]); return;
       case "chest": o.open=true;if(o.affirmation){this.ui.dialog(nextAffirmation(this.run).map(line=>"|"+line));return;}for(const k in o.give)this.give(k,o.give[k]);this.ui.dialog(["|Inside the crate: sweetberries, a twist of fern tea, and a smooth pebble that wasn't there before the storm.","|(Open your bag with TAB. Eat when you're hurt.)"]);if(L.mech==="intro")this.objDone();return;
       case "cache": { o.open=true; this.run.caches++; const n=this.run.lv; const mats=["shell","reed","lily","fiber","copperleaf","icecrystal","feather","mushroom","driftwood"]; const m=mats[Math.floor((n-1)/9)];
@@ -599,6 +606,73 @@ export class Game {
       case "water_edge": return this.ui.ending();
     }
   }
+  // Story beats end on their point. Idle musings are offered, not forced.
+  withChat(script,name){
+    if (script.some(s=>s&&s.do)) return script;
+    const last=script[script.length-1];
+    if (last && last.choice) { if (last.choice.some(c=>/^(Goodbye|Later|Move on)/.test(c.t))) last.choice.splice(last.choice.length-1,0,{t:"Stay and chat",next:nextNPCConversation(this.run,name)}); return script; }
+    if (script.some(s=>s&&s.choice)) return script;
+    return [...script,...nextNPCConversation(this.run,name)];
+  }
+
+  // Quest items that were eaten or traded away grow back, and a calming task stays possible.
+  keepPossible(){ const M=this.M, L=this.L, st=M.state, p=L.p||{};
+    if (st.done || this.ui.dlg) return;
+    if (p.item && p.n) { const have=this.h.inv[p.item]||0, mine=M.objs.filter(o=>o.quest&&o.item===p.item);
+      const left=mine.filter(o=>!o.taken).length;
+      if (mine.length && have+left<p.n) for (const o of mine) if (o.taken) { o.taken=false; o.kind="pickup"; } }
+    if (st.calmNeed) { const need=st.calmNeed-(st.count||0), here=M.enemies.filter(e=>e.type==="lantern"&&!e.gone).length;
+      if (here<need) { let e=M.enemies.find(e=>e.type==="lantern"&&e.gone);
+        if (!e) { e=this.makeEnemy("lantern", M.W/2, M.H/2, M.enemies.length); M.enemies.push(e); }
+        Object.assign(e,{gone:false,leaving:0,calmed:false,hp:e.max,calm:0,x:e.hx,y:e.hy,state:"idle",t:3,aggro:false});
+        this.ui.toast("A mud lantern drifts back. Try a gentler way."); } }
+  }
+
+  // What to do next, and where: used by the HUD tracker and the minimap marker.
+  goal(){ const M=this.M, L=this.L, st=M.state, p=L.p||{}; if (this.run.mode!=="story") return null;
+    const near=list=>list.filter(Boolean).sort((a,b)=>Math.hypot(a.x-this.p.x,a.y-this.p.y)-Math.hypot(b.x-this.p.x,b.y-this.p.y))[0];
+    const objs=f=>near(M.objs.filter(o=>o.kind!=="gone"&&f(o)));
+    const at=(text,o)=>({text, x:o?o.x:null, y:o?o.y:null});
+    const exit={x:M.W-1.5, y:M.exit.y+0.5};
+    if (st.done) return at("The way east is open", exit);
+    const npc=id=>objs(o=>o.kind==="npc"&&o.npc===id), count=(k,n)=>Math.min(this.h.inv[k]||0,n)+"/"+n+" "+ITEMS[k].name;
+    if (L.p && L.p.multi) { const F=this.run.flags, done=k=>L.src?F["again_"+L.n+"_"+k]:(F[k]||F["talk_"+k]);
+      const left=L.p.multi.filter(k=>!done(k)); return at((L.p.multi.length-left.length)+"/"+L.p.multi.length+" people found", near(left.map(npc))); }
+    const errand=L.src && this.L.npcs && ERRANDS[L.src];
+    if (errand && errand.npc) { const short=Object.entries(errand.need||{}).find(([k,n])=>(this.h.inv[k]||0)<n);
+      if (short) return at(count(short[0],short[1]), objs(o=>o.kind==="pickup"&&o.item===short[0]&&!o.taken));
+      const o=npc(errand.npc); return at("Talk to "+(NPCS[errand.npc]?.name||"your friend"), o); }
+    switch(L.mech){
+      case "intro": return at("Open the supply crate", objs(o=>o.kind==="chest"&&!o.open&&!o.affirmation));
+      case "gather": case "build": case "craft": {
+        if (p.item && (this.h.inv[p.item]||0)<p.n) return at(count(p.item,p.n), objs(o=>o.kind==="pickup"&&o.item===p.item&&!o.taken));
+        if (L.mech==="craft") { const r=RECIPES.find(r=>r.id===p.recipe); const short=r&&Object.entries(r.need).find(([k,n])=>(this.h.inv[k]||0)<n);
+          if (short) return at(count(short[0],short[1]), objs(o=>o.kind==="pickup"&&o.item===short[0]&&!o.taken));
+          return at("Craft with Mira", npc("mira")); }
+        if (L.mech==="build") return at("Build here", objs(o=>o.kind==="site"));
+        if (p.then && p.then.startsWith("npc")) { const id={"npc:hare":"hurt_hare"}[p.then]||p.then.slice(4); return at("Take them to "+(NPCS[id]?.name||"them"), npc(id)); }
+        if (p.then==="beds") return at("Plant the seeds ("+(st.beds||0)+"/3)", objs(o=>o.kind==="bed"&&!o.on));
+        return at("Restore the "+L.land.replace(/_/g," "), objs(o=>o.kind==="landmark")); }
+      case "activate": { const act=objs(o=>o.kind==="act"&&!o.on); if (act && (st.count||0)<p.n) return at((st.count||0)+"/"+p.n+" done", act);
+        return at("Now the last step", objs(o=>o.kind==="target")); }
+      case "talk": case "hub": { if (st.calmNeed && this.run.flags.learned_listening_palm) return at((st.count||0)+"/"+st.calmNeed+" lanterns calmed", near(M.enemies.filter(e=>e.type==="lantern"&&!e.gone&&!e.leaving)));
+        const o=npc(p.npc); return at("Talk to "+(NPCS[p.npc]?.name||"them"), o); }
+      case "companions": return at("Meet your friends", npc("comp"));
+      case "guardian": return this.G&&!this.G.done ? at("Calm "+this.G.def.name+" ("+Math.round(this.G.calm)+"%)", this.G) : at("Find the guardian", exit);
+      case "sequence": return at((st.input?.length||0)+"/"+st.order.length+" rung in order", objs(o=>o.kind==="seq"));
+      case "storm": { const f=objs(o=>o.kind==="stranded"&&!o.following&&!o.saved); return f ? at((st.count||0)+"/"+st.need+" safe", f) : at("Lead them to shelter ("+(st.count||0)+"/"+st.need+")", objs(o=>o.kind==="shelterstones")); }
+      case "protect": return at(st.started?"Hold the nests":"Stand by the nests", objs(o=>o.kind==="nest"));
+      case "guide": return at("Follow the foxfire", objs(o=>o.kind==="foxfire"));
+      case "dials": return at("Turn the cairns", objs(o=>o.kind==="dial"&&o.dir!==o.target));
+      case "pipes": return at("Turn the gates until the water runs", st.pipesOK?objs(o=>o.kind==="pushable"):objs(o=>o.kind==="pipe"));
+      case "beam": return at("Bend the light with the mirrors", objs(o=>o.kind==="mirror"));
+      case "push": return at((M.objs.filter(o=>o.kind==="socket"&&o.filled).length)+"/"+p.n+" home", objs(o=>o.kind==="pushable"));
+      case "mirror": return at("Stand so your reflection lights a plate", null);
+      case "ending": return at("Walk to the water's edge", objs(o=>o.kind==="water_edge"));
+      default: return at("Head east", exit);
+    }
+  }
+
   calmHeron(o, n){ if (o.calmDone) return; o.calm=(o.calm||0)+n; A.sfx("calm"); if (o.calm>=100) { o.calmDone=true; this.run.flags.heron_calm=1; this.give("feather",1); this.gainXP(25); this.ui.dialog(["|The great heron lowers its neck. It lets you stand beside it as it fishes.","|When it leaves, a long grey feather stays on the stone."]); } else this.ui.toast(n>10?"The heron watches you, not moving. (Keep still and gentle.)":"The heron steps away from your restless staff."); }
   checkGather(){ const L=this.L, st=this.M.state; if (L.mech==="craft") return; const p=L.p||{}; if (L.mech!=="gather" || !p.item) return;
     const have=this.h.inv[p.item]||0; if (have>=p.n && !st.gotAll) { st.gotAll=true;
