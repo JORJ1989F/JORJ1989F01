@@ -155,7 +155,7 @@ export class Game {
     if(target!==r.lv)this.changeLevel(target,"rest",recover);else this.ui.fade(recover); }
   r_spot(){ return this.run.rest && this.run.rest.lv===this.run.lv ? this.restSpot(this.M) : {x:this.M.entry.x+1, y:this.M.entry.y+1}; }
   changeLevel(n,from,after){const previous=this.run.lv,enter=()=>{this.enterLevel(n,from);after?.();};if(previous!==n&&this.ui.levelTransition)this.ui.levelTransition(previous,n,enter);else this.ui.fade(enter);}
-  travel(n){ if (!this.run.visited.has(n)) return; this.changeLevel(n,this.run.completed.has(n)&&LEVELS[n-1].rest?"rest":"entry"); }
+  travel(n){ if (!window.GK_ALL && !this.run.visited.has(n)) return; this.changeLevel(n,this.run.completed.has(n)&&LEVELS[n-1].rest?"rest":"entry"); }
 
   // ---------- collision ----------
   solidAt(x,y){ const M=this.M; const tx=Math.floor(x), ty=Math.floor(y); const v=M.get(tx,ty);

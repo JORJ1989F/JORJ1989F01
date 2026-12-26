@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script src="../shared/pop.js"></script>
+<head><script src="../shared/gamekit.js" data-game="steeped-500-doors" data-step="80"></script>
+<script src="../shared/pop.js"></script>
 
 <script src="../shared/truelight.js" data-look='{"detail":1,"scale":0.5,"bump":1,"gloss":0.6,"ao":0.9,"radius":0.7,"reach":30,"bounce":0.4,"bloom":0.08,"clarity":0.22,"film":0.15,"calm":0.08,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script><!-- Produced by Jack Orville Rose Jr -->
 <script src="../shared/leave.js"></script><script src="../shared/needs3d.js"></script>
@@ -1595,7 +1596,7 @@ const doorZ = (n) => -(HALL.Z0 + Math.floor((n - 1) / 2) * HALL.PITCH);
 const doorSide = (n) => ((n - 1) % 2 === 0 ? -1 : 1);
 const HALL_END = -(HALL.Z0 + 249 * HALL.PITCH) - 10;
 const partOf = (n) => Math.floor((n - 1) / 25);
-function hallUnlockedEnd() { let c = 0; for (const v of visited) if (v !== 500 && v !== 0) c++; return c; }
+function hallUnlockedEnd() { if (window.GK_ALL) return 3; let c = 0; for (const v of visited) if (v !== 500 && v !== 0) c++; return c; }
 
 function drawPlate(x, n, w, h) {
   const built = BUILT.has(n);
@@ -3226,7 +3227,7 @@ function ledgerDraw() {
     const h = document.createElement('h3'); h.textContent = name; const c = document.createElement('small'), k = seenIn(ns); c.textContent = k >= STAMP ? ` stamped \u00b7 ${k} of ${ns.length}` : ` ${k} of ${STAMP} to stamp`; h.append(c);
     const fresh = ns.filter(n => n !== 500 && BUILT.has(n) && !visited.has(n)); if (fresh.length && !q) { const a = document.createElement('button'); a.type = 'button'; a.className = 'tile next'; a.textContent = 'OPEN A NEW ONE HERE'; a.onclick = () => openDoor(pick(fresh)); h.append(a); }
     const g = document.createElement('div'); g.className = 'ledg';
-    for (const n of L) { const b = document.createElement('button'), was = visited.has(n), shut = n === 500 && seen < 3; b.type = 'button'; b.className = (was ? 'seen' : 'new') + (shut ? ' shut' : ''); b.disabled = shut;
+    for (const n of L) { const b = document.createElement('button'), was = visited.has(n), shut = n === 500 && seen < 3 && !window.GK_ALL; b.type = 'button'; b.className = (was ? 'seen' : 'new') + (shut ? ' shut' : ''); b.disabled = shut;
       b.innerHTML = `<figure>${was && THUMBS[n] ? `<img src="${THUMBS[n]}" alt="" loading="lazy">` : sketch(n)}</figure><span><i>${n}</i> </span>`; b.lastChild.append(shut ? `Locked: open ${3 - seen} more` : DATA.names[n - 1]); b.onclick = () => openDoor(n); g.append(b); }
     box.append(h, g);
   });
