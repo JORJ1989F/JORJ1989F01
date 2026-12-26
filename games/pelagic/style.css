@@ -10,11 +10,14 @@ body{font:300 18px/1.55 Jost,system-ui,sans-serif;color:#e4eeff;background:#0204
 .links button.main{border-bottom:3px solid #9fd0ff;font-size:26px}
 .links button:hover,.links button:focus-visible{outline:0;color:#04081a;background:#cfe6ff;border-color:#cfe6ff;padding-left:14px;padding-right:14px;margin:0 -10px}
 #song{position:absolute;left:50%;top:clamp(16px,3.4vh,34px);transform:translateX(-50%);display:flex;gap:14px}
-#song i{width:13px;height:13px;border-radius:50%;border:1.5px solid #ffffff88}#song i.on{background:#ffe2a0;border-color:#ffe2a0;box-shadow:0 0 18px #ffce66}
+#song i{width:11px;height:11px;transform:rotate(45deg);border-radius:0;border:1.5px solid #ffffff88}#song i.on{background:#ffe2a0;border-color:#ffe2a0;box-shadow:0 0 18px #ffce66}
 #lit{position:absolute;left:50%;bottom:clamp(16px,3.6vh,36px);transform:translateX(-50%);width:min(300px,50vw);height:2px;background:#ffffff2b}#lit u{display:block;height:100%;margin:0 auto;background:#cfe6ff;box-shadow:0 0 14px #9fd0ff}
 #lit.low u{background:#ff8d9b;box-shadow:0 0 14px #ff5a70}
 .kit-touch #lit{bottom:auto;top:62px}
 .kit-toast{font-size:clamp(19px,2.4vw,28px);line-height:1.3;text-shadow:0 0 10px #02040c,0 0 24px #02040c,0 0 40px #02040c}
-.kit-pads button{font:500 17px Jost;border-radius:40px;background:#0a142c99}
+.kit-pads button{font:500 17px Jost;border-radius:0;background:#0a142c99}
+.links button.sea{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:18px}.links button.sea.main{font-size:19px}.links button.sea small{font-weight:300;font-size:14px;opacity:.8}
+#echo{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;background:#ffe2a0;transform:rotate(45deg);box-shadow:0 0 18px #ffce66;opacity:0;pointer-events:none;font-size:0}
+#echo::after{content:'';position:absolute;inset:-7px;border:1px solid #ffe2a088}
 :root{--sd-btn:#0a142c99;--sd-btn-ink:#e4eeff}
 @media(max-width:640px){.kit-screen{background:linear-gradient(0deg,#02040ce6,#02040c33 40%,#02040c80)}}
