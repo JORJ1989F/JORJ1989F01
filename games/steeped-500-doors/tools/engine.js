@@ -194,12 +194,12 @@ function svInhabitants(B, G, n, sp, spots, st) {
     }
     s.life -= dt; const d = Math.hypot(f.position.x - player.pos.x, f.position.z - player.pos.z), looked = inView(TMP2.copy(f.position).setY((I.h || 6) * 0.8), 0.97);
     faceTo(f, player.pos.x, player.pos.z);
-    if (looked) { s.seen += dt; if (s.said < 1 && sents[0]) { s.said = 1; say('', sents[0], 5); } }
+    if (looked) { s.seen += dt; if (s.said < 1 && sents[0]) { s.said = 1; say('', sents[0], 5); } if (s.hunt && settings.hints && !s.told) { s.told = true; say('', 'It only moves while you look away.', 3.5); } }
     if (!s.hunt) { if ((looked && s.seen > 0.5) || s.life < 0 || d < 8) { f.visible = false; SFX.creak(0.1, f.position); s.t = rand(8, 18); if (s.said === 1 && sents[1]) { s.said = 2; setTimeout(() => { if (cur && cur.no === n) say('', sents[1], 5); }, 1500); } } return; }
     // it moves while you aren't looking at it
     if (!looked) { const vx = player.pos.x - f.position.x, vz = player.pos.z - f.position.z, l = Math.hypot(vx, vz) || 1, nx = f.position.x + vx / l * dt * 5.5, nz = f.position.z + vz / l * dt * 5.5; if (svFree(B, nx, nz, 0.8)) { f.position.x = nx; f.position.z = nz; } else if (Math.random() < dt * 0.5) { const c = far(12, 30); if (c.length) { const p = pick(c); f.position.set(p.x, 0, p.z); } } }
     else if (s.seen > 4 || s.life < 0) { f.visible = false; s.t = rand(10, 20); SFX.breath(0.2, f.position); }
-    if (d < 4.5) { s.caught = true; D.fade = 1; SFX.stinger(0.7, 2.5); SFX.tinnitus(4); setTimeout(() => { D.sanity = 0.6; loadScene('hall', { fromDoor: n, fadeOut: 0.01 }).then(() => say('', `${name || 'Something'} caught you. You wake up on the hall carpet.`, 4)); }, 1400); }
+    if (d < 4.5) { s.caught = true; D.fade = 1; SFX.stinger(0.7, 2.5); SFX.tinnitus(4); setTimeout(() => { D.sanity = 0.6; save.battery = Math.max(save.battery, 35); loadScene('hall', { fromDoor: n, fadeOut: 0.01 }).then(() => say('', `${name || 'Something'} caught you. You wake up on the hall carpet. It only moves while you are not looking, so back away facing it.`, 7)); }, 1400); }
   });
   return out;
 }

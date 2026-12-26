@@ -118,6 +118,9 @@ body.touch #dot{display:none}
 .ledger{width:min(1120px,100%);height:calc(100vh - 48px);display:flex;flex-direction:column;background:#efe6cf;color:#2a2114;padding:20px clamp(14px,3vw,36px) 0;box-shadow:0 20px 70px #000}.ledTop{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;padding-bottom:12px;border-bottom:2px solid #2a2114}.ledTop h2{font:600 32px/1 var(--sign);margin:0}#ledCount{font-size:14px;flex:1}#ledQ{font:400 15px var(--mono);background:none;border:0;border-bottom:1px solid #2a2114;color:inherit;padding:8px 2px;width:min(300px,60vw)}.ledger .tile{background:#2a2114;color:#efe6cf}
 #ledList{overflow:auto;flex:1;padding-bottom:30px}#ledList h3{font:600 22px/1.1 var(--sign);margin:22px 0 6px}#ledList h3 small{font:400 13px var(--mono);opacity:.75}.ledg{columns:3;column-gap:26px}.ledg button{display:flex;gap:10px;width:100%;text-align:left;padding:6px 4px;font-size:14px;line-height:1.3;break-inside:avoid;min-height:32px;color:#55472f}.ledg i{font-style:normal;width:2.4em;text-align:right;color:#9a3b1d}.ledg .seen{color:#1c1509;font-weight:600;text-decoration:underline;text-decoration-color:#9a3b1d;text-underline-offset:3px}.ledg button:hover,.ledg button:focus-visible{background:#2a2114;color:#efe6cf;outline:0}
 @media (max-width:900px){.ledg{columns:1}}
+.ledg{columns:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;content-visibility:auto;contain-intrinsic-size:auto 600px}.ledg button{flex-direction:column;gap:5px;align-items:stretch;justify-content:flex-start;padding:4px;border:1px solid #c6b995;background:#e7dcc0}.ledg button:hover,.ledg button:focus-visible{background:#d9c58a}.ledg figure{margin:0;aspect-ratio:16/9;background:#000;overflow:hidden}.ledg figure img,.ledg figure svg{display:block;width:100%;height:100%;object-fit:cover}.ledg .new figure svg{filter:sepia(.55) saturate(.7)}.ledg .new figure{opacity:.82}.ledg button.shut{opacity:.6;cursor:default}
+#ledList h3 .next{margin-left:12px;font-size:11px;vertical-align:middle;color:#efe6cf;background:#2a2114;border:1px solid #2a2114}.stamps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 4px}.stamps span{width:30px;height:30px;display:grid;place-items:center;border:2px dashed #a8976c;color:#a8976c;font:600 13px var(--mono)}.stamps span.got{border:3px double #8c1d10;color:#8c1d10;transform:rotate(-5deg)}.stamps small{font:400 13px var(--mono);margin-left:8px}#ledList details{margin:10px 0 0}#ledList summary{cursor:pointer;font:600 17px var(--sign)}#ledList details p{margin:6px 0;max-width:70ch}
+*,*::before,*::after{border-radius:0 !important}
 @media (max-width:600px){.board{padding:var(--s4) var(--s3)}.row{font-size:21px}.set{grid-template-columns:1fr}#obj{max-width:70vw}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -133,6 +136,7 @@ body.touch #dot{display:none}
     <p class="kicker">A CUP OF TEA AND 500 DOORS</p>
     <button class="row" id="tBegin">Begin<span class="lead"></span><span class="fl">SAM'S APT</span></button>
     <button class="row" id="tContinue" hidden>Continue<span class="lead"></span><span class="fl" id="tContinueSub">THE HALL</span></button>
+    <button class="row" id="tOut" hidden>The way out<span class="lead"></span><span class="fl">NO. 500</span></button>
     <button class="row" id="tLedger">The ledger<span class="lead"></span><span class="fl">ALL 500 DOORS</span></button>
     <button class="row" id="tAny">Any door<span class="lead"></span><span class="fl">SURPRISE ME</span></button>
     <button class="row" id="tSettings">Settings<span class="lead"></span><span class="fl">PICTURE · SOUND</span></button>
@@ -147,6 +151,7 @@ body.touch #dot{display:none}
     <h2>Paused</h2>
     <button class="row" id="pResume">Resume<span class="lead"></span><span class="fl">ESC</span></button>
     <button class="row" id="pReturn">Back to the hall<span class="lead"></span><span class="fl">LEAVE THIS SPACE</span></button>
+    <button class="row" id="pOut" hidden>The way out<span class="lead"></span><span class="fl">NO. 500</span></button>
     <button class="row" id="pLedger">The ledger<span class="lead"></span><span class="fl">ALL 500 DOORS</span></button>
     <button class="row" id="pAny">Any door<span class="lead"></span><span class="fl">SURPRISE ME</span></button>
     <button class="row" id="pPhoto">Take a photo<span class="lead"></span><span class="fl">SAVES A PNG</span></button>
@@ -1142,12 +1147,13 @@ async function loadScene(key, opts = {}) {
   try { renderer.compile(scene, camera); } catch (e) { }
   if (AU.ready) { setReverb(...(S.reverb || [1.2, 0.25])); S.ambience?.(); }
   if (S.numberCard) card(S.numberCard[0], S.numberCard[1], 6);
-  if (BUILT.has(S.no)) { visited.add(S.no); persist(); }
+  if (BUILT.has(S.no) && started) { visited.add(S.no); persist(); }
   objText = ''; $('objText').textContent = '';
   S.onEnter?.();
   $('rec').classList.toggle('on', !!S.camcorder || settings.camcorder); document.body.classList.toggle('rec', !!S.camcorder || settings.camcorder);
   await fadeTo(0, opts.fadeIn ?? 1.2);
   transitioning = false;
+  if (started) afterArrive(key, S, opts);
 }
 
 /* ================= CONTROLLER (Gamepad API, standard mapping) =================
@@ -1426,6 +1432,7 @@ SCENES.house = (B, G, opts) => {
       st.samWatch = 1;
     } else if (stage === 'morning') {
       say('Sam', "Morning. You were in there all night, you know.", 3.5, { pos: sam.position });
+      const seen = hallUnlockedEnd(); say('Sam', seen >= 100 ? `You kept saying numbers in your sleep. I stopped writing them down at ${seen}.` : seen >= 15 ? `You kept saying numbers in your sleep. I counted ${seen} of them.` : 'You only said a few numbers. The rest are still down there, if you ever want to look.', 4, { pos: sam.position });
       say('Sam', "I made another pot. Same blend.", 3, { pos: sam.position });
     } else { say('Sam', pick(["Make yourself at home.", "The kettle's slow. It's old.", "Mm?"]), 2.2, { pos: sam.position }); }
   }, 8);
@@ -2016,7 +2023,7 @@ SCENES.s10 = (B, G) => {
       if (st.inDark > 5) st.pacer -= dt * (flashOn ? 4 : 6.5); else st.pacer = Math.min(160, st.pacer + dt * (dark ? 0 : 12));
       if (st.pacer < 100) { st.stepT -= dt; if (st.stepT <= 0) { st.stepT = 0.95; const a = yaw + Math.PI + Math.sin(t * 0.3) * 0.8; SFX.thud(clamp(1.2 - st.pacer / 100, 0.15, 1), new THREE.Vector3(player.pos.x - Math.sin(a) * st.pacer, 1, player.pos.z - Math.cos(a) * st.pacer), 45); } st.scrapeT -= dt; if (st.scrapeT <= 0) { st.scrapeT = rand(10, 20); const a = yaw + Math.PI; SFX.scrape(0.25, new THREE.Vector3(player.pos.x - Math.sin(a) * st.pacer, 3, player.pos.z - Math.cos(a) * st.pacer)); } }
       if (st.drone) { st.drone.gain.gain.value = 0.06 + D.danger * 0.18; st.drone.oscs[3].frequency.value = 45 + D.danger * 20; }
-      if (st.pacer < 6 && !st.caught) { st.caught = true; D.fade = 1; SFX.stinger(0.8, 3); SFX.tinnitus(6); setTimeout(() => { D.sanity = 0.6; loadScene('hall', { fromDoor: 10, fadeOut: 0.01 }).then(() => say('', 'You wake up on the hall carpet. Your hands are shaking.', 4)); }, 1600); }
+      if (st.pacer < 6 && !st.caught) { st.caught = true; D.fade = 1; SFX.stinger(0.8, 3); SFX.tinnitus(6); setTimeout(() => { D.sanity = 0.6; save.battery = Math.max(save.battery, 35); loadScene('hall', { fromDoor: 10, fadeOut: 0.01 }).then(() => say('', 'You wake up on the hall carpet. It only closes in while you stand in the dark. Get back under a light and it backs away.', 7)); }, 1600); }
       // lamplings drift toward the island nearest the exit
       lamplings.forEach((l, i) => { const near = l.position.distanceTo(TMP.set(player.pos.x, 3, player.pos.z)) < 18; const tx = near ? lerp(player.pos.x, 0, 0.3) : l.position.x + Math.sin(t * 0.3 + i) * 3, tz = near ? lerp(player.pos.z, 0, 0.3) : l.position.z + Math.cos(t * 0.25 + i) * 3; l.position.x += (tx - l.position.x) * dt * 0.4; l.position.z += (tz - l.position.z) * dt * 0.4; l.position.y = 3 + Math.sin(t * 1.3 + i) * 0.4; });
     }
@@ -2140,7 +2147,7 @@ SCENES.s24 = (B, G) => {
       if (player.pos.z > st.edge) st.darkT += dt; else st.darkT = 0;
       if (st.drone) st.drone.gain.gain.value = 0.05 + D.danger * 0.2;
       pool.update(fixtures, player.pos);
-      if ((st.darkT > 2.2 || st.edge < player.pos.z - 1.5) && !st.caught) { st.caught = true; D.fade = 1; SFX.breath(0.7); SFX.stinger(0.6, 2.5); setTimeout(() => { D.sanity = 0.6; loadScene('hall', { fromDoor: 24, fadeOut: 0.01 }).then(() => say('', 'Something breathed on your neck. Then the hall carpet.', 4)); }, 1800); }
+      if ((st.darkT > 2.2 || st.edge < player.pos.z - 1.5) && !st.caught) { st.caught = true; D.fade = 1; SFX.breath(0.7); SFX.stinger(0.6, 2.5); setTimeout(() => { D.sanity = 0.6; save.battery = Math.max(save.battery, 35); loadScene('hall', { fromDoor: 24, fadeOut: 0.01 }).then(() => say('', 'Something breathed on your neck. Then the hall carpet. The dark only gains when you slow down.', 7)); }, 1800); }
     }
   };
 };
@@ -2377,18 +2384,18 @@ function show(id, on) { $(id).classList.toggle('on', on); }
 function pauseGame(p) {
   if (!started) return;
   paused = p; show('pause', p); show('settings', false); show('help', false);
-  $('pReturn').hidden = !(sceneKey && sceneKey.startsWith('s'));
+  $('pReturn').hidden = !(sceneKey && sceneKey.startsWith('s')); refreshOut();
   if (p) { document.exitPointerLock?.(); if (AU.ctx) AU.out.gain.setTargetAtTime(settings.vol * 0.25, AU.ctx.currentTime, 0.1); }
   else { if (!IS_TOUCH) lockPointer(); if (AU.ctx) AU.out.gain.setTargetAtTime(settings.vol, AU.ctx.currentTime, 0.1); }
 }
 async function begin(mode) {
   audioInit(); started = true; paused = false; show('title', false); document.body.classList.add('playing');
   if (!IS_TOUCH) lockPointer();
-  if (mode === 'new') { visited.clear(); save.battery = 100; save.stage = 'house'; save.playTime = 0; save.finished = false; persist(); D.sanity = 1; await loadScene('house'); }
+  if (mode === 'new') { visited.clear(); save.heard = 0; save.outTold = false; save.stamped = []; save.battery = 100; save.stage = 'house'; save.playTime = 0; save.finished = false; persist(); D.sanity = 1; await loadScene('house'); }
   else { await loadScene('hall', { fromDoor: save.lastDoor && BUILT.has(save.lastDoor) && save.lastDoor !== 500 ? save.lastDoor : null }); }
 }
 function toTitle() { paused = true; started = false; show('pause', false); show('title', true); document.body.classList.remove('playing'); ambStopAll(); refreshTitle(); loadScene('house', { fadeIn: 2 }); }
-function refreshTitle() { $('tContinue').hidden = !(save.stage && save.stage !== 'house'); $('tContinueSub').textContent = `THE HALL · ${[...visited].filter(v => v && v !== 500).length} OF ${BUILT.size - 1} OPEN`; }
+function refreshTitle() { refreshOut(); $('tContinue').hidden = !(save.stage && save.stage !== 'house'); $('tContinueSub').textContent = `THE HALL · ${[...visited].filter(v => v && v !== 500).length} OF ${BUILT.size - 1} OPEN`; }
 function bindSettings() {
   const q = $('sQuality'); q.innerHTML = '';
   for (const k of ['low', 'high', 'ultra']) { const b = document.createElement('button'); b.textContent = QUALITY[k].label.toUpperCase(); b.className = 'tile' + (settings.quality === k ? ' sel' : ''); b.setAttribute('aria-pressed', settings.quality === k); b.onclick = () => { settings.quality = k; saveSettings(); DYN = 1; buildComposer(); bindSettings(); }; q.appendChild(b); }
@@ -2793,12 +2800,12 @@ function svInhabitants(B, G, n, sp, spots, st) {
     }
     s.life -= dt; const d = Math.hypot(f.position.x - player.pos.x, f.position.z - player.pos.z), looked = inView(TMP2.copy(f.position).setY((I.h || 6) * 0.8), 0.97);
     faceTo(f, player.pos.x, player.pos.z);
-    if (looked) { s.seen += dt; if (s.said < 1 && sents[0]) { s.said = 1; say('', sents[0], 5); } }
+    if (looked) { s.seen += dt; if (s.said < 1 && sents[0]) { s.said = 1; say('', sents[0], 5); } if (s.hunt && settings.hints && !s.told) { s.told = true; say('', 'It only moves while you look away.', 3.5); } }
     if (!s.hunt) { if ((looked && s.seen > 0.5) || s.life < 0 || d < 8) { f.visible = false; SFX.creak(0.1, f.position); s.t = rand(8, 18); if (s.said === 1 && sents[1]) { s.said = 2; setTimeout(() => { if (cur && cur.no === n) say('', sents[1], 5); }, 1500); } } return; }
     // it moves while you aren't looking at it
     if (!looked) { const vx = player.pos.x - f.position.x, vz = player.pos.z - f.position.z, l = Math.hypot(vx, vz) || 1, nx = f.position.x + vx / l * dt * 5.5, nz = f.position.z + vz / l * dt * 5.5; if (svFree(B, nx, nz, 0.8)) { f.position.x = nx; f.position.z = nz; } else if (Math.random() < dt * 0.5) { const c = far(12, 30); if (c.length) { const p = pick(c); f.position.set(p.x, 0, p.z); } } }
     else if (s.seen > 4 || s.life < 0) { f.visible = false; s.t = rand(10, 20); SFX.breath(0.2, f.position); }
-    if (d < 4.5) { s.caught = true; D.fade = 1; SFX.stinger(0.7, 2.5); SFX.tinnitus(4); setTimeout(() => { D.sanity = 0.6; loadScene('hall', { fromDoor: n, fadeOut: 0.01 }).then(() => say('', `${name || 'Something'} caught you. You wake up on the hall carpet.`, 4)); }, 1400); }
+    if (d < 4.5) { s.caught = true; D.fade = 1; SFX.stinger(0.7, 2.5); SFX.tinnitus(4); setTimeout(() => { D.sanity = 0.6; save.battery = Math.max(save.battery, 35); loadScene('hall', { fromDoor: n, fadeOut: 0.01 }).then(() => say('', `${name || 'Something'} caught you. You wake up on the hall carpet. It only moves while you are not looking, so back away facing it.`, 7)); }, 1400); }
   });
   return out;
 }
@@ -3131,14 +3138,82 @@ window.__game = { get t() { return gameT; }, loadScene, D, player, settings, get
 /* ================= THE LEDGER: every door, a random door, photos and the way out ================= */
 const LEDPARTS = [["Classic backrooms and endless rooms",[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]],["Offices and corporate floors",[26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50]],["Malls and retail",[51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75]],["Schools and campuses after hours",[76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100]],["Hotels and motels",[101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125]],["Pools and water rooms",[126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150]],["Transit",[151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175]],["Parking and roads",[176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200]],["Corridors, stairwells and service tunnels",[201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225]],["Homes and suburbs",[226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,250]],["Play places and arcades",[251,252,253,254,255,256,257,258,259,260,261,262,263,264,265,266,267,268,269,270,271,272,273,274,275]],["Hospitals and waiting rooms",[276,277,278,279,280,281,282,283,284,285,286,287,288,289,290,291,292,293,294,295,296,297,298,299,300]],["Industrial and utility",[301,302,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,321,322,323,324,325]],["Night stops: gas stations, laundromats, diners",[326,327,328,329,330,331,332,333,334,335,336,337,338,339,340,341,342,343,344,345,346,347,348,349,350]],["Recreation and venues",[351,352,353,354,355,356,357,358,359,360,361,362,363,364,365,366,367,368,369,370,371,372,373,374,375]],["Civic and institutional",[376,377,378,379,380,381,382,383,384,385,386,387,388,389,390,391,392,393,394,395,396,397,398,399,400]],["Outdoor and off-season",[401,402,403,404,405,406,407,408,409,410,411,412,413,414,415,416,417,418,419,420,421,422,423,424,425]],["Media, tech and signal spaces",[426,427,428,429,430,431,432,433,434,435,436,437,438,439,440,441,442,443,444,445,446,447,448,449,450]],["Events and seasonal leftovers",[451,452,453,454,455,456,457,458,459,460,461,462,463,464,465,466,467,468,469,470,471,472,473,474,475]],["Impossible geometry and dreamcore",[476,477,478,479,480,481,482,483,484,485,486,487,488,489,490,491,492,493,494,495,496,497,498,499,500]]];
 const LED = { q: '', part: -1 };
-function ledgerDraw() {
-  const box = $('ledList'); box.innerHTML = ''; const q = LED.q.trim().toLowerCase(), seen = [...visited].filter(v => v && v !== 500).length; $('ledCount').textContent = `${seen} of ${BUILT.size - 1} opened`;
-  LEDPARTS.forEach(([name, ns]) => { const L = ns.filter(n => !q || DATA.names[n - 1].toLowerCase().includes(q) || String(n) === q || name.toLowerCase().includes(q)); if (!L.length) return; const h = document.createElement('h3'); h.textContent = name; const c = document.createElement('small'); c.textContent = ` ${ns.filter(n => visited.has(n)).length} of ${ns.length}`; h.append(c); const g = document.createElement('div'); g.className = 'ledg'; for (const n of L) { const b = document.createElement('button'); b.type = 'button'; b.className = visited.has(n) ? 'seen' : ''; b.innerHTML = `<i>${n}</i>`; b.append(DATA.names[n - 1]); b.onclick = () => openDoor(n); g.append(b); } box.append(h, g); });
+/* every door has a picture: your own photo once you have opened it, a surveyor's sketch from its notes before that */
+const THUMBS = store.get('thumbs', {});
+function snapDoor(n) {
+  try { composer.render(0.001); const c = renderer.domElement, w = Math.min(c.width, c.height * 16 / 9), h = w * 9 / 16, k = document.createElement('canvas'); k.width = 160; k.height = 90; k.getContext('2d').drawImage(c, (c.width - w) / 2, (c.height - h) / 2, w, h, 0, 0, 160, 90); THUMBS[n] = k.toDataURL('image/jpeg', 0.62); store.set('thumbs', THUMBS); } catch (e) { }
 }
-async function openDoor(n) { show('ledger', false); show('pause', false); if (!started) { audioInit(); started = true; show('title', false); document.body.classList.add('playing'); if (save.stage === 'house') save.stage = 'hall'; } paused = false; if (AU.ctx) AU.out.gain.setTargetAtTime(settings.vol, AU.ctx.currentTime, 0.1); if (!IS_TOUCH) lockPointer(); enterSpace(n); }
+function sketch(n) {
+  const sp = SPEC[n] || {}, t = DATA.names[n - 1].toLowerCase(), a = sp.a || (/pool|water|flood|lake|bath/.test(t) ? 'pool' : /stair/.test(t) ? 'stair' : /street|field|forest|road|roof|beach|lot|store|station/.test(t) ? 'out' : /corridor|tunnel|hall/.test(t) ? 'corridor' : 'rooms');
+  const wc = sp.wc || ['#c8b878', '#8f9a94', '#a08a70', '#7d8592'][n % 4], fc = sp.fc || ['#6b5a36', '#4d5452', '#5a3a30', '#3f4650'][n % 4], dim = clamp(0.55 - (sp.lux ?? 160) / 380, 0, 0.5);
+  const R = (x, y, w, h, f, o = 1) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" opacity="${o}"/>`, P = (p, f, o = 1) => `<polygon points="${p}" fill="${f}" opacity="${o}"/>`;
+  const room = (x, y, w, h) => R(0, 0, 160, 90, '#d9d4c4') + P(`0,0 ${x},${y} ${x},${y + h} 0,90`, wc) + P(`160,0 ${x + w},${y} ${x + w},${y + h} 160,90`, wc) + P(`0,0 ${x},${y} ${x},${y + h} 0,90`, '#000', .22) + P(`160,0 ${x + w},${y} ${x + w},${y + h} 160,90`, '#000', .12) + R(x, y, w, h, wc) + P(`0,90 ${x},${y + h} ${x + w},${y + h} 160,90`, fc) + R(x, y, w, 2, '#000', .15);
+  let s;
+  if (a === 'out') s = R(0, 0, 160, 58, sp.night ? '#141c30' : '#b9c4c8') + R(0, 58, 160, 32, fc) + [18, 46, 112, 140].map((x, i) => R(x, 30 + (i * n % 17), 3 + i % 2 * 5, 30, wc, .9)).join('') + (sp.night ? '<circle cx="124" cy="18" r="5" fill="#f4ecd0"/>' : '');
+  else if (a === 'corridor') s = room(66, 30, 28, 30) + R(74, 38, 12, 22, '#1b1712') + [14, 24].map((y, i) => R(70 - i * -3, y, 20 - i * 6, 2, '#fff6d8')).join('');
+  else if (a === 'plain') s = room(14, 34, 132, 24) + [0, 1, 2, 3, 4].map(i => R(12 + i * 30, 12 + (i % 2) * 8, 18, 3, '#fff6d8') + R(20 + i * 28, 34, 3, 24, '#000', .2)).join('');
+  else if (a === 'aisle') s = room(58, 26, 44, 38) + [0, 1, 2].map(i => R(2 + i * 18, 16 + i * 8, 14, 66 - i * 16, '#4a3a28') + R(144 - i * 18, 16 + i * 8, 14, 66 - i * 16, '#4a3a28')).join('');
+  else if (a === 'seats') s = room(30, 22, 100, 36) + [0, 1, 2].map(r => [0, 1, 2, 3, 4].map(i => R(22 + i * 24 + r * 2, 56 + r * 11, 16 - r, 8, '#2b2a30')).join('')).join('');
+  else if (a === 'stair') s = room(40, 16, 80, 50) + [0, 1, 2, 3, 4, 5].map(i => R(38 + i * 6, 78 - i * 9, 84 - i * 12, 9, i % 2 ? '#8b877c' : '#a9a498')).join('');
+  else if (a === 'pool') s = room(30, 24, 100, 30) + P('6,90 36,56 124,56 154,90', '#2f8a93') + [64, 72, 80].map((y, i) => R(40 + i * 8, y, 60, 1.5, '#cfeef0', .7)).join('');
+  else if (a === 'car') s = R(0, 0, 160, 90, '#2a2622') + [0, 1, 2].map(i => R(14 + i * 48, 14, 36, 30, '#0c1626') + R(14 + i * 48, 14, 36, 4, wc)).join('') + R(0, 62, 160, 28, fc);
+  else if (a === 'void') s = R(0, 0, 160, 90, '#050505') + '<circle cx="80" cy="45" r="2" fill="#eee"/>';
+  else { s = room(36, 20, 88, 46) + R(64 + (n % 3 - 1) * 16, 34, 18, 32, '#241d14') + R(70, 7, 20, 3, '#fff6d8'); if (a === 'hall') s += R(44, 34, 10, 14, '#3a2c1c') + R(108, 34, 10, 14, '#3a2c1c'); }
+  return `<svg viewBox="0 0 160 90" aria-hidden="true">${s}${R(0, 0, 160, 90, '#000', dim)}</svg>`;
+}
+/* twenty sections of the survey; five doors opened in one earns its stamp */
+const STAMP = 5, seenIn = ns => ns.filter(n => n !== 500 && visited.has(n)).length, stamps = () => LEDPARTS.filter(([, ns]) => seenIn(ns) >= STAMP).length;
+/* what Sam says from the other side of the door, one message at a time as the count climbs */
+const SAM = [
+  [1, 'Can you hear me? You went into the bathroom. That was nine minutes ago.'],
+  [3, 'The last door has a counting lock. Mine did too. It only wants to know that you looked.'],
+  [8, 'I found the tin the tea came in. It was my gran\u2019s. The label just says five hundred.'],
+  [15, 'I drank it once. I was gone six minutes. It felt like I walked the whole winter.'],
+  [25, 'Some of those rooms are mine. If you see a yellow raincoat, I was six. Leave it there.'],
+  [40, 'Gran wrote inside the lid: keep the kettle on, they find the way back by the sound. I\u2019ve boiled it eleven times.'],
+  [60, 'Your hand moved. Whatever you\u2019re doing in there, your fingers are counting.'],
+  [100, 'A hundred. Gran stopped at a hundred. She said after that you start remembering rooms you haven\u2019t been in yet.'],
+  [200, 'I\u2019ve stopped asking you to come out. I think you\u2019re finishing the map for both of us.'],
+  [350, 'The window\u2019s getting light. No hurry. I\u2019m still here.'],
+  [499, 'That\u2019s every door I was ever afraid of. Come and have breakfast.']
+];
+function samSpeaks(tries = 0) {
+  const i = save.heard || 0; if (i >= SAM.length || hallUnlockedEnd() < SAM[i][0]) return;
+  if (!started || paused || transitioning || subQueue.length) { if (tries < 120) setTimeout(() => samSpeaks(tries + 1), 1500); return; }
+  save.heard = i + 1; persist(); say('Sam', SAM[i][1], 7, { muffled: true });
+}
+function refreshOut() { const open = hallUnlockedEnd() >= 3; $('tOut').hidden = $('pOut').hidden = !open; }
+/* called by loadScene once you are actually standing in a place */
+function afterArrive(key, S, opts) {
+  if (BUILT.has(S.no) && S.no !== 500 && key.startsWith('s')) snapDoor(S.no);
+  const n = hallUnlockedEnd();
+  if (n >= 3 && !save.outTold) { save.outTold = true; persist(); setTimeout(() => card('The last door is unlocked', 'Walk to the end of the hall, or choose The way out from the pause menu.', 8), 6500); }
+  const part = LEDPARTS.find(([, ns]) => ns.includes(S.no));
+  if (part && seenIn(part[1]) >= STAMP) { const got = save.stamped || (save.stamped = []); if (!got.includes(part[0])) { got.push(part[0]); persist(); setTimeout(() => card('Section stamped', `${part[0]} \u00b7 ${stamps()} of ${LEDPARTS.length}`, 6), 17000); } }
+  setTimeout(samSpeaks, 5000);
+}
+function ledgerDraw() {
+  const box = $('ledList'); box.innerHTML = ''; const q = LED.q.trim().toLowerCase(), seen = hallUnlockedEnd(); $('ledCount').textContent = `${seen} of ${BUILT.size - 1} opened \u00b7 ${stamps()} of ${LEDPARTS.length} sections stamped`;
+  if (!q) {
+    const row = document.createElement('div'); row.className = 'stamps'; row.innerHTML = LEDPARTS.map(([name, ns], i) => `<span class="${seenIn(ns) >= STAMP ? 'got' : ''}" title="${name}">${i + 1}</span>`).join('') + `<small>Open ${STAMP} doors in a section to stamp it.</small>`; box.append(row);
+    if (save.heard) { const d = document.createElement('details'); d.innerHTML = `<summary>Messages from Sam (${save.heard})</summary>` + SAM.slice(0, save.heard).map(m => `<p>${m[1]}</p>`).join(''); box.append(d); }
+  }
+  LEDPARTS.forEach(([name, ns]) => {
+    const L = ns.filter(n => !q || DATA.names[n - 1].toLowerCase().includes(q) || String(n) === q || name.toLowerCase().includes(q)); if (!L.length) return;
+    const h = document.createElement('h3'); h.textContent = name; const c = document.createElement('small'), k = seenIn(ns); c.textContent = k >= STAMP ? ` stamped \u00b7 ${k} of ${ns.length}` : ` ${k} of ${STAMP} to stamp`; h.append(c);
+    const fresh = ns.filter(n => n !== 500 && BUILT.has(n) && !visited.has(n)); if (fresh.length && !q) { const a = document.createElement('button'); a.type = 'button'; a.className = 'tile next'; a.textContent = 'OPEN A NEW ONE HERE'; a.onclick = () => openDoor(pick(fresh)); h.append(a); }
+    const g = document.createElement('div'); g.className = 'ledg';
+    for (const n of L) { const b = document.createElement('button'), was = visited.has(n), shut = n === 500 && seen < 3; b.type = 'button'; b.className = (was ? 'seen' : 'new') + (shut ? ' shut' : ''); b.disabled = shut;
+      b.innerHTML = `<figure>${was && THUMBS[n] ? `<img src="${THUMBS[n]}" alt="" loading="lazy">` : sketch(n)}</figure><span><i>${n}</i> </span>`; b.lastChild.append(shut ? `Locked: open ${3 - seen} more` : DATA.names[n - 1]); b.onclick = () => openDoor(n); g.append(b); }
+    box.append(h, g);
+  });
+}
+async function openDoor(n) { if (n === 500 && hallUnlockedEnd() < 3) return; show('ledger', false); show('pause', false); if (!started) { audioInit(); started = true; show('title', false); document.body.classList.add('playing'); if (save.stage === 'house') save.stage = 'hall'; } paused = false; if (AU.ctx) AU.out.gain.setTargetAtTime(settings.vol, AU.ctx.currentTime, 0.1); if (!IS_TOUCH) lockPointer(); enterSpace(n); }
 function openLedger() { LED.q = ''; $('ledQ').value = ''; ledgerDraw(); show('ledger', true); $('ledQ').focus({ preventScroll: true }); }
 const anyDoor = () => { const L = [...BUILT].filter(n => n !== 500 && !visited.has(n)), P = L.length ? L : [...BUILT].filter(n => n !== 500); return P[Math.floor(Math.random() * P.length)]; };
 $('ledQ').oninput = e => { LED.q = e.target.value; ledgerDraw(); };
+$('tOut').onclick = $('pOut').onclick = () => openDoor(500);
+refreshOut();
 $('tLedger').onclick = $('pLedger').onclick = openLedger; $('tAny').onclick = $('pAny').onclick = () => openDoor(anyDoor());
 $('tLeave').onclick = $('pLeave').onclick = () => { persist(); Library.leave(); };
 $('pPhoto').onclick = () => { composer.render(0.001); const c = renderer.domElement, k = document.createElement('canvas'); k.width = c.width; k.height = c.height; k.getContext('2d').drawImage(c, 0, 0); Library.save(k, 'Steeped'); };
