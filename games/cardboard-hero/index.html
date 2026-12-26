@@ -18,6 +18,7 @@
 <link rel="modulepreload" href="./cast.js">
 <link rel="modulepreload" href="./set.js">
 <link rel="modulepreload" href="./story.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/three.module.min.js">
 <link rel="modulepreload" href="../3d-sims/shared/vendor/addons/postprocessing/EffectComposer.js">
 <link rel="modulepreload" href="../3d-sims/shared/vendor/addons/postprocessing/RenderPass.js">
 <link rel="modulepreload" href="../3d-sims/shared/vendor/addons/postprocessing/UnrealBloomPass.js">
@@ -34,18 +35,21 @@
 <link rel="modulepreload" href="../3d-sims/shared/vendor/addons/shaders/GTAOShader.js">
 <link rel="modulepreload" href="../3d-sims/shared/vendor/addons/shaders/PoissonDenoiseShader.js">
 <link rel="modulepreload" href="../3d-sims/shared/vendor/addons/math/SimplexNoise.js">
+<link rel="preload" as="style" href="./fonts/fonts.css">
+<link rel="preload" as="style" href="./style.css">
+<link rel="preload" as="script" href="../3d-sims/shared/deck.js">
 <link rel="preload" as="font" type="font/woff2" href="./fonts/patrick-hand-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./fonts/titan-one-latin-400-normal.woff2" crossorigin>
-<link rel="preload" as="image" href="./tex/kraft_c.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="./tex/kraft_n.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="./tex/kraft_r.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="./tex/tape_c.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="./tex/tape_n.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="./tex/edge_c.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="./tex/edge_n.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="./tex/ridge_c.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="./tex/ridge_n.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="./tex/velvet_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/kraft_c.webp" crossorigin fetchpriority="high">
+<link rel="preload" as="image" href="./tex/kraft_n.webp" crossorigin fetchpriority="high">
+<link rel="preload" as="image" href="./tex/kraft_r.webp" crossorigin fetchpriority="high">
+<link rel="preload" as="image" href="./tex/tape_c.webp" crossorigin fetchpriority="high">
+<link rel="preload" as="image" href="./tex/tape_n.webp" crossorigin fetchpriority="high">
+<link rel="preload" as="image" href="./tex/edge_c.webp" crossorigin fetchpriority="high">
+<link rel="preload" as="image" href="./tex/edge_n.webp" crossorigin fetchpriority="high">
+<link rel="preload" as="image" href="./tex/ridge_c.webp" crossorigin fetchpriority="high">
+<link rel="preload" as="image" href="./tex/ridge_n.webp" crossorigin fetchpriority="high">
+<link rel="preload" as="image" href="./tex/velvet_n.webp" crossorigin fetchpriority="high">
 <link rel="preload" as="image" href="./tex/oak_c.webp" crossorigin fetchpriority="low">
 <link rel="preload" as="image" href="./tex/oak_n.webp" crossorigin fetchpriority="low">
 <link rel="preload" as="image" href="./tex/plaster_c.webp" crossorigin fetchpriority="low">
