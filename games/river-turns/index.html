@@ -4,7 +4,7 @@
 <meta name="author" content="Jack Orville Rose Jr">
 <meta name="producer" content="Produced by Jack Orville Rose Jr">
 
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Where the River Turns</title>
@@ -12,6 +12,42 @@
 <script src="../shared/truelight.js" data-look='{"detail":0,"ao":0,"bounce":0,"grain":0,"warm":0.05,"aa":0,"relief":0.4,"bloom":0.1,"clarity":0.3,"film":0.25,"calm":0.2,"sharp":0,"vig":0.1}'></script>
 <script src="../shared/leave.js"></script>
 <script type="importmap">{"imports":{"three":"../3d-sims/shared/vendor/three.module.min.js","three/addons/":"../3d-sims/shared/vendor/addons/"}}</script>
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="./js/config.js">
+<link rel="modulepreload" href="./js/game.js">
+<link rel="modulepreload" href="./js/ui.js">
+<link rel="modulepreload" href="./js/render.js">
+<link rel="modulepreload" href="./js/input.js">
+<link rel="modulepreload" href="./js/audio.js">
+<link rel="modulepreload" href="./js/hover.js">
+<link rel="modulepreload" href="./js/upscale.js">
+<link rel="modulepreload" href="./js/render3d.js">
+<link rel="modulepreload" href="./js/world.js">
+<link rel="modulepreload" href="./js/art.js">
+<link rel="modulepreload" href="./js/data.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/three.module.min.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/postprocessing/EffectComposer.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/postprocessing/RenderPass.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/postprocessing/UnrealBloomPass.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/postprocessing/OutputPass.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/postprocessing/ShaderPass.js">
+<link rel="modulepreload" href="../shared/kit3d.js">
+<link rel="modulepreload" href="./js/levels.js">
+<link rel="modulepreload" href="./js/npcs.js">
+<link rel="modulepreload" href="./js/dialogue.js">
+<link rel="modulepreload" href="./js/villagers.js">
+<link rel="modulepreload" href="./js/animals.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/shaders/CopyShader.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/postprocessing/MaskPass.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/postprocessing/Pass.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/shaders/LuminosityHighPassShader.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/shaders/OutputShader.js">
+<link rel="modulepreload" href="../shared/photo.js">
+<link rel="preload" as="font" type="font/woff2" href="./fonts/young-serif-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/figtree-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/figtree-latin-600-normal.woff2" crossorigin>
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
 </head>
 <body>
 <div id="stage">

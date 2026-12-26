@@ -1,7 +1,35 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="./three.module.min.js">
+<link rel="modulepreload" href="./gcode.js">
+<link rel="modulepreload" href="./print-effects.js">
+<link rel="modulepreload" href="./editor.js">
+<link rel="modulepreload" href="./sdui.js">
+<link rel="modulepreload" href="./slicer.js">
+<link rel="modulepreload" href="./machines.js">
+<link rel="modulepreload" href="./farm.js">
+<link rel="modulepreload" href="./assembly.js">
+<link rel="modulepreload" href="./lab.js">
+<link rel="modulepreload" href="./models.js">
+<link rel="modulepreload" href="./stl.js">
+<link rel="modulepreload" href="./sdcard.js">
+<link rel="modulepreload" href="./care.js">
+<link rel="preload" as="style" href="../offline-fonts/fonts.css">
+<link rel="preload" as="font" href="../offline-fonts/dmsans-var.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../offline-fonts/manrope-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../offline-fonts/manrope-latin-600-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="../../shared/surf/detail.jpg" crossorigin fetchpriority="low">
+<link rel="prefetch" href="../shapes-pack-1/index.json">
+<link rel="preload" as="image" href="./img/job-vase.png" fetchpriority="low">
+<link rel="preload" as="image" href="./img/job-gear.png" fetchpriority="low">
+<link rel="preload" as="image" href="./img/job-rocket.png" fetchpriority="low">
+<link rel="preload" as="image" href="./img/job-robot.png" fetchpriority="low">
+<link rel="preload" as="image" href="./img/job-planter.png" fetchpriority="low">
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
 
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#151d20">

@@ -4,7 +4,7 @@
 
 <script src="../shared/truelight.js" data-look='{"detail":1,"scale":0.5,"bump":1,"gloss":0.6,"ao":0.9,"radius":0.7,"reach":30,"bounce":0.4,"bloom":0.08,"clarity":0.22,"film":0.15,"calm":0.08,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script><!-- Produced by Jack Orville Rose Jr -->
 <script src="../shared/leave.js"></script><script src="../shared/needs3d.js"></script>
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Steeped · 500 Doors</title>
 <meta name="author" content="Jack Orville Rose Jr">
@@ -125,6 +125,28 @@ body.touch #dot{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script type="importmap">{"imports":{"three":"../3d-sims/shared/vendor/three.module.min.js","three/addons/":"../3d-sims/shared/vendor/addons/"}}</script>
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="../3d-sims/shared/vendor/three.module.min.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/postprocessing/EffectComposer.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/postprocessing/RenderPass.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/postprocessing/UnrealBloomPass.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/postprocessing/ShaderPass.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/postprocessing/OutputPass.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/objects/Reflector.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/utils/BufferGeometryUtils.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/environments/RoomEnvironment.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/shaders/CopyShader.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/postprocessing/MaskPass.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/postprocessing/Pass.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/shaders/LuminosityHighPassShader.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/shaders/OutputShader.js">
+<link rel="preload" as="font" type="font/woff2" href="./fonts/archivo-narrow-latin-500-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/archivo-narrow-latin-600-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/ibm-plex-mono-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="../shared/surf/detail.jpg" crossorigin fetchpriority="low">
+<style>#boot{transition-duration:.15s!important;transition-delay:0s!important}</style>
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
 </head>
 <body>
 <div id="boot">LOADING THE HALL</div>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cardboard Hero</title>
 <!-- Produced by Jack Orville Rose Jr -->
@@ -9,4 +9,70 @@
 <link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="style.css">
 <script src="../3d-sims/shared/deck.js"></script>
 <script type="importmap">{"imports":{"three":"../3d-sims/shared/vendor/three.module.min.js","three/addons/":"../3d-sims/shared/vendor/addons/"}}</script>
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="../shared/kit3d.js">
+<link rel="modulepreload" href="../shared/side3d.js">
+<link rel="modulepreload" href="./levels.js">
+<link rel="modulepreload" href="./sim.js">
+<link rel="modulepreload" href="./look.js">
+<link rel="modulepreload" href="./cast.js">
+<link rel="modulepreload" href="./set.js">
+<link rel="modulepreload" href="./story.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/postprocessing/EffectComposer.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/postprocessing/RenderPass.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/postprocessing/UnrealBloomPass.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/postprocessing/OutputPass.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/postprocessing/ShaderPass.js">
+<link rel="modulepreload" href="../shared/photo.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/environments/RoomEnvironment.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/postprocessing/GTAOPass.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/shaders/CopyShader.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/postprocessing/MaskPass.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/postprocessing/Pass.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/shaders/OutputShader.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/shaders/LuminosityHighPassShader.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/shaders/GTAOShader.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/shaders/PoissonDenoiseShader.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/addons/math/SimplexNoise.js">
+<link rel="preload" as="font" type="font/woff2" href="./fonts/patrick-hand-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/titan-one-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="./tex/kraft_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/kraft_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/kraft_r.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/tape_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/tape_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/edge_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/edge_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/ridge_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/ridge_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/velvet_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/oak_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/oak_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/plaster_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/plaster_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/metal_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/linen_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/linen_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/paper_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/paper_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/brick_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/brick_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/greyoak_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/greyoak_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/concrete2_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/concrete2_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/metal_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/rust_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/rust_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/asphalt_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/asphalt_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/velvet_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/paving_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/paving_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/plate_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/plate_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/coir_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/coir_n.webp" crossorigin fetchpriority="low">
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
 </head><body><main id="game"></main><script type="module" src="game.js"></script></body></html>

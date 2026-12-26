@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8">
+<head><meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>PopFold Studio</title>
 <meta name="author" content="Jack Orville Rose Jr">
@@ -10,6 +10,57 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/skin.css">
 <script type="importmap">{"imports":{"three":"../3d-sims/shared/vendor/three.module.min.js","three/addons/":"../3d-sims/shared/vendor/addons/"}}</script>
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="../shared/popstage.js">
+<link rel="modulepreload" href="../3d-sims/shared/vendor/three.module.min.js">
+<link rel="preload" as="font" type="font/woff2" href="./fonts/grandstander-latin-800-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/grandstander-latin-600-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/grandstander-latin-500-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/grandstander-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="./assets/8fd168a2b765c0.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/dc99942ce50ba8.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/6ae71db38ff1e6.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/6a0d2815730647.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/50c9e2ad97e44c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/f7d4203be01a17.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/fbe843701e5c60.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/7b9f94b27d431d.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/a191015b065474.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/8e20be738c1d19.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/904340902ce602.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/1ef94442329b0a.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/75ab783ff19122.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/772663788058df.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/c83004dc5fd885.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/fa719175ec7a61.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/32b7168d78c880.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/62f2c450831a0a.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/a1021f88e76557.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/137c0393bf34a5.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/6eea0c29a5d3ca.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/4989f3426a798f.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/2129c67f631046.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/1bdfa29565f217.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/dc423f7b268657.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/ba90cb0cf9b26f.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/072127ea177d70.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/1c9b3e26c4c005.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/8573a9b0afb9c4.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/1309b7787f4d5e.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/d41ffcc06de52c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/f60290036a3a3e.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/bdb156ac3f2434.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/cf421ac6fd2b8a.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/5489ca5089bcbd.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/5cf7c954362776.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/e19ff31adb6899.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/8d436db87fff7a.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/20a0eda2e93286.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/2079b20c3ed0d4.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/cfb81b773e191f.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/76b09622b9769c.webp" fetchpriority="low">
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
 <script src="../shared/leave.js"></script><script src="../shared/needs3d.js"></script>
 <script>window.PF = { books: {}, index: [] };</script>
 <script src="data/index.js"></script>

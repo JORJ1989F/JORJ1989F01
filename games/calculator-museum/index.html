@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,6 +12,18 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <script src="../shared/truelight.js" data-look='{"detail":0.9,"scale":0.35,"bump":0.9,"gloss":1,"ao":1,"radius":0.7,"reach":40,"bounce":0.6,"bloom":0.08,"clarity":0.3,"film":0.3,"calm":0.3,"sharp":0.2,"vig":0.1,"grain":0,"warm":0,"wood":1}'></script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="./js/hall.js">
+<link rel="modulepreload" href="./vendor/three/three.module.js">
+<link rel="modulepreload" href="./vendor/three/addons/geometries/RoundedBoxGeometry.js">
+<link rel="modulepreload" href="./js/hall-desks.js">
+<link rel="modulepreload" href="./vendor/three/three.core.js">
+<link rel="preload" as="font" type="font/woff2" href="./fonts/archivo-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/archivo-latin-800-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/archivo-latin-600-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="../shared/surf/detail.jpg" crossorigin fetchpriority="low">
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
 <link rel="stylesheet" href="css/museum.css">
 <link rel="stylesheet" href="css/hall.css">
 <link rel="stylesheet" href="css/devices.css">

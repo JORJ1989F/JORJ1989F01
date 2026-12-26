@@ -4,7 +4,14 @@
 <!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Jack Orville Rose Jr">
 <meta name="producer" content="Produced by Jack Orville Rose Jr">
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="preload" as="font" href="./offline-fonts/outfit-700.woff" crossorigin>
+<link rel="preload" as="font" href="./offline-fonts/outfit-400.woff" crossorigin>
+<link rel="preload" as="font" href="./offline-fonts/lora-var.woff" crossorigin>
+<link rel="preload" as="image" href="../shared/surf/detail.jpg" crossorigin fetchpriority="low">
+<style>#splash{transition-duration:.15s!important;transition-delay:0s!important}</style>
+<!-- /speed -->
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Library · Libraries of the World</title>
@@ -4139,7 +4146,7 @@ const r6if=initFront;initFront=function(){r6if();const s=$('#start .in');s.query
  const add=(t,d,f,id)=>{const b=document.createElement('button');b.type='button';if(id)b.id=id;b.textContent=t;const m=document.createElement('small');m.textContent=d;b.appendChild(m);b.onclick=f;s.insertBefore(b,$('#load'));return b};
  const bn=r6SD.store.get('hb.night',null);add('After Hours','Lights out. Nine lost pages, one on each floor'+(bn?'. Best '+Math.floor(bn/60)+':'+String(bn%60).padStart(2,'0'):''),()=>{audio();r6nightStart()},'nbtn');add('Libraries of the world','Forty great reading rooms to walk through',()=>{audio();$('#start').style.display='none';showSelect(false)});add('Back to the game library','',()=>r6SD.leave());
  const c=document.createElement('div');c.className='cr2';c.textContent='Release 2. Produced by Jack Orville Rose Jr.';s.appendChild(c);
- setTimeout(()=>{if(splEl.style.display!=='none')splEl.click();setTimeout(()=>{const g=$('#go');g.textContent='Enter the library';const m=document.createElement('small');m.textContent='Open all day, 9 to 9';g.appendChild(m)},60)},350);setTimeout(()=>{const g=$('#go');if(!g.querySelector('small')){g.textContent='Enter the library';const m=document.createElement('small');m.textContent='Open all day, 9 to 9';g.appendChild(m)}},1500);setInterval(()=>document.body.classList.toggle('front',!started&&$('#start').style.display!=='none'),200)};
+ setTimeout(()=>{if(splEl.style.display!=='none')splEl.click();setTimeout(()=>{const g=$('#go');g.textContent='Enter the library';const m=document.createElement('small');m.textContent='Open all day, 9 to 9';g.appendChild(m)},60)},30);setTimeout(()=>{const g=$('#go');if(!g.querySelector('small')){g.textContent='Enter the library';const m=document.createElement('small');m.textContent='Open all day, 9 to 9';g.appendChild(m)}},1500);setInterval(()=>document.body.classList.toggle('front',!started&&$('#start').style.display!=='none'),200)};
 const r6opN=openPauseMenu;openPauseMenu=function(){if(r6NT.on){unlock();openPanel('pause','After Hours',`<p>${r6nGot()} of nine pages found.</p><button class="btn pri" id="nr">Keep looking</button><button class="btn" id="nq">Give up the night</button><button class="btn" id="nl">Back to the game library</button>`);$('#nr').onclick=()=>closePanel(true);$('#nq').onclick=()=>{closePanel(false);r6nightEnd(false)};$('#nl').onclick=()=>r6SD.leave();return}
  r6opN();const g=document.querySelector('#panel .ios-g');if(g){g.insertAdjacentHTML('afterbegin','<button class="ir" id="pmah"><span>After Hours: find the lost pages</span><i>›</i></button><button class="ir" id="pmph"><span>Take a photo</span><i>›</i></button><button class="ir" id="pmgl"><span>Back to the game library</span><i>›</i></button>');$('#pmah').onclick=()=>{closePanel(false);r6nightStart()};$('#pmph').onclick=()=>{closePanel(false);setTimeout(r6SD.photo,80)};$('#pmgl').onclick=()=>{save();r6SD.leave()}}};
 r6SD.init({title:'Library',version:'Release 2',accent:'#d9b45f',noButton:true,file:'hollowbrook-library',home:'../../index.html',shot:()=>{gfxRender();return canvas},onLeave:()=>{if(!r6NT.on)save()},pad:{own:()=>started&&!panelKind&&!CG.classList.contains('on')&&!r6pgEl.classList.contains('on'),start:false,ui:()=>true,hello:'Controller ready. Sticks walk and look, A uses, X reads, Start opens the menu.',back:()=>{if(panelKind)closePanel(true)}}});
