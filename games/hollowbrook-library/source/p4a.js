@@ -83,7 +83,7 @@ const GPRE={
  'Super computer':{res:2,pr:3,msaa:8,fxaa:true,shadows:true,shres:4096,shtype:2,far:300,fogd:.5,fps:0,lights:24,spec:true,aniso:16,filt:2,tm:4,expo:1.15,halo:.7,streak:.4,rays:.5,dream:.2,grade:.6,shtint:.4,leak:.2,dust:.3,bars:.5,bloom:.8,vig:.3,grain:.1,sharp:.5,ca:.3,con:1.08,sat:1.1,vib:.3,bob:true}
 };
 const GSET_COUNT=GDEF.length,GSHADERS=['Warm halation glow','Anamorphic light streaks','Sun rays','Dreamy soft focus','Heat haze shimmer','Cinematic teal-orange grade','Blue shadow tint','Film light leak','Floating dust motes','Cinema letterbox bars','Edge smoothing (FXAA-style)','Tone mapping (Reinhard, Filmic, ACES)','Exposure and gamma','Contrast, saturation, brightness, vibrance','Color temperature','Hue shift','Bloom','Vignette','Film grain','Chromatic aberration','Sharpen','Blur','Tilt-shift','Motion blur','Outlines','Cel shading','Fisheye','Underwater ripple','Anaglyph 3D','Mirror','Pixelate','Posterize','Ordered dither','Scanlines','CRT curve','Halftone','VHS wobble','Digital glitch','Sepia','Black and white','Invert','Night vision','Thermal camera','Duotone','Emboss','Kaleidoscope'];
-try{const sv=JSON.parse(localStorage.getItem(GSTORE)||'{}');Object.keys(sv).forEach(k=>{if(k in GFX&&typeof sv[k]===typeof GFX[k])GFX[k]=sv[k]})}catch(e){}
+Object.assign(GFX,GPRE['Low']);/* starts light, for slow computers and phones */try{const sv=JSON.parse(localStorage.getItem(GSTORE)||'{}');Object.keys(sv).forEach(k=>{if(k in GFX&&typeof sv[k]===typeof GFX[k])GFX[k]=sv[k]})}catch(e){}
 function gsave(){try{localStorage.setItem(GSTORE,JSON.stringify(GFX))}catch(e){}}
 /* ----- uber shader ----- */
 const GVS='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';

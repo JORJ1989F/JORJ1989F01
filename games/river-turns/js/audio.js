@@ -70,7 +70,7 @@ const SFX = {
   done:   ()=>[[392,0.3,"triangle",0.07],[523,0.3,"triangle",0.07,0.15],[659,0.6,"triangle",0.07,0.3]],
   chime:  (k=0)=>[[[784,880,988,1175,1319][k%5],0.9,"sine",0.08]],
 };
-export function sfx(name, arg){
+export function sfx(name, arg){window.Rumble&&Rumble.sfx(name);
   if (!ctx || vol.muted) return; const t=ctx.currentTime; const list = (SFX[name]||SFX.menu)(arg);
   for (const [f,d,ty,g,off=0] of list) tone(f, t+off, d, ty, g, sfxG);
 }

@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><script src="../shared/gamekit.js" data-game="pelagic" data-move="wasd" data-btn="Call:Space"></script>
+<html lang="en"><head><meta charset="utf-8"><script src="../shared/gamekit.js" data-game="pelagic" data-move="wasd" data-btn="Call:Space" data-look="cap:0.8"></script>
+<script src="../shared/rumble.js"></script>
 <script src="../shared/pop.js"></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pelagic</title>
@@ -8,7 +9,7 @@
 <meta name="author" content="Produced by Jack Orville Rose Jr"><meta name="theme-color" content="#02040c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050a1c'/%3E%3Cpath d='M16 9c4 0 6 3 14 5-7 1-9 6-13 7l-1 7-1-7c-4-1-6-6-13-7 8-2 10-5 14-5z' fill='%23a9d8ff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="style.css">
-<script src="../shared/truelight.js" data-look='{"detail":0,"ao":0.5,"radius":1.2,"reach":60,"clarity":0.25,"film":0.15,"calm":0,"bloom":0.08,"vig":0,"grain":0,"warm":0}'></script>
+<script src="../shared/truelight.js" data-look='{"start":0,"detail":0,"ao":0.5,"radius":1.2,"reach":60,"clarity":0.25,"film":0.15,"calm":0,"bloom":0.08,"vig":0,"grain":0,"warm":0}'></script>
 <script src="../3d-sims/shared/deck.js"></script>
 <script type="importmap">{"imports":{"three":"../3d-sims/shared/vendor/three.module.min.js","three/addons/":"../3d-sims/shared/vendor/addons/"}}</script>
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->

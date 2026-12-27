@@ -10,7 +10,7 @@ function buildShop(scene,renderer,mobile){
  /* lights */
  scene.add(new THREE.HemisphereLight(0xffeedd,0x3a2c22,.38));
  const sun=new THREE.DirectionalLight(0xffe2bc,1.35);sun.position.set(110,190,-120);sun.target.position.set(0,30,40);sun.castShadow=true;
- sun.shadow.mapSize.set(mobile?2048:4096,mobile?2048:4096);Object.assign(sun.shadow.camera,{left:-200,right:200,top:170,bottom:-170,near:40,far:520});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.00035;sun.shadow.normalBias=.04;
+ sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-200,right:200,top:170,bottom:-170,near:40,far:520});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.00035;sun.shadow.normalBias=.04;
  scene.add(sun,sun.target);W.sun=sun;
  const fill=new THREE.DirectionalLight(0xbfd4ff,.28);fill.position.set(-140,90,200);scene.add(fill);
  [[0,96,10],[0,96,130],[-110,96,110],[110,96,110]].forEach(([x,y,z],i)=>{const pl=new THREE.PointLight(0xffd6a0,i===0?.42:.26,0,2);pl.position.set(x,y-6,z);scene.add(pl);W.lights.push(pl);

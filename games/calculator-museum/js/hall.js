@@ -188,7 +188,7 @@ function bannerCanvas(title, sub) {
 async function build() {
   const canvas = $('#hallCanvas');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.setPixelRatio(M.hallRatio || Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(M.hallRatio || Math.min(devicePixelRatio, 1.5, Math.sqrt(1.1e6 / Math.max(1, innerWidth * innerHeight))));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -239,7 +239,7 @@ async function build() {
   for (const z of [2, -depth * .3, -depth * .62, -depth * .9]) { const l = new THREE.PointLight('#ffd9a0', 26, 15, 1.7); l.position.set(0, 3.6, z); scene.add(l); }
   const sun = new THREE.DirectionalLight('#ffe8c4', 1.75);
   sun.position.set(4, 9, 3); sun.target.position.set(0, 0, cz);
-  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
   Object.assign(sun.shadow.camera, { left: -width / 2 - 2, right: width / 2 + 2, top: L / 2 + 2, bottom: -L / 2 - 2, near: 0.5, far: 40 });
   sun.shadow.bias = -0.0006; scene.add(sun, sun.target);
 

@@ -4,7 +4,7 @@ const V3=THREE.Vector3,_v=new V3(),_v2=new V3(),_q=new THREE.Quaternion(),UP=new
 const MOBILE=matchMedia('(max-width:760px)').matches||(('ontouchstart' in window)&&Math.min(innerWidth,innerHeight)<700);
 const view=$('#view');
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,MOBILE?1.5:2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,MOBILE?1.25:1));
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 view.appendChild(renderer.domElement);const cvs=renderer.domElement;

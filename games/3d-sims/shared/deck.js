@@ -91,17 +91,17 @@ D.open = function (p) { if (open) return; open = true; page = p || 'main'; try {
 D.close = function () { if (!open) return; open = false; root.classList.remove('on'); try { O.onPause && O.onPause(false); } catch (e) {} btn.blur(); };
 Object.defineProperty(D, 'isOpen', { get: () => open });
 
-/* ---------- picture quality: automatic mode lowers the resolution until the picture is smooth ---------- */
+/* ---------- picture quality: automatic mode starts light, goes lower until the picture is smooth, and goes up where there is room ---------- */
 D.quality = store.get('quality', 'auto');
-let ratio = 1, auto = 1, acc = 0, n = 0, settle = 0;
+let ratio = 1, auto = .79, acc = 0, n = 0, settle = 0;
 const cap = () => Math.min(g.devicePixelRatio || 1, 2);
-D.setQuality = function (q) { D.quality = q; store.set('quality', q); auto = 1; settle = 0; apply(); };
+D.setQuality = function (q) { D.quality = q; store.set('quality', q); auto = .79; settle = 0; apply(); };
 function apply() { ratio = D.quality === 'high' ? cap() : D.quality === 'medium' ? Math.min(cap(), 1) : D.quality === 'low' ? .6 : Math.max(.5, Math.min(cap(), 1.6) * auto); try { O.quality && O.quality(ratio, D.quality === 'auto' ? (auto < .8 ? 'low' : 'medium') : D.quality); } catch (e) { console.warn(e); } }
 function measure(dt) {
   if (D.quality !== 'auto' || !O.quality || open || document.hidden) return;
   if (dt > .5) return; settle += dt; if (settle < 2.5) return; acc += dt; n++;
   if (acc < 2) return; const f = n / acc; acc = n = 0;
-  if (f < 33 && auto > .4) { auto = Math.max(.4, auto * .8); apply(); settle = 1; } else if (f > 57 && auto < 1 && !D._up) { auto = Math.min(1, auto * 1.12); D._up = 1; apply(); settle = 1; }
+  if (f < 48 && auto > .4) { auto = Math.max(.4, auto * .8); apply(); settle = 1; } else if (f > 57 && auto < 1 && !D._up) { auto = Math.min(1, auto * 1.12); D._up = 1; apply(); settle = 1; }
 }
 
 /* ---------- photo ---------- */

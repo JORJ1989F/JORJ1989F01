@@ -40,7 +40,7 @@ function buildRoom(){
  for(let i=-2;i<=2;i++)bx(.18,.22,RD,mat(0x1d2127),i*2.8,RH-.11,0,scene,false);
  const lamp=new THREE.MeshBasicMaterial({color:0xfff6e0});[[-3,-2],[3,-2],[-3,2],[3,2],[0,-3.4],[0,1]].forEach(([x,z])=>bx(1.6,.06,.35,lamp,x,RH-.25,z,scene,false));
  scene.add(new THREE.HemisphereLight(0xdfeaff,0x3a3f48,.9));
- const dl=new THREE.DirectionalLight(0xfff1dd,.55);dl.position.set(3,6,4);dl.castShadow=true;dl.shadow.mapSize.set(2048,2048);Object.assign(dl.shadow.camera,{left:-8,right:8,top:7,bottom:-7,near:1,far:20});dl.shadow.camera.updateProjectionMatrix();dl.shadow.bias=-.0006;scene.add(dl);
+ const dl=new THREE.DirectionalLight(0xfff1dd,.55);dl.position.set(3,6,4);dl.castShadow=true;dl.shadow.mapSize.set(1024, 1024);Object.assign(dl.shadow.camera,{left:-8,right:8,top:7,bottom:-7,near:1,far:20});dl.shadow.camera.updateProjectionMatrix();dl.shadow.bias=-.0006;scene.add(dl);
  [[-3,3.2,-1.5],[3,3.2,-1.5],[0,3.2,2.4],[0,3.2,-3.5]].forEach(p=>{const l=new THREE.PointLight(0xfff0d8,.4,14);l.position.set(...p);scene.add(l)});
  const neonT=tex(512,128,(c,w,h)=>{c.clearRect(0,0,w,h);c.font='700 74px sans-serif';c.textAlign='center';c.textBaseline='middle';c.shadowColor='#ff8a2b';c.shadowBlur=24;c.fillStyle='#ffb36b';c.fillText('LAYER SHIFT',w/2,h/2+4);c.shadowBlur=8;c.fillText('LAYER SHIFT',w/2,h/2+4)});
  const neon=new THREE.Mesh(new THREE.PlaneGeometry(3.6,.9),new THREE.MeshBasicMaterial({map:neonT,transparent:true}));neon.position.set(-2.2,2.9,-4.97);scene.add(neon);
