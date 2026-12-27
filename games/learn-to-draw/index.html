@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script src="../shared/gamekit.js" data-game="learn-to-draw" data-kind="app" data-levels="open" data-esc="1"></script>
+<script src="../shared/hubpad.js" data-app="learn-to-draw"></script>
+<!-- Produced by Jack Orville Rose Jr -->
+<meta name="author" content="Produced by Jack Orville Rose Jr"><meta name="theme-color" content="#f8bccd">
+<meta name="description" content="Learn to draw one line at a time: 200 flowers, 326 animals and 500 landscapes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f8bccd'/%3E%3Cpath d='M6 26l3-8 5 5z' fill='%23fff'/%3E%3Cpath d='M9 18L21 6l5 5-12 12z' fill='%23e5301c'/%3E%3C/svg%3E">
+<title>Learn to draw</title>
+<meta name="claude:search" content="A drawing teacher app with 200 flowers, 326 animals and 500 simple landscapes of 5 to 25 lines each: mountains, farms, seas, forests, deserts, snow, villages and space. Every animal has five versions, such as side view, moving, face and front. Press play to watch a pencil build the picture up step by step, or use previous and next. A strip shows every stage, a draw-along mode lets you trace on the page, and a searchable gallery picks the subject. Also: how to draw, step by step drawing tutorial, sketching lessons.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* red-and-blue teacher's pencil on white paper; petal pink ground, leaf green support */
+:root{color-scheme:light dark;--bg:light-dark(#f8bccd,#4a1a2e);--ink:light-dark(#12382a,#ffe6ec);--soft:light-dark(#3f5a4c,#e7b9c6);--deep:#12382a;--deepink:#e9f5ec;--paper:#fffefb;--pen:#1d2b24;--red:#e5301c;--blue:#4f97e6;--line:light-dark(#12382a33,#ffe6ec40);--btn:light-dark(#fff,#6b2b45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+.band{padding-inline:max(16px,calc((100vw - 1180px)/2))}
+.pill{min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:22px;background:transparent;font-weight:600}
+.pill:hover{background:var(--btn)}.pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select.pill{appearance:none;padding-right:34px;background:linear-gradient(45deg,transparent 50%,currentColor 50%) calc(100% - 20px) 55%/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,currentColor 50%) calc(100% - 14px) 55%/6px 6px no-repeat}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;padding-block:14px 12px}
+header h1{font-size:clamp(21px,3vw,27px)}
+header nav{display:flex;flex-wrap:wrap;gap:4px 22px}header a{color:inherit;font-weight:600;padding:10px 0}
+</style>
+<header class="band">
+  <h1>Learn to draw</h1>
+  <nav aria-label="Galleries"><a href="#gallery" data-k="flower">200 flowers</a><a href="#gallery" data-k="animal">326 animals</a><a href="#gallery" data-k="scene">500 landscapes</a></nav>
+</header>
+
+<style>
+#lesson{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,3.4vw,48px);align-items:center;padding-bottom:22px}
+#paper{position:relative;justify-self:center;width:min(100%,calc((100svh - 220px)*.8));min-width:min(100%,300px);max-width:540px;aspect-ratio:4/5;background:var(--paper);border-radius:3px;box-shadow:0 2px 0 #0002,0 18px 40px -18px #3a0c1e80}
+#paper.wide{width:min(100%,calc((100svh - 220px)*1.25));max-width:680px;aspect-ratio:5/4}
+#paper svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#lines path,#mine path{fill:none;stroke:var(--pen);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#stage .guide path{stroke:var(--blue);stroke-width:1.7;opacity:.75}
+#stage .now path{stroke:var(--red);stroke-width:3.1}#stage .now.guide path{stroke:var(--blue);stroke-width:2.4;opacity:1}
+#fills path{stroke:none!important}#fills{opacity:0;transition:opacity .9s}#fills.on{opacity:1}
+#stage.trace #lines{opacity:.34}#stage.trace #fills{opacity:.25}#stage.mine #lines,#stage.mine #fills{opacity:0}
+#stage #mine path{stroke:#1b3fa8;stroke-width:3.2}
+#stage.trace{touch-action:none;cursor:crosshair}
+#panel h2{font-size:clamp(32px,4.6vw,52px)}
+#latin{color:var(--soft);font-style:italic;margin-top:4px}
+#latin:empty{display:none}
+#tip{margin-top:12px;max-width:44ch;font-size:17px}
+#versions{margin-top:16px}#vname{font-weight:700}
+#vlist{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px;max-width:520px}
+#vlist button{padding:3px;border:0;border-radius:3px;background:var(--paper);position:relative;min-height:44px;color:var(--pen)}
+#vlist svg{display:block;width:100%;aspect-ratio:5/4}#vlist path{fill:none;stroke:#1d2b24;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}#vlist path.f{stroke:none}
+#vlist [aria-pressed=true]{box-shadow:0 0 0 3px var(--red)}
+#vlist i,#grid i{position:absolute;right:9px;top:9px;width:26px;height:26px;border-radius:50%;background:#d42814}#vlist i::after,#grid i::after{content:"";position:absolute;left:9px;top:5px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+#vlist i{right:-5px;top:-7px;scale:.72}
+#now{margin-top:20px;padding-top:16px;border-top:1.5px solid var(--line);min-height:132px}
+#count{font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums}
+#say{font-size:23px;line-height:1.2;font-weight:700;margin-top:2px}
+#hint{margin-top:5px;max-width:44ch}
+#ctl{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:10px;margin-top:8px}
+#ctl button{min-height:56px;border:0;border-radius:28px;background:var(--btn);font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:9px}
+#ctl button:disabled{opacity:.45;cursor:default}#ctl #play{background:var(--red);color:#fff;background:#d42814}
+#ctl svg{width:17px;height:17px;fill:currentColor;flex:none}
+#bar{width:100%;height:44px;margin:6px 0 0;accent-color:#d42814;cursor:pointer;display:block}
+#opts,#traceOpts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+#traceOpts{margin-top:10px;align-items:center}
+@media(max-width:700px){
+ #lesson{grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:16px}
+ #paper{width:min(100%,calc((100svh - 330px)*.8));min-width:min(100%,264px)}
+ #panel{display:flex;flex-direction:column}
+ #paper.wide{width:min(100%,calc((100svh - 330px)*1.25))}
+ #now{order:-4;margin-top:0;padding-top:0;border:0;min-height:104px}#ctl{order:-3;margin-top:4px}#bar{order:-2}#versions{order:-1;margin-top:6px}
+ #say{font-size:20px}#panel h2{font-size:32px;margin-top:20px}#ctl button{min-height:52px;font-size:16px}
+}
+</style>
+<main>
+<section class="band" id="lesson" aria-label="Drawing lesson">
+  <div id="paper">
+    <svg id="stage" viewBox="0 0 400 500" role="img" aria-label="Drawing"><defs id="defs"></defs><g id="fills"></g><g id="lines"></g><g id="mine"></g>
+      <g id="pencil" visibility="hidden"><path d="M0 0 5-13 13-5Z" fill="#f3d3a4"/><path d="M0 0 1.9-5 5-1.9Z" fill="#e5301c"/><path d="M5-13 44-52 52-44 13-5Z" fill="#e5301c"/><path d="M7.7-10.3 46.700-49.300 49.300-46.700 10.300-7.700Z" fill="#ff7a68"/><path d="M44-52 51-59 59-51 52-44Z" fill="#4f97e6"/></g>
+    </svg>
+  </div>
+  <div id="panel">
+    <h2 id="name"></h2>
+    <p id="latin"></p>
+    <p id="tip"></p>
+    <div id="versions" hidden><p id="vname"></p><div id="vlist"></div></div>
+    <div id="now" aria-live="polite">
+      <p id="count"></p><p id="say"></p><p id="hint"></p>
+    </div>
+    <div id="ctl">
+      <button id="prev"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12 1v14L3 8z"/></svg>Prev</button>
+      <button id="play"></button>
+      <button id="next">Next<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1v14l9-7z"/></svg></button>
+    </div>
+    <input type="range" id="bar" min="1" max="10" value="1" aria-label="Step">
+    <div id="opts">
+      <button class="pill" id="trace" aria-pressed="false">Draw on top</button>
+      <button class="pill" id="colour" aria-pressed="false">Colour</button>
+      <button class="pill" id="guides" aria-pressed="true">Guide shapes</button>
+      <select class="pill" id="speed" aria-label="Speed"><option value=".5">Slow</option><option value="1" selected>Normal speed</option><option value="2.4">Fast</option></select>
+    </div>
+    <div id="traceOpts" hidden>
+      <span>Trace with a finger, pen or mouse.</span>
+      <button class="pill" id="undo">Undo</button><button class="pill" id="clear">Clear</button><button class="pill" id="only" aria-pressed="false">Show only mine</button>
+    </div>
+  </div>
+</section>
+
+<style>
+#strip{display:flex;gap:8px;overflow-x:auto;padding-block:4px 26px;scrollbar-width:thin;scrollbar-color:var(--ink) transparent;position:relative}
+#strip button{flex:none;width:82px;padding:0;border:0;background:var(--paper);border-radius:3px;color:var(--pen);position:relative;outline-offset:-3px}
+#strip svg{display:block;width:100%;aspect-ratio:4/5;pointer-events:none}
+#strip.wide button{width:112px}#strip.wide svg{aspect-ratio:5/4}
+#strip path{fill:none;stroke:#1d2b24;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}#strip path.g{stroke:#4f97e6}#strip path.n{stroke:#e5301c;stroke-width:9}#strip path.f{stroke:none}
+#strip b{position:absolute;left:6px;top:3px;font-size:13px;font-weight:700}
+#strip [aria-current=true]{box-shadow:inset 0 0 0 3px var(--red)}
+</style>
+<section class="band" aria-label="Every stage"><div id="strip"></div></section>
+
+<style>
+#gallery{background:var(--deep);color:var(--deepink);--line:#e9f5ec4d;--btn:#1f5440;--ink:#e9f5ec;--bg:#12382a;padding-block:34px 60px}
+#gtop{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:end;justify-content:space-between}
+#kinds{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#kinds .pill{min-height:50px;border-radius:25px;padding:0 22px;font-size:18px}
+#gallery h2{font-size:clamp(28px,4vw,40px)}#prog{color:#b7d3c2}
+#find{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}
+#q{flex:1 1 220px;min-height:44px;border-radius:22px;border:0;background:#fffefb;color:#12382a;padding:0 18px;font-size:16px}
+#q::placeholder{color:#5c7568}
+#find select{color-scheme:dark}#find option,#speed option{color:#12382a;background:#fff}
+#groups{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px}
+#grid button{display:flex;flex-direction:column;justify-content:flex-start;border:0;padding:8px 8px 11px;background:#fffefb;color:#12382a;border-radius:3px;text-align:left;position:relative}
+#grid.wide{grid-template-columns:repeat(auto-fill,minmax(176px,1fr))}#grid .wide svg{aspect-ratio:5/4}
+#grid button:hover svg{transform:scale(1.04)}#grid svg{display:block;flex:none;width:100%;aspect-ratio:4/5;transition:transform .18s}
+#grid path{fill:none;stroke:#1d2b24;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}#grid path.f{stroke:none}
+#grid b{display:block;line-height:1.2;margin-top:4px;padding-inline:4px}#grid small{font-size:13px;color:#4d665a;padding-inline:4px}
+#grid .open{box-shadow:0 0 0 4px #f8bccd}
+#none{padding:30px 0;font-size:18px}
+@media(max-width:480px){#grid,#grid.wide{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+</style>
+<section class="band" id="gallery" aria-label="All drawings">
+  <div id="gtop"><h2 id="pick"></h2><p id="prog"></p></div>
+  <div id="kinds"><button class="pill" data-k="flower" aria-pressed="false">Flowers</button><button class="pill" data-k="animal" aria-pressed="false">Animals</button><button class="pill" data-k="scene" aria-pressed="false">Landscapes</button></div>
+  <div id="find">
+    <input id="q" type="search" placeholder="Search all drawings" aria-label="Search all drawings" autocomplete="off">
+    <select class="pill" id="level" aria-label="Difficulty"><option value="">Any difficulty</option><option>Very easy</option><option>Easy</option><option>Medium</option><option>Detailed</option></select>
+    <button class="pill" id="lucky">Surprise me</button>
+  </div>
+  <div id="groups"></div>
+  <div id="grid"></div>
+  <p id="none" hidden>Nothing matches. Try a shorter word, or clear the filters.</p>
+</section>
+</main>
+
+<script src="sketch.js"></script>
+<script src="flowers.js"></script>
+<script src="simple.js"></script>
+<script src="rig-quad.js"></script>
+<script src="mammals.js"></script>
+<script src="mammals2.js"></script>
+<script src="primates.js"></script>
+<script src="rig-bird.js"></script>
+<script src="birds.js"></script>
+<script src="reptiles.js"></script>
+<script src="sea.js"></script>
+<script src="bugs.js"></script>
+<script src="critters.js"></script>
+<script src="scene-kit.js"></script>
+<script src="scenes1.js"></script>
+<script src="scenes2.js"></script>
+<script src="counts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
