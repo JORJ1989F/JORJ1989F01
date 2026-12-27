@@ -1,0 +1,324 @@
+{
+ "group": 1,
+ "animals": [
+  {
+   "name": "Lion",
+   "parts": [
+    {
+     "slot": "front",
+     "label": "Front paw",
+     "pose": "sole",
+     "bones": 19,
+     "triangles": 13951,
+     "jpg": "jpg/lion_front.jpg",
+     "files": [
+      "lion_front_L",
+      "lion_front_R"
+     ]
+    },
+    {
+     "slot": "back",
+     "label": "Back paw",
+     "pose": "sole",
+     "bones": 17,
+     "triangles": 13026,
+     "jpg": "jpg/lion_back.jpg",
+     "files": [
+      "lion_back_L",
+      "lion_back_R"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Tiger",
+   "parts": [
+    {
+     "slot": "front",
+     "label": "Front paw",
+     "pose": "sole",
+     "bones": 19,
+     "triangles": 14040,
+     "jpg": "jpg/tiger_front.jpg",
+     "files": [
+      "tiger_front_L",
+      "tiger_front_R"
+     ]
+    },
+    {
+     "slot": "back",
+     "label": "Back paw",
+     "pose": "sole",
+     "bones": 17,
+     "triangles": 13111,
+     "jpg": "jpg/tiger_back.jpg",
+     "files": [
+      "tiger_back_L",
+      "tiger_back_R"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Cheetah",
+   "parts": [
+    {
+     "slot": "front",
+     "label": "Front paw",
+     "pose": "sole",
+     "bones": 19,
+     "triangles": 12714,
+     "jpg": "jpg/cheetah_front.jpg",
+     "files": [
+      "cheetah_front_L",
+      "cheetah_front_R"
+     ]
+    },
+    {
+     "slot": "back",
+     "label": "Back paw",
+     "pose": "sole",
+     "bones": 17,
+     "triangles": 12148,
+     "jpg": "jpg/cheetah_back.jpg",
+     "files": [
+      "cheetah_back_L",
+      "cheetah_back_R"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Snow leopard",
+   "parts": [
+    {
+     "slot": "front",
+     "label": "Front paw",
+     "pose": "sole",
+     "bones": 19,
+     "triangles": 13636,
+     "jpg": "jpg/snow-leopard_front.jpg",
+     "files": [
+      "snow-leopard_front_L",
+      "snow-leopard_front_R"
+     ]
+    },
+    {
+     "slot": "back",
+     "label": "Back paw",
+     "pose": "sole",
+     "bones": 17,
+     "triangles": 12978,
+     "jpg": "jpg/snow-leopard_back.jpg",
+     "files": [
+      "snow-leopard_back_L",
+      "snow-leopard_back_R"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "House cat",
+   "parts": [
+    {
+     "slot": "front",
+     "label": "Front paw",
+     "pose": "sole",
+     "bones": 19,
+     "triangles": 13054,
+     "jpg": "jpg/house-cat_front.jpg",
+     "files": [
+      "house-cat_front_L",
+      "house-cat_front_R"
+     ]
+    },
+    {
+     "slot": "back",
+     "label": "Back paw",
+     "pose": "sole",
+     "bones": 13,
+     "triangles": 12276,
+     "jpg": "jpg/house-cat_back.jpg",
+     "files": [
+      "house-cat_back_L",
+      "house-cat_back_R"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Sphynx cat",
+   "parts": [
+    {
+     "slot": "front",
+     "label": "Front paw",
+     "pose": "sole",
+     "bones": 19,
+     "triangles": 8222,
+     "jpg": "jpg/sphynx-cat_front.jpg",
+     "files": [
+      "sphynx-cat_front_L",
+      "sphynx-cat_front_R"
+     ]
+    },
+    {
+     "slot": "back",
+     "label": "Back paw",
+     "pose": "sole",
+     "bones": 17,
+     "triangles": 7678,
+     "jpg": "jpg/sphynx-cat_back.jpg",
+     "files": [
+      "sphynx-cat_back_L",
+      "sphynx-cat_back_R"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Pug",
+   "parts": [
+    {
+     "slot": "front",
+     "label": "Front paw",
+     "pose": "sole",
+     "bones": 19,
+     "triangles": 8872,
+     "jpg": "jpg/pug_front.jpg",
+     "files": [
+      "pug_front_L",
+      "pug_front_R"
+     ]
+    },
+    {
+     "slot": "back",
+     "label": "Back paw",
+     "pose": "sole",
+     "bones": 17,
+     "triangles": 8190,
+     "jpg": "jpg/pug_back.jpg",
+     "files": [
+      "pug_back_L",
+      "pug_back_R"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Dachshund",
+   "parts": [
+    {
+     "slot": "front",
+     "label": "Front paw",
+     "pose": "sole",
+     "bones": 19,
+     "triangles": 13098,
+     "jpg": "jpg/dachshund_front.jpg",
+     "files": [
+      "dachshund_front_L",
+      "dachshund_front_R"
+     ]
+    },
+    {
+     "slot": "back",
+     "label": "Back paw",
+     "pose": "sole",
+     "bones": 17,
+     "triangles": 12422,
+     "jpg": "jpg/dachshund_back.jpg",
+     "files": [
+      "dachshund_back_L",
+      "dachshund_back_R"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Golden retriever",
+   "parts": [
+    {
+     "slot": "front",
+     "label": "Front paw",
+     "pose": "sole",
+     "bones": 19,
+     "triangles": 13616,
+     "jpg": "jpg/golden-retriever_front.jpg",
+     "files": [
+      "golden-retriever_front_L",
+      "golden-retriever_front_R"
+     ]
+    },
+    {
+     "slot": "back",
+     "label": "Back paw",
+     "pose": "sole",
+     "bones": 17,
+     "triangles": 12892,
+     "jpg": "jpg/golden-retriever_back.jpg",
+     "files": [
+      "golden-retriever_back_L",
+      "golden-retriever_back_R"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Chihuahua",
+   "parts": [
+    {
+     "slot": "front",
+     "label": "Front paw",
+     "pose": "sole",
+     "bones": 19,
+     "triangles": 8026,
+     "jpg": "jpg/chihuahua_front.jpg",
+     "files": [
+      "chihuahua_front_L",
+      "chihuahua_front_R"
+     ]
+    },
+    {
+     "slot": "back",
+     "label": "Back paw",
+     "pose": "sole",
+     "bones": 17,
+     "triangles": 7460,
+     "jpg": "jpg/chihuahua_back.jpg",
+     "files": [
+      "chihuahua_back_L",
+      "chihuahua_back_R"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Gray wolf",
+   "parts": [
+    {
+     "slot": "front",
+     "label": "Front paw",
+     "pose": "sole",
+     "bones": 19,
+     "triangles": 13626,
+     "jpg": "jpg/gray-wolf_front.jpg",
+     "files": [
+      "gray-wolf_front_L",
+      "gray-wolf_front_R"
+     ]
+    },
+    {
+     "slot": "back",
+     "label": "Back paw",
+     "pose": "sole",
+     "bones": 17,
+     "triangles": 12814,
+     "jpg": "jpg/gray-wolf_back.jpg",
+     "files": [
+      "gray-wolf_back_L",
+      "gray-wolf_back_R"
+     ]
+    }
+   ]
+  }
+ ]
+}
