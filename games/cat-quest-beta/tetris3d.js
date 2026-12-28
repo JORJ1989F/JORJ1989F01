@@ -1,37 +1,30 @@
 import * as THREE from './vendor/three.module.js';
 import { makeCat, makeDog, selectedCat } from './char3d.js';
+import { toyMesh, toyIcon } from './toys3d.js';
 const $=id=>document.getElementById(id);
 const COLS=10,ROWS=20,FOV=40,SCORE=[0,100,300,500,800];
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const PIECES=[
- {e:'🐟',c:'#6fdcff',d:'#0b5fae',m:[[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]]},
- {e:'🍗',c:'#ffc66b',d:'#b9500a',m:[[0,1,1,0],[0,1,1,0],[0,0,0,0],[0,0,0,0]]},
- {e:'🥛',c:'#e6ffd6',d:'#4f8f29',m:[[0,1,0,0],[1,1,1,0],[0,0,0,0],[0,0,0,0]]},
- {e:'🦐',c:'#ff8fd6',d:'#9c1859',m:[[0,1,1,0],[1,1,0,0],[0,0,0,0],[0,0,0,0]]},
- {e:'💖',c:'#ff6f88',d:'#9e1229',m:[[1,1,0,0],[0,1,1,0],[0,0,0,0],[0,0,0,0]]},
- {e:'🧶',c:'#b8a4ff',d:'#4a2fa0',m:[[1,0,0,0],[1,1,1,0],[0,0,0,0],[0,0,0,0]]},
- {e:'🐭',c:'#e8f0f4',d:'#55707e',m:[[0,0,1,0],[1,1,1,0],[0,0,0,0],[0,0,0,0]]}];
+ {toy:'fish',c:'#6fdcff',d:'#0b5fae',m:[[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]]},
+ {toy:'drumstick',c:'#ffc66b',d:'#b9500a',m:[[0,1,1,0],[0,1,1,0],[0,0,0,0],[0,0,0,0]]},
+ {toy:'milk',c:'#e6ffd6',d:'#4f8f29',m:[[0,1,0,0],[1,1,1,0],[0,0,0,0],[0,0,0,0]]},
+ {toy:'shrimp',c:'#ff8fd6',d:'#9c1859',m:[[0,1,1,0],[1,1,0,0],[0,0,0,0],[0,0,0,0]]},
+ {toy:'heart',c:'#ff6f88',d:'#9e1229',m:[[1,1,0,0],[0,1,1,0],[0,0,0,0],[0,0,0,0]]},
+ {toy:'yarn',c:'#b8a4ff',d:'#4a2fa0',m:[[1,0,0,0],[1,1,1,0],[0,0,0,0],[0,0,0,0]]},
+ {toy:'mouse',c:'#e8f0f4',d:'#55707e',m:[[0,0,1,0],[1,1,1,0],[0,0,0,0],[0,0,0,0]]}];
 
 // ---------- assets ----------
 function gradTex(stops){const c=document.createElement('canvas');c.width=4;c.height=256;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,256);stops.forEach(([o,col])=>gr.addColorStop(o,col));g.fillStyle=gr;g.fillRect(0,0,4,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
-function labelCanvas(p,cv){const g=cv.getContext('2d'),s=cv.width;g.clearRect(0,0,s,s);
-  const gr=g.createLinearGradient(0,0,0,s);gr.addColorStop(0,'#ffffff');gr.addColorStop(.28,p.c);gr.addColorStop(1,p.d);
-  g.fillStyle=gr;g.beginPath();g.roundRect(s*.05,s*.05,s*.9,s*.9,s*.17);g.fill();
-  g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=s*.04;g.beginPath();g.roundRect(s*.12,s*.12,s*.76,s*.76,s*.12);g.stroke();
-  g.font=Math.round(s*.56)+'px "Apple Color Emoji","Segoe UI Emoji",system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(p.e,s/2,s*.57);return cv;}
-function labelTex(p){const cv=labelCanvas(p,document.createElement('canvas'));cv.width=cv.height=256;labelCanvas(p,cv);const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;}
 function rr(x,y,w,h,r){const s=new THREE.Shape();s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s;}
 const BODY_GEO=new THREE.ExtrudeGeometry(rr(-.46,-.46,.92,.92,.16),{depth:.46,bevelEnabled:true,bevelThickness:.05,bevelSize:.04,bevelSegments:3,curveSegments:8});
 BODY_GEO.center();
-const FACE_GEO=new THREE.PlaneGeometry(.84,.84);
 const BOX_GEO=new THREE.BoxGeometry(.92,.92,.6);
 const PGEO=new THREE.BoxGeometry(.14,.14,.14);
 const MAT=PIECES.map(p=>({
-  body:new THREE.MeshPhysicalMaterial({color:p.c,metalness:.55,roughness:.28,clearcoat:1,clearcoatRoughness:.1,emissive:p.d,emissiveIntensity:.18}),
-  face:new THREE.MeshBasicMaterial({map:labelTex(p),transparent:true}),
+  body:new THREE.MeshPhysicalMaterial({color:p.c,metalness:.1,roughness:.3,clearcoat:1,clearcoatRoughness:.1,emissive:p.d,emissiveIntensity:.55}),
   ghost:new THREE.MeshBasicMaterial({color:p.c,transparent:true,opacity:.2,depthWrite:false})}));
-function blockMesh(t){const g=new THREE.Group();const b=new THREE.Mesh(BODY_GEO,MAT[t].body);b.castShadow=true;b.receiveShadow=true;g.add(b);const f=new THREE.Mesh(FACE_GEO,MAT[t].face);f.position.z=.29;g.add(f);return g;}
+function blockMesh(t){const g=new THREE.Group();const b=new THREE.Mesh(BODY_GEO,MAT[t].body);b.castShadow=true;b.receiveShadow=true;g.add(b);const f=toyMesh(PIECES[t].toy,.98);f.position.z=.34;f.scale.z*=.6;g.add(f);return g;}
 const cellX=c=>c-COLS/2+.5, cellY=r=>ROWS/2-r-.5;
 
 // ---------- renderer / scene ----------
@@ -41,17 +34,17 @@ R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMappin
 const scene=new THREE.Scene();
 scene.background=gradTex([[0,'#2c1878'],[.55,'#170c42'],[1,'#0a0522']]);
 const cam=new THREE.PerspectiveCamera(FOV,1,.1,200);
-scene.add(new THREE.HemisphereLight('#d9c8ff','#2a1b55',1.2));
+scene.add(new THREE.HemisphereLight('#f2ecff','#5a4a9a',1.9));
 const sun=new THREE.DirectionalLight('#fff0d6',2.2);
 sun.position.set(-5,14,12);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
 Object.assign(sun.shadow.camera,{left:-12,right:12,top:14,bottom:-14,near:1,far:60});sun.shadow.bias=-.0008;scene.add(sun);
 const rim=new THREE.DirectionalLight('#ff8fd6',.6);rim.position.set(6,-3,-6);scene.add(rim);
 // characters standing beside the well: your selected cat (left) and the spray dog (right)
 const CH={cat:makeCat(selectedCat()),dog:makeDog(),hop:9,spray:0};
-const CHY=ROWS/2-1.7;CH.cat.position.set(-COLS/2-1.5,CHY,0);CH.cat.rotation.y=Math.PI;scene.add(CH.cat);
-CH.dog.position.set(COLS/2+1.5,CHY,0);CH.dog.rotation.y=Math.PI;scene.add(CH.dog);
+const CHY=ROWS/2-1.7;CH.cat.position.set(-COLS/2-1.5,CHY,0);CH.cat.rotation.y=Math.PI;CH.cat.scale.setScalar(1.55);scene.add(CH.cat);
+CH.dog.position.set(COLS/2+1.5,CHY,0);CH.dog.rotation.y=Math.PI;CH.dog.scale.setScalar(1.55);scene.add(CH.dog);
 // little ledges so the pair stands level with the top row
-for(const sx of [-1,1]){const ld=new THREE.Mesh(new THREE.BoxGeometry(1.7,.22,1.1),new THREE.MeshStandardMaterial({color:'#4a3a8c',roughness:.6}));ld.position.set(sx*(COLS/2+1.5),CHY-.12,0);ld.receiveShadow=true;scene.add(ld);}
+for(const sx of [-1,1]){const ld=new THREE.Mesh(new THREE.BoxGeometry(2.4,.22,1.6),new THREE.MeshStandardMaterial({color:'#4a3a8c',roughness:.6}));ld.position.set(sx*(COLS/2+1.5),CHY-.12,0);ld.receiveShadow=true;scene.add(ld);}
 const SPRAY_GEO=new THREE.SphereGeometry(.07,8,6),SPRAY_MAT=new THREE.MeshBasicMaterial({color:'#9ff7ff',transparent:true,opacity:.85});
 function spritz(n){for(let i=0;i<n;i++){const m=new THREE.Mesh(SPRAY_GEO,SPRAY_MAT);const b=CH.dog.userData.bottle;b.getWorldPosition(m.position);scene.add(m);parts.push({m,v:new THREE.Vector3(rnd(-4,-2.2),rnd(-.2,1.6),rnd(-.3,.3)),life:0,max:rnd(.45,.7)});}}
 
@@ -198,7 +191,7 @@ function drawMini(cv,t){
   for(let r=y0;r<=y1;r++)for(let c=x0;c<=x1;c++){if(!m[r][c])continue;
     const x=ox+(c-x0)*s+2,y=oy+(r-y0)*s+2,w=s-4;
     g.fillStyle=PIECES[t].c;g.beginPath();g.roundRect(x,y,w,w,w*.2);g.fill();
-    g.font=Math.round(w*.6)+'px "Apple Color Emoji","Segoe UI Emoji",system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(PIECES[t].e,x+w/2,y+w/2+1);}
+    g.drawImage(toyIcon(PIECES[t].toy),x,y,w,w);}
 }
 
 // ---------- input ----------

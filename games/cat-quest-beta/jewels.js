@@ -1,14 +1,15 @@
 import * as THREE from './vendor/three.module.js';
+import { toyMesh } from './toys3d.js';
 const $=id=>document.getElementById(id);
 const N=8,S=1,FOV=38;
 const KINDS=[
- {e:'🐟',c:'#6fdcff',l:'#effcff',d:'#0b5fae',s:0},
- {e:'🧶',c:'#ff8fd6',l:'#ffeaf7',d:'#9c1859',s:1},
- {e:'🐭',c:'#e8f0f4',l:'#ffffff',d:'#55707e',s:2},
- {e:'🐾',c:'#ffc66b',l:'#fff4de',d:'#b9500a',s:3},
- {e:'🥛',c:'#e6ffd6',l:'#ffffff',d:'#4f8f29',s:4},
- {e:'💖',c:'#ff6f88',l:'#ffe0e6',d:'#9e1229',s:1},
- {e:'⭐',c:'#fff19a',l:'#fffdea',d:'#cc9100',s:2}];
+ {toy:'fish',c:'#6fdcff',l:'#effcff',d:'#0b5fae',s:0},
+ {toy:'yarn',c:'#ff8fd6',l:'#ffeaf7',d:'#9c1859',s:1},
+ {toy:'mouse',c:'#e8f0f4',l:'#ffffff',d:'#55707e',s:2},
+ {toy:'paw',c:'#ffc66b',l:'#fff4de',d:'#b9500a',s:3},
+ {toy:'milk',c:'#e6ffd6',l:'#ffffff',d:'#4f8f29',s:4},
+ {toy:'heart',c:'#ff6f88',l:'#ffe0e6',d:'#9e1229',s:1},
+ {toy:'star',c:'#fff19a',l:'#fffdea',d:'#cc9100',s:2}];
 const rnd=(a,b)=>a+Math.random()*(b-a);
 let W=0,H=0,camDist=10,pxCell=50;
 let G=[],DEAD=[],P=[],state='idle',timer=0,score=0,best=0,chain=0,comboT=0,sel=null,pend=null,drag=null,hov=null,hint,idleT=0;
@@ -40,7 +41,6 @@ addEventListener('resize',layout);layout();
 // ---------- helpers ----------
 function gradTex(stops){const c=document.createElement('canvas');c.width=4;c.height=256;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,256);stops.forEach(([o,col])=>gr.addColorStop(o,col));g.fillStyle=gr;g.fillRect(0,0,4,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
 function radialTex(){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
-function emojiTex(e){const c=document.createElement('canvas');c.width=c.height=160;const g=c.getContext('2d');g.font='118px "Apple Color Emoji","Segoe UI Emoji",system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=8;g.shadowOffsetY=5;g.fillText(e,80,84);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
 function markTex(col){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.strokeStyle=col;g.lineWidth=10;g.shadowColor=col;g.shadowBlur=16;g.beginPath();g.roundRect(18,18,92,92,26);g.stroke();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
 function pts(arr){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(arr,3));return g;}
 function rrShape(sh,x,y,w,h,r){sh.moveTo(x+r,y);sh.lineTo(x+w-r,y);sh.quadraticCurveTo(x+w,y,x+w,y+r);sh.lineTo(x+w,y+h-r);sh.quadraticCurveTo(x+w,y+h,x+w-r,y+h);sh.lineTo(x+r,y+h);sh.quadraticCurveTo(x,y+h,x,y+h-r);sh.lineTo(x,y+r);sh.quadraticCurveTo(x,y,x+r,y);return sh;}
@@ -96,15 +96,13 @@ GEO[1]=new THREE.SphereGeometry(.42,36,24);GEO[1].scale(1,1,.6);GEO[1].userData.
 GEO[2]=new THREE.OctahedronGeometry(.46,0);GEO[2].scale(1,1,.7);GEO[2].userData.fz=.32;
 GEO[3]=xtrude(shapeHex(),.2,.06);GEO[3].userData.fz=.16;
 GEO[4]=xtrude(shapeStar(),.18,.05);GEO[4].userData.fz=.14;
-const EMO=KINDS.map(d=>emojiTex(d.e));
 const gemRoot=new THREE.Group();board.add(gemRoot);
 function makeGem(k){
   const d=KINDS[k],geo=GEO[d.s];
   const mat=new THREE.MeshPhysicalMaterial({color:d.c,roughness:.12,metalness:.05,clearcoat:1,clearcoatRoughness:.08,emissive:d.d,emissiveIntensity:.16});
   const grp=new THREE.Group();
   const body=new THREE.Mesh(geo,mat);body.castShadow=true;body.receiveShadow=true;grp.add(body);
-  const face=new THREE.Mesh(new THREE.PlaneGeometry(.62,.62),new THREE.MeshBasicMaterial({map:EMO[k],transparent:true,depthWrite:false}));
-  face.position.z=geo.userData.fz+.02;face.renderOrder=2;grp.add(face);
+  const face=toyMesh(d.toy,.8);face.scale.z*=.6;face.position.z=geo.userData.fz+.07;grp.add(face);
   grp.userData.mat=mat;
   return grp;
 }
