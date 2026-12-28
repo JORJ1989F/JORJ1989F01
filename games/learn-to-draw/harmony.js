@@ -178,7 +178,7 @@ const wall = { L: [], live: new Map(), kept: new Map(), cols: 1, w: 0, h: 0, th:
 /* the index: every category under a heading. A category that is not named here goes under the last one */
 const INDEX = [
   ['Animals', 'Animals|Showpiece animals|Dogs|Cats|Cat line drawings|Birds|Fish|Goofy sea friends|Dinosaurs|Plush animals|Plush toys'],
-  ['Just for fun', 'Funny|Funnier|Fun things to draw|Stick comics|Illusions and mazes'],
+  ['Just for fun', 'Funny|Funnier|Cartoon skulls|Fun things to draw|Stick comics|Illusions and mazes'],
   ['People and stories', 'People|Portraits|Realistic face guide|Christian|Mermaids and fairies|Dragons and unicorns|Monsters|Robots|Pirates'],
   ['Flowers and trees', 'Flowers|Showpiece flowers|Wildflowers|Leaves|Trees|Forest|Garden'],
   ['Outdoors', 'Landscapes|Naturescapes|Nature scenes|Nature line drawings|River scenes|Ocean drawings|Camping|Sunrises|Sunsets|Spring|Summer|Fall|Winter|Weather|Sun and moon|Space'],
@@ -187,7 +187,8 @@ const INDEX = [
   ['Things', 'Around the house|Showpiece household|Toys|Clothes|Jewelry|Instruments|Sports gear|Tools'],
   ['Holidays and hearts', 'Christmas|Halloween|Holidays|Greeting cards|Hearts|Stars'],
   ['Slow and relaxing', 'Relaxing drawings|Hippy drawings|Mandalas|Stained glass|Two lines|Three lines|Five lines'],
-  ['Science', 'Biology|Chemistry|Physics|Astronomy|Geography'],
+  ['The world', 'Countries and flags|US states|Geography'],
+  ['Science and school', 'Biology|Chemistry|Physics|Astronomy|Educational diagrams|Visual tools'],
   ['Art through history', 'Ancient art|Medieval and world art|Renaissance to Rococo|Nineteenth century art|Modern art|Art styles'],
   ['Letters and signs', 'Alphabets|Everyday signs|Arrows and shapes|Maths and numbers|Games and faces'],
   ['Learn a technique', '3D|Showpiece shapes|Perspective']
