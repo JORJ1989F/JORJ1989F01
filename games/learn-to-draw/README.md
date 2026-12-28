@@ -41,3 +41,5 @@ Produced by Jack Orville Rose Jr
 
 - `fun-drawings-a.js`: art from [OpenMoji](https://openmoji.org), licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changed here: split into drawing steps. That file is shared under the same license.
 - `fun-drawings-b-1.js` and `fun-drawings-b-2.js`: art from [game-icons.net](https://game-icons.net) by Lorc, Delapouite and others, licensed [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Changed here: turned into outlines and split into drawing steps.
+
+`kit/` holds this app's own copies of the shared pause menu and controller code. They have square buttons and rest when no controller is connected.

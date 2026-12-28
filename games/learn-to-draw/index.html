@@ -3,8 +3,8 @@
      To add drawings: put your file in this folder, then run "node build.js". It gets its own tile by itself. Do not add script tags here. README.md has the details. -->
 <html lang="en">
 <head>
-<meta charset="utf-8"><script src="../shared/gamekit.js" data-game="learn-to-draw" data-kind="app" data-levels="open" data-esc="1"></script><script src="../shared/stamp.js" data-updated="2026-12-28 12:14 ET" defer></script>
-<script src="../shared/hubpad.js" data-app="learn-to-draw"></script>
+<meta charset="utf-8"><script src="kit/gamekit.js" data-game="learn-to-draw" data-kind="app" data-levels="open" data-esc="1"></script><script src="../shared/stamp.js" data-updated="2026-12-28 12:43 ET" defer></script>
+<script src="kit/hubpad.js" data-app="learn-to-draw"></script>
 <!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Produced by Jack Orville Rose Jr"><meta name="theme-color" content="#ffffff">
 <meta name="description" content="Harmony draws everything, one line at a time, and shows you how: 81,000 drawings of animals, dinosaurs, dragons, food, robots, hearts, stars, houses, vehicles, cities, flowers, leaves, people, mandalas, landscapes, letters and symbols.">
@@ -31,10 +31,10 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer}[hidden]{di
 /* Three kinds of control. Plain words do something small. A yellow pencil barrel is the next thing to press. A box with a tick is on or off. */
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;font-weight:700;text-decoration:underline 2px color-mix(in srgb,currentColor 30%,transparent);text-underline-offset:6px;white-space:nowrap}
 .btn:hover:not(:disabled){text-decoration-color:currentColor}.btn:disabled{opacity:.38;cursor:default;text-decoration:none}
-.btn.main{padding:0 22px;border-radius:5px;text-decoration:none;background:linear-gradient(var(--yellow-lit) 0 27%,var(--yellow) 27% 73%,var(--yellow-dim) 73%)}
+.btn.main{padding:0 22px;border-radius:0;text-decoration:none;background:linear-gradient(var(--yellow-lit) 0 27%,var(--yellow) 27% 73%,var(--yellow-dim) 73%)}
 .btn.main:hover:not(:disabled){background:linear-gradient(#ffd873 0 27%,#f6bf3c 27% 73%,#e2a51f 73%)}.btn.main:active{translate:0 1px}
 .btn[aria-pressed]{text-decoration:none}
-.btn[aria-pressed]::before{content:"";flex:none;width:18px;height:18px;border:2px solid currentColor;border-radius:2px;background:var(--pad)}
+.btn[aria-pressed]::before{content:"";flex:none;width:18px;height:18px;border:2px solid currentColor;border-radius:0;background:var(--pad)}
 .btn[aria-pressed=true]::before{background:var(--pad) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3.5 9.5l4 4.5 7.5-11' fill='none' stroke='%232b2e31' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px}
 select.btn{appearance:none;display:block;max-width:100%;padding-right:22px;text-overflow:ellipsis;border-bottom:2px solid color-mix(in srgb,var(--graphite) 45%,transparent);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5' fill='none' stroke='%232b2e31' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 3px center/12px no-repeat;text-decoration:none}
 select.btn:hover{border-bottom-color:var(--graphite)}
@@ -112,7 +112,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 var(--s4);margin-top:var(--s2)}nav a.btn{c
 #wall .ok::after,#vlist .ok::after{content:"";position:absolute;right:2px;top:2px;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 13l5.5 6.5L20 4' fill='none' stroke='%23fdfdfb' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M4 13l5.5 6.5L20 4' fill='none' stroke='%232b2e31' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 #none{padding-top:var(--s5);max-width:46ch}#none .btn{display:flex;margin-top:var(--s2)}
 footer{padding-block:0 var(--s5);color:var(--soft);font-size:14px}
-#told{position:fixed;left:50%;bottom:var(--s4);translate:-50% 0;z-index:9;max-width:calc(100vw - 36px);width:max-content;padding:12px 18px;border-radius:3px;background:var(--graphite);color:var(--pad)}
+#told{position:fixed;left:50%;bottom:var(--s4);translate:-50% 0;z-index:9;max-width:calc(100vw - 36px);width:max-content;padding:12px 18px;border-radius:0;background:var(--graphite);color:var(--pad)}
 
 @media(max-width:1120px){#cover,#cover:has(#flipLive:not([hidden])){grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}#cover header{grid-column:1/-1}#lesson{gap:var(--s4) var(--s5)}}
 @media(max-width:760px){
@@ -230,6 +230,6 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:14px}
 
 <script src="built/shelf.js"></script>
 <script src="harmony.js"></script>
-<script src="built/catalog.js" async></script>
+<script src="built/catalog.js" async onerror="window.NOCATALOG&&NOCATALOG()"></script>
 </body>
 </html>
