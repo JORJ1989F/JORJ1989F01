@@ -3,6 +3,8 @@
    Produced by Jack Orville Rose Jr. */
 import * as THREE from './vendor/three.module.js';
 import { petBuilders } from './pets3d.js';
+import { themeKit } from './theme3d.js';
+import { mergeScenery } from './merge.js';
 
 const D = 900, CY = 220, SHADOW = window.CQB ? window.CQB.shadow : 1024;
 const cv = document.createElement('canvas');
@@ -12,7 +14,8 @@ let R = null, scene, camera, sun, hemi, world = null, built = null, lastTheme = 
 let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const rr_ = (a, b) => a + rnd() * (b - a), pick = l => l[rnd() * l.length | 0];
 const MC = new Map();
-function canvasTex(w, h, fn) { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; }
+const MADE = [];
+function canvasTex(w, h, fn) { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; MADE.push(t); return t; }
 let weave;
 function std(color, o) { const key = color + JSON.stringify(o || {}); let m = MC.get(key); if (!m) { m = new THREE.MeshStandardMaterial(Object.assign({ color, roughness: .85 }, o)); MC.set(key, m); } return m; }
 function cloth(color) { if (!weave) { weave = canvasTex(128, 128, g => { g.fillStyle = '#e8e8e8'; g.fillRect(0, 0, 128, 128); for (let i = 0; i < 2600; i++) { g.fillStyle = rnd() < .5 ? '#ffffff' : '#c8c8c8'; g.fillRect(rr_(0, 128), rr_(0, 128), rnd() < .5 ? 4 : 1, 2); } }); weave.repeat.set(2, 2); } return std(color, { map: weave, bumpMap: weave, bumpScale: .8, roughness: .95 }); }
@@ -32,6 +35,9 @@ const eye = (g, x, y, z, r, iris) => { eyeW = std('#ffffff', { roughness: .15 })
 
 const DOME = () => geo('d', () => new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2));
 const PETS3 = petBuilders({ THREE, ball, box, cyl, cone, put, grp, std, cloth, flat, eye, SPH, TOR, DOME });
+
+const KIT = themeKit({ THREE, ball, box, cyl, cone, put, grp, std, cloth, flat, eye, SPH, TOR, DOME, canvasTex, geo, D, CY });
+let fxList = [];
 
 /* ---------- the cats (and Jewels) ---------- */
 function catModel(c, w, h) {
@@ -101,7 +107,7 @@ function foeModel(T) {
 const crownModel = () => { const g = new THREE.Group(), m = std('#ffd84a', { metalness: .85, roughness: .25, emissive: '#6a4a00' }); cyl(g, m, 0, 3, 0, 14, 7); for (let i = 0; i < 6; i++) { cone(g, m, Math.cos(i * 1.047) * 12, 12, Math.sin(i * 1.047) * 12, 3.6, 12); ball(g, std('#e83a50', { roughness: .1 }), Math.cos(i * 1.047) * 12, 19, Math.sin(i * 1.047) * 12, 2.4); } return g; };
 
 /* ---------- small things ---------- */
-function fishModel(bare) { const g = new THREE.Group(), o = std('#ff9f2e', { roughness: .3, emissive: '#c85a00', emissiveIntensity: .45 }); ball(g, o, -1, 0, 0, 9.5, 6.5, 4.5); cone(g, o, 10, 0, 0, 6, 8, Math.PI / 2); eye(g, -6, 1.5, 2.6, 1.7); if (bare) return g; const all = new THREE.Group(); g.scale.setScalar(.72); all.add(g); const b = put(all, SPH(), std('#3fa8f4', { transparent: true, opacity: .36, roughness: .04, emissive: '#1670d0', emissiveIntensity: .55, depthWrite: false }), 0, 0, 0, 12.5, 12.5, 12.5); b.castShadow = false; put(all, TOR(.07), flat('#d4f2ff'), 0, 0, 0, 12.4, 12.4, 12.4).castShadow = false; ball(all, flat('#ffffff'), -4.5, 6, 10, 2.6, 1.6, 1).castShadow = false; return all; }
+function fishModel(bare) { const g = new THREE.Group(), o = std('#ff9f2e', { roughness: .3, emissive: '#c85a00', emissiveIntensity: .45 }); ball(g, o, -1, 0, 0, 9.5, 6.5, 4.5); cone(g, o, 10, 0, 0, 6, 8, Math.PI / 2); eye(g, -6, 1.5, 2.6, 1.7); if (bare) return g; const all = new THREE.Group(); g.scale.setScalar(.92); all.add(g); const b = put(all, SPH(), std('#2a92f0', { transparent: true, opacity: .55, roughness: .1, emissive: '#0c5cc8', emissiveIntensity: .6, depthWrite: false, side: THREE.BackSide }), 0, 0, 0, 12.5, 12.5, 12.5); b.castShadow = false; put(all, TOR(.07), flat('#d4f2ff'), 0, 0, 0, 12.4, 12.4, 12.4).castShadow = false; ball(all, flat('#ffffff'), -4.5, 6, 10, 2.6, 1.6, 1).castShadow = false; return all; }
 function tinModel() { const g = new THREE.Group(), s = std('#cfd6e4', { metalness: .9, roughness: .25, emissive: '#333844' }); cyl(g, s, 0, 0, 0, 11, 24); cyl(g, std('#ff6f4a', { emissive: '#802000', emissiveIntensity: .5 }), 0, -1, 0, 11.4, 13); for (const y of [5, -7]) cyl(g, std('#ffd84a'), 0, y, 0, 11.6, 2.4); ball(g, std('#fff'), -1, -1, 11.4, 6, 3.4, 1); cone(g, std('#fff'), 6, -1, 11.4, 3, 5, Math.PI / 2); return g; }
 function nipModel() { const g = new THREE.Group(), l = std('#58d874', { emissive: '#1a8a3a', emissiveIntensity: .6 }); cyl(g, std('#2a8a3a'), 0, 0, 0, 1.6, 26); [[-7, -4, .9], [7, -1, -.9], [-6, 5, .6], [6, 8, -.6]].forEach(([x, y, a]) => ball(g, l, x, y, 0, 3.8, 8.5, 2, a)); ball(g, std('#c08bff', { emissive: '#7a30d0', emissiveIntensity: .8 }), 0, 15, 0, 4.5, 7.5, 3); return g; }
 function shotModel() { const g = new THREE.Group(), w = std('#7fd0ff', { roughness: .05, emissive: '#2070b0', emissiveIntensity: .7 }); ball(g, w, 0, 0, 0, 6, 4, 4); cone(g, w, -6, 0, 0, 3.6, 8, Math.PI / 2); return g; }
@@ -169,26 +175,36 @@ function backdrop(ti, w) {
 /* ---------- build one level ---------- */
 const Y = y => VH - y;
 function build() {
-  if (world) { scene.remove(world); world.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.isPoints) o.geometry.dispose(); }); }
+  if (world) { scene.remove(world); world.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.isPoints || o.userData.own || o.userData.merged) o.geometry.dispose(); }); }
   world = new THREE.Group(); scene.add(world); seed = 11 + L.W;
-  const ti = THEMES.indexOf(L.theme), T = THEME[ti];
+  for (const t of MADE.splice(0)) t.dispose();               // free the last level's pictures (anything still in use uploads again)
+  const cfg = L.theme.cfg, ti = cfg ? -1 : THEMES.indexOf(L.theme), T = cfg ? KIT.style(cfg) : THEME[ti];
+  fxList = [];
   built = { L, tiles: new Map(), items: new Map(), foes: new Map(), shots: [], anim: [], ti };
   scene.background = canvasTex(4, 256, c => { const g = c.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, T.sky[0]); g.addColorStop(.6, T.sky[1]); g.addColorStop(1, T.sky[2]); c.fillStyle = g; c.fillRect(0, 0, 4, 256); });
   scene.fog = new THREE.Fog(T.fog[0], T.fog[1], T.fog[2]);
   hemi.color.set(T.hemi[0]); hemi.groundColor.set(T.hemi[1]); hemi.intensity = T.hemi[2]; sun.color.set(T.sun[0]); sun.intensity = T.sun[1]; built.sunAt = [T.sun[2], T.sun[3], T.sun[4]];
-  backdrop(ti, L.W * TS);
+  if (cfg) {
+    const first = world.children.length;
+    KIT.scenery(world, cfg, L.W * TS, fxList);
+    const holder = new THREE.Group(); for (const c of world.children.slice(first)) if (!c.userData.anim) holder.add(c);
+    /* join still pieces in slices of the level, so what is off screen is skipped */
+    const slices = new Map(); for (const c of [...holder.children]) { const k = Math.round(c.position.z / 50) + ':' + Math.floor(c.position.x / 900); (slices.get(k) || slices.set(k, new THREE.Group()).get(k)).add(c); }
+    for (const sl of slices.values()) { world.add(sl); mergeScenery(THREE, sl, 0); sl.traverse(o => { if (o.isMesh) o.userData.merged = 1; }); }
+    KIT.effects(world, cfg.fx, fxList);
+  } else backdrop(ti, L.W * TS);
   world.traverse(o => { if (o.userData.drift !== undefined || o.userData.sway !== undefined || o.userData.flicker !== undefined || o.userData.follow !== undefined || o.userData.fly !== undefined) built.anim.push(o); });
 
   /* solid ground: one instanced mesh for the body and one for the lip on top */
   const cells = [], tops = [], pits = [];
   for (let ty = 0; ty < ROWS; ty++) for (let tx = 0; tx < L.W; tx++) if (L.g[ty][tx] === '#') { cells.push([tx, ty]); if (!ty || L.g[ty - 1][tx] !== '#') tops.push([tx, ty]); }
   for (let tx = 0; tx < L.W; tx++) if (L.g[ROWS - 1][tx] !== '#') pits.push(tx);
-  const fill = new THREE.MeshStandardMaterial({ map: fillTex(T), roughness: .92 }), o = new THREE.Object3D();
+  const fill = new THREE.MeshStandardMaterial({ map: T.tex ? T.tex() : fillTex(T), roughness: .92 }), o = new THREE.Object3D();
   const inst = (gm, mat, list, fn, cast = true) => { if (!list.length) return; const im = new THREE.InstancedMesh(gm, mat, list.length); list.forEach((c, i) => { o.position.set(0, 0, 0); o.rotation.set(0, 0, 0); o.scale.set(1, 1, 1); fn(o, c, i); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }); im.castShadow = cast; im.receiveShadow = true; im.computeBoundingSphere(); world.add(im); return im; };
   inst(BOX(), fill, cells, (o, [tx, ty]) => { o.position.set(tx * TS + 16, Y(ty * TS) - 16, -6); o.scale.set(TS, TS, 60); });
-  inst(BOX(), std(T.top, { roughness: ti === 3 ? .25 : .8 }), tops, (o, [tx, ty]) => { o.position.set(tx * TS + 16, Y(ty * TS) - 3.5, -5); o.scale.set(TS + .4, 7.4, 66); });
-  if (ti === 0) { const tufts = []; for (const [tx, ty] of tops) for (let k = 0; k < 7; k++) tufts.push([tx * TS + rr_(1, 31), Y(ty * TS), rr_(-34, 24)]); inst(CONE(), std('#63c254'), tufts, (o, p) => { o.position.set(p[0], p[1] + 2, p[2]); o.scale.set(2.2, rr_(5, 9), 2.2); o.rotation.z = rr_(-.3, .3); }, false); }
-  if (ti < 3) { const lip = []; for (const [tx, ty] of tops) for (let k = 0; k < 3; k++) lip.push([tx * TS + 6 + k * 10.6, Y(ty * TS) - 6]); inst(SPH(), std(T.top), lip, (o, p) => { o.position.set(p[0], p[1], 25); o.scale.set(6.4, rr_(4, 7), 4); }, false); }
+  inst(BOX(), std(T.top, { roughness: ti === 3 || T.gloss ? .25 : .8 }), tops, (o, [tx, ty]) => { o.position.set(tx * TS + 16, Y(ty * TS) - 3.5, -5); o.scale.set(TS + .4, 7.4, 66); });
+  if (ti === 0 || T.tufts) { const tufts = []; for (const [tx, ty] of tops) for (let k = 0; k < 7; k++) tufts.push([tx * TS + rr_(1, 31), Y(ty * TS), rr_(-34, 24)]); inst(CONE(), std(T.top), tufts, (o, p) => { o.position.set(p[0], p[1] + 2, p[2]); o.scale.set(2.2, rr_(5, 9), 2.2); o.rotation.z = rr_(-.3, .3); }, false); }
+  if ((ti >= 0 && ti < 3) || T.lip) { const lip = []; for (const [tx, ty] of tops) for (let k = 0; k < 3; k++) lip.push([tx * TS + 6 + k * 10.6, Y(ty * TS) - 6]); inst(SPH(), std(T.top), lip, (o, p) => { o.position.set(p[0], p[1], 25); o.scale.set(6.4, rr_(4, 7), 4); }, false); }
   if (pits.length) { const pt = canvasTex(4, 64, c => { const g = c.createLinearGradient(0, 0, 0, 64); g.addColorStop(0, 'rgba(10,6,20,.25)'); g.addColorStop(.55, 'rgba(10,6,20,.8)'); g.addColorStop(1, 'rgba(10,6,20,.95)'); c.fillStyle = g; c.fillRect(0, 0, 4, 64); }); inst(PLN(), new THREE.MeshBasicMaterial({ map: pt, transparent: true, depthWrite: false, fog: false }), pits, (o, tx) => { o.position.set(tx * TS + 16, 30, -34); o.scale.set(TS, 64, 1); }, false); }
 
   /* platforms, crates, spikes, springs, checkpoints: one group per tile */
@@ -196,7 +212,7 @@ function build() {
   for (let ty = 0; ty < ROWS; ty++) for (let tx = 0; tx < L.W; tx++) {
     const ch = L.g[ty][tx]; if ('=b^yC'.indexOf(ch) < 0) continue;
     const g = grp(world, tx * TS + 16, Y(ty * TS) - TS, 0), e = { g, ch, tx, ty };
-    if (ch === '=') { box(g, plank, 0, 25, 0, 31.4, 13, 46); box(g, plankD, 0, 14, 0, 31, 9, 38); for (const dx of [-10, 10]) ball(g, std('#3a2a20', { metalness: .6 }), dx, 26, 23.4, 2); if (ti === 2) put(g, PLN(), flat('#60d8ff', { transparent: true, opacity: .28, blending: THREE.AdditiveBlending, depthWrite: false }), 0, 4, 0, 32, 14, 1).castShadow = false; }
+    if (ch === '=') { box(g, plank, 0, 25, 0, 31.4, 13, 46); box(g, plankD, 0, 14, 0, 31, 9, 38); for (const dx of [-10, 10]) ball(g, std('#3a2a20', { metalness: .6 }), dx, 26, 23.4, 2); if (ti === 2 || T.neon) put(g, PLN(), flat('#60d8ff', { transparent: true, opacity: .28, blending: THREE.AdditiveBlending, depthWrite: false }), 0, 4, 0, 32, 14, 1).castShadow = false; }
     else if (ch === 'b') { box(g, cloth('#e8ac48'), 0, 16, 0, 30, 30, 34); for (const [y, h] of [[3, 4], [29, 4]]) box(g, plankD, 0, y, 0, 31.6, h, 35.6); for (const a of [.785, -.785]) box(g, plankD, 0, 16, 17.4, 34, 3, 1.4, a); ball(g, std('#fff6dc'), 0, 16, 18.4, 9, 6.5, 1.6); ball(g, std('#4aa8e8', { emissive: '#104080' }), -1, 16, 19.8, 5.4, 3.2, 1.2); cone(g, std('#4aa8e8'), 6, 16, 19.8, 3.6, 5, Math.PI / 2); }
     else if (ch === '^') for (const dx of [-8, 8]) for (const dz of [-13, 7]) cone(g, std('#c4cad8', { metalness: .85, roughness: .3 }), dx, 12, dz, 7.6, 24);
     else if (ch === 'y') { e.top = grp(g, 0, 0, 0); const red = cloth('#e8426a'); ball(e.top, red, 0, 13, 0, 14, 13, 14); for (const a of [0, .9, -.9]) put(e.top, TOR(.07), std('#a01840'), 0, 13, 0, 14.2, 13.2, 14.2).rotation.set(1.1, a, a); put(g, TOR(.3, 4), std('#a01840'), 13, 2, 8, 6, 3, 6); }
@@ -299,6 +315,7 @@ function frame3d() {
   }
   syncItems(L.coins, () => fishModel(), 1.05); syncItems(L.tins, tinModel, 1); syncItems(L.nips, nipModel, 1.1);
   syncFoes(flatList); syncPlayer();
+  for (const fn of fxList) fn(tick);
   while (built.shots.length < L.shots.length) { const m = shotModel(); world.add(m); built.shots.push(m); }
   built.shots.forEach((m, i) => { const s = L.shots[i]; m.visible = !!s; if (s) { m.position.set(s.x, Y(s.y), 4); m.rotation.z = Math.atan2(-s.vy, s.vx); } });
   if (built.goalFish) { built.goalFish.position.y = 34 + Math.sin(tick * .1) * 3; built.goalFish.rotation.y = Math.sin(tick * .04); built.arrow.position.y = 70 + Math.sin(tick * .12) * 4; built.beam.material.opacity = .1 + .05 * Math.sin(tick * .08); }
@@ -315,14 +332,14 @@ function frame3d() {
   sun.position.set(mid + built.sunAt[0], built.sunAt[1], built.sunAt[2]); sun.target.position.set(mid, 120, 0);
   /* straight-ahead camera with a shifted lens, so the play plane maps pixel for pixel */
   camera.position.set(mid, CY, D);
-  const n = 100, k = n / D; camera.projectionMatrix.makePerspective(-VW / 2 * k, VW / 2 * k, (VH - CY) * k, -CY * k, n, 6000); camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+  const n = 100, k = n / D; camera.projectionMatrix.makePerspective(-VW / 2 * k, VW / 2 * k, (VH - CY) * k, -CY * k, n, 13000); camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
   camera.updateMatrixWorld();
   R.render(scene, camera);
   return flatList;
 }
 window.CQ3D = {
   draw() {
-    if (broken || !L || !P || state === 'menu' || RUN || L.theme.cfg || THEMES.indexOf(L.theme) < 0) return false;
+    if (broken || !L || !P || state === 'menu' || RUN || (!L.theme.cfg && THEMES.indexOf(L.theme) < 0)) return false;
     let flatList;
     try { flatList = frame3d(); } catch (e) { broken = true; console.error('story3d', e); return false; }
     ctx.drawImage(cv, 0, 0, VW, VH);

@@ -117,3 +117,6 @@ Physics, levels, hitboxes and controls are the original's; only the drawing chan
 | Sunset Rooftops | Orange sky, low sun | Water towers, balloon |
 | Midnight Alley | Navy night, cool moonlight | Neon signs, street lamps |
 | Kitchen Chaos | Warm indoor light | Tiles, windows, hanging pans |
+
+## Story worlds 2 to 21 in 3D (theme3d.js)
+Built from each theme's own settings: sky colors, ground style, platform color, sun or moon, clouds, weather, and its hill, mountain, city, water and object layers. Each layer sits at a true depth that keeps the original's size, spacing and scroll speed. Night themes get cool moonlight; day themes warm sun.

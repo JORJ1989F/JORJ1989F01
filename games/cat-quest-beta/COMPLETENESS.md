@@ -16,7 +16,9 @@ Level reached: **1 to 2 (not publishable)**. Verified means seen in the running 
 | Dog-skin foes in 3D levels | Missing | Still the flat original art |
 | Story play check | Verified | Short run and jump at Medium, High and phone landscape; fallback to the flat drawing works |
 | Story frame rate | Can't test | No graphics card; about 970 to 1100 draw calls a frame on level 1, not yet reduced |
-| Story worlds 2 to 21 in 3D | Missing | |
+| Story worlds 2 to 21 in 3D (100 themes, `theme3d.js`) | Verified | One screenshot of each theme, no page errors; world 2 before and after in `review/story-world-2-before-after.jpg`. Not played to the end; moving scenery not checked in motion |
+| 20 boss stages of worlds 2 to 21 | Verified | One screenshot each with the boss on screen; fights not played |
+| Story draw calls, worlds 2 to 21 | Can't test frame rate | 237 to 689 a frame across the 100 themes at Medium |
 | Other 12 games rebuilt | Missing | |
 | Plush audit of every screen | Missing | |
 | New menus and HUD | Missing | |
