@@ -174,7 +174,7 @@ class Sketch {
     const on = o.on, line = o.line || (on && !o.solid);
     const it = {
       pts, mask: line ? null : (o.mask || pts), z: o.z ?? (on ? on.z + (++this.det) * .003 : -(this.n++) * 10),
-      fill: line ? null : (o.fill || '#ffffff'), loops: line ? null : (o.loops || [o.mask || pts]), clip: on && o.clip !== false ? on.loops : null, par: on && o.clip !== false ? on : null, w: o.w || 1, dot: !!o.dot, guide: !!o.guide, ghost: !!o.ghost, bg: !!o.bg
+      fill: line ? null : (o.fill || '#ffffff'), loops: line ? null : (o.loops || [o.mask || pts]), mk: line ? null : (o.mask || pts), clip: on && o.clip !== false ? on.loops : null, par: on && o.clip !== false ? on : null, w: o.w || 1, dot: !!o.dot, guide: !!o.guide, ghost: !!o.ghost, bg: !!o.bg
     };
     if (o.say || !this.steps.length) this.steps.push({ say: o.say || 'Line', hint: o.hint || '', items: [], guide: !!o.guide });
     this.steps[this.steps.length - 1].items.push(it);
@@ -325,7 +325,9 @@ class Sketch {
     const off = it => it.pts.some(q => !(q[0] > -5000)) || (it.loops && it.loops[0].some(q => !(q[0] > -5000)));
     const gone = new Set(this.items.filter(off)); if (gone.size) { this.items = this.items.filter(i => !gone.has(i)); this.steps.forEach(s => { s.items = s.items.filter(i => !gone.has(i)); }); }
     const cache = new Map(), W2 = P => { if (!cache.has(P)) cache.set(P, dense(P).map(warp)); return cache.get(P); };
-    for (const it of this.items) { it.p = it.dot ? it.pts.map(warp) : W2(it.pts); if (it.mask) { it.m = it.loops.map(l => it.raw ? l.map(warp) : W2(l)); it.bb = bbox(it.m.flat()); } }
+    /* a drawing may also set its own cut-off edge for a line */
+    for (const it of this.items) if (it.clip && typeof it.clip[0][0] === 'number') it.par = { z: null, m: [W2(it.clip)] };
+    for (const it of this.items) { it.p = it.dot ? it.pts.map(warp) : W2(it.pts); if (it.mask) { if (!it.loops || (it.mk && it.mk !== it.mask)) it.loops = [it.mask]; /* a drawing may swap in its own shape */ it.m = it.loops.map(l => it.raw ? l.map(warp) : W2(l)); it.bb = bbox(it.m.flat()); } }
     for (const it of this.items) if (it.par) it.c = it.par.m;
     const painted = this.items.filter(i => i.m && !i.ghost), solids = painted.filter(i => !i.bg);
     const all = [];

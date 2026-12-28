@@ -6,16 +6,17 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)');
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('flowers-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('flowers-' + k, JSON.stringify(v)); } catch { } } };
 
 /* every subject, flowers and animals alike */
-const ITEMS = [...FLOWERS.map(f => ({ ...f, kind: 'flower' })), ...ANIMALS.map(a => ({ ...a, kind: 'animal', latin: '' })), ...SCENES.map(f => ({ ...f, kind: 'scene' }))];
+const ITEMS = [...FLOWERS.map(f => ({ ...f, kind: 'flower', seed: f.id, id: ANIMALS.some(a => a.id === f.id) ? f.id + '-drawing' : f.id })), /* a few drawings share a name with an animal */ ...ANIMALS.map(a => ({ ...a, kind: 'animal', latin: '' })), ...SCENES.map(f => ({ ...f, kind: 'scene' })), ...SYMBOLS.map(f => ({ ...f, kind: 'symbol' }))];
 const byId = new Map(ITEMS.map(f => [f.id, f]));
-const KIND = { flower: { one: 'flower', step: 'Line', title: 'Pick a flower', levels: [12, 18, 28] }, animal: { one: 'animal', step: 'Step', title: 'Pick an animal', levels: [8, 12, 16] }, scene: { one: 'landscape', step: 'Line', title: 'Pick a landscape', levels: [7, 11, 16] } };
+const KIND = { flower: { one: 'drawing', step: 'Line', title: 'Pick a drawing', levels: [12, 18, 28] }, animal: { one: 'animal', step: 'Step', title: 'Pick an animal', levels: [8, 12, 16] }, scene: { one: 'landscape', step: 'Line', title: 'Pick a landscape', levels: [7, 11, 16] }, symbol: { one: 'symbol', step: 'Line', title: 'Pick a symbol', levels: [3, 6, 12] } };
+const tall = kind => kind === 'flower' || kind === 'symbol';
 const keyOf = (f, v = 0) => f.views ? `${f.id}-${v + 1}` : f.id;
 const keysOf = f => f.views ? f.views.map((_, v) => keyOf(f, v)) : [f.id];
 const find = key => { let f = byId.get(key); if (f) return { f, v: 0 }; const m = /^(.+)-([1-5])$/.exec(key || ''); f = m && byId.get(m[1]); return f && f.views ? { f, v: m[2] - 1 } : null; };
 
 /* drawings are worked out once, when first needed */
 const made = new Map();
-const drawing = (f, v = 0) => { const key = keyOf(f, v); if (!made.has(key)) { const s = new Sketch(f.views ? f.id + v : f.id); if (f.views) { f.views[v].draw(s); made.set(key, s.finish(500, 400)); } else { f.draw(s); made.set(key, f.kind === 'scene' ? s.finish(500, 400) : s.finish()); } } return made.get(key); };
+const drawing = (f, v = 0) => { const key = keyOf(f, v); if (!made.has(key)) { const s = new Sketch(f.views ? f.id + v : f.seed || f.id); if (f.views) { f.views[v].draw(s); made.set(key, s.finish(500, 400)); } else { f.draw(s); made.set(key, { W: 400, H: 500, clips: [], ...(f.kind === 'scene' ? s.finish(500, 400) : s.finish()) }); /* the art styles finish a drawing their own way and leave these out */ } } return made.get(key); };
 const levelOf = (n, kind) => { const L = KIND[kind].levels; return n <= L[0] ? 'Very easy' : n <= L[1] ? 'Easy' : n <= L[2] ? 'Medium' : 'Detailed'; };
 const levels = f => (COUNTS[f.id] || [drawing(f).steps.length]).map(n => levelOf(n, f.kind));
 const box = d => `viewBox="0 0 ${d.W} ${d.H}"`;
@@ -131,14 +132,14 @@ $('undo').onclick = () => { mine.pop(); drawMine(); }; $('clear').onclick = () =
 
 /* ---------- gallery ---------- */
 let group = '', kind = '';
-$('grid').innerHTML = ITEMS.map(f => `<button data-id="${f.id}"${f.kind === 'flower' ? '' : ' class="wide"'}><svg viewBox="0 0 ${f.kind === 'flower' ? '400 500' : '500 400'}" aria-hidden="true"></svg><b>${f.name}</b><small></small></button>`).join('');
+$('grid').innerHTML = ITEMS.map(f => `<button data-id="${f.id}"${tall(f.kind) ? '' : ' class="wide"'}><svg viewBox="0 0 ${tall(f.kind) ? '400 500' : '500 400'}" aria-hidden="true"></svg><b>${f.name}</b><small></small></button>`).join('');
 const cards = new Map([...$('grid').children].map(b => [b.dataset.id, b]));
 function fill(b) { if (b.dataset.ok) return; b.dataset.ok = 1; const f = byId.get(b.dataset.id); b.querySelector('svg').innerHTML = picture(drawing(f), `t-${f.id}-`, 3.2); label(f, b); }
 function label(f, b) {
   const n = keysOf(f).filter(k => done.has(k)).length;
   if (n === keysOf(f).length && !b.querySelector('i')) b.insertAdjacentHTML('beforeend', TICK);
   if (f.views) b.querySelector('small').textContent = n ? `${n} of 5 finished` : '5 versions';
-  else if (b.dataset.ok) { const c = drawing(f).steps.length; b.querySelector('small').textContent = `${levelOf(c, f.kind)}, ${c} lines`; }
+  else if (b.dataset.ok) { const c = drawing(f).steps.length; b.querySelector('small').textContent = `${levelOf(c, f.kind)}, ${c} ${c === 1 ? 'line' : 'lines'}`; }
 }
 const seen = new IntersectionObserver(E => E.forEach(e => { if (e.isIntersecting) { fill(e.target); seen.unobserve(e.target); } }), { rootMargin: '500px' });
 cards.forEach(b => seen.observe(b));
@@ -147,7 +148,7 @@ function mark() {
   const K = ITEMS.filter(f => f.kind === kind).flatMap(keysOf), n = K.filter(k => done.has(k)).length; $('prog').textContent = n ? `${n} of ${K.length.toLocaleString()} drawings finished` : `${K.length.toLocaleString()} drawings`;
 }
 function setKind(k) {
-  if (kind === k) return; kind = k; group = ''; $('pick').textContent = KIND[k].title; $('grid').classList.toggle('wide', k !== 'flower');
+  if (kind === k) return; kind = k; group = ''; $('pick').textContent = KIND[k].title; $('grid').classList.toggle('wide', !tall(k));
   $('groups').innerHTML = ['', ...new Set(ITEMS.filter(f => f.kind === k).map(f => f.group))].map(g => `<button class="pill" data-g="${g}" aria-pressed="${g === ''}">${g || 'All'}</button>`).join('');
   document.querySelectorAll('#kinds button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); mark(); filter();
 }
@@ -164,6 +165,7 @@ $('kinds').onclick = e => { const b = e.target.closest('button'); if (b) setKind
 $('groups').onclick = e => { const b = e.target.closest('button'); if (!b) return; group = b.dataset.g; [...$('groups').children].forEach(x => x.setAttribute('aria-pressed', x === b)); filter(); };
 $('grid').onclick = e => { const b = e.target.closest('button'); if (!b) return; const f = byId.get(b.dataset.id), K = keysOf(f); open(K.find(k => !done.has(k)) || K[0]); };
 $('lucky').onclick = () => { const L = ITEMS.filter(f => f !== item && !cards.get(f.id).hidden); if (L.length) { const f = L[Math.floor(Math.random() * L.length)]; open(keyOf(f, f.views ? Math.floor(Math.random() * 5) : 0)); } };
+document.querySelector('header a[data-k=flower]').textContent = `See all ${FLOWERS.length.toLocaleString()}`;
 document.querySelectorAll('header a').forEach(a => a.onclick = e => { e.preventDefault(); setKind(a.dataset.k); $('gallery').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); });
 addEventListener('hashchange', () => { const r = find(location.hash.slice(1)); if (r && keyOf(r.f, r.v) !== keyOf(item, view)) load(keyOf(r.f, r.v), 1, true); });
 
