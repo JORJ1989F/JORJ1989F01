@@ -44,22 +44,18 @@ addEventListener('pointerdown', wake, true); addEventListener('keydown', wake, t
 const soundLabel = () => { $('sound').textContent = music.on ? 'Notes on' : 'Notes off'; $('sound').setAttribute('aria-pressed', music.on); };
 $('sound').onclick = () => { music.on = !music.on; store.set('sound', music.on); soundLabel(); if (music.on) { wake(); setTimeout(() => pluck(root() + 12), 80); } }; soundLabel();
 
-/* ---------- the spread and its colours ---------- */
+/* ---------- the colour of the sheet, and the wire ---------- */
 let hue = 40;
 const hueDeg = (c, id) => { if (c && c !== 'x') return parseInt(c, 36) * 10 + 5; let h = 0; for (const x of id) h = (h * 31 + x.charCodeAt(0)) % 36; return h * 10 + 5; };
 const setHue = h => { hue = h; document.documentElement.style.setProperty('--h', h); };
-/* the edge where paper meets colour, and the pencil line under the controls */
-function edges() {
-  const top = $('top'), W = top.clientWidth, H = top.clientHeight, side = matchMedia('(max-width:760px)').matches; if (!W || !H) return;
-  const L = side ? W : H, n = Math.max(6, Math.round(L / 46)), P = Array.from({ length: n + 1 }, (_, i) => { const a = i / n * L, b = 12 + Math.sin(i * 2.1) * 6 + Math.sin(i * .7 + 1) * 4; return side ? [a, b] : [b, a]; });
-  const d = 'M' + P[0].map(r1) + P.slice(1).map((p, i) => { const q = P[i], m = side ? [(q[0] + p[0]) / 2, q[1], (q[0] + p[0]) / 2, p[1]] : [q[0], (q[1] + p[1]) / 2, p[0], (q[1] + p[1]) / 2]; return 'C' + [...m, ...p].map(r1); }).join('');
-  if (side) top.style.setProperty('--cut', `${$('panel').getBoundingClientRect().top - top.getBoundingClientRect().top - 30}px`);
-  document.querySelectorAll('.spread svg').forEach(s => { s.setAttribute('viewBox', side ? `0 0 ${W} 24` : `0 0 24 ${H}`); s.children[0].setAttribute('d', d + (side ? `L${W} 25L0 25Z` : `L25 ${H}L25 0Z`)); s.children[1].setAttribute('d', d); });
-  const w = $('scrub').clientWidth, k = Math.round(w / 26), s = $('scrub').firstElementChild; const y = $('scrub').clientHeight - 14; let q = `M5 ${y}`; for (let i = 0; i < k; i++) q += `q${r1((w - 52) / k / 2)} ${i % 2 ? 11 : -11} ${r1((w - 52) / k)} 0`; s.children[0].setAttribute('d', q); s.children[1].setAttribute('d', q); scrub.len = s.children[1].getTotalLength(); scrub();
-}
 const r1 = v => Math.round(v * 10) / 10;
-function scrub() { const s = $('scrub').firstElementChild, p = s.children[1]; if (!draw || !scrub.len) return; const q = (step - 1) / (last() - 1 || 1), a = scrub.len * q, at = p.getPointAtLength(a); p.style.strokeDasharray = `${a} ${scrub.len + 9}`; s.children[2].setAttribute('transform', `translate(${r1(at.x)} ${r1(at.y)})`); }
-new ResizeObserver(() => { edges(); lay(); }).observe($('top'));
+/* the wire of the pad is the timeline: a hole for every step, and a loop of wire through each one that is drawn. Long drawings share a loop between a few steps */
+function scrub() {
+  const s = $('scrub').firstElementChild, w = $('scrub').clientWidth; if (!draw || !w) return; const n = last(), m = Math.min(n, Math.floor((w - 24) / 13)), at = Math.min(m - 1, Math.floor((step - 1) / Math.max(1, n - 1) * (m - 1) + 1e-6)), gap = (w - 24) / m, k = Math.min(1.35, Math.max(1, gap / 16)); let d = '';
+  for (let i = 0; i < m; i++) { const x = r1(12 + gap * (i + .5)); d += `<rect class="hole" x="${r1(x - 3 * k)}" y="${27 - 3.5 * k}" width="${6 * k}" height="${7 * k}" rx="1"/>`; if (i <= at) for (const o of [-1.7 * k, 1.7 * k]) d += `<path class="loop${i === at ? ' here' : ''}" d="M${r1(x + o)} 27C${r1(x + o - 7 * k)} 18 ${r1(x + o - 6 * k)} -9 ${r1(x + o + .5)} -9S${r1(x + o + 5 * k)} 4 ${r1(x + o + 3 * k)} 9"/>`; }
+  s.innerHTML = d;
+}
+new ResizeObserver(() => { scrub(); lay(); }).observe($('top'));
 
 /* ---------- player ---------- */
 let item = null, view = 0, draw = null, step = 1, playing = false, raf = 0, timer = 0, mine = [], done = new Set(store.get('done', [])), turn = 0;
@@ -67,8 +63,10 @@ const opt = { colour: false, guides: true, trace: false, only: false }, last = (
 const ICON = { play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z"/></svg>', pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h4v14H3zM9 1h4v14H9z"/></svg>' };
 const paint = c => c[0] === '@' ? `url(#s${c.slice(1)})` : c, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+/* a word on the paper while a drawing is on its way, or when it did not arrive */
+const waiting = (s, again) => { const w = $('wait'); w.hidden = !s; w.textContent = s; $('stage').style.opacity = s ? .15 : ''; if (again) { const b = document.createElement('button'); b.className = 'btn'; b.textContent = 'Try again'; b.onclick = again; w.append(document.createElement('br'), b); } };
 async function load(f, v = 0, at = 1, go = false) {
-  const my = ++turn; stop(); let d; try { if (f.own) await lines(f); d = await crew.ask({ job: 'drawing', r: refOf(f, v) }, () => -1e9, true); } catch (e) { console.error(e); if (f.own) told(SORRY); return; } if (my !== turn) return;
+  const my = ++turn; stop(); const slow = setTimeout(() => my === turn && waiting('Getting the drawing…'), 500); let d; try { if (f.own) await lines(f); d = await crew.ask({ job: 'drawing', r: refOf(f, v) }, () => -1e9, true); } catch (e) { console.error(e); clearTimeout(slow); if (my !== turn) return; if (f.own) { waiting(''); told(SORRY); } else waiting(`“${f.n}” did not load. Check your internet connection.`, () => load(f, v, at, go)); return; } clearTimeout(slow); if (my !== turn) return; waiting('');
   const other = !item || item.id !== f.id; item = f; view = v; draw = d; mine = []; music.i = -1; setHue(hueDeg(f.c, f.id));
   const wide = d.W > d.H; $('stage').setAttribute('viewBox', `0 0 ${d.W} ${d.H}`); $('paper').classList.toggle('wide', wide); $('paper').style.aspectRatio = d.W * 4 === d.H * 5 || d.W * 5 === d.H * 4 ? '' : `${d.W}/${d.H}`; $('paper').classList.toggle('scene', f.k === 'scene' || /^(city|nature|mix|sunrise|sunset|ocean|winter|spring|summer|fall|campfire|camping|christian)-/.test(f.id));
   $('defs').innerHTML = d.grads.map((g, i) => `<radialGradient id="s${i}" gradientUnits="userSpaceOnUse" cx="${g.x}" cy="${g.y}" r="${g.r}">${g.c.map((c, k) => `<stop offset="${k / (g.c.length - 1)}" stop-color="${c}"/>`).join('')}</radialGradient>`).join('') + d.clips.map((c, i) => `<clipPath id="sc${i}"><path d="${c}"/></clipPath>`).join('');
@@ -76,7 +74,7 @@ async function load(f, v = 0, at = 1, go = false) {
   $('lines').innerHTML = d.steps.map(s => `<g class="${s.guide ? 'guide' : ''}">${s.lines.map(l => `<path d="${l.d}"${l.w === 1 ? '' : ` style="stroke-width:${(2.6 * l.w).toFixed(2)}"`}/>`).join('')}</g>`).join('');
   const N = $('name'); N.textContent = f.n; N.className = f.n.length > 34 ? 'xl' : f.n.length > 17 ? 'long' : ''; $('latin').textContent = f.l || ''; $('tip').textContent = d.tip; $('guides').hidden = !d.steps.some(s => s.guide); $('mixer').hidden = !f.mix; $('mineOpts').hidden = !f.own; if (f.own) { $('detail').value = f.detail; $('drop').hidden = f.url; } if (f.mix) $('theme').value = f.mix.wish || '';
   $('bar').max = last(); $('stage').setAttribute('aria-label', `Line drawing: ${f.n}${d.views ? ', ' + d.views[v] : ''}`);
-  step = Math.max(1, Math.min(at > 0 && at < 1 ? Math.ceil(d.steps.length * at) : at, last())); versions(other); reel(my); drawMine(); show(); edges(); store.set('last', keyOf(f, v)); store.set('lastref', f.own ? null : { ...f, v });
+  step = Math.max(1, Math.min(at > 0 && at < 1 ? Math.ceil(d.steps.length * at) : at, last())); versions(other); reel(my); drawMine(); show(); store.set('last', keyOf(f, v)); store.set('lastref', f.own ? null : { ...f, v });
   document.querySelectorAll('#wall .open').forEach(b => b.classList.remove('open')); wall.live.get(f.id)?.classList.add('open'); if (go) play();
 }
 /* paint the page as it should look at the current step */
@@ -86,7 +84,7 @@ function show(animate = false) {
   const was = $('top').classList.contains('done'); $('top').classList.toggle('done', end); $('fills').classList.toggle('on', end || opt.colour); $('stage').classList.toggle('trace', opt.trace); $('stage').classList.toggle('mine', opt.trace && opt.only);
   const s = draw.steps[step - 1], word = unit(item);
   $('count').textContent = end ? `All ${last() - 1} ${word.toLowerCase()}s done` : `${word} ${step} of ${last() - 1}`;
-  $('say').textContent = end ? 'Colour it in' : s.say;
+  $('say').textContent = end ? 'Color it in' : s.say; $('say').className = !end && s.say.length > 30 ? 'long' : '';
   $('hint').textContent = end ? item.k === 'animal' ? 'Finished! Now try another version.' : `Your ${ONE[item.k]} is finished! Try it again from memory.` : s.hint;
   $('bar').value = step; $('bar').setAttribute('aria-valuetext', end ? 'Finished' : `${word} ${step}: ${s.say}`); scrub(); $('prev').disabled = step <= 1; $('next').disabled = end; playLabel(); frame();
   if (end) { const key = keyOf(item, view); if (!done.has(key)) { done.add(key); store.set('done', [...done]); ticks(); } if (animate && !was) party(); }
@@ -149,7 +147,7 @@ const GAP = 9;
 async function reel(my) {
   const wide = draw.W > draw.H, w = wide ? 116 : 88, h = wide ? 93 : 110, n = last(), R = $('reel'), k = Math.min(2, devicePixelRatio || 1, 15500 / ((w + GAP) * n)), W = Math.round(w * k), H = Math.round(h * k), G = Math.round(GAP * k);
   R.style.cssText = `width:${(w + GAP) * n - GAP}px;--fw:${w}px;--fh:${h}px`; R.innerHTML = draw.steps.map((s, i) => `<button data-n="${i + 1}" style="left:${i * (w + GAP)}px" aria-label="${unit(item)} ${i + 1}: ${esc(s.say)}">${i + 1}</button>`).join('') + `<button data-n="${n}" style="left:${(n - 1) * (w + GAP)}px" aria-label="Finished"></button>`; $('strip').scrollLeft = 0;
-  let b; try { b = await crew.ask({ job: 'strip', r: refOf(item, view), w: W, h: H, top: Math.round(11 * k), gap: G, now: getComputedStyle($('scrub').querySelector('.body')).fill || '#ef3e6d' }, () => -1e8, true); } catch { return; } if (my !== turn) return;
+  let b; try { b = await crew.ask({ job: 'strip', r: refOf(item, view), w: W, h: H, top: Math.round(11 * k), gap: G, now: getComputedStyle($('held').querySelector('.body')).fill || '#ef3e6d' }, () => -1e8, true); } catch { return; } if (my !== turn) return;
   const c = canvas(b); c.style.width = `${(W + G) * n / k}px`; R.prepend(c);
 }
 function frame() { const B = $('reel').querySelectorAll('button'), was = $('reel').querySelector('[aria-current]'), b = B[step - 1]; if (was && was !== b) was.removeAttribute('aria-current'); if (!b) return; b.setAttribute('aria-current', true); const S = $('strip'); S.scrollTo({ left: b.offsetLeft - S.clientWidth / 2 + b.offsetWidth / 2, behavior: calm.matches ? 'auto' : 'smooth' }); }
@@ -177,15 +175,32 @@ $('undo').onclick = () => { mine.pop(); drawMine(); }; $('clear').onclick = () =
 /* ---------- gallery: tiles on the front, then one pack at a time. Only the cards on screen exist ---------- */
 let G = [], ITEMS = [], byId = new Map(), pack = -1, group = '';
 const wall = { L: [], live: new Map(), kept: new Map(), cols: 1, w: 0, h: 0, th: 0 };
-/* a tile's ground: never close to the colour of its picture, nor to the tiles beside it */
-const WHEEL = [250, 330, 155, 85, 290, 25, 200, 120, 55, 310], far = (a, b) => Math.abs((a - b + 540) % 360 - 180), ground = [];
-SHELF.forEach((t, i) => { const own = hueDeg(t.hue, t.name), P = [...WHEEL.slice(i % 10), ...WHEEL.slice(0, i % 10)], ok = m => P.find(h => far(h, own) > m && ground.slice(-3).every(g => far(g, h) > 32)); ground.push(ok(65) ?? ok(40) ?? P[0]); });
-$('tiles').innerHTML = `<button class="full wide" data-t="mix" style="--c:250"><b>Make a scene</b><small>A new one every time</small><img src="scene-cover.svg" alt="" loading="lazy"></button><button class="full" data-t="mine" style="--c:75"><b>My pictures</b><small>Import your own</small><img src="mine-cover.svg" alt="" loading="lazy"></button>` + SHELF.map((t, i) => `<button data-t="${i}" class="${['Animals', 'Mandalas', 'Stained glass'].includes(t.name) ? 'big' : ''}${t.full ? ' full' : ''}${t.wide ? ' wide' : ''}" style="--c:${ground[i]}"><b>${t.name}</b><small>${t.n.toLocaleString()}</small><img src="built/${t.cover}" alt="" loading="lazy" decoding="async"></button>`).join('') + '<button class="any" data-t="any"><b>Surprise me</b><small>Any one of them</small></button>';
+/* the index: every category under a heading. A category that is not named here goes under the last one */
+const INDEX = [
+  ['Animals', 'Animals|Showpiece animals|Dogs|Cats|Cat line drawings|Birds|Fish|Goofy sea friends|Dinosaurs|Plush animals|Plush toys'],
+  ['Just for fun', 'Funny|Funnier|Fun things to draw|Stick comics|Illusions and mazes'],
+  ['People and stories', 'People|Portraits|Realistic face guide|Christian|Mermaids and fairies|Dragons and unicorns|Monsters|Robots|Pirates'],
+  ['Flowers and trees', 'Flowers|Showpiece flowers|Wildflowers|Leaves|Trees|Forest|Garden'],
+  ['Outdoors', 'Landscapes|Naturescapes|Nature scenes|Nature line drawings|River scenes|Ocean drawings|Camping|Sunrises|Sunsets|Spring|Summer|Fall|Winter|Weather|Sun and moon|Space'],
+  ['Places and machines', 'Cityscapes|Houses|Buildings|Vehicles|Technical drawings|Pipes and valves'],
+  ['Food', 'Food|Showpiece food|Sweets|Fruit and veg|Plush fruit and veg'],
+  ['Things', 'Around the house|Showpiece household|Toys|Clothes|Jewelry|Instruments|Sports gear|Tools'],
+  ['Holidays and hearts', 'Christmas|Halloween|Holidays|Greeting cards|Hearts|Stars'],
+  ['Slow and relaxing', 'Relaxing drawings|Hippy drawings|Mandalas|Stained glass|Two lines|Three lines|Five lines'],
+  ['Science', 'Biology|Chemistry|Physics|Astronomy|Geography'],
+  ['Art through history', 'Ancient art|Medieval and world art|Renaissance to Rococo|Nineteenth century art|Modern art|Art styles'],
+  ['Letters and signs', 'Alphabets|Everyday signs|Arrows and shapes|Maths and numbers|Games and faces'],
+  ['Learn a technique', '3D|Showpiece shapes|Perspective']
+];
+{
+  const spot = new Map(INDEX.flatMap(([, L], i) => L.split('|').map((n, j) => [n, [i, j]]))), rows = INDEX.map(() => []); SHELF.forEach((t, i) => { const [a, j] = spot.get(t.name) || [INDEX.length - 1, 99 + i]; rows[a].push([j, i, t]); });
+  const entry = (k, n, c, img) => `<button data-t="${k}"><img src="${img}" alt="" loading="lazy" decoding="async"><b>${n}</b><small>${c}</small></button>`, drawer = (n, L) => `<section class="drawer"><h3>${n}</h3><div class="row">${L}</div></section>`;
+  $('tiles').innerHTML = drawer('Make your own', entry('mix', 'Make a scene', 'A new one every time', 'scene-cover.svg') + entry('mine', 'My pictures', 'Import your own', 'mine-cover.svg') + entry('any', 'Surprise me', 'Any one of them', 'built/cover-dragons-and-unicorns.svg')) + rows.map((L, a) => drawer(INDEX[a][0], L.sort((p, q) => p[0] - q[0]).map(([, i, t]) => entry(i, t.name, t.n.toLocaleString(), 'built/' + t.cover)).join(''))).join('');
+}
 /* the last tile is the visitor's own: imported pictures and the ones in the folder my-pictures */
 const MINE = SHELF.push({ name: 'My pictures', n: 0 }) - 1;
 function lay() {
-  const T = $('tiles'); if (!T.hidden && T.clientWidth) { const cols = getComputedStyle(T).gridTemplateColumns.split(' ').length, cells = SHELF.length + 1 + 3 * T.querySelectorAll('.big').length; T.lastElementChild.style.gridColumn = `span ${cols - cells % cols}`; }
-  const W = $('wall').clientWidth; if (!W) return; const gap = W < 700 ? 9 : 12, min = W < 700 ? 158 : 178, cols = Math.max(2, Math.floor((W + gap) / (min + gap))), w = (W - gap * (cols - 1)) / cols, th = Math.round(w * 1.06), h = th + 72;
+  const W = $('wall').clientWidth; if (!W) return; const gap = W < 700 ? 16 : 28, min = W < 700 ? 148 : 160, cols = Math.max(2, Math.floor((W + gap) / (min + gap))), w = (W - gap * (cols - 1)) / cols, th = Math.round(w), h = th + 72;
   if (w !== wall.w || cols !== wall.cols) { Object.assign(wall, { w, cols, th, h, gap }); wall.live.forEach(b => b.remove()); wall.live.clear(); } look();
 }
 let due = 0; const look = () => { if (!due) due = requestAnimationFrame(() => { due = 0; cards(); }); };
@@ -194,7 +209,7 @@ function cards() {
   const { L, cols, w, h, gap, th } = wall, el = $('wall'); if (!w || !L.length) { wall.live.forEach(b => { b.job?.drop(); b.remove(); }); wall.live.clear(); el.style.height = 0; return; }
   const H = h + gap; el.style.height = `${Math.ceil(L.length / cols) * H - gap}px`; const top = -el.getBoundingClientRect().top, V = innerHeight, a = Math.max(0, Math.floor((top - V * .7) / H)) * cols, z = Math.min(L.length, Math.ceil((top + V * 1.8) / H) * cols), want = new Set(); wall.mid = (top + V / 2) / H;
   for (let i = a; i < z; i++) want.add(L[i].id); wall.live.forEach((b, id) => { if (!want.has(id) && b !== document.activeElement) { b.job?.drop(); b.remove(); wall.live.delete(id); } });
-  const add = document.createDocumentFragment(); for (let i = a; i < z; i++) { const f = L[i]; let b = wall.live.get(f.id); if (!b) { b = card(f); wall.live.set(f.id, b); add.append(b); } b.row = Math.floor(i / cols); b.style.cssText = `width:${w}px;height:${h}px;transform:translate(${(i % cols) * (w + gap)}px,${b.row * H}px);--c:${hueDeg(f.c, f.id)}`; b.firstChild.style.height = `${th}px`; } el.append(add);
+  const add = document.createDocumentFragment(); for (let i = a; i < z; i++) { const f = L[i]; let b = wall.live.get(f.id); if (!b) { b = card(f); wall.live.set(f.id, b); add.append(b); } b.row = Math.floor(i / cols); b.style.cssText = `width:${w}px;height:${h}px;transform:translate(${(i % cols) * (w + gap)}px,${b.row * H}px);`; b.firstChild.style.height = `${th}px`; } el.append(add);
 }
 function card(f) {
   const b = document.createElement('button'), n = f.s.split(','); b.f = f; b.innerHTML = `<span class="cv"></span><b>${esc(f.n)}</b><small>${f.own ? f.url ? 'From the folder' : 'Imported by you' : f.k === 'animal' ? 'Five versions' : `${n[0]} ${unit(f).toLowerCase()}${n[0] === '1' ? '' : 's'}, ${LEVEL[f.d[0]].toLowerCase()}`}</small>`; b.className = (keysOf(f).every(k => done.has(k)) ? 'ok ' : '') + (item && item.id === f.id ? 'open' : '');
@@ -208,9 +223,15 @@ const score = (f, q) => { const w = words(f), i = w.indexOf(q); if (i < 0) retur
 function filter() {
   const q = $('q').value.trim().toLowerCase(), lv = $('level').value, front = pack < 0 && !q && !lv; $('level').classList.toggle('set', !!lv); $('tiles').hidden = !front; $('back').hidden = pack < 0 && !q && !lv;
   let L = []; if (!front) { L = ITEMS.filter(f => (pack < 0 || f.t === pack) && (!group || G[f.g].g === group) && (!lv || f.d.includes(lv))); if (q) { L.forEach(f => f.z = score(f, q)); L = L.filter(f => f.z < 9).sort((a, b) => a.z - b.z || a.n.length - b.n.length); } }
-  wall.L = L; wall.live.forEach(b => { b.job?.drop(); b.remove(); }); wall.live.clear(); $('none').hidden = front || L.length > 0 || !ITEMS.length; const n = L.reduce((a, f) => a + (f.k === 'animal' ? 5 : 1), 0);
-  $('pick').textContent = pack >= 0 ? SHELF[pack].name : q ? `Found for “${$('q').value.trim()}”` : lv ? `${LEVEL[lv]} drawings` : 'What should Harmony draw next?';
+  wall.L = L; wall.live.forEach(b => { b.job?.drop(); b.remove(); }); wall.live.clear(); empty(!front && !L.length && !!ITEMS.length, q, lv); const n = L.reduce((a, f) => a + (f.k === 'animal' ? 5 : 1), 0);
+  $('pick').textContent = pack >= 0 ? SHELF[pack].name : q ? `Found for “${$('q').value.trim()}”` : lv ? `${LEVEL[lv]} drawings` : 'All the drawings';
   const ok = L.reduce((a, f) => a + keysOf(f).filter(k => done.has(k)).length, 0); $('prog').textContent = front ? '' : `${n.toLocaleString()} drawing${n === 1 ? '' : 's'}${ok ? `, ${ok} finished` : ''}`; lay();
+}
+/* nothing to show: say why, and offer the way out */
+function empty(on, q, lv) {
+  const N = $('none'); N.hidden = !on; if (!on) return; const typed = $('q').value.trim(), at = pack >= 0 ? SHELF[pack].name : ''; N.innerHTML = '<p></p>'; const add = (s, f) => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = s; b.onclick = f; N.append(b); };
+  N.firstChild.textContent = !q && pack === MINE ? 'No pictures here yet. Import one and Harmony works out how to draw it, line by line.' : `${lv ? `No “${LEVEL[lv].toLowerCase()}” drawings` : 'No drawings'}${q ? ` called “${typed}”` : ''}${at ? ` in ${at}` : ''}. ${q ? 'Try one short word, like “cat”.' : ''}`;
+  if (q && pack >= 0) add('Search every category instead', () => { pack = -1; group = ''; $('groups').innerHTML = ''; filter(); }); if (lv) add('Show any difficulty', () => { $('level').value = ''; filter(); }); if (q) add('Clear the search', () => { $('q').value = ''; filter(); $('q').focus(); });
 }
 function enter(t) {
   pack = t; group = ''; $('q').value = ''; $('q').placeholder = t < 0 ? 'Search, like lion or tulip' : `Search ${SHELF[t].name.toLowerCase()}`; const L = t < 0 ? [] : G.filter(g => g.t === t);
@@ -230,7 +251,7 @@ async function scenery(wish = '') { const b = $('scene'); b.disabled = true; try
 $('scene').onclick = () => scenery(); $('again').onclick = () => scenery($('theme').value); $('theme').onchange = e => scenery(e.target.value);
 
 /* ---------- the flipbook at the top. The moving picture shows a page of every kind; this flips through every single drawing, live ---------- */
-$('flipSay').textContent = `${TOTAL.toLocaleString()} drawings. Pick a category, or flip through all of them.`;
+const FLIPSAY = `Every one of the ${TOTAL.toLocaleString()} drawings, or just one category.`; $('flipSay').textContent = FLIPSAY;
 const flip = (() => {
   let P = [], at = 0, on = false, held = false, desk = null, X = null, born = 0, raf = 0, air = [], shown = null; const pics = new Map();
   const label = i => { const [f, v] = P[i]; return f.n; };
@@ -255,7 +276,7 @@ const flip = (() => {
       if (!desk) { desk = document.createElement('canvas'); desk.width = FLIP.W * 1.5; desk.height = FLIP.H * 1.5; const d = desk.getContext('2d'); d.scale(1.5, 1.5); FLIP.desk(d); const c = $('flipLive'); c.width = desk.width; c.height = desk.height; X = c.getContext('2d'); }
       $('flipGif').parentElement.hidden = true; $('flipLive').hidden = false; $('flipBtns').hidden = true; $('flipCtl').hidden = false; on = true; held = calm.matches; $('flipPause').textContent = held ? 'Play' : 'Pause'; shown = null; paintBook(0); await jump(at); raf = requestAnimationFrame(tick); $('flipPause').focus({ preventScroll: true });
     },
-    shut() { on = false; cancelAnimationFrame(raf); for (const q of pics.values()) if (q.im === null) q.job.drop?.(); pics.clear(); air = []; $('flipGif').parentElement.hidden = false; $('flipLive').hidden = true; $('flipBtns').hidden = false; $('flipCtl').hidden = true; $('flipName').textContent = 'Everything Harmony can draw, in one flipbook'; $('flipSay').textContent = `${TOTAL.toLocaleString()} drawings. Pick a category, or flip through all of them.`; $('flipGo').focus({ preventScroll: true }); },
+    shut() { on = false; cancelAnimationFrame(raf); for (const q of pics.values()) if (q.im === null) q.job.drop?.(); pics.clear(); air = []; $('flipGif').parentElement.hidden = false; $('flipLive').hidden = true; $('flipBtns').hidden = false; $('flipCtl').hidden = true; $('flipName').textContent = 'The flipbook'; $('flipSay').textContent = FLIPSAY; $('flipGo').focus({ preventScroll: true }); },
     hold(v = !held) { held = v; $('flipPause').textContent = held ? 'Play' : 'Pause'; born = 0; }, jump, here: () => P[at]
   };
 })();
@@ -270,7 +291,7 @@ function open(f, v = 0, top = true) { setHash(keyOf(f, v)); if (top) $('lesson')
 addEventListener('hashchange', async () => { if (/^#mix-/.test(location.hash)) { await mixer(); await listed; } const r = find(location.hash.slice(1)); if (r && item && keyOf(...r) !== keyOf(item, view)) load(...r, 1, true); });
 
 /* ---------- your own pictures: turned into lines on this device, and never sent anywhere ---------- */
-const SORRY = 'That file could not be opened. Try saving it as a JPG or PNG.', myOwn = [], told = s => { $('told').textContent = s; $('told').hidden = !s; };
+const SORRY = 'That file could not be opened. Try saving it as a JPG or PNG.', myOwn = [], told = s => { $('told').textContent = s; $('told').hidden = !s; clearTimeout(told.t); if (s && !/…$/.test(s)) told.t = setTimeout(() => told(''), 8000); };
 const TYPE = /\.(jpe?g|jfif|png|webp|gif|bmp|svg|avif|ico|tiff?|tga|psd|p[pgb]m|qoi|pcx|hei[cf])$/i, title = s => { const t = s.replace(/\.[a-z0-9]+$/i, '').replace(/[-_+.]+/g, ' ').trim(); return /^(img|dsc|image|photo|screenshot|pxl|untitled|\d|[0-9a-f ]{12})/i.test(t) || !t ? 'My picture' : (t[0].toUpperCase() + t.slice(1)).slice(0, 60); };
 const shelve = f => { if (!G.length || byId.has(f.id)) return; f.g = G.findIndex(g => g.t === MINE); f.q = (f.n + ' my pictures').toLowerCase(); ITEMS.unshift(f); byId.set(f.id, f); if (pack === MINE) filter(); };
 const ownItem = o => ({ l: '', s: '', d: '2', c: 'x', p: 'mine', k: 'flower', t: MINE, own: true, detail: 1, ...o });

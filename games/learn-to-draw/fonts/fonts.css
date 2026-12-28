@@ -1,3 +1,5 @@
-/* Shantell Sans, by Shantell Martin and Arrow Type, under the SIL Open Font License (OFL-shantell-sans.txt) */
-@font-face{font-family:"Shantell Sans";src:url(shantell-sans-latin.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+20AC,U+2122,U+2191,U+2193,U+2212}
-@font-face{font-family:"Shantell Sans";src:url(shantell-sans-latin-ext.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+100-130,U+132-148,U+14A-151,U+154-17E,U+192,U+218-21B,U+1E80-1E85,U+1E9E,U+1EF2-1EF9}
+/* Andika, by SIL International, under the SIL Open Font License (OFL-andika.txt). Made for people who are learning to read. */
+@font-face{font-family:Andika;src:url(andika-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:Andika;src:url(andika-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:Andika;src:url(andika-ext-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+100-130,U+132-148,U+14A-151,U+154-24F,U+1E00-1EFF}
+@font-face{font-family:Andika;src:url(andika-ext-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+100-130,U+132-148,U+14A-151,U+154-24F,U+1E00-1EFF}

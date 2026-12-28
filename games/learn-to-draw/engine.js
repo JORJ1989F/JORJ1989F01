@@ -26,14 +26,14 @@ const ENGINE = (() => {
     for (const f of d.fills) { c.fillStyle = f.c[0] === '@' ? G[+f.c.slice(1)] : f.c; const p = new Path2D(f.d), rule = f.e ? 'evenodd' : 'nonzero'; if (f.k >= 0) { c.save(); c.clip(K[f.k]); c.fill(p, rule); c.restore(); } else c.fill(p, rule); }
   }
   const pen = (c, L, w) => { for (const l of L) { c.lineWidth = w * l.w; c.stroke(new Path2D(l.d)); } };
-  const ink = c => { c.lineCap = c.lineJoin = 'round'; c.strokeStyle = '#1b1c24'; };
+  const ink = c => { c.lineCap = c.lineJoin = 'round'; c.strokeStyle = '#2b2e31'; };
 
   /* one finished picture */
   async function thumb({ r, w, h }) { const d = await drawing(r), s = sheet(w, h), c = s.getContext('2d'); fit(c, d, 0, 0, w, h); ink(c); colours(c, d); for (const t of d.steps) if (!t.guide) pen(c, t.lines, 3.3); return s; }
   /* every stage side by side on one long sheet: earlier lines in ink, the newest in colour */
   async function strip({ r, w, h, top, gap, now }) {
     const d = await drawing(r), n = d.steps.length, s = sheet((w + gap) * (n + 1), h), c = s.getContext('2d'), base = sheet(w, h), b = base.getContext('2d'); fit(b, d, 0, top, w, h - top, .05); ink(b);
-    d.steps.forEach((t, i) => { const x = i * (w + gap); c.drawImage(base, x, 0); c.save(); c.beginPath(); c.rect(x, 0, w, h); c.clip(); fit(c, d, x, top, w, h - top, .05); c.lineCap = c.lineJoin = 'round'; c.strokeStyle = t.guide ? '#8a94a8' : now; pen(c, t.lines, t.guide ? 5 : 9); c.restore(); if (t.guide) b.strokeStyle = '#b3bac8'; pen(b, t.lines, t.guide ? 4 : 5.5); b.strokeStyle = '#1b1c24'; });
+    d.steps.forEach((t, i) => { const x = i * (w + gap); c.drawImage(base, x, 0); c.save(); c.beginPath(); c.rect(x, 0, w, h); c.clip(); fit(c, d, x, top, w, h - top, .05); c.lineCap = c.lineJoin = 'round'; c.strokeStyle = t.guide ? '#6fb1dc' : now; pen(c, t.lines, t.guide ? 5 : 9); c.restore(); if (t.guide) b.strokeStyle = '#a9d0ea'; pen(b, t.lines, t.guide ? 4 : 5.5); b.strokeStyle = '#2b2e31'; });
     const x = n * (w + gap); c.save(); fit(c, d, x, top, w, h - top, .05); ink(c); colours(c, d); for (const t of d.steps) if (!t.guide) pen(c, t.lines, 5); c.restore(); return s;
   }
   /* turn a photo or picture into lines */

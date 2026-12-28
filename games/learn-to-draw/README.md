@@ -2,8 +2,10 @@
 
 Draws a picture one line at a time and shows you how. Press Play and watch the pencil, or use Back and Next. "Draw on top" lets you trace on the page. (It used to be called Learn to Draw, and the folder and the id keep that name so that nothing saved is lost.)
 
-- 83,117 drawings: 326 animals in five versions each, 500 landscapes, 5,938 symbols and letters, and 75,049 plush toys, perspective drawings, art-history studies in 100 styles, stick figure comics, technique studies (hatching, stippling, blending and 47 more), dinosaurs, dragons, unicorns, mermaids, monsters, robots, planets, food, sweets, toys, tools, clothes, jewels, instruments, holidays, pirates, mazes, hearts, stars, cats, dogs, birds, trees, houses, vehicles, household objects, cityscapes, naturescapes, flowers, leaves, plush animals, fish, mandalas, people, buildings, stained glass windows and more
-- The page takes its colours from the drawing: the opposite colour while you draw, then the drawing's own colour when it is finished
+- 84,367 drawings: 326 animals in five versions each, 500 landscapes, 5,938 symbols and letters, and 76,299 plush toys, perspective drawings, art-history studies in 100 styles, stick figure comics, technique studies (hatching, stippling, blending and 47 more), dinosaurs, dragons, unicorns, mermaids, monsters, robots, planets, food, sweets, toys, tools, clothes, jewels, instruments, holidays, pirates, mazes, hearts, stars, cats, dogs, birds, trees, houses, vehicles, household objects, cityscapes, naturescapes, flowers, leaves, plush animals, fish, mandalas, people, buildings, stained glass windows and more
+- The page is a spiral pad on a sheet of coloured paper. The sheet takes its colour from the drawing: the opposite colour while you draw, then the drawing's own colour when it is finished
+- The wire of the pad is the timeline: one loop for every step. Drag along it to move through the drawing
+- The categories stand under headings, like the index of a book. The headings are the list `INDEX` in `harmony.js`; a new category that is not in it goes under the last one
 - Every line plays a note, and every colour has its own key. "Notes on" turns it off
 - **The flipbook** at the top (`flipbook.gif`, and `flipbook-small.gif` for phones) shows one page from each of the groups. "Flip through every one" turns it into a live book with every drawing as a page (`flipbook.js`), and the two menus choose a category and a sub-category
 - **Make a scene** puts three to seven things that belong together on a background that suits them, a new one every time, and shows how to draw each part. There are 23 themes. To add one, add a row to `T` in `scene.js`
@@ -31,6 +33,6 @@ That is all. **Do not add script tags to `index.html`, and do not add counts any
 - `sketch.js`: the drawing engine. It hides the lines that pass behind something in front
 - Every other `.js` file here holds drawings. The animals are `rig-quad.js` to `critters.js`, and the landscapes are `scene-kit.js`, `scenes1.js` and `scenes2.js`
 - Finished drawings are remembered in this browser
-- Lettering: Shantell Sans, under the SIL Open Font License (`fonts/`). Symbol shapes come from DejaVu Sans and Noto Sans CJK
+- Lettering: Andika, made for people who are learning to read, under the SIL Open Font License (`fonts/`). Symbol shapes come from DejaVu Sans and Noto Sans CJK
 
 Produced by Jack Orville Rose Jr
