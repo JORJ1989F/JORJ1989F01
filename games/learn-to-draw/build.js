@@ -14,7 +14,7 @@ const TOGETHER = { animals: ['rig-quad', 'mammals', 'mammals2', 'primates', 'rig
 /* the landscapes borrow a few helpers from the first animal file */
 const BORROWS = { landscapes: ['rig-quad'] };
 /* order of the other files in the gallery; anything new goes at the end */
-const ORDER = ['simple', 'flowers', 'more-drawings', 'wildflowers', 'leaves', 'fish', 'goofy-sea', 'mandalas', 'star_mandalas', 'heart_mandalas', 'cat_mandalas', 'stained-glass', 'portraits', 'buildings', 'sun-moon', 'weather', '3d-shapes', 'technique-drawings', 'art-styles', 'two-line-drawings', 'three-line-drawings', 'five-line-drawings', 'symbols', 'symbols2'];
+const ORDER = ['simple', 'flowers', 'more-drawings', 'wildflowers', 'leaves', 'fish', 'goofy-sea', 'plush', 'mandalas', 'star_mandalas', 'heart_mandalas', 'cat_mandalas', 'stained-glass', 'portraits', 'buildings', 'sun-moon', 'weather', '3d-shapes', 'technique-drawings', 'art-styles', 'two-line-drawings', 'three-line-drawings', 'five-line-drawings', 'symbols', 'symbols2'];
 
 /* tiles: name, cover drawing, the groups inside (names, or a test) */
 const has = (...L) => g => L.includes(g), starts = s => g => g.startsWith(s);
@@ -26,6 +26,7 @@ const TILES = [
   ['Mandalas', 'mandalas', g => / mandalas$/.test(g)],
   ['Leaves', 'leaf-split-leaf-monstera-leaf', starts('Leaves: ')],
   ['Goofy sea friends', 'goofy-sea', starts('Goofy ')],
+  ['Plush animals', 'plush-lion', starts('Plush: ')],
   ['Stained glass', 'glass-owl-arched-sunburst', starts('Stained glass: ')],
   ['Wildflowers', 'wf-red-kangaroo-paw', starts('Wildflowers: ')],
   ['People', 'portraits', has('Women', 'Men', 'Older people', 'Children', 'Hats and head coverings')],
@@ -46,7 +47,7 @@ const TILES = [
   ['Alphabets', 'sym-3042', has('Latin letters', 'Accents and marks', 'Greek letters', 'Greek', 'Cyrillic', 'Armenian', 'Georgian', 'Hebrew', 'Arabic', 'Braille', 'Japanese, Korean and Bopomofo', 'Other alphabets')],
 ];
 const cap = s => s[0].toUpperCase() + s.slice(1), slug = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const short = g => cap(g.replace(/^(Leaves|Stained glass|Wildflowers|3D|Art|Two lines|Five lines): |^3-line |^Goofy /, '').replace(/ mandalas$/, ''));
+const short = g => cap(g.replace(/^(Leaves|Stained glass|Wildflowers|Plush|3D|Art|Two lines|Five lines): |^3-line |^Goofy /, '').replace(/ mandalas$/, ''));
 
 /* ---------- 1. wrap every file ---------- */
 fs.mkdirSync(OUT, { recursive: true });
