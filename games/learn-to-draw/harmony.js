@@ -5,7 +5,7 @@
 const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg', calm = matchMedia('(prefers-reduced-motion:reduce)');
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('flowers-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('flowers-' + k, JSON.stringify(v)); } catch { } } };
 const LEVEL = ['Very easy', 'Easy', 'Medium', 'Detailed'], ONE = { flower: 'drawing', animal: 'animal', scene: 'landscape', symbol: 'symbol' };
-const isTech = f => /^(tech|contour|circulism|comic|mix)-/.test(f.id), unit = f => f.k === 'animal' || isTech(f) ? 'Step' : 'Line';
+const isTech = f => /^(tech|contour|circulism|comic|mix|mine|pic)-/.test(f.id), unit = f => f.k === 'animal' || isTech(f) ? 'Step' : 'Line';
 const keyOf = (f, v = 0) => f.k === 'animal' ? `${f.id}-${v + 1}` : f.id, keysOf = f => f.k === 'animal' ? [0, 1, 2, 3, 4].map(v => keyOf(f, v)) : [f.id];
 $('total').textContent = TOTAL.toLocaleString();
 
@@ -31,7 +31,7 @@ const crew = (() => {
   if (!hire(1)) inPage(); else if ((navigator.hardwareConcurrency || 2) > 2) { hire(0); if (navigator.hardwareConcurrency > 5) hire(0); }
   return { ask(m, rank = () => 0, first = false) { let j; const p = new Promise((ok, no) => { j = { m, ok, no, rank, first }; jobs.push(j); }); kick(); p.drop = () => { const i = jobs.indexOf(j); if (i >= 0) jobs.splice(i, 1); }; return p; } };
 })();
-const refOf = (f, v = 0) => ({ p: f.p, id: f.id, k: f.k, v, mix: f.mix });
+const refOf = (f, v = 0) => ({ p: f.p, id: f.id, k: f.k, v, mix: f.mix, d: f.data });
 
 /* ---------- notes: every colour has its own key, and every line plays the next note of its scale ---------- */
 const music = { on: store.get('sound', true), at: 0, c: null };
@@ -68,15 +68,15 @@ const ICON = { play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v
 const paint = c => c[0] === '@' ? `url(#s${c.slice(1)})` : c, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 async function load(f, v = 0, at = 1, go = false) {
-  const my = ++turn; stop(); let d; try { d = await crew.ask({ job: 'drawing', r: refOf(f, v) }, () => -1e9, true); } catch (e) { console.error(e); return; } if (my !== turn) return;
+  const my = ++turn; stop(); let d; try { if (f.own) await lines(f); d = await crew.ask({ job: 'drawing', r: refOf(f, v) }, () => -1e9, true); } catch (e) { console.error(e); if (f.own) told(SORRY); return; } if (my !== turn) return;
   const other = !item || item.id !== f.id; item = f; view = v; draw = d; mine = []; music.i = -1; setHue(hueDeg(f.c, f.id));
   const wide = d.W > d.H; $('stage').setAttribute('viewBox', `0 0 ${d.W} ${d.H}`); $('paper').classList.toggle('wide', wide); $('paper').classList.toggle('scene', f.k === 'scene' || /^(city|nature|mix)-/.test(f.id));
   $('defs').innerHTML = d.grads.map((g, i) => `<radialGradient id="s${i}" gradientUnits="userSpaceOnUse" cx="${g.x}" cy="${g.y}" r="${g.r}">${g.c.map((c, k) => `<stop offset="${k / (g.c.length - 1)}" stop-color="${c}"/>`).join('')}</radialGradient>`).join('') + d.clips.map((c, i) => `<clipPath id="sc${i}"><path d="${c}"/></clipPath>`).join('');
   $('fills').innerHTML = d.fills.map((q, i) => `<path d="${q.d}"${q.e ? ' fill-rule="evenodd"' : ''}${q.k >= 0 ? ` clip-path="url(#sc${q.k})"` : ''} style="fill:${paint(q.c)};--d:${r1(i / d.fills.length * 1.1)}s"/>`).join('');
   $('lines').innerHTML = d.steps.map(s => `<g class="${s.guide ? 'guide' : ''}">${s.lines.map(l => `<path d="${l.d}"${l.w === 1 ? '' : ` style="stroke-width:${(2.6 * l.w).toFixed(2)}"`}/>`).join('')}</g>`).join('');
-  const N = $('name'); N.textContent = f.n; N.className = f.n.length > 34 ? 'xl' : f.n.length > 17 ? 'long' : ''; $('latin').textContent = f.l || ''; $('tip').textContent = d.tip; $('guides').hidden = !d.steps.some(s => s.guide); $('mixer').hidden = !f.mix; if (f.mix) $('theme').value = f.mix.wish || '';
+  const N = $('name'); N.textContent = f.n; N.className = f.n.length > 34 ? 'xl' : f.n.length > 17 ? 'long' : ''; $('latin').textContent = f.l || ''; $('tip').textContent = d.tip; $('guides').hidden = !d.steps.some(s => s.guide); $('mixer').hidden = !f.mix; $('mineOpts').hidden = !f.own; if (f.own) { $('detail').value = f.detail; $('drop').hidden = f.url; } if (f.mix) $('theme').value = f.mix.wish || '';
   $('bar').max = last(); $('stage').setAttribute('aria-label', `Line drawing: ${f.n}${d.views ? ', ' + d.views[v] : ''}`);
-  step = Math.max(1, Math.min(at > 0 && at < 1 ? Math.ceil(d.steps.length * at) : at, last())); versions(other); reel(my); drawMine(); show(); edges(); store.set('last', keyOf(f, v)); store.set('lastref', { ...f, v });
+  step = Math.max(1, Math.min(at > 0 && at < 1 ? Math.ceil(d.steps.length * at) : at, last())); versions(other); reel(my); drawMine(); show(); edges(); store.set('last', keyOf(f, v)); store.set('lastref', f.own ? null : { ...f, v });
   document.querySelectorAll('#wall .open').forEach(b => b.classList.remove('open')); wall.live.get(f.id)?.classList.add('open'); if (go) play();
 }
 /* paint the page as it should look at the current step */
@@ -180,7 +180,9 @@ const wall = { L: [], live: new Map(), kept: new Map(), cols: 1, w: 0, h: 0, th:
 /* a tile's ground: never close to the colour of its picture, nor to the tiles beside it */
 const WHEEL = [250, 330, 155, 85, 290, 25, 200, 120, 55, 310], far = (a, b) => Math.abs((a - b + 540) % 360 - 180), ground = [];
 SHELF.forEach((t, i) => { const own = hueDeg(t.hue, t.name), P = [...WHEEL.slice(i % 10), ...WHEEL.slice(0, i % 10)], ok = m => P.find(h => far(h, own) > m && ground.slice(-3).every(g => far(g, h) > 32)); ground.push(ok(65) ?? ok(40) ?? P[0]); });
-$('tiles').innerHTML = `<button class="full wide" data-t="mix" style="--c:250"><b>Make a scene</b><small>A new one every time</small><img src="scene-cover.svg" alt="" loading="lazy"></button>` + SHELF.map((t, i) => `<button data-t="${i}" class="${['Animals', 'Mandalas', 'Stained glass'].includes(t.name) ? 'big' : ''}${t.full ? ' full' : ''}${t.wide ? ' wide' : ''}" style="--c:${ground[i]}"><b>${t.name}</b><small>${t.n.toLocaleString()}</small><img src="built/${t.cover}" alt="" loading="lazy" decoding="async"></button>`).join('') + '<button class="any" data-t="any"><b>Surprise me</b><small>Any one of them</small></button>';
+$('tiles').innerHTML = `<button class="full wide" data-t="mix" style="--c:250"><b>Make a scene</b><small>A new one every time</small><img src="scene-cover.svg" alt="" loading="lazy"></button><button class="full" data-t="mine" style="--c:75"><b>My pictures</b><small>Import your own</small><img src="mine-cover.svg" alt="" loading="lazy"></button>` + SHELF.map((t, i) => `<button data-t="${i}" class="${['Animals', 'Mandalas', 'Stained glass'].includes(t.name) ? 'big' : ''}${t.full ? ' full' : ''}${t.wide ? ' wide' : ''}" style="--c:${ground[i]}"><b>${t.name}</b><small>${t.n.toLocaleString()}</small><img src="built/${t.cover}" alt="" loading="lazy" decoding="async"></button>`).join('') + '<button class="any" data-t="any"><b>Surprise me</b><small>Any one of them</small></button>';
+/* the last tile is the visitor's own: imported pictures and the ones in the folder my-pictures */
+const MINE = SHELF.push({ name: 'My pictures', n: 0 }) - 1;
 function lay() {
   const T = $('tiles'); if (!T.hidden && T.clientWidth) { const cols = getComputedStyle(T).gridTemplateColumns.split(' ').length, cells = SHELF.length + 1 + 3 * T.querySelectorAll('.big').length; T.lastElementChild.style.gridColumn = `span ${cols - cells % cols}`; }
   const W = $('wall').clientWidth; if (!W) return; const gap = W < 700 ? 9 : 12, min = W < 700 ? 158 : 178, cols = Math.max(2, Math.floor((W + gap) / (min + gap))), w = (W - gap * (cols - 1)) / cols, th = Math.round(w * 1.06), h = th + 72;
@@ -195,9 +197,9 @@ function cards() {
   const add = document.createDocumentFragment(); for (let i = a; i < z; i++) { const f = L[i]; let b = wall.live.get(f.id); if (!b) { b = card(f); wall.live.set(f.id, b); add.append(b); } b.row = Math.floor(i / cols); b.style.cssText = `width:${w}px;height:${h}px;transform:translate(${(i % cols) * (w + gap)}px,${b.row * H}px);--c:${hueDeg(f.c, f.id)}`; b.firstChild.style.height = `${th}px`; } el.append(add);
 }
 function card(f) {
-  const b = document.createElement('button'), n = f.s.split(','); b.f = f; b.innerHTML = `<span class="cv"></span><b>${esc(f.n)}</b><small>${f.k === 'animal' ? 'Five versions' : `${n[0]} ${unit(f).toLowerCase()}${n[0] === '1' ? '' : 's'}, ${LEVEL[f.d[0]].toLowerCase()}`}</small>`; b.className = (keysOf(f).every(k => done.has(k)) ? 'ok ' : '') + (item && item.id === f.id ? 'open' : '');
+  const b = document.createElement('button'), n = f.s.split(','); b.f = f; b.innerHTML = `<span class="cv"></span><b>${esc(f.n)}</b><small>${f.own ? f.url ? 'From the folder' : 'Imported by you' : f.k === 'animal' ? 'Five versions' : `${n[0]} ${unit(f).toLowerCase()}${n[0] === '1' ? '' : 's'}, ${LEVEL[f.d[0]].toLowerCase()}`}</small>`; b.className = (keysOf(f).every(k => done.has(k)) ? 'ok ' : '') + (item && item.id === f.id ? 'open' : '');
   const had = wall.kept.get(f.id); if (had) { wall.kept.delete(f.id); wall.kept.set(f.id, had); b.firstChild.append(had); return b; }
-  const k = Math.min(2, devicePixelRatio || 1), job = b.job = crew.ask({ job: 'thumb', r: refOf(f), w: Math.round(wall.w * k), h: Math.round(wall.th * k) }, () => Math.abs((b.row ?? 0) - wall.mid + .5));
+  const k = Math.min(2, devicePixelRatio || 1), ask = () => crew.ask({ job: 'thumb', r: refOf(f), w: Math.round(wall.w * k), h: Math.round(wall.th * k) }, () => Math.abs((b.row ?? 0) - wall.mid + .5)), job = b.job = f.own ? Object.assign(lines(f).then(ask), { drop() { } }) : ask();
   job.then(p => { b.job = null; const c = canvas(p); b.firstChild.append(c); wall.kept.set(f.id, c); if (wall.kept.size > 140) wall.kept.delete(wall.kept.keys().next().value); }, () => { b.job = null; }); return b;
 }
 /* best matches first: the exact name or sign, then names that start with it, then whole words, then anything */
@@ -212,13 +214,13 @@ function filter() {
 }
 function enter(t) {
   pack = t; group = ''; $('q').value = ''; $('q').placeholder = t < 0 ? 'Search, like lion or tulip' : `Search ${SHELF[t].name.toLowerCase()}`; const L = t < 0 ? [] : G.filter(g => g.t === t);
-  $('groups').innerHTML = L.length > 1 ? [['', 'All'], ...L.map(g => [g.g, g.s])].map(([g, s]) => `<button class="btn" data-g="${esc(g)}" aria-pressed="${!g}">${esc(s)}</button>`).join('') : ''; filter(); $('gallery').scrollIntoView({ behavior: 'auto' }); $('pick').focus({ preventScroll: true });
+  $('groups').innerHTML = t === MINE ? '<button class="btn main" data-g="+">Import a picture</button>' : L.length > 1 ? [['', 'All'], ...L.map(g => [g.g, g.s])].map(([g, s]) => `<button class="btn" data-g="${esc(g)}" aria-pressed="${!g}">${esc(s)}</button>`).join('') : ''; filter(); $('gallery').scrollIntoView({ behavior: 'auto' }); $('pick').focus({ preventScroll: true });
 }
-$('tiles').onclick = e => { const b = e.target.closest('button'); if (!b) return; b.dataset.t === 'any' ? surprise() : b.dataset.t === 'mix' ? scenery() : enter(+b.dataset.t); };
-$('groups').onclick = e => { const b = e.target.closest('button'); if (!b) return; group = b.dataset.g; [...$('groups').children].forEach(x => x.setAttribute('aria-pressed', x === b)); filter(); };
+$('tiles').onclick = e => { const b = e.target.closest('button'); if (!b) return; b.dataset.t === 'any' ? surprise() : b.dataset.t === 'mix' ? scenery() : b.dataset.t === 'mine' ? enter(MINE) : enter(+b.dataset.t); };
+$('groups').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.g === '+') return $('file').click(); group = b.dataset.g; [...$('groups').children].forEach(x => x.setAttribute('aria-pressed', x === b)); filter(); };
 $('back').onclick = () => { $('level').value = ''; enter(-1); }; $('q').oninput = $('level').onchange = () => { filter(); const g = $('find').getBoundingClientRect().top; if (g < 4) $('gallery').scrollIntoView(); };
 $('wall').onclick = e => { const b = e.target.closest('button'); if (b) { const K = keysOf(b.f), v = K.findIndex(k => !done.has(k)); open(b.f, Math.max(0, v)); } };
-const surprise = () => { const L = (wall.L.length > 1 && !$('wall').hidden && scrollY > $('top').offsetHeight * .7 ? wall.L : ITEMS).filter(f => f !== item); if (!L.length) return; /* pick a pack first, so the big alphabets do not take over */ const T = [...new Set(L.map(f => f.t))], t = T[Math.floor(Math.random() * T.length)], P = L.filter(f => f.t === t), f = P[Math.floor(Math.random() * P.length)]; open(f, f.k === 'animal' ? Math.floor(Math.random() * 5) : 0); };
+const surprise = () => { const L = (wall.L.length > 1 && !$('wall').hidden && scrollY > $('top').offsetHeight * .7 ? wall.L : ITEMS).filter(f => f !== item && !f.own); if (!L.length) return; /* pick a pack first, so the big alphabets do not take over */ const T = [...new Set(L.map(f => f.t))], t = T[Math.floor(Math.random() * T.length)], P = L.filter(f => f.t === t), f = P[Math.floor(Math.random() * P.length)]; open(f, f.k === 'animal' ? Math.floor(Math.random() * 5) : 0); };
 $('lucky').onclick = surprise; document.querySelector('.browse').onclick = e => { e.preventDefault(); if (pack >= 0 || $('q').value) enter(-1); $('gallery').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); };
 
 /* ---------- scenes: things that belong together, on a background that suits them ---------- */
@@ -232,10 +234,49 @@ const setHash = key => { if (location.hash !== '#' + key) history.replaceState(n
 function open(f, v = 0, top = true) { setHash(keyOf(f, v)); if (top) scrollTo({ top: 0 }); load(f, v, 1, true); }
 addEventListener('hashchange', async () => { if (/^#mix-/.test(location.hash)) { await mixer(); await listed; } const r = find(location.hash.slice(1)); if (r && item && keyOf(...r) !== keyOf(item, view)) load(...r, 1, true); });
 
+/* ---------- your own pictures: turned into lines on this device, and never sent anywhere ---------- */
+const SORRY = 'That file could not be opened. Try saving it as a JPG or PNG.', myOwn = [], told = s => { $('told').textContent = s; $('told').hidden = !s; };
+const TYPE = /\.(jpe?g|jfif|png|webp|gif|bmp|svg|avif|ico|tiff?|tga|psd|p[pgb]m|qoi|pcx|hei[cf])$/i, title = s => { const t = s.replace(/\.[a-z0-9]+$/i, '').replace(/[-_+.]+/g, ' ').trim(); return /^(img|dsc|image|photo|screenshot|pxl|untitled|\d|[0-9a-f ]{12})/i.test(t) || !t ? 'My picture' : (t[0].toUpperCase() + t.slice(1)).slice(0, 60); };
+const shelve = f => { if (!G.length || byId.has(f.id)) return; f.g = G.findIndex(g => g.t === MINE); f.q = (f.n + ' my pictures').toLowerCase(); ITEMS.unshift(f); byId.set(f.id, f); if (pack === MINE) filter(); };
+const ownItem = o => ({ l: '', s: '', d: '2', c: 'x', p: 'mine', k: 'flower', t: MINE, own: true, detail: 1, ...o });
+/* a small box in this browser keeps them. Where that is not allowed they last until the page is closed */
+const box = (mode, fn) => new Promise(ok => { try { const q = indexedDB.open('harmony-pictures', 1); q.onupgradeneeded = () => q.result.createObjectStore('p', { keyPath: 'id' }); q.onerror = q.onblocked = () => ok(null); q.onsuccess = () => { try { const t = q.result.transaction('p', mode), v = fn(t.objectStore('p')); t.oncomplete = () => { ok(v && v.result); q.result.close(); }; t.onerror = t.onabort = () => ok(null); } catch { ok(null); } }; } catch { ok(null); } });
+const save = f => box('readwrite', s => s.put({ id: f.id, n: f.n, detail: f.detail, blob: f.blob }));
+const extra = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
+/* any picture file to a canvas of 640 at most */
+async function openPicture(blob, name) {
+  let w, h, from; const url = URL.createObjectURL(/\.svg$/i.test(name) && blob.type !== 'image/svg+xml' ? new Blob([blob], { type: 'image/svg+xml' }) : blob);
+  try { const i = new Image(); i.src = url; await i.decode(); w = i.naturalWidth; h = i.naturalHeight; from = i; if (/svg/.test(blob.type) || /\.svg$/i.test(name)) { const t = await blob.text(), m = /viewBox\s*=\s*["']\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)/.exec(t); if (m) { w = +m[1]; h = +m[2]; } else { w = w || 300; h = h || 150; } const k = 640 / Math.max(w, h); w *= k; h *= k; } if (!w || !h) throw 0; }
+  catch { if (typeof DECODE === 'undefined') await extra('decode.js'); const d = await DECODE(new Uint8Array(await blob.arrayBuffer()), name); from = document.createElement('canvas'); from.width = w = d.w; from.height = h = d.h; from.getContext('2d').putImageData(new ImageData(d.px, w, h), 0, 0); }
+  /* halve it step by step, so that thin lines do not break up */
+  let c = from, cw = w, ch = h; const k = Math.min(1, 640 / Math.max(w, h)), W = Math.max(2, Math.round(w * k)), H = Math.max(2, Math.round(h * k)), put = (a, b) => { const q = document.createElement('canvas'); q.width = a; q.height = b; const x = q.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, a, b); c = q; cw = a; ch = b; }; while (cw > 2 * W && ch > 2 * H) put(Math.ceil(cw / 2), Math.ceil(ch / 2)); put(W, H); URL.revokeObjectURL(url); return c;
+}
+/* the drawing of one of these pictures. It is worked out once, when it is first needed */
+const lines = f => f.busy || (f.busy = (async () => {
+  if (!f.blob) { const r = await fetch(f.url); if (!r.ok) throw Error(r.status); f.blob = await r.blob(); }
+  const c = await openPicture(f.blob, f.file || ''), px = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; if (!f.url && !f.small) { f.small = await new Promise(ok => c.toBlob(ok, 'image/png')); if (f.small) { f.blob = f.small; f.file = 'a.png'; } }
+  const d = await crew.ask({ job: 'trace', px, w: c.width, h: c.height, detail: f.detail }, () => -1e9, !!f.now); if (!d) throw Error('nothing to draw'); f.data = d; f.s = String(d.steps.length); f.c = d.c; return d;
+})().catch(e => { f.busy = null; throw e; }));
+async function bring(files) {
+  const L = [...files].filter(f => /^image\//.test(f.type) || TYPE.test(f.name)); if (!L.length) return told(files.length ? SORRY : ''); told('Working out how to draw it…'); let first = null, bad = 0;
+  for (const file of L.slice(0, 30)) { const f = ownItem({ id: 'mine-' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36), n: title(file.name), file: file.name, blob: file, now: true }); try { await lines(f); } catch (e) { bad++; continue; } myOwn.push(f); await listed; shelve(f); save(f); first = first || f; }
+  told(bad ? bad === 1 && !first ? SORRY : `${bad} of them could not be opened.` : ''); if (first) open(first); }
+$('import').onclick = () => $('file').click(); $('file').onchange = async e => { const L = [...e.target.files]; e.target.value = ''; if (L.length) bring(L); };
+$('detail').onchange = e => { item.detail = +e.target.value; item.busy = item.data = null; wall.kept.delete(item.id); if (!item.url) save(item); load(item, 0, 1, true); wall.live.get(item.id)?.remove(); wall.live.delete(item.id); look(); };
+$('drop').onclick = () => { const f = item; myOwn.splice(myOwn.indexOf(f), 1); ITEMS.splice(ITEMS.indexOf(f), 1); byId.delete(f.id); box('readwrite', s => s.delete(f.id)); if (pack >= 0 || $('q').value) filter(); const n = ITEMS.find(x => x.own); n ? open(n) : open(byId.get(FIRST.id) || ITEMS[0], FIRST.v || 0); };
+addEventListener('dragover', e => { if ([...e.dataTransfer.types].includes('Files')) e.preventDefault(); }); addEventListener('drop', e => { if (e.dataTransfer.files.length) { e.preventDefault(); bring(e.dataTransfer.files); } });
+addEventListener('paste', e => { const L = [...(e.clipboardData?.files || [])]; if (L.length) { e.preventDefault(); bring(L); } });
+const mineReady = (async () => {
+  const add = f => { if (!myOwn.some(o => o.id === f.id)) { myOwn.push(f); shelve(f); } }, slugOf = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), pic = n => add(ownItem({ id: 'pic-' + slugOf(n), n: title(n), file: n, url: 'my-pictures/' + encodeURIComponent(n) }));
+  PICTURES.forEach(pic); const kept = await box('readonly', s => s.getAll()); (kept || []).forEach(o => add(ownItem({ ...o, file: 'a.png', small: o.blob })));
+  /* on GitHub Pages, ask GitHub what is in the folder now, so that a new picture shows up without building anything */
+  const m = /^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname); if (m) { const P = location.pathname.split('/').filter(Boolean); if (P.length && /\.html$/.test(P[P.length - 1])) P.pop(); const repo = P.shift() || location.hostname; try { const r = await fetch(`https://api.github.com/repos/${m[1]}/${repo}/contents/${[...P, 'my-pictures'].join('/')}`); if (r.ok) (await r.json()).forEach(q => q.type === 'file' && TYPE.test(q.name) && pic(q.name)); } catch { } }
+})();
+
 /* the list of every drawing arrives after the first picture is already on its way */
 let ready; const listed = new Promise(ok => ready = ok);
 window.CATALOG = groups => {
-  G = groups; groups.forEach((g, gi) => g.r.split('\n').forEach(row => { const [n, l = '', s = '1', d = '0', c = 'x', id, p] = row.split('\t'), f = { n, l, s, d, c, id: id || g.pre + n.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), p: p || g.p, k: g.k, g: gi, t: g.t }; ITEMS.push(f); byId.set(f.id, f); })); groups.forEach(g => delete g.r);
+  G = groups; groups.forEach((g, gi) => g.r.split('\n').forEach(row => { const [n, l = '', s = '1', d = '0', c = 'x', id, p] = row.split('\t'), f = { n, l, s, d, c, id: id || g.pre + n.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), p: p || g.p, k: g.k, g: gi, t: g.t }; ITEMS.push(f); byId.set(f.id, f); })); groups.forEach(g => delete g.r); G.push({ g: 'My pictures', s: 'My pictures', t: MINE, k: 'flower' }); myOwn.forEach(shelve);
   if (pack >= 0 || $('q').value) filter(); ready();
 };
 
@@ -245,7 +286,7 @@ const start = async d => {
   const begin = async (f, v) => { if (saved) { await load(f, v, d.step || 1); mine = d.mine || []; Object.assign(opt, d.opt || {}); for (const k in opt) $(k)?.setAttribute('aria-pressed', opt[k]); $('traceOpts').hidden = !opt.trace; drawMine(); show(); return; } load(f, v, calm.matches ? 1e9 : .5, !calm.matches); };
   if (ref?.mix) mixer(); if (known(ref) && (!want || want === keyOf(ref, ref.v))) return begin(ref, ref.v || 0);
   if (!want && !store.get('last', '')) return begin(FIRST, FIRST.v || 0);
-  if (/^mix-/.test(want)) await mixer(); await listed; const r = find(want) || find(store.get('last', '')); r ? begin(...r) : begin(FIRST, FIRST.v || 0);
+  if (/^mix-/.test(want)) await mixer(); if (/^(mine|pic)-/.test(want || store.get('last', ''))) await mineReady; await listed; const r = find(want) || find(store.get('last', '')); r ? begin(...r) : begin(FIRST, FIRST.v || 0);
 };
 const hot = window.claude?.hot; hot?.snapshot?.(() => item && { key: keyOf(item, view), step, mine, opt }); if (hot?.ready) hot.ready(start); else start(hot?.data);
 }

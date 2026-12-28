@@ -8,7 +8,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
 const HERE = __dirname, OUT = path.join(HERE, 'built'), read = f => fs.readFileSync(path.join(HERE, f), 'utf8'), put = (f, s) => fs.writeFileSync(path.join(OUT, f), s);
 
-const SYSTEM = ['sketch', 'engine', 'harmony', 'build', 'app', 'counts', 'pic-kit', 'look-kit', 'scene', 'trace'];
+const SYSTEM = ['sketch', 'engine', 'harmony', 'build', 'app', 'counts', 'pic-kit', 'look-kit', 'scene', 'trace', 'decode'];
 /* files that share helpers stay together, in this order */
 const TOGETHER = { animals: ['rig-quad', 'mammals', 'mammals2', 'primates', 'rig-bird', 'birds', 'reptiles', 'sea', 'bugs', 'critters'], landscapes: ['scene-kit', 'scenes1', 'scenes2'] };
 /* the landscapes borrow a few helpers from the first animal file */
@@ -205,7 +205,9 @@ const shelf = tiles.map(t => { const want = COVER[t.name] || t.cover, m = /^(.+)
 const total = shelf.reduce((a, t) => a + t.n, 0);
 /* the drawing a new visitor sees first */
 const OPENER = COVER.first || 'wf-red-kangaroo-paw', om = /^(.+)-([1-5])$/.exec(OPENER), oid = at[OPENER] ? OPENER : om[1], orow = groups.flatMap(q => q.rows.filter(r => r[5] === oid).map(r => [...r, q.kind]))[0];
-put('shelf.js', `/* made by build.js */\nconst SHELF = ${JSON.stringify(shelf)}, TOTAL = ${total}, FIRST = ${JSON.stringify({ n: orow[0], l: orow[1], s: orow[2], d: orow[3], c: orow[4], id: oid, p: orow[6], k: orow[7], v: at[OPENER] ? 0 : om[2] - 1 })};\n`);
+/* pictures in the folder my-pictures become drawings on the visitor's own device */
+const PICS = fs.existsSync(path.join(HERE, 'my-pictures')) ? fs.readdirSync(path.join(HERE, 'my-pictures')).filter(f => /\.(jpe?g|jfif|png|webp|gif|bmp|svg|avif|ico|tiff?|tga|psd|p[pgb]m|qoi|pcx|hei[cf])$/i.test(f)).sort() : [];
+put('shelf.js', `/* made by build.js */\nconst PICTURES = ${JSON.stringify(PICS)};\nconst SHELF = ${JSON.stringify(shelf)}, TOTAL = ${total}, FIRST = ${JSON.stringify({ n: orow[0], l: orow[1], s: orow[2], d: orow[3], c: orow[4], id: oid, p: orow[6], k: orow[7], v: at[OPENER] ? 0 : om[2] - 1 })};\n`);
 const lines = tiles.flatMap((t, i) => t.groups.map(q => { const pre = q.rows[0][5].slice(0, q.rows[0][5].length - slug(q.rows[0][0]).length), many = new Set(q.rows.map(r => r[6])).size > 1; return { t: i, g: q.g, s: short(q.g), k: q.kind, p: q.rows[0][6], pre, r: q.rows.map(r => [r[0], r[1], r[2], r[3], r[4], r[5] === pre + slug(r[0]) ? '' : r[5], many ? r[6] : ''].join('\t').replace(/\t+$/, '')).join('\n') }; }));
 put('catalog.js', `/* made by build.js: one line for every drawing */\nCATALOG(JSON.parse(${JSON.stringify(JSON.stringify(lines))}));\n`);
 console.log(`${ids.size} drawings, ${total} with every version, ${tiles.length} tiles, ${packs.length} packs (${fresh} new) in ${((Date.now() - t0) / 1000).toFixed(0)} s`);

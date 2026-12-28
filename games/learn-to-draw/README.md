@@ -6,6 +6,13 @@ Draws a picture one line at a time and shows you how. Press Play and watch the p
 - The page takes its colours from the drawing: the opposite colour while you draw, then the drawing's own colour when it is finished
 - Every line plays a note, and every colour has its own key. "Notes on" turns it off
 - **Make a scene** puts three to seven things that belong together on a background that suits them, a new one every time, and shows how to draw each part. There are 23 themes. To add one, add a row to `T` in `scene.js`
+- **Import a picture** turns a picture into a drawing with steps, on the visitor's own device; nothing is uploaded. It opens JPG, PNG, WebP, GIF, BMP, SVG, AVIF, ICO, TIFF, PSD, TGA, QOI, PCX and PPM/PGM/PBM, and HEIC where the browser can (Safari). Dragging a file onto the page and pasting work too. `trace.js` finds the lines, `decode.js` opens the rarer files
+
+## Your own pictures
+
+Put a picture in the folder `my-pictures`. On GitHub Pages it shows up in the gallery under **My pictures** by itself, named after its file. Anywhere else, run `node build.js` once so that the list is updated.
+
+The three pictures there now are free to use (public domain, CC0), from the scikit-image collection: coffee cup by Rachel Michetti, cat by Stefan van der Walt, horse by Andreas Preuss.
 
 ## How to add drawings
 
