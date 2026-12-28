@@ -149,15 +149,15 @@ const PACKS = {
   'Fish': ["Cute cartoon fish", "Fish with patterns", "Kinds of fish", "Unusual fish", "Underwater scenes", "Fish bowls and ponds"],
   'Cartoon friends': ['Goofy turtles and axolotls', 'Goofy jellyfish and urchins', 'Goofy walruses and otters', 'Goofy penguins and whales', 'Goofy clams and narwhals'],
 };
-const ORDER = ['Flowers', 'Wildflowers', 'Leaves', 'Garden', 'Stained glass', 'Buildings', 'People', 'Mandalas', 'Weather', 'Sun and moon', 'Fish', 'Cartoon friends', 'Techniques', 'Art styles', 'Two lines', 'Three lines', 'Five lines', ...Object.keys(PACKS).slice(5)];
+const ORDER = ['Flowers', 'Wildflowers', 'Leaves', 'Garden', 'Stained glass', 'Buildings', 'People', 'Mandalas', 'Weather', 'Sun and moon', 'Fish', 'Cartoon friends', '3D', 'Techniques', 'Art styles', 'Two lines', 'Three lines', 'Five lines', ...Object.keys(PACKS).slice(5)];
 const cap = s => s[0].toUpperCase() + s.slice(1), packed = new Map();
-const packOf = g => { if (!packed.has(g)) { const own = Object.keys(PACKS).find(p => PACKS[p].includes(g)), m = /^(.+?): (.+)$/.exec(g); packed.set(g, own ? [own, g] : g.startsWith('3-line ') ? ['Three lines', cap(g.slice(7))] : m ? [m[1] === 'Art' ? 'Art styles' : m[1], cap(m[2])] : ['', g]); } return packed.get(g); };
+const packOf = g => { if (!packed.has(g)) { const own = Object.keys(PACKS).find(p => PACKS[p].includes(g)), m = /^(.+?): (.+)$/.exec(g); packed.set(g, own ? [own, g.replace(/ mandalas$/, '')] : g.startsWith('3-line ') ? ['Three lines', cap(g.slice(7))] : m ? [m[1] === 'Art' ? 'Art styles' : m[1], cap(m[2])] : ['', g]); } return packed.get(g); };
 const pills = (id, L, on) => $(id).innerHTML = L.map(([g, name]) => `<button class="pill" data-g="${g}" aria-pressed="${g === on}">${name}</button>`).join('');
 /* first row: the packs. second row: what is inside the chosen pack. A kind with only a few groups just shows those */
 function menus() {
   const G = [...new Set(ITEMS.filter(f => f.kind === kind).map(f => f.group))], P = [...new Set(G.map(g => packOf(g)[0]))].filter(Boolean).sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99));
   pills('packs', P.length ? [['', 'All'], ...P.map(p => [p, p])] : [], pack); $('packs').hidden = !P.length;
-  const inside = P.length ? (pack ? G.filter(g => packOf(g)[0] === pack) : []) : G; pills('groups', inside.length ? [['', pack ? `All ${pack.toLowerCase()}` : 'All'], ...inside.map(g => [g, packOf(g)[1]])] : [], group);
+  const inside = P.length ? (pack ? G.filter(g => packOf(g)[0] === pack) : []) : G; pills('groups', inside.length ? [['', pack ? `All ${pack === '3D' ? pack : pack.toLowerCase()}` : 'All'], ...inside.map(g => [g, packOf(g)[1]])] : [], group);
 }
 $('grid').innerHTML = ITEMS.map(f => `<button data-id="${f.id}"${tall(f.kind) ? '' : ' class="wide"'}><svg viewBox="0 0 ${tall(f.kind) ? '400 500' : '500 400'}" aria-hidden="true"></svg><b>${f.name}</b><small></small></button>`).join('');
 const cards = new Map([...$('grid').children].map(b => [b.dataset.id, b]));
