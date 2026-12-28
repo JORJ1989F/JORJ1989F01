@@ -135,7 +135,25 @@ for (const n of ['pointerup', 'pointercancel']) $('stage').addEventListener(n, (
 $('undo').onclick = () => { mine.pop(); drawMine(); }; $('clear').onclick = () => { mine = []; drawMine(); };
 
 /* ---------- gallery ---------- */
-let group = '', kind = '';
+let group = '', pack = '', kind = '';
+/* the many groups are folded into packs: [pack, short name inside it] */
+const PACKS = {
+  Garden: ['Garden friends', 'Garden things'], Buildings: ['Houses', 'Shacks, cabins and barns', 'High rises', 'Places of worship', 'Town and landmarks'], People: ['Women', 'Men', 'Older people', 'Children', 'Hats and head coverings'],
+  Flowers: ['Simple flowers', 'Daisy family', 'Open blooms', 'Layered blooms', 'Bulbs and lilies', 'Spikes and clusters', 'Exotics', 'More flowers'],
+  Techniques: ['Drawing techniques', 'Painting techniques', 'Printmaking techniques', 'Ceramics and glass', 'Embroidery and stitching', 'Fiber and textile arts', 'Sculpture and carving', 'Metalwork and jewelry', 'Wood, leather and surfaces', 'Paper and photography'],
+  'Everyday signs': ['Keyboard symbols', 'Punctuation and marks', 'Money and letterlike', 'Signs and fun symbols', 'Music, weather and zodiac', 'Keys and technical'], 'Arrows and shapes': ['Arrows', 'Shapes', 'Stars, flowers and sparkles', 'Lines and boxes', 'More symbols'], 'Maths and numbers': ['Maths', 'Maths letters', 'Numbers and fractions'], 'Games and faces': ['Cards, chess and dice', 'Game pieces and cards', 'Faces and pictures'],
+  Alphabets: ['Latin letters', 'Accents and marks', 'Greek letters', 'Greek', 'Cyrillic', 'Armenian', 'Georgian', 'Hebrew', 'Arabic', 'Braille', 'Japanese, Korean and Bopomofo', 'Other alphabets'],
+};
+const ORDER = ['Flowers', 'Wildflowers', 'Leaves', 'Garden', 'Stained glass', 'Buildings', 'People', 'Techniques', 'Art styles', 'Two lines', 'Three lines', 'Five lines', ...Object.keys(PACKS).slice(5)];
+const cap = s => s[0].toUpperCase() + s.slice(1), packed = new Map();
+const packOf = g => { if (!packed.has(g)) { const own = Object.keys(PACKS).find(p => PACKS[p].includes(g)), m = /^(.+?): (.+)$/.exec(g); packed.set(g, own ? [own, g] : g.startsWith('3-line ') ? ['Three lines', cap(g.slice(7))] : m ? [m[1] === 'Art' ? 'Art styles' : m[1], cap(m[2])] : ['', g]); } return packed.get(g); };
+const pills = (id, L, on) => $(id).innerHTML = L.map(([g, name]) => `<button class="pill" data-g="${g}" aria-pressed="${g === on}">${name}</button>`).join('');
+/* first row: the packs. second row: what is inside the chosen pack. A kind with only a few groups just shows those */
+function menus() {
+  const G = [...new Set(ITEMS.filter(f => f.kind === kind).map(f => f.group))], P = [...new Set(G.map(g => packOf(g)[0]))].filter(Boolean).sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99));
+  pills('packs', P.length ? [['', 'All'], ...P.map(p => [p, p])] : [], pack); $('packs').hidden = !P.length;
+  const inside = P.length ? (pack ? G.filter(g => packOf(g)[0] === pack) : []) : G; pills('groups', inside.length ? [['', pack ? `All ${pack.toLowerCase()}` : 'All'], ...inside.map(g => [g, packOf(g)[1]])] : [], group);
+}
 $('grid').innerHTML = ITEMS.map(f => `<button data-id="${f.id}"${tall(f.kind) ? '' : ' class="wide"'}><svg viewBox="0 0 ${tall(f.kind) ? '400 500' : '500 400'}" aria-hidden="true"></svg><b>${f.name}</b><small></small></button>`).join('');
 const cards = new Map([...$('grid').children].map(b => [b.dataset.id, b]));
 function fill(b) { if (b.dataset.ok) return; b.dataset.ok = 1; const f = byId.get(b.dataset.id); b.querySelector('svg').innerHTML = picture(drawing(f), `t-${f.id}-`, 3.2); label(f, b); }
@@ -152,20 +170,21 @@ function mark() {
   const K = ITEMS.filter(f => f.kind === kind).flatMap(keysOf), n = K.filter(k => done.has(k)).length; $('prog').textContent = n ? `${n} of ${K.length.toLocaleString()} drawings finished` : `${K.length.toLocaleString()} drawings`;
 }
 function setKind(k) {
-  if (kind === k) return; kind = k; group = ''; $('pick').textContent = KIND[k].title; $('grid').classList.toggle('wide', !tall(k));
-  $('groups').innerHTML = ['', ...new Set(ITEMS.filter(f => f.kind === k).map(f => f.group))].map(g => `<button class="pill" data-g="${g}" aria-pressed="${g === ''}">${g || 'All'}</button>`).join('');
+  if (kind === k) return; kind = k; group = pack = ''; $('pick').textContent = KIND[k].title; $('grid').classList.toggle('wide', !tall(k));
+  menus();
   document.querySelectorAll('#kinds button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); mark(); filter();
 }
 /* typing a name looks through everything together; the group buttons narrow it to one kind */
 function filter() {
   const q = $('q').value.trim().toLowerCase(), lv = $('level').value; let n = 0;
-  ITEMS.forEach(f => { const ok = (f.kind === kind || (q && !group)) && (!group || f.group === group) && (!q || `${f.name} ${f.latin} ${f.group}`.toLowerCase().includes(q)) && (!lv || levels(f).includes(lv)); cards.get(f.id).hidden = !ok; n += ok; });
+  ITEMS.forEach(f => { const ok = (f.kind === kind || (q && !group && !pack)) && (!pack || packOf(f.group)[0] === pack) && (!group || f.group === group) && (!q || `${f.name} ${f.latin} ${f.group}`.toLowerCase().includes(q)) && (!lv || levels(f).includes(lv)); cards.get(f.id).hidden = !ok; n += ok; });
   $('none').hidden = n > 0;
 }
 const setHash = key => { if (location.hash !== '#' + key) history.replaceState(null, '', '#' + key); };
 const open = (key, top = true) => { load(key, 1, true); setHash(key); if (top) scrollTo(0, 0); };
 $('q').oninput = $('level').onchange = filter;
 $('kinds').onclick = e => { const b = e.target.closest('button'); if (b) setKind(b.dataset.k); };
+$('packs').onclick = e => { const b = e.target.closest('button'); if (!b) return; pack = b.dataset.g; group = ''; const x = $('packs').scrollLeft; menus(); $('packs').scrollLeft = x; $('packs').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); filter(); };
 $('groups').onclick = e => { const b = e.target.closest('button'); if (!b) return; group = b.dataset.g; [...$('groups').children].forEach(x => x.setAttribute('aria-pressed', x === b)); filter(); };
 $('grid').onclick = e => { const b = e.target.closest('button'); if (!b) return; const f = byId.get(b.dataset.id), K = keysOf(f); open(K.find(k => !done.has(k)) || K[0]); };
 $('lucky').onclick = () => { const L = ITEMS.filter(f => f !== item && !cards.get(f.id).hidden); if (L.length) { const f = L[Math.floor(Math.random() * L.length)]; open(keyOf(f, f.views ? Math.floor(Math.random() * 5) : 0)); } };

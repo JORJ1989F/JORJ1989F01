@@ -8,7 +8,7 @@
 <meta name="description" content="Learn to draw one line at a time: 7,736 drawings, 326 animals, 500 landscapes and 5,938 symbols and letters.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f8bccd'/%3E%3Cpath d='M6 26l3-8 5 5z' fill='%23fff'/%3E%3Cpath d='M9 18L21 6l5 5-12 12z' fill='%23e5301c'/%3E%3C/svg%3E">
 <title>Learn to draw</title>
-<meta name="claude:search" content="A drawing teacher app with 7,736 drawings (art and craft techniques, three-line pictures, flowers, food, things, buildings, portraits, mandalas, stained glass windows, two-line and five-line pictures, 25 art styles), 5,938 symbols and letters from many alphabets, 326 animals and 500 simple landscapes of 5 to 25 lines each: mountains, farms, seas, forests, deserts, snow, villages and space. Every animal has five versions, such as side view, moving, face and front. Watch a pencil build the picture step by step, or use previous and next. Trace on the page, and search the gallery. Also: how to draw, step by step drawing tutorial, sketching lessons.">
+<meta name="claude:search" content="A drawing teacher app with 5,236 drawings (500 wildflowers, 500 leaves, art and craft techniques, three-line pictures, flowers, food, things, buildings, portraits, stained glass windows, two-line and five-line pictures, 25 art styles), 5,938 symbols and letters from many alphabets, 326 animals and 500 simple landscapes of 5 to 25 lines each: mountains, farms, seas, forests, deserts, snow, villages and space. Every animal has five versions, such as side view, moving, face and front. Watch a pencil build the picture step by step, or use previous and next. Trace on the page, and search the gallery. Also: how to draw, step by step drawing tutorial, sketching lessons.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -108,7 +108,7 @@ header nav{display:flex;flex-wrap:wrap;gap:4px 22px}header a{color:inherit;font-
       <button class="pill" id="trace" aria-pressed="false">Draw on top</button>
       <button class="pill" id="colour" aria-pressed="false">Colour</button>
       <button class="pill" id="guides" aria-pressed="true">Guide shapes</button>
-      <select class="pill" id="speed" aria-label="Speed"><option value=".5">Slow</option><option value="1" selected>Normal speed</option><option value="2.4">Fast</option></select>
+      <select class="pill" id="speed" aria-label="Speed"><option value=".5" selected>Slow</option><option value="1">Normal speed</option><option value="2.4">Fast</option></select>
     </div>
     <div id="traceOpts" hidden>
       <span>Trace with a finger, pen or mouse.</span>
@@ -137,7 +137,7 @@ header nav{display:flex;flex-wrap:wrap;gap:4px 22px}header a{color:inherit;font-
 #q{flex:1 1 220px;min-height:44px;border-radius:22px;border:0;background:#fffefb;color:#12382a;padding:0 18px;font-size:16px}
 #q::placeholder{color:#5c7568}
 #find select{color-scheme:dark}#find option,#speed option{color:#12382a;background:#fff}
-#groups{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+#packs,#groups{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}#groups{margin-bottom:20px}#groups:empty{display:none}#groups .pill{min-height:44px;font-size:15px;font-weight:500}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px}
 #grid button{display:flex;flex-direction:column;justify-content:flex-start;border:0;padding:8px 8px 11px;background:#fffefb;color:#12382a;border-radius:3px;text-align:left;position:relative}
 #grid.wide{grid-template-columns:repeat(auto-fill,minmax(176px,1fr))}#grid .wide svg{aspect-ratio:5/4}
@@ -146,7 +146,7 @@ header nav{display:flex;flex-wrap:wrap;gap:4px 22px}header a{color:inherit;font-
 #grid b{display:block;line-height:1.2;margin-top:4px;padding-inline:4px}#grid small{font-size:13px;color:#4d665a;padding-inline:4px}
 #grid .open{box-shadow:0 0 0 4px #f8bccd}
 #grid button{content-visibility:auto;contain-intrinsic-size:auto 230px}
-@media(max-width:640px){#groups{flex-wrap:nowrap!important;overflow-x:auto;padding-bottom:6px}#groups .pill{flex:none}}
+@media(max-width:640px){#packs,#groups{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}#packs .pill,#groups .pill{flex:none}}
 #none{padding:30px 0;font-size:18px}
 @media(max-width:480px){#grid,#grid.wide{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 </style>
@@ -158,6 +158,7 @@ header nav{display:flex;flex-wrap:wrap;gap:4px 22px}header a{color:inherit;font-
     <select class="pill" id="level" aria-label="Difficulty"><option value="">Any difficulty</option><option>Very easy</option><option>Easy</option><option>Medium</option><option>Detailed</option></select>
     <button class="pill" id="lucky">Surprise me</button>
   </div>
+  <div id="packs"></div>
   <div id="groups"></div>
   <div id="grid"></div>
   <p id="none" hidden>Nothing matches. Try a shorter word, or clear the filters.</p>
@@ -176,7 +177,8 @@ header nav{display:flex;flex-wrap:wrap;gap:4px 22px}header a{color:inherit;font-
 <script src="buildings.js"></script>
 <script src="portraits.js"></script>
 <script src="stained-glass.js"></script>
-<script src="3d-shapes.js"></script>
+<script src="wildflowers.js"></script>
+<script src="leaves.js"></script>
 <script src="rig-quad.js"></script>
 <script src="mammals.js"></script>
 <script src="mammals2.js"></script>
@@ -192,13 +194,6 @@ header nav{display:flex;flex-wrap:wrap;gap:4px 22px}header a{color:inherit;font-
 <script src="scenes2.js"></script>
 <script src="symbols.js"></script>
 <script src="symbols2.js"></script>
-<script src="mandalas.js"></script>
-<script src="star_mandalas.js"></script>
-<script src="heart_mandalas.js"></script>
-<script src="cat_mandalas.js"></script>
-<script src="sun-moon.js"></script>
-<script src="fish.js"></script>
-<script src="weather.js"></script>
 <script src="counts.js"></script>
 <script src="app.js"></script>
 </body>
