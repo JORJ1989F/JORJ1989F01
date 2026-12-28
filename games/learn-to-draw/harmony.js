@@ -191,7 +191,7 @@ const INDEX = [
   ['Science and school', 'Biology|Chemistry|Physics|Astronomy|Educational diagrams|Visual tools'],
   ['Art through history', 'Ancient art|Medieval and world art|Renaissance to Rococo|Nineteenth century art|Modern art|Tribal symbols|Art styles'],
   ['Letters and signs', 'Alphabets|Graffiti|Everyday signs|Arrows and shapes|Maths and numbers|Games and faces'],
-  ['Learn a technique', '3D|Showpiece shapes|Perspective']
+  ['Learn a technique', '2D shapes|3D|Showpiece shapes|Perspective']
 ];
 {
   const spot = new Map(INDEX.flatMap(([, L], i) => L.split('|').map((n, j) => [n, [i, j]]))), rows = INDEX.map(() => []); SHELF.forEach((t, i) => { const [a, j] = spot.get(t.name) || [INDEX.length - 1, 99 + i]; rows[a].push([j, i, t]); });

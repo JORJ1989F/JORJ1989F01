@@ -107,6 +107,7 @@ const TILES = [
   ['Buildings', 'buildings', has('Houses', 'Shacks, cabins and barns', 'High rises', 'Places of worship', 'Town and landmarks')],
   ['Sun and moon', 'sun-moon', has('Suns with faces', 'Sun rays and patterns', 'Moons', 'Sun and moon together', 'Sunsets and sunrises', 'Moonlit nights')],
   ['Weather', 'weather', has('Clouds', 'Rain', 'Lightning', 'Cloud characters', 'Skies and storms')],
+  ['2D shapes', 'shape2d-732-epitrochoid-13-6-7', starts('2D shapes: ')],
   ['3D', '3d-shapes', starts('3D: ')],
   ['Techniques', 'technique-drawings', has('Drawing techniques', 'Painting techniques', 'Printmaking techniques', 'Ceramics and glass', 'Embroidery and stitching', 'Fiber and textile arts', 'Sculpture and carving', 'Metalwork and jewelry', 'Wood, leather and surfaces', 'Paper and photography')],
   ['Hatching', 'line-hatch-pear-left-upright', starts('Hatching: ')],
