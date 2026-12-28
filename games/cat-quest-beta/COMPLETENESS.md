@@ -18,6 +18,8 @@ Level reached: **1 to 2 (not publishable)**. Verified means seen in the running 
 | Run-map stages (Cat Run) | Built | Use the same 3D runner; not looked at |
 | Kitty Temple Run in 3D (10 worlds, 100 courses) | Verified | One course per world screenshotted with each obstacle laid out by script; countdown, lane changes, caught by the dog and finish gate seen on screen |
 | Temple courses played start to finish | Can't test | Too slow without a graphics card; course and hit-check code is unchanged |
+| Kitty Maze in 3D (10 worlds) | Verified | First maze of each world screenshotted; short keyboard play, an opened door, the win screen (reached by moving the cat to the goal) and the flat fallback ran with no errors |
+| Mazes played start to finish | Can't test | Too slow without a graphics card; maze layout and hit-check code is unchanged |
 | Story play check | Verified | Short run and jump at Medium, High and phone landscape; fallback to the flat drawing works |
 | Story frame rate | Can't test | No graphics card; about 970 to 1100 draw calls a frame on level 1, not yet reduced |
 | Story worlds 2 to 21 in 3D (100 themes, `theme3d.js`) | Verified | One screenshot of each theme, no page errors; world 2 before and after in `review/story-world-2-before-after.jpg`. Not played to the end; moving scenery not checked in motion |

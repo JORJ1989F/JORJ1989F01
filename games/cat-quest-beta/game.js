@@ -3675,7 +3675,8 @@ function mzTreat(c,x,y,kind,t){
 function drawMaze(){
   const Z=MZ,M=Z.M,c=ctx,t=WT[M.w],cx=Math.round(Z.cam[0]),cy=Math.round(Z.cam[1]);
   c.fillStyle=shd(t.wall,-.55);c.fillRect(0,0,800,448);
-  c.save();if(Z.shake>.5)c.translate((Math.random()-.5)*Z.shake,(Math.random()-.5)*Z.shake);c.translate(-cx,-cy);
+  c.save();if(Z.shake>.5)c.translate((Math.random()-.5)*Z.shake,(Math.random()-.5)*Z.shake);const on3=!!(window.CQM3D&&CQM3D.draw());c.translate(-cx,-cy);
+  if(!on3){
   const x0=Math.max(0,Math.floor(cx/TS)),x1=Math.min(M.W-1,Math.floor((cx+VW)/TS)),y0=Math.max(0,Math.floor(cy/TS)),y1=Math.min(M.H-1,Math.floor((cy+VH)/TS)+1);
   const fl=t.floor,fl2=shd(t.floor,-.07),wl=t.wall,wt=shd(t.wall,.22),wf=shd(t.wall,-.3);
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
@@ -3716,6 +3717,7 @@ function drawMaze(){
       if(!(Z.inv>0&&Math.floor(Z.inv/4)%2)){const cat=CATS[sel],k=.62,w=cat.w*SPR*k,h=cat.h*SPR*k;drawCat(c,cat,Z.px-w/2,Z.py+11-h,w,h,Z.face,Z.t,{run:Z.mv>0?1:0});}
     }
   }
+  }else if(Z.nip>0)glow(c,Z.px,Z.py-12,40,'192,139,255',.4);
   for(const q of Z.parts){c.globalAlpha=Math.max(0,q.l/q.m);c.fillStyle=q.c;c.fillRect(q.x-2,q.y-2,4,4);}c.globalAlpha=1;
   c.font='bold 13px system-ui';c.textAlign='center';for(const q of Z.txt){c.globalAlpha=1-q.t/60;c.lineWidth=3;c.strokeStyle='rgba(0,0,0,.65)';c.strokeText(q.s,q.x,q.y-q.t*.5);c.fillStyle=q.c;c.fillText(q.s,q.x,q.y-q.t*.5);}c.globalAlpha=1;
   c.restore();
@@ -4432,7 +4434,8 @@ drawMaze=function(){
   c.save();c.translate(-cx,-cy);
   const x0=Math.max(0,Math.floor(cx/TS)),x1=Math.min(M.W-1,Math.floor((cx+VW)/TS)),y0=Math.max(0,Math.floor(cy/TS)),y1=Math.min(M.H-1,Math.floor((cy+VH)/TS)+1);
   // 1 ambient-occlusion shadow under walls  2 brick mortar lines  3 wall-top highlights  4 corner studs  5 moss/vines  6 floor cracks  7 floor grid
-  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const ch=M.g[y][x],X=x*TS,Y=y*TS;
+  const on3=window.CQM3D&&CQM3D.on;
+  for(let y=on3?y1+1:y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const ch=M.g[y][x],X=x*TS,Y=y*TS;
     if(ch==='#'){
       c.fillStyle='rgba(0,0,0,.18)';c.fillRect(X,Y+TS-3,TS,1);c.fillRect(X+TS/2,Y+4,1,TS/2-4);
       c.fillStyle='rgba(255,255,255,.10)';c.fillRect(X+2,Y+1,TS-4,1);
@@ -4451,7 +4454,7 @@ drawMaze=function(){
   // 11 key beams  12 key sparkles  13 nip spores  14 treat shadows+sparkle  15 portal particles  16 spike warn glow  17 door lock glow  18 conveyor sheen
   for(const q of M.keys)if(!q.got){const px=q.x*TS+16,py=q.y*TS+16;c.globalCompositeOperation='lighter';glow(c,px,py,30,'255,255,200',.25);c.globalCompositeOperation='source-over';vspark(c,px+Math.cos(Z.t*.1+q.x)*10,py-Math.sin(Z.t*.12)*10,3,.9);}
   for(const q of M.nips)if(!q.got){const px=q.x*TS+16,py=q.y*TS+16;for(let i=0;i<4;i++){const a=Z.t*.05+i*1.57;c.fillStyle='rgba(192,139,255,.7)';c.fillRect(px+Math.cos(a)*14,py+Math.sin(a)*14,2,2);}}
-  for(const q of M.treats)if(!q.got){const px=q.x*TS+16,py=q.y*TS+16;c.fillStyle='rgba(0,0,0,.22)';c.beginPath();c.ellipse(px,py+11,8,3,0,0,7);c.fill();if((Z.t+q.x*9)%60<6)vspark(c,px+8,py-8,4,.9);}
+  for(const q of M.treats)if(!q.got){const px=q.x*TS+16,py=q.y*TS+16;c.fillStyle='rgba(0,0,0,.22)';c.beginPath();if(!on3){c.ellipse(px,py+11,8,3,0,0,7);c.fill();}if((Z.t+q.x*9)%60<6)vspark(c,px+8,py-8,4,.9);}
   for(const p of M.portals)for(const a of [p.a,p.b]){const px=a[0]*TS+16,py=a[1]*TS+16;for(let i=0;i<5;i++){const k=((Z.t*.04+i/5)%1);c.fillStyle='rgba(110,231,255,'+(1-k)+')';c.fillRect(px+Math.cos(i*1.26+Z.t*.05)*k*16,py+Math.sin(i*1.26+Z.t*.05)*k*16,2,2);}}
   for(const d of M.doors){if(d.open)continue;c.globalCompositeOperation='lighter';glow(c,d.x*TS+16,d.y*TS+16,30,h2r(DKC[d.c]),.3);c.globalCompositeOperation='source-over';}
   // 19 pawprint trail 20 foe shadows+red aura 21 cat soft shadow & glow
@@ -4462,7 +4465,7 @@ drawMaze=function(){
   for(const k of M.mud){const [mx,my]=k.split(',').map(Number);if((Z.t+mx*5)%50<12){c.fillStyle='rgba(180,140,90,.6)';c.beginPath();c.arc(mx*TS+10+(mx%3)*4,my*TS+20-(Z.t%50),2,0,7);c.fill();}}
   c.restore();
   // 25 torch light darkness around the cat  26 flicker
-  const sx=Z.px-cx,sy=Z.py-cy,fk=1+Math.sin(Z.t*.3)*.03+Math.sin(Z.t*.77)*.02,lg=c.createRadialGradient(sx,sy,60*fk,sx,sy,300*fk);lg.addColorStop(0,'rgba(0,0,10,0)');lg.addColorStop(1,'rgba(0,0,10,.5)');c.fillStyle=lg;c.fillRect(0,0,800,448);
+  const sx=Z.px-cx,sy=Z.py-cy,fk=1+Math.sin(Z.t*.3)*.03+Math.sin(Z.t*.77)*.02,lg=c.createRadialGradient(sx,sy,60*fk,sx,sy,300*fk);lg.addColorStop(0,'rgba(0,0,10,0)');lg.addColorStop(1,'rgba(0,0,10,'+(on3?.2:.5)+')');c.fillStyle=lg;c.fillRect(0,0,800,448);
   c.globalCompositeOperation='lighter';glow(c,sx,sy,140,'255,200,120',.10*fk);c.globalCompositeOperation='source-over';
   // 27 goal compass arrow 28 offscreen key arrows
   const ax=gx-cx,ay=gy-cy;if(ax<20||ax>780||ay<20||ay>428){const a=Math.atan2(ay-224,ax-400),ex=Math.max(24,Math.min(776,400+Math.cos(a)*600)),ey=Math.max(70,Math.min(424,224+Math.sin(a)*600));c.save();c.translate(ex,ey);c.rotate(a);c.fillStyle='rgba(255,216,74,'+(.6+.3*Math.sin(Z.t*.2))+')';c.strokeStyle=OL;c.lineWidth=2;c.beginPath();c.moveTo(12,0);c.lineTo(-8,-9);c.lineTo(-4,0);c.lineTo(-8,9);c.closePath();c.fill();c.stroke();c.restore();}
