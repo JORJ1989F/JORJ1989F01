@@ -18,7 +18,11 @@ const find = key => { let f = byId.get(key); if (f) return { f, v: 0 }; const m 
 const made = new Map();
 const drawing = (f, v = 0) => { const key = keyOf(f, v); if (!made.has(key)) { const s = new Sketch(f.views ? f.id + v : f.seed || f.id); if (f.views) { f.views[v].draw(s); made.set(key, s.finish(500, 400)); } else { f.draw(s); made.set(key, { W: 400, H: 500, clips: [], ...(f.kind === 'scene' ? s.finish(500, 400) : s.finish()) }); /* the art styles finish a drawing their own way and leave these out */ } } return made.get(key); };
 const levelOf = (n, kind) => { const L = KIND[kind].levels; return n <= L[0] ? 'Very easy' : n <= L[1] ? 'Easy' : n <= L[2] ? 'Medium' : 'Detailed'; };
-const levels = f => (COUNTS[f.id] || [drawing(f).steps.length]).map(n => levelOf(n, f.kind));
+/* a technique drawing holds many pencil strokes in one step, so it is rated by its strokes */
+const isTech = f => f.id.startsWith('tech-');
+const lineCount = f => isTech(f) ? Math.ceil(drawing(f).steps.reduce((n, s) => n + s.lines.length, 0) / 4) : drawing(f).steps.length;
+const unit = f => isTech(f) ? 'Step' : KIND[f.kind].step;
+const levels = f => (COUNTS[f.id] || [lineCount(f)]).map(n => levelOf(n, f.kind));
 const box = d => `viewBox="0 0 ${d.W} ${d.H}"`;
 const paint = (c, id) => c[0] === '@' ? `url(#${id}${c.slice(1)})` : c;
 const grads = (d, id) => d.grads.map((g, i) => `<radialGradient id="${id}${i}" gradientUnits="userSpaceOnUse" cx="${g.x}" cy="${g.y}" r="${g.r}">${g.c.map((c, k) => `<stop offset="${k / (g.c.length - 1)}" stop-color="${c}"/>`).join('')}</radialGradient>`).join('') + d.clips.map((c, i) => `<clipPath id="${id}c${i}"><path d="${c}"/></clipPath>`).join('');
@@ -56,7 +60,7 @@ function show(animate = false) {
   });
   $('fills').classList.toggle('on', end || opt.colour);
   $('stage').classList.toggle('trace', opt.trace); $('stage').classList.toggle('mine', opt.trace && opt.only);
-  const s = draw.steps[step - 1], word = KIND[item.kind].step;
+  const s = draw.steps[step - 1], word = unit(item);
   $('count').textContent = end ? `All ${last() - 1} ${word.toLowerCase()}s done` : `${word} ${step} of ${last() - 1}`;
   $('say').textContent = end ? (draw.steps.some(x => x.guide) ? 'Rub out the guides and colour it in' : 'Colour it in') : s.say; $('hint').textContent = end ? item.views ? 'Finished. Try another version, or pick the next animal below.' : `Your ${KIND[item.kind].one} is finished. Try it once more from memory, or pick another one below.` : s.hint;
   $('bar').value = step; $('bar').setAttribute('aria-valuetext', end ? 'Finished' : `${word} ${step}: ${s.say}`);
@@ -69,7 +73,7 @@ function show(animate = false) {
 }
 /* draw the new line stroke by stroke with the pencil; returns how long it takes */
 function trail(g, s) {
-  const speed = +$('speed').value, L = s.lines.reduce((a, l) => a + l.l, 0), ms = Math.min(2400, Math.max(260, L * 2.1)) / speed;
+  const speed = +$('speed').value, L = s.lines.reduce((a, l) => a + l.l, 0), ms = Math.min(isTech(item) ? 8000 : 2400, Math.max(260, L * 2.1)) / speed;
   if (calm.matches || g.style.display === 'none') return calm.matches ? 500 / speed : 0;
   const P = [...g.children], len = P.map(p => p.getTotalLength() || .1), t0 = performance.now(), pen = $('pencil'), showPen = !opt.trace;
   P.forEach((p, i) => { if (s.lines[i].dot) p.style.visibility = 'hidden'; else { p.style.strokeDasharray = `${len[i]} ${len[i] + 9}`; p.style.strokeDashoffset = len[i]; p.style.visibility = 'hidden'; } });
@@ -107,7 +111,7 @@ addEventListener('keydown', e => {
 /* every stage as a small picture, like the page of a how-to-draw book */
 function strip() {
   const T = draw.steps.map((s, i) => s.lines.map(l => ({ d: l.d, c: s.guide ? 'g' : '', i })));
-  $('strip').innerHTML = draw.steps.map((s, k) => `<button data-n="${k + 1}" aria-label="${KIND[item.kind].step} ${k + 1}: ${s.say.replace(/"/g, '')}"><svg ${box(draw)} aria-hidden="true">${T.slice(0, k + 1).flat().map(l => `<path class="${l.i === k ? (l.c || 'n') : l.c}" d="${l.d}"/>`).join('')}</svg><b>${k + 1}</b></button>`).join('')
+  $('strip').innerHTML = draw.steps.map((s, k) => `<button data-n="${k + 1}" aria-label="${unit(item)} ${k + 1}: ${s.say.replace(/"/g, '')}"><svg ${box(draw)} aria-hidden="true">${T.slice(0, k + 1).flat().map(l => `<path class="${l.i === k ? (l.c || 'n') : l.c}" d="${l.d}"/>`).join('')}</svg><b>${k + 1}</b></button>`).join('')
     + `<button data-n="${last()}" aria-label="Finished"><svg ${box(draw)} aria-hidden="true">${fillsOf(draw, 's')}${inked(draw)}</svg></button>`;
 }
 
@@ -139,7 +143,7 @@ function label(f, b) {
   const n = keysOf(f).filter(k => done.has(k)).length;
   if (n === keysOf(f).length && !b.querySelector('i')) b.insertAdjacentHTML('beforeend', TICK);
   if (f.views) b.querySelector('small').textContent = n ? `${n} of 5 finished` : '5 versions';
-  else if (b.dataset.ok) { const c = drawing(f).steps.length; b.querySelector('small').textContent = `${levelOf(c, f.kind)}, ${c} ${c === 1 ? 'line' : 'lines'}`; }
+  else if (b.dataset.ok) { const c = drawing(f).steps.length, w = unit(f) === 'Step' && isTech(f) ? 'step' : 'line'; b.querySelector('small').textContent = `${levelOf(lineCount(f), f.kind)}, ${c} ${w}${c === 1 ? '' : 's'}`; }
 }
 const seen = new IntersectionObserver(E => E.forEach(e => { if (e.isIntersecting) { fill(e.target); seen.unobserve(e.target); } }), { rootMargin: '500px' });
 cards.forEach(b => seen.observe(b));
