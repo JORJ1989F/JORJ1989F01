@@ -22,6 +22,8 @@ Level reached: **1 to 2 (not publishable)**. Verified means seen in the running 
 | Mazes played start to finish | Can't test | Too slow without a graphics card; maze layout and hit-check code is unchanged |
 | Kitty Pong in 3D (10 worlds) | Verified | One match in each world screenshotted; keyboard movement, a paddle return, win, loss and the flat fallback ran with no errors |
 | Pong matches played to the end by hand | Can't test | Too slow without a graphics card; ball and paddle code is unchanged |
+| Kitty Pac in 3D (10 worlds) | Verified | One maze in each world screenshotted; keyboard play with kibble eaten, a lost life, win, loss and the flat fallback ran with no errors |
+| Pac mazes cleared by hand | Can't test | Too slow without a graphics card; maze and hit-check code is unchanged |
 | Story play check | Verified | Short run and jump at Medium, High and phone landscape; fallback to the flat drawing works |
 | Story frame rate | Can't test | No graphics card; about 970 to 1100 draw calls a frame on level 1, not yet reduced |
 | Story worlds 2 to 21 in 3D (100 themes, `theme3d.js`) | Verified | One screenshot of each theme, no page errors; world 2 before and after in `review/story-world-2-before-after.jpg`. Not played to the end; moving scenery not checked in motion |

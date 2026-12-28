@@ -99,6 +99,7 @@ function init() {
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); broken = true; });
   cv.addEventListener('webglcontextrestored', () => { broken = false; W = null; });
 }
+window.CQG3DKit = { mouse };
 window.CQG3D = {
   on: false,
   draw() {

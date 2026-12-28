@@ -4108,8 +4108,10 @@ function pcWin(){
 }
 function drawPac(){
   const Z=PC,M=Z.M,c=ctx,t=WT[M.w],wl=t.wall,edge=shd(t.acc,.1);
-  c.fillStyle=shd(t.wall,-.78);c.fillRect(0,0,800,448);
+  const on3=!!(window.CQP3D&&CQP3D.draw());
+  if(!on3){c.fillStyle=shd(t.wall,-.78);c.fillRect(0,0,800,448);}
   c.save();c.translate(PGX,PGY);
+  if(!on3){
   for(let y=0;y<M.H;y++)for(let x=0;x<M.W;x++){
     if(M.g[y][x]==='#'){c.fillStyle=shd(wl,-.35);c.fillRect(x*PTS,y*PTS,PTS,PTS);}
   }
@@ -4135,6 +4137,7 @@ function drawPac(){
   const p=Z.p,cat=CATS[sel],k=.5,w=cat.w*SPR*k,h=cat.h*SPR*k,X=ppos[0]*PTS+10,Y=ppos[1]*PTS+17;
   if(p.dead>0){const a=1-p.dead/70;c.save();c.translate(X,Y-8);c.rotate(a*12);c.scale(1-a*.8,1-a*.8);drawCat(c,cat,-w/2,-h/2,w,h,1,Z.t,{});c.restore();}
   else{if(Z.fr>0)glow(c,X,Y-8,26,'192,139,255',.5);drawCat(c,cat,X-w/2,Y-h,w,h,p.face,Z.t,{run:p.dx||p.dy?1:0});}
+  }
   for(const q of Z.parts){c.globalAlpha=q.l/q.m;c.fillStyle=q.c;c.fillRect(q.x-PGX-2,q.y-PGY-2,4,4);}c.globalAlpha=1;
   c.font='bold 13px system-ui';c.textAlign='center';for(const q of Z.txt){c.globalAlpha=1-q.t/55;c.lineWidth=3;c.strokeStyle=OL;c.strokeText(q.s,q.x-PGX,q.y-PGY-q.t*.4);c.fillStyle=q.c;c.fillText(q.s,q.x-PGX,q.y-PGY-q.t*.4);}c.globalAlpha=1;
   if(Z.ready>0&&!Z.over){c.font='900 22px system-ui';c.lineWidth=5;c.strokeStyle=OL;c.strokeText('READY!',M.hx*PTS+10,(M.hy+3)*PTS);c.fillStyle='#ffd84a';c.fillText('READY!',M.hx*PTS+10,(M.hy+3)*PTS);}
@@ -4290,21 +4293,22 @@ drawPac=function(){
   if(Z.t%2===0){const pp=pcPos(Z.p);F.trail.push([pp[0]*PTS+10,pp[1]*PTS+14]);if(F.trail.length>9)F.trail.shift();}
   _dPac();
   c.save();
-  c.drawImage(pacStatic(Z,M,t),0,0);                                                   // 1-14 static layer
+  const on3=window.CQP3D&&CQP3D.on;
+  if(!on3)c.drawImage(pacStatic(Z,M,t),0,0);                                                   // 1-14 static layer
   c.save();c.translate(PGX,PGY);
   const rgb=h2r(t.acc),pp=pcPos(Z.p),px=pp[0]*PTS+10,py=pp[1]*PTS+10;
   // 15 pellet twinkle  16 power-pellet orbit ring  17 pellet drop-shadows (tiny) 
-  for(let y=0;y<M.H;y++)for(let x=0;x<M.W;x++){const v=Z.pel[y][x];if(!v)continue;const X=x*PTS+10,Y=y*PTS+10;
+  for(let y=0;y<M.H;y++)for(let x=0;x<M.W;x++){const v=Z.pel[y][x];if(!v||on3&&v===1)continue;const X=x*PTS+10,Y=y*PTS+10;
     if(v===1){if((x*7+y*3+Math.floor(Z.t/5))%29===0)vspark(c,X,Y-1,5,.8);}
     else{c.strokeStyle='rgba(159,232,112,.8)';c.lineWidth=2;c.beginPath();c.arc(X,Y,10+Math.sin(Z.t*.2)*1.5,Z.t*.1,Z.t*.1+4.2);c.stroke();vspark(c,X+Math.cos(Z.t*.1)*10,Y+Math.sin(Z.t*.1)*10,3,.9);}}
   // 18 cat motion trail afterimages
-  for(let i=0;i<F.trail.length;i++){c.globalAlpha=i/F.trail.length*.22;c.fillStyle='#'+'ffd84a';c.beginPath();c.arc(F.trail[i][0],F.trail[i][1],5+i*.35,0,7);c.fill();}c.globalAlpha=1;
+  for(let i=0;i<F.trail.length&&!on3;i++){c.globalAlpha=i/F.trail.length*.22;c.fillStyle='#'+'ffd84a';c.beginPath();c.arc(F.trail[i][0],F.trail[i][1],5+i*.35,0,7);c.fill();}c.globalAlpha=1;
   // 19 cat shadow
-  c.fillStyle='rgba(0,0,0,.28)';c.beginPath();c.ellipse(px,py+8,8,3,0,0,7);c.fill();
+  if(!on3){c.fillStyle='rgba(0,0,0,.28)';c.beginPath();c.ellipse(px,py+8,8,3,0,0,7);c.fill();}
   // 20 ghost shadows  21 ghost coloured auras  22 eye-mode sparkle trail
   let near=99;
-  for(const g of Z.gh){const gp=pcPos(g),X=gp[0]*PTS+10,Y=gp[1]*PTS+16;c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(X,Y+2,9,3,0,0,7);c.fill();
-    if(g.mode==='fright'){glow(c,X,Y-8,22,'80,120,255',.45);}else if(g.mode==='eyes'){if(Z.t%3===0)F.rings.push({x:X,y:Y-9,r0:2,r1:10,t:0,m:14,c:'#fff'});}else{glow(c,X,Y-8,20,h2r(critInfo(g.v).body),.32);}
+  for(const g of Z.gh){const gp=pcPos(g),X=gp[0]*PTS+10,Y=gp[1]*PTS+16;if(!on3){c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(X,Y+2,9,3,0,0,7);c.fill();}
+    if(g.mode==='fright'){glow(c,X,Y-8,22,'80,120,255',.45);}else if(g.mode==='eyes'){if(Z.t%3===0)F.rings.push({x:X,y:Y-9,r0:2,r1:10,t:0,m:14,c:'#fff'});}else if(!on3){glow(c,X,Y-8,20,h2r(critInfo(g.v).body),.32);}
     near=Math.min(near,Math.hypot(gp[0]-pp[0],gp[1]-pp[1]));}
   // 23 eaten-pellet pop rings
   for(let i=F.eat.length-1;i>=0;i--){const e=F.eat[i];e.t++;if(e.t>12){F.eat.splice(i,1);continue;}c.globalAlpha=1-e.t/12;c.strokeStyle='#ffe28a';c.lineWidth=2;c.beginPath();c.arc(e.x,e.y,3+e.t,0,7);c.stroke();}c.globalAlpha=1;
@@ -4316,7 +4320,7 @@ drawPac=function(){
   if(M.tunnel){c.fillStyle='rgba(110,231,255,'+(.08+.06*Math.sin(Z.t*.15))+')';c.fillRect(-14,M.hy*PTS,14,PTS);c.fillRect(M.W*PTS,M.hy*PTS,14,PTS);}
   c.restore();
   // 27 spotlight on cat (outside dim)  
-  const spx=PGX+px,spy=PGY+py,sg=c.createRadialGradient(spx,spy,90,spx,spy,330);sg.addColorStop(0,'rgba(0,0,12,0)');sg.addColorStop(1,'rgba(0,0,12,.38)');c.fillStyle=sg;c.fillRect(0,0,800,448);
+  const spx=PGX+px,spy=PGY+py,sg=c.createRadialGradient(spx,spy,90,spx,spy,330);sg.addColorStop(0,'rgba(0,0,12,0)');sg.addColorStop(1,'rgba(0,0,12,'+(on3?.18:.38)+')');c.fillStyle=sg;c.fillRect(0,0,800,448);
   // 28 fright tint pulse  29 power-mode border
   if(Z.fr>0){const a=.06+.04*Math.sin(Z.t*.3);vflash(c,'70,90,255',a);c.strokeStyle='rgba(120,150,255,'+(.5+.3*Math.sin(Z.t*.3))+')';c.lineWidth=4;c.strokeRect(PGX-3,PGY-2,M.W*PTS+6,M.H*PTS+4);}
   // 30 danger proximity vignette

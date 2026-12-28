@@ -170,7 +170,7 @@ function init() {
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); broken = true; });
   cv.addEventListener('webglcontextrestored', () => { broken = false; W = null; });
 }
-window.CQM3DKit = { wallTex, floorTex, decor };
+window.CQM3DKit = { wallTex, floorTex, decor, treat };
 window.CQM3D = {
   on: false,
   draw() {

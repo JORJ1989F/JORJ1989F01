@@ -93,7 +93,7 @@ Numbered 1 to 171 in `game.js` (`LEVELS`), without names of their own.
 The home screen says 125 levels; the running game holds 171. Present in the original, left as is.
 
 ## Other games
-Kitty Pac (flat); Kitty Tetris, Cat Jewels, Run 3D, Maze 3D,
+Kitty Tetris, Cat Jewels, Run 3D, Maze 3D,
 Pong 3D (50 levels in 10 worlds), Pac 3D, Cross Road 3D, Cross Road 2D. Their maps still need numbering.
 
 ## Saves
