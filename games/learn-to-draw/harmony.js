@@ -230,32 +230,37 @@ async function scenery(wish = '') { const b = $('scene'); b.disabled = true; try
 $('scene').onclick = () => scenery(); $('again').onclick = () => scenery($('theme').value); $('theme').onchange = e => scenery(e.target.value);
 
 /* ---------- the flipbook at the top. The moving picture shows a page of every kind; this flips through every single drawing, live ---------- */
-$('flipSay').textContent = `${TOTAL.toLocaleString()} drawings. Pick any page and learn to draw it.`;
+$('flipSay').textContent = `${TOTAL.toLocaleString()} drawings. Pick a category, or flip through all of them.`;
 const flip = (() => {
   let P = [], at = 0, on = false, held = false, desk = null, X = null, born = 0, raf = 0, air = [], shown = null; const pics = new Map();
   const label = i => { const [f, v] = P[i]; return f.n; };
   const get = i => { let q = pics.get(i); if (q) return q; const [f, v] = P[i], wide = f.k === 'animal' || f.k === 'scene'; q = { im: null }; q.job = crew.ask({ job: 'thumb', r: refOf(f, v), w: wide ? 500 : 400, h: wide ? 400 : 500 }, () => -5e6 + Math.max(0, i - at)); q.job.then(im => q.im = im, () => q.im = false); pics.set(i, q); return q; };
   const ahead = () => { for (let i = at; i < Math.min(P.length, at + 14); i++) get(i); for (const [i, q] of pics) if (i < at - 4 || i > at + 16) { if (q.im === null) q.job.drop?.(); pics.delete(i); } };
   const paintBook = now => { X.setTransform(1.5, 0, 0, 1.5, 0, 0); X.drawImage(desk, 0, 0, FLIP.W, FLIP.H); FLIP.book(X, shown, air.map(a => [a.im, Math.min(1, (now - a.t) / a.d)]), at / Math.max(1, P.length - 1)); };
-  const tell = () => { $('flipName').textContent = label(at); $('flipSay').textContent = `Page ${(at + 1).toLocaleString()} of ${P.length.toLocaleString()}`; $('flipAt').value = at; $('flipAt').setAttribute('aria-valuetext', label(at)); };
+  const tell = () => { $('flipName').textContent = label(at); $('flipSay').textContent = `Page ${(at + 1).toLocaleString()} of ${P.length.toLocaleString()}${$('flipCat').value === '' ? '' : `, ${SHELF[+$('flipCat').value].name}`}`; $('flipAt').value = at; $('flipAt').setAttribute('aria-valuetext', label(at)); };
   const tick = now => {
     if (!on) return; raf = requestAnimationFrame(tick); const gap = +$('flipSpeed').value; air = air.filter(a => now - a.t < a.d);
     if (!held && !document.hidden && now - born >= gap) { const n = shown === null ? at : at + 1, q = P[n] && get(n); if (!q) { held = true; $('flipPause').textContent = 'Play'; } else if (q.im !== null) { if (shown) air.push({ im: shown, t: now, d: Math.max(230, gap * 1.7) }); at = n; shown = q.im || null; born = now; tell(); ahead(); } }
     paintBook(now);
   };
   const jump = async i => { at = Math.max(0, Math.min(P.length - 1, i)); air = []; tell(); ahead(); const me = at, q = get(at); await q.job.catch(() => { }); if (me === at) { shown = q.im || null; born = performance.now(); } };
+  /* the pages of the book: everything, one category, or one sub-category */
+  const fill = () => { const c = $('flipCat').value, s = $('flipSub').value; P = ITEMS.filter(f => !f.own && (c === '' || f.t === +c) && (c === '' || s === '' || f.g === +s)).map((f, i) => [f, i]).sort((a, b) => a[0].t - b[0].t || a[1] - b[1]).flatMap(([f]) => f.k === 'animal' ? [0, 1, 2, 3, 4].map(v => [f, v]) : [[f, 0]]); at = Math.min(at, P.length - 1); $('flipAt').max = P.length - 1; };
   return {
+    async pick() { await listed; at = 0; if (!on) return this.open(); for (const q of pics.values()) if (q.im === null) q.job.drop?.(); pics.clear(); shown = null; fill(); this.hold(false); await jump(0); },
     async open() {
       const b = $('flipGo'); b.disabled = true; try { await Promise.all([listed, extra('flipbook.js')]); } finally { b.disabled = false; }
       /* in the order of the gallery, every version of every drawing */
-      P = ITEMS.filter(f => !f.own).map((f, i) => [f, i]).sort((a, b) => a[0].t - b[0].t || a[1] - b[1]).flatMap(([f]) => f.k === 'animal' ? [0, 1, 2, 3, 4].map(v => [f, v]) : [[f, 0]]);
+      fill();
       if (!desk) { desk = document.createElement('canvas'); desk.width = FLIP.W * 1.5; desk.height = FLIP.H * 1.5; const d = desk.getContext('2d'); d.scale(1.5, 1.5); FLIP.desk(d); const c = $('flipLive'); c.width = desk.width; c.height = desk.height; X = c.getContext('2d'); }
-      $('flipAt').max = P.length - 1; $('flipGif').parentElement.hidden = true; $('flipLive').hidden = false; $('flipBtns').hidden = true; $('flipCtl').hidden = false; on = true; held = calm.matches; $('flipPause').textContent = held ? 'Play' : 'Pause'; shown = null; paintBook(0); await jump(at); raf = requestAnimationFrame(tick); $('flipPause').focus({ preventScroll: true });
+      $('flipGif').parentElement.hidden = true; $('flipLive').hidden = false; $('flipBtns').hidden = true; $('flipCtl').hidden = false; on = true; held = calm.matches; $('flipPause').textContent = held ? 'Play' : 'Pause'; shown = null; paintBook(0); await jump(at); raf = requestAnimationFrame(tick); $('flipPause').focus({ preventScroll: true });
     },
-    shut() { on = false; cancelAnimationFrame(raf); for (const q of pics.values()) if (q.im === null) q.job.drop?.(); pics.clear(); air = []; $('flipGif').parentElement.hidden = false; $('flipLive').hidden = true; $('flipBtns').hidden = false; $('flipCtl').hidden = true; $('flipName').textContent = 'Everything Harmony can draw, in one flipbook'; $('flipSay').textContent = `${TOTAL.toLocaleString()} drawings. Pick any page and learn to draw it.`; $('flipGo').focus({ preventScroll: true }); },
+    shut() { on = false; cancelAnimationFrame(raf); for (const q of pics.values()) if (q.im === null) q.job.drop?.(); pics.clear(); air = []; $('flipGif').parentElement.hidden = false; $('flipLive').hidden = true; $('flipBtns').hidden = false; $('flipCtl').hidden = true; $('flipName').textContent = 'Everything Harmony can draw, in one flipbook'; $('flipSay').textContent = `${TOTAL.toLocaleString()} drawings. Pick a category, or flip through all of them.`; $('flipGo').focus({ preventScroll: true }); },
     hold(v = !held) { held = v; $('flipPause').textContent = held ? 'Play' : 'Pause'; born = 0; }, jump, here: () => P[at]
   };
 })();
+SHELF.forEach((t, i) => { if (i !== MINE) $('flipCat').add(new Option(`${t.name} (${t.n.toLocaleString()})`, i)); });
+$('flipCat').onchange = async e => { await listed; const c = e.target.value, S = $('flipSub'), L = c === '' ? [] : G.map((g, i) => [g, i]).filter(([g]) => g.t === +c); S.innerHTML = ''; S.add(new Option('All of them', '')); L.forEach(([g, i]) => S.add(new Option(g.s, i))); S.hidden = L.length < 2; flip.pick(); }; $('flipSub').onchange = () => flip.pick();
 $('flipGo').onclick = $('flipGif').onclick = () => flip.open(); $('flipShut').onclick = () => flip.shut(); $('flipPause').onclick = () => flip.hold(); $('flipLive').onclick = () => flip.hold(); $('flipAt').oninput = e => flip.jump(+e.target.value);
 $('flipDraw').onclick = () => { const [f, v] = flip.here(); flip.hold(true); open(f, v, false); $('lesson').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); };
 

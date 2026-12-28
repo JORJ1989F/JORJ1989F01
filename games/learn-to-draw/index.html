@@ -43,7 +43,7 @@ header nav{display:flex;gap:10px;flex:none}header a.btn{display:flex;align-items
 #top{position:relative;overflow:clip}
 #flip{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 max(46px,5vw);align-items:center;padding-bottom:22px}
 #book{max-width:520px;width:100%;justify-self:center;border:3px solid var(--ink);border-radius:22px;overflow:hidden;background:#b0804f}#book img,#book canvas{display:block;width:100%;height:auto;aspect-ratio:640/350}
-#flipSide{max-width:560px}#flip h2{font-size:clamp(25px,2.7vw,42px)}#flipSay{margin-top:8px;min-height:1.45em}#flipBtns{margin-top:14px}
+#flipSide{max-width:560px}#flip h2{font-size:clamp(25px,2.7vw,42px)}#flipSay{margin-top:8px;min-height:1.45em}#flipPick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#flipPick select{max-width:100%;text-overflow:ellipsis}#flipBtns{margin-top:10px}
 #flipCtl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#flipAt{flex:1 0 100%;height:34px;margin:0;accent-color:var(--ink);cursor:pointer}
 /* two copies of the spread: the flood is the finished one, and grows out from the drawing */
 .spread{position:absolute;inset:0;background:var(--sheet);pointer-events:none}
@@ -121,6 +121,10 @@ header nav{display:flex;gap:10px;flex:none}header a.btn{display:flex;align-items
     <div id="flipSide">
       <h2 id="flipName">Everything Harmony can draw, in one flipbook</h2>
       <p id="flipSay"></p>
+      <div id="flipPick">
+        <select class="btn" id="flipCat" aria-label="Category in the flipbook"><option value="">Every category</option></select>
+        <select class="btn" id="flipSub" aria-label="Sub-category in the flipbook" hidden></select>
+      </div>
       <div id="flipBtns"><button class="btn main" id="flipGo">Flip through every one</button></div>
       <div id="flipCtl" hidden>
         <input type="range" id="flipAt" min="0" value="0" aria-label="Page of the flipbook">
