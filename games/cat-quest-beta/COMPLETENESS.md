@@ -11,7 +11,12 @@ Level reached: **1 to 2 (not publishable)**. Verified means seen in the running 
 | Pong 3D, other 9 worlds | Verified | Each loads with no errors; before and after in `review/kitty-pong-worlds-*.jpg`; phone landscape rally on Snow Lodge, Coral Dome, Space Station. Levels not played to the end |
 | Pong 3D on an upright phone | Built | Loads, but the narrow view shows the table and little scenery |
 | Pong 3D frame rate | Can't test | Draw calls per frame at Medium: original 407 to 474, Beta 219 to 421, Living Room 692 |
-| Story mode 3D rebuild, 171 levels | Missing | |
+| Story world 1, Home Sweet Home, in 3D (four level themes and the Sir Barksalot boss) | Verified | Screenshots, no page errors; before and after in `review/story-world-1-before-after.jpg`; cats, foes, pets, critters, items and scenery drawn in 3D. Not played to the end |
+| Same renderer in classic bonus levels | Built | They share these themes; not looked at |
+| Dog-skin foes in 3D levels | Missing | Still the flat original art |
+| Story play check | Verified | Short run and jump at Medium, High and phone landscape; fallback to the flat drawing works |
+| Story frame rate | Can't test | No graphics card; about 970 to 1100 draw calls a frame on level 1, not yet reduced |
+| Story worlds 2 to 21 in 3D | Missing | |
 | Other 12 games rebuilt | Missing | |
 | Plush audit of every screen | Missing | |
 | New menus and HUD | Missing | |

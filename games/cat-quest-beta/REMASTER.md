@@ -107,3 +107,13 @@ The shared pause menu offers 25 graphics, 24 sound and 10 control settings. They
 
 ## Controls
 Keyboard, mouse, controller and touch, as in the original. Full per-game action list: not yet written.
+
+## Story world 1 in 3D (story3d.js, pets3d.js)
+Physics, levels, hitboxes and controls are the original's; only the drawing changed. Cats are drawn 1.22 times the sprite size so they read as well as the flat ones did.
+
+| Theme | Sky and main light | Accents |
+|---|---|---|
+| Sunny Backyard | Blue sky, high warm sun | Apples, flowers, red roofs |
+| Sunset Rooftops | Orange sky, low sun | Water towers, balloon |
+| Midnight Alley | Navy night, cool moonlight | Neon signs, street lamps |
+| Kitchen Chaos | Warm indoor light | Tiles, windows, hanging pans |

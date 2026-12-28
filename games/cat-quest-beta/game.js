@@ -2438,6 +2438,7 @@ function render(){
   if(!L){ctx.fillStyle='#1d1745';ctx.fillRect(0,0,VW,VH);return;}
   const sh=shake>0.5?shake:0;
   ctx.save(); if(sh)ctx.translate((Math.random()-.5)*sh,(Math.random()-.5)*sh);
+  if(!(window.CQ3D&&CQ3D.draw())){
   drawBG();
   if(L.half){const a=Math.max(0,Math.min(1,(cam+VW/2-L.half)/260));if(a>0){ctx.fillStyle='rgba('+VARTINT[L.var]+','+(0.16*a)+')';ctx.fillRect(0,0,VW,VH);}}
   if(P&&P.nipT>0&&state!=='menu')drawTieDye(); drawTiles(); drawGoal(); drawHalf();
@@ -2454,6 +2455,7 @@ function render(){
       if(p.dashT>0){ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=2;for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(p.x-cam-p.face*(8+i*10),p.y+6+i*7);ctx.lineTo(p.x-cam-p.face*(28+i*10),p.y+6+i*7);ctx.stroke();}}
       if(p.slamming){ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(p.x-cam+4,p.y-40,p.w-8,40);}
     }
+  }
   }
   for(const q of parts){ctx.globalAlpha=Math.max(0,q.life/q.max);ctx.fillStyle=q.col;ctx.fillRect(q.x-cam-q.sz/2,q.y-q.sz/2,q.sz,q.sz);} ctx.globalAlpha=1;
   ctx.font='bold 14px system-ui'; ctx.textAlign='center';
