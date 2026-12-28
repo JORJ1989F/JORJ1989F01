@@ -30,7 +30,7 @@ export function makeCat(cat){
   }
   const nose=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),M('#ff77b7'));nose.position.set(0,-.02,-.5);head.add(nose);
   if(dark){const st=new THREE.Mesh(new THREE.BoxGeometry(.06,.12,.04),M(dark));st.position.set(0,.3,-.3);head.add(st);}
-  const col=new THREE.Mesh(new THREE.TorusGeometry(.26,.05,8,20),M(cat.collar,{emissive:cat.collar,emissiveIntensity:.15}));col.rotation.x=Math.PI/2;col.position.set(0,.66,-.18);head.add(col);
+  const col=new THREE.Mesh(new THREE.TorusGeometry(.26,.05,8,20),M(cat.collar,{emissive:cat.collar,emissiveIntensity:.15}));col.rotation.x=Math.PI/2;col.position.set(0,-.25,.01);head.add(col);
   for(const [x,z] of [[-.2,-.14],[.2,-.14],[-.2,.2],[.2,.2]]){const l=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.16,4,8),bodyM);l.position.set(x,.14,z);l.castShadow=true;g.add(l);}
   const tail=new THREE.Group();tail.position.set(0,.5,.4);g.add(tail);
   for(let k=0;k<4;k++){const t=new THREE.Mesh(new THREE.SphereGeometry(.09-k*.012,10,8),bodyM);t.position.set(0,k*.14,k*.08);tail.add(t);}
@@ -52,7 +52,7 @@ export function makeDog(){
     const eye=new THREE.Mesh(new THREE.SphereGeometry(.055,12,10),M('#111'));eye.position.set(sx*.14,.06,-.33);head.add(eye);
   }
   const nose=new THREE.Mesh(new THREE.SphereGeometry(.07,12,10),M('#111'));nose.position.set(0,-.08,-.36);head.add(nose);
-  const col=new THREE.Mesh(new THREE.TorusGeometry(.26,.05,8,20),M('#ffd84a',{emissive:'#ffd84a',emissiveIntensity:.2}));col.rotation.x=Math.PI/2;col.position.set(0,.68,-.18);head.add(col);
+  const col=new THREE.Mesh(new THREE.TorusGeometry(.26,.05,8,20),M('#ffd84a',{emissive:'#ffd84a',emissiveIntensity:.2}));col.rotation.x=Math.PI/2;col.position.set(0,-.25,.01);head.add(col);
   for(const [x,z] of [[-.2,-.14],[.2,-.14],[-.2,.2],[.2,.2]]){const l=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.16,4,8),white);l.position.set(x,.14,z);g.add(l);}
   const tail=new THREE.Mesh(new THREE.CapsuleGeometry(.05,.3,4,8),white);tail.position.set(0,.7,.5);tail.rotation.x=-.6;g.add(tail);
   // spray bottle in the right paw

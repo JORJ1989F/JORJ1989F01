@@ -1,6 +1,7 @@
 import * as THREE from './vendor/three.module.js';
 import { mzGen } from './mzgen.js';
 import { makeCat, selectedCat } from './char3d.js';
+import './kittymaze3d.js';
 
 // 3D maze: same levels, rules, enemies and progress as the 2D maze. 1 world unit = 1 tile.
 const TS=32, RAD=9, DKC=['#ff4d6d','#3a86ff','#2ec27e'];
@@ -285,7 +286,7 @@ const B=[
  [()=>{const g=new THREE.Group();g.add(P(new THREE.CylinderGeometry(.025,.025,.34,5),'#ffffff',.17));g.add(P(new THREE.SphereGeometry(.13,8,6),'#ff5fa8',.38));return g;},()=>P(new THREE.TorusGeometry(.1,.04,6,10),'#ffd84a',.06)],
  [()=>{const g=new THREE.Group();g.add(P(new THREE.CylinderGeometry(.04,.05,.2,6),'#f2eede',.1));const c=P(new THREE.SphereGeometry(.14,8,6),'#8fb8ff',.22,{emissive:'#6a8cff',emissiveIntensity:.5});c.scale.y=.6;g.add(c);return g;},()=>P(new THREE.IcosahedronGeometry(.1),'#cfd8ff',.1)],
  [()=>{const m=P(new THREE.SphereGeometry(.17,10,8),'#ff8a2a',.14);m.scale.y=.75;return m;},()=>P(new THREE.BoxGeometry(.18,.3,.06),'#8a8fa0',.15)],
- [()=>{const g=new THREE.Group();for(const dx of [-.08,0,.08])g.add(Object.assign(P(new THREE.SphereGeometry(.1,8,6),'#ffffff',.1),{position:new THREE.Vector3(dx,.1,0)}));return g;},()=>P(new THREE.ConeGeometry(.1,.3,5),'#7ad07a',.15)],
+ [()=>{const g=new THREE.Group();for(const dx of [-.08,0,.08])g.add((()=>{const m=P(new THREE.SphereGeometry(.1,8,6),'#ffffff',.1);m.position.x=dx;return m;})());return g;},()=>P(new THREE.ConeGeometry(.1,.3,5),'#7ad07a',.15)],
  [()=>P(new THREE.CylinderGeometry(.06,.1,.5,6),'#8fb8ff',.25,{emissive:'#5a7aff',emissiveIntensity:.4}),()=>P(new THREE.SphereGeometry(.12,10,8),'#c08bff',.14)],
  [()=>{const g=new THREE.Group();for(const a of [-.4,0,.4]){const c=P(new THREE.ConeGeometry(.05,.34,5),'#ff7a6a',.17);c.rotation.z=a;g.add(c);}return g;},()=>P(new THREE.SphereGeometry(.12,8,6),'#ffd2e0',.08)]
 ];
@@ -304,3 +305,52 @@ function tick(){requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
 })();}catch(err){console.warn('maze variety skipped',err);}
+
+/* ===== modelled pass: textured walls, toppers and built pieces (looks only; rules untouched) =====
+   The Kitty Maze models are drawn in 2D-maze pixels, so one tile is 32 of their units. */
+try{(function(){
+const K=window.CQ3DKit,MK=window.CQM3DKit,U=1/TS;
+const hex='#'+new THREE.Color(WALLS[w]).getHexString();
+const wt=MK.wallTex(w,hex),ft=MK.floorTex(w,'#e8e8e8');
+walls.material.map=wt;walls.material.needsUpdate=true;floor.material.map=ft;floor.material.needsUpdate=true;
+const g1=new THREE.Color(),o=new THREE.Object3D();
+/* toppers on wall tops, shown as the fog of war lifts */
+const tops=new Map(),isW=[];for(let key=0;key<N;key++)if(M.g[(key/M.W)|0][key%M.W]==='#')isW.push(key);
+const sets=MK.decor(w).map(([gm,mat,sx,sy,sz],j)=>{
+  const list=isW.filter(key=>hsh(key*2.7+j*31)<(j?.2:(w===0||w===5||w===7?.8:.28)));
+  const im=new THREE.InstancedMesh(gm,mat,Math.max(1,list.length));im.count=list.length;im.castShadow=true;im.frustumCulled=false;scene.add(im);
+  list.forEach((key,n)=>{if(!tops.has(key))tops.set(key,[]);tops.get(key).push({im,n,j,sx,sy,sz});});return im;});
+const wp=paint;
+paint=function(key){wp(key);
+  const x=key%M.W,y=(key-x)/M.W,wall=M.g[y][x]==='#';
+  if(wall){const b=.86+hsh(key*5.9)*.28;walls.setColorAt(key,g1.setRGB(b,b,b));}
+  /* drawn lower than before so the cat and pick-ups stay in view; the outer ring stays a touch taller */
+  if(wall&&Z.seen[key]===1){const hh=x===0||y===0||x===M.W-1||y===M.H-1?.95:.56+hsh(key*1.7)*.16;o.position.set(x+.5,hh*.5,y+.5);o.rotation.set(0,0,0);o.scale.set(1,hh,1);o.updateMatrix();walls.setMatrixAt(key,o.matrix);}
+  const l=tops.get(key);if(!l)return;
+  walls.getMatrixAt(key,o.matrix);const top=o.matrix.elements[5];
+  for(const d of l){const s=Z.seen[key]===1?(.75+hsh(key+d.j*7)*.4)*U:0;
+    o.position.set(x+.5+(hsh(key*1.3+d.j)-.5)*.5,top+d.sy*s*.42,y+.5+(hsh(key*4.1+d.j)-.5)*.5);
+    o.rotation.set(0,hsh(key*.7)*1.2-.6,0);o.scale.set(d.sx*s,d.sy*s,d.sz*s);o.updateMatrix();d.im.setMatrixAt(d.n,o.matrix);d.im.instanceMatrix.needsUpdate=true;}
+};
+for(let key=0;key<N;key++)paint(key);
+walls.instanceColor.needsUpdate=true;walls.instanceMatrix.needsUpdate=true;
+/* swap each plain shape for a built model: the old mesh stays as the moving holder, only its own surface is hidden */
+const wear=(mesh,model,s,y)=>{mesh.material=mesh.material.clone();mesh.material.visible=false;mesh.castShadow=false;model.scale.setScalar(s*U);model.position.y=y;mesh.add(model);return model;};
+M.treats.forEach(q=>{wear(q.mesh,MK.treat(q.kind),1.25,.1);q.mesh.rotation.x=0;});
+M.keys.forEach(q=>wear(q.mesh,MK.keyModel(DKC[q.c]),1.2,0));
+M.nips.forEach(q=>wear(q.mesh,K.nipModel(),1.05,-.05));
+M.doors.forEach(d=>wear(d.mesh,MK.doorModel(DKC[d.c]),1.05,-.45));
+const goalM=wear(goal,MK.goal(),1,-.8);
+const sp=M.spikes.map(s=>{s.mesh.material.visible=false;const g=MK.spikes();g.scale.setScalar(U);g.position.set(s.x+.5,0,s.y+.5);scene.add(g);return [s,g];});
+const po=[];for(const p of M.portals)for(const c of [p.a,p.b]){const g=MK.portal();g.scale.setScalar(U);g.position.set(c[0]+.5,0,c[1]+.5);scene.add(g);po.push([c,g]);}
+/* the critter builder normally gets this from the main game, which this page does not load */
+window.critInfo=window.critInfo||(v=>{const hue=Math.floor(hsh(v*3.7+1)*360),h2=(hue+140+Math.floor(hsh(v*1.9)*80))%360;
+  return {s:v%10,m:Math.floor(v/10)%10,body:'hsl('+hue+',68%,58%)',dark:'hsl('+hue+',58%,36%)',acc:'hsl('+h2+',80%,62%)'};});
+M.foes.forEach(f=>{const c=K.PETS3.crit(f.v,30,28);c.g.scale.multiplyScalar(1.15*U);c.g.rotation.y=Math.PI/2;f.mesh.clear();f.mesh.add(c.g);});
+(function tick(){requestAnimationFrame(tick);
+  for(const [s,g] of sp){const p=(Z.t+s.ph)%120,up=p<60;g.visible=Z.seen[s.y*M.W+s.x]===1;g.userData.up.visible=up;g.userData.warn.visible=!up&&p>100;}
+  po.forEach(([c,g],i)=>{g.visible=Z.seen[c[1]*M.W+c[0]]===1;g.userData.rings.forEach((r,j)=>{r.rotation.y=Z.t*.1*(j%2?1:-1)+i;});});
+  const fish=goalM.userData.fish;fish.position.y=17+Math.abs(Math.sin(Z.t*.12))*6;
+})();
+window.__mzm=1;
+})();}catch(err){console.warn('maze models skipped',err);}

@@ -24,6 +24,8 @@ Level reached: **1 to 2 (not publishable)**. Verified means seen in the running 
 | Pong matches played to the end by hand | Can't test | Too slow without a graphics card; ball and paddle code is unchanged |
 | Kitty Pac in 3D (10 worlds) | Verified | One maze in each world screenshotted; keyboard play with kibble eaten, a lost life, win, loss and the flat fallback ran with no errors |
 | Run 3D (endless run) scenery and obstacles | Verified | Snow peaks and hills, fuller trees and bushes, cat statues, grass tufts, new logs, rocks and gates. A short run by keyboard; both obstacle types end the run when hit. Jumping and sliding past them and the dusk colours not tried |
+| Maze 3D textured walls and modelled pieces (10 worlds, 100 mazes) | Verified | One maze per world screenshotted fully revealed; on one maze, keyboard movement, treats collected, a lost heart and the win screen (cat moved to the goal by script). No full playthrough |
+| Maze 3D Sky Garden scenery (was silently missing) and cat collar position | Verified | Both faults were already in the source game; fixed in this Beta only |
 | Pac mazes cleared by hand | Can't test | Too slow without a graphics card; maze and hit-check code is unchanged |
 | Kitty Tetris pieces as modelled toys, larger cat and dog | Verified | Two levels loaded and pieces dropped and held by keyboard with no errors; a line clear was not tried |
 | Cat Jewels pieces as modelled toys | Verified | One level loaded; one match made by dragging, score and move count updated, no errors |
