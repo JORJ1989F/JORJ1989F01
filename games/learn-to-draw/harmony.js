@@ -5,7 +5,7 @@
 const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg', calm = matchMedia('(prefers-reduced-motion:reduce)');
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('flowers-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('flowers-' + k, JSON.stringify(v)); } catch { } } };
 const LEVEL = ['Very easy', 'Easy', 'Medium', 'Detailed'], ONE = { flower: 'drawing', animal: 'animal', scene: 'landscape', symbol: 'symbol' };
-const isTech = f => /^(tech|contour|circulism)-/.test(f.id), unit = f => f.k === 'animal' || isTech(f) ? 'Step' : 'Line';
+const isTech = f => /^(tech|contour|circulism|comic)-/.test(f.id), unit = f => f.k === 'animal' || isTech(f) ? 'Step' : 'Line';
 const keyOf = (f, v = 0) => f.k === 'animal' ? `${f.id}-${v + 1}` : f.id, keysOf = f => f.k === 'animal' ? [0, 1, 2, 3, 4].map(v => keyOf(f, v)) : [f.id];
 $('total').textContent = TOTAL.toLocaleString();
 
