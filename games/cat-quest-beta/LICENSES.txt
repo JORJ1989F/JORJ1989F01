@@ -1,4 +1,4 @@
 Added in the Beta (Produced by Jack Orville Rose Jr):
-beta.js, start.html, living-room.js: written for this game; all room art is drawn in code.
+beta.js, start.html, living-room.js, worlds.js, scene-kit.js, merge.js: written for this game; all room and world art is drawn in code.
 kit/: copies of this library's shared scripts, so the Beta changes no other game.
 kit/surf/detail.jpg: CC0, as noted in kit/truelight.js.

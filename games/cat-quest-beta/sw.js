@@ -6,7 +6,7 @@
    S6 partial (206) and error responses are never cached */
 const JSON_SONGS = ["music/whisker-parade.mid", "music/warm-windowsill.mid", "music/rooftop-chase.mid", "music/yarn-ball.mid", "music/temple-paws.mid", "music/fish-market.mid", "music/midnight-alley.mid", "music/kibble-maze.mid", "music/snow-paws.mid", "music/nine-lives.mid"];
 const V = 'cqb-0.9', RT = 'cqb-rt-1', LIB = 'cqb-lib-1';
-const CORE = ['beta.js', 'start.html', './', 'index.html', 'mobile.css', 'fonts/lilita-one.woff2', 'mobile.js', 'game.js', 'store.js', 'improve.js', 'badges.js', 'release.js',
+const CORE = ['beta.js', 'start.html','living-room.js','scene-kit.js','worlds.js','merge.js', './', 'index.html', 'mobile.css', 'fonts/lilita-one.woff2', 'mobile.js', 'game.js', 'store.js', 'improve.js', 'badges.js', 'release.js',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
   'midi.js', 'portrait.js', 'desktop.js', 'music/playlist.json', ...JSON_SONGS, 'crossroad2d.html', 'crossroad2d.css', 'crossroad2d.js', 'polish3d.js', 'polish3d.css', 'owmap.js',
   ...['story', 'run', 'temple', 'maze', 'pong', 'pac', 'tet', 'jewels', 'run3d', 'maze3d', 'pong3d', 'pac3d', 'frog3d', 'cross2d'].map(n => 'img/prev/' + n + '.webp')];

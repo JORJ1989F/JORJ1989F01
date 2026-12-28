@@ -7,7 +7,7 @@ Source: `games/cat-quest` in JORJ1989F09, the copy the library lists. The origin
 Work branch only. **Not published and not in the library** (completeness level 1 to 2, the prompt needs 3 or 4).
 
 Done: separate save names, graphics chooser, Beta label, offline-cache fix, Cat Jewels PLAY fix,
-Kitty Pong 3D World 1 "Living Room" rebuilt.
+Kitty Pong 3D scenery and lighting rebuilt in all 10 worlds (50 levels). The original bleacher crowd is now plush friends who bounce when someone scores.
 
 ## Art direction
 Stitched-toy cozy: a lived-in home at golden hour. Oak, woven cloth, brass, firelight and lamp pools.
@@ -17,8 +17,17 @@ Friends and crowds are stuffed animals with button eyes and seams. The play surf
 | Map | Time | Key | Fill | Local lights | Focus |
 |---|---|---|---|---|---|
 | Pong 3D, Living Room | Evening | Low warm sun from the window side | Warm hemisphere, cool rim | Fireplace (flickers), floor lamp, table spot, ball glow | The table |
+| Backyard | Morning | High warm sun | Sky and grass hemisphere | None | The table, apple tree |
+| Beach Club | Noon | High sun | Sand bounce | None | The table, sandcastle |
+| Snow Lodge | Night | Blue moonlight | Cool hemisphere | Lodge windows, campfire | The table, lodge, fire |
+| Candy Arena | Day | Soft warm sun | Pink bounce, violet rim | None | The table, cake |
+| Desert Court | Dusk | Low orange sun, long shadows | Warm hemisphere | None | The table, pyramid and stone cat |
+| Coral Dome | Underwater | Cyan from above | Deep blue, pink rim | Treasure, pearl; moving light ripples | The table, chest, clam |
+| Neon Arcade | Indoors, night | Dim violet | Pink rim | Pink, cyan and violet neon | The table, claw machine |
+| Haunted Hall | Night | Moonlight | Dim violet | Flickering candelabra, window shapes | The table, clock |
+| Space Station | Orbit | Hard white | Cyan rim | Window and console glow | The table, planet windows |
 
-Gameplay view: this world's camera is tilted from about 70 to 61 degrees so the room can be seen. Table, ball, paddles and rules are unchanged.
+Gameplay view: the camera in all ten worlds is tilted from about 70 to 61 degrees so the scenery can be seen. Table, ball, paddles and rules are unchanged.
 
 ## Characters
 | Name | Description | Speed | Jump | Hearts | Move |

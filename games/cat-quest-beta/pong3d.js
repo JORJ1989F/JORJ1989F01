@@ -1,6 +1,8 @@
 import * as THREE from './vendor/three.module.js';
 import { makeCat, makeDog, selectedCat } from './char3d.js';
 import { livingRoom } from './living-room.js';
+import { buildWorld } from './worlds.js';
+import { mergeScenery } from './merge.js';
 
 // 3D pong: the cat (you) on the left, the dog on the right. First to 5 wins.
 const HX=10, HZ=6, BR=.36, WIN=5, PL=2.7, CX=-8.9, DX=8.9, LIM=HZ-PL/2, W0=HZ-BR;
@@ -344,7 +346,7 @@ requestAnimationFrame(frame);
   const TH=PW[Math.floor(L/5)];
   scene.background=tex(cv(4,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,TH.sky[0]);gr.addColorStop(.55,TH.sky[1]);gr.addColorStop(1,TH.sky[2]);g.fillStyle=gr;g.fillRect(0,0,w,h);}));
   scene.fog.color.set(TH.fog);floor.material.color.set(TH.floor);
-  const SC=[],add=(m,fn)=>{scene.add(m);if(fn)SC.push({m,fn,p:Math.random()*6.28,b:m.position.clone()});return m;};
+  const SC=[],add=(m,fn)=>{scene.add(m);if(fn){m.userData.anim=1;SC.push({m,fn,p:Math.random()*6.28,b:m.position.clone()});}return m;};
   const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6},o||{}));
   const G=(c,op)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:op==null?.9:op,depthWrite:false});
   const FY=-2.4;
@@ -415,6 +417,7 @@ requestAnimationFrame(frame);
     crystals(){for(let i=0;i<12;i++){const c=new THREE.Mesh(new THREE.OctahedronGeometry(rnd(.5,1.1)),M(['#46e0ff','#c08bff','#ff6fd8'][i%3],{emissive:'#6040ff',emissiveIntensity:.45,flatShading:true}));c.scale.y=1.8;const [x,z]=spot(13,22);c.position.set(x,FY+1.6,z);
       add(c,(m,t,o)=>{m.rotation.y=t*.7+o.p;m.position.y=o.b.y+Math.sin(t+o.p)*.4;});}}
   };
-  if(TH.n==='Living Room'){U.set(-.48,.877,0).normalize();try{livingRoom({THREE,scene,add,floor,hemi,sun,spot,rimL,stars,FY,cheering:()=>P.cheer>0});}catch(e){console.error('living room',e);}}else TH.k.forEach(k=>{try{K[k]&&K[k]();}catch(e){console.warn('scenery',k,e);}});
+  const firstProp=scene.children.length;if(TH.n==='Living Room'){U.set(-.48,.877,0).normalize();try{livingRoom({THREE,scene,add,floor,hemi,sun,spot,rimL,stars,FY,cheering:()=>P.cheer>0});}catch(e){console.error('living room',e);}}else if((U.set(-.48,.877,0).normalize(),buildWorld(TH.n,{THREE,scene,add,floor,hemi,sun,spot,rimL,stars,felt,FY,cheering:()=>P.cheer>0}))){}else TH.k.forEach(k=>{try{K[k]&&K[k]();}catch(e){console.warn('scenery',k,e);}});
+  try{mergeScenery(THREE,scene,firstProp);}catch(e){console.error('merge',e);}
   (function anim(now){const t=now/1000;for(const o of SC)o.fn(o.m,t,o);requestAnimationFrame(anim);})(0);
 })();
