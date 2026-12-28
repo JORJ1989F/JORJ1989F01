@@ -70,7 +70,7 @@ const paint = c => c[0] === '@' ? `url(#s${c.slice(1)})` : c, esc = s => String(
 async function load(f, v = 0, at = 1, go = false) {
   const my = ++turn; stop(); let d; try { d = await crew.ask({ job: 'drawing', r: refOf(f, v) }, () => -1e9, true); } catch (e) { console.error(e); return; } if (my !== turn) return;
   const other = !item || item.id !== f.id; item = f; view = v; draw = d; mine = []; music.i = -1; setHue(hueDeg(f.c, f.id));
-  const wide = d.W > d.H; $('stage').setAttribute('viewBox', `0 0 ${d.W} ${d.H}`); $('paper').classList.toggle('wide', wide); $('paper').classList.toggle('scene', f.k === 'scene');
+  const wide = d.W > d.H; $('stage').setAttribute('viewBox', `0 0 ${d.W} ${d.H}`); $('paper').classList.toggle('wide', wide); $('paper').classList.toggle('scene', f.k === 'scene' || /^(city|nature)-/.test(f.id));
   $('defs').innerHTML = d.grads.map((g, i) => `<radialGradient id="s${i}" gradientUnits="userSpaceOnUse" cx="${g.x}" cy="${g.y}" r="${g.r}">${g.c.map((c, k) => `<stop offset="${k / (g.c.length - 1)}" stop-color="${c}"/>`).join('')}</radialGradient>`).join('') + d.clips.map((c, i) => `<clipPath id="sc${i}"><path d="${c}"/></clipPath>`).join('');
   $('fills').innerHTML = d.fills.map((q, i) => `<path d="${q.d}"${q.e ? ' fill-rule="evenodd"' : ''}${q.k >= 0 ? ` clip-path="url(#sc${q.k})"` : ''} style="fill:${paint(q.c)};--d:${r1(i / d.fills.length * 1.1)}s"/>`).join('');
   $('lines').innerHTML = d.steps.map(s => `<g class="${s.guide ? 'guide' : ''}">${s.lines.map(l => `<path d="${l.d}"${l.w === 1 ? '' : ` style="stroke-width:${(2.6 * l.w).toFixed(2)}"`}/>`).join('')}</g>`).join('');

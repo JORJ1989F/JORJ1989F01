@@ -8,13 +8,13 @@
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
 const HERE = __dirname, OUT = path.join(HERE, 'built'), read = f => fs.readFileSync(path.join(HERE, f), 'utf8'), put = (f, s) => fs.writeFileSync(path.join(OUT, f), s);
 
-const SYSTEM = ['sketch', 'engine', 'harmony', 'build', 'app', 'counts'];
+const SYSTEM = ['sketch', 'engine', 'harmony', 'build', 'app', 'counts', 'pic-kit'];
 /* files that share helpers stay together, in this order */
 const TOGETHER = { animals: ['rig-quad', 'mammals', 'mammals2', 'primates', 'rig-bird', 'birds', 'reptiles', 'sea', 'bugs', 'critters'], landscapes: ['scene-kit', 'scenes1', 'scenes2'] };
 /* the landscapes borrow a few helpers from the first animal file */
-const BORROWS = { landscapes: ['rig-quad'] };
+const BORROWS = { landscapes: ['rig-quad'], cats: ['rig-quad'], dogs: ['rig-quad'], 'more-birds': ['rig-quad', 'rig-bird'], hearts: ['pic-kit'], stars: ['pic-kit'], trees: ['pic-kit'], 'more-houses': ['pic-kit'], vehicles: ['pic-kit'], 'at-home': ['pic-kit'], everyone: ['pic-kit'], cityscapes: ['pic-kit'], naturescapes: ['pic-kit'] };
 /* order of the other files in the gallery; anything new goes at the end */
-const ORDER = ['simple', 'flowers', 'more-drawings', 'wildflowers', 'leaves', 'fish', 'goofy-sea', 'mandalas', 'star_mandalas', 'heart_mandalas', 'cat_mandalas', 'stained-glass', 'portraits', 'buildings', 'sun-moon', 'weather', '3d-shapes', 'technique-drawings', 'art-styles', 'two-line-drawings', 'three-line-drawings', 'five-line-drawings', 'symbols', 'symbols2'];
+const ORDER = ['simple', 'flowers', 'more-drawings', 'wildflowers', 'leaves', 'fish', 'goofy-sea', 'mandalas', 'star_mandalas', 'heart_mandalas', 'cat_mandalas', 'stained-glass', 'dogs', 'cats', 'more-birds', 'hearts', 'stars', 'trees', 'more-houses', 'vehicles', 'everyone', 'at-home', 'cityscapes', 'naturescapes', 'portraits', 'buildings', 'sun-moon', 'weather', '3d-shapes', 'technique-drawings', 'art-styles', 'two-line-drawings', 'three-line-drawings', 'five-line-drawings', 'symbols', 'symbols2'];
 
 /* tiles: name, cover drawing, the groups inside (names, or a test) */
 const has = (...L) => g => L.includes(g), starts = s => g => g.startsWith(s);
@@ -22,13 +22,25 @@ const TILES = [
   ['Animals', 'lion-1', (g, k) => k === 'animal'],
   ['Flowers', 'sunflower', has('Simple flowers', 'Daisy family', 'Open blooms', 'Layered blooms', 'Bulbs and lilies', 'Spikes and clusters', 'Exotics', 'More flowers')],
   ['Landscapes', 'scene-lighthouse-on-a-rock', (g, k) => k === 'scene'],
+  ['Dogs', 'dogs', starts('Dogs: ')],
+  ['Cats', 'cats', starts('Cats: ')],
+  ['Birds', 'more-birds', starts('More birds: ')],
+  ['People', 'everyone', starts('Everyone: ')],
+  ['Hearts', 'hearts', starts('Hearts: ')],
+  ['Stars', 'stars', starts('Stars: ')],
+  ['Vehicles', 'vehicles', starts('Vehicles: ')],
+  ['Cityscapes', 'cityscapes', starts('Cityscapes: ')],
+  ['Naturescapes', 'naturescapes', starts('Naturescapes: ')],
+  ['Trees', 'trees', starts('Trees: ')],
+  ['Houses', 'more-houses', starts('Houses: ')],
+  ['Around the house', 'at-home', starts('At home: ')],
   ['Fish', 'fish', has('Cute cartoon fish', 'Fish with patterns', 'Kinds of fish', 'Unusual fish', 'Underwater scenes', 'Fish bowls and ponds')],
   ['Mandalas', 'mandalas', g => / mandalas$/.test(g)],
   ['Leaves', 'leaf-split-leaf-monstera-leaf', starts('Leaves: ')],
   ['Goofy sea friends', 'goofy-sea', starts('Goofy ')],
   ['Stained glass', 'glass-owl-arched-sunburst', starts('Stained glass: ')],
   ['Wildflowers', 'wf-red-kangaroo-paw', starts('Wildflowers: ')],
-  ['People', 'portraits', has('Women', 'Men', 'Older people', 'Children', 'Hats and head coverings')],
+  ['Portraits', 'portraits', has('Women', 'Men', 'Older people', 'Children', 'Hats and head coverings')],
   ['Buildings', 'buildings', has('Houses', 'Shacks, cabins and barns', 'High rises', 'Places of worship', 'Town and landmarks')],
   ['Sun and moon', 'sun-moon', has('Suns with faces', 'Sun rays and patterns', 'Moons', 'Sun and moon together', 'Sunsets and sunrises', 'Moonlit nights')],
   ['Weather', 'weather', has('Clouds', 'Rain', 'Lightning', 'Cloud characters', 'Skies and storms')],
@@ -46,7 +58,7 @@ const TILES = [
   ['Alphabets', 'sym-3042', has('Latin letters', 'Accents and marks', 'Greek letters', 'Greek', 'Cyrillic', 'Armenian', 'Georgian', 'Hebrew', 'Arabic', 'Braille', 'Japanese, Korean and Bopomofo', 'Other alphabets')],
 ];
 const cap = s => s[0].toUpperCase() + s.slice(1), slug = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const short = g => cap(g.replace(/^(Leaves|Stained glass|Wildflowers|3D|Art|Two lines|Five lines): |^3-line |^Goofy /, '').replace(/ mandalas$/, ''));
+const short = g => cap(g.replace(/^(Dogs|Cats|More birds|Everyone|Hearts|Stars|Vehicles|Cityscapes|Naturescapes|Trees|Houses|At home|Leaves|Stained glass|Wildflowers|3D|Art|Two lines|Five lines): |^3-line |^Goofy /, '').replace(/ mandalas$/, ''));
 
 /* ---------- 1. wrap every file ---------- */
 fs.mkdirSync(OUT, { recursive: true });
@@ -67,7 +79,7 @@ const cut = (name, src) => {
   rows.forEach(r => (by.get(r[2]) || by.set(r[2], []).get(r[2])).push(r));
   return [...by].map(([g, R]) => [`${name}-${slug(g)}`, src.slice(0, a) + JSON.stringify(R) + src.slice(b).replace(/\nfor \(const f of SYMBOLS\).*/, '')]);
 };
-const packs = [...Object.entries(TOGETHER).map(([n, L]) => [n, [...(BORROWS[n] || []), ...L].filter(f => files.includes(f)).map(f => read(f + '.js')).join('\n')]), ...loose.flatMap(f => { const s = read(f + '.js'); return cut(f, s) || [[f, settle(f, s)]]; })].map(([n, s]) => [slug(n), wrap(n === slug(n) ? n : slug(n), n.startsWith('symbols2') ? 'const SYMBOLS = [];\n' + s : s)]);
+const packs = [...Object.entries(TOGETHER).map(([n, L]) => [n, [...(BORROWS[n] || []), ...L].filter(f => files.includes(f)).map(f => read(f + '.js')).join('\n')]), ...loose.flatMap(f => { const s = read(f + '.js'); return cut(f, s) || [[f, settle(f, [...(BORROWS[f] || []).map(b => read(b + '.js')), s].join('\n'))]]; })].map(([n, s]) => [slug(n), wrap(n === slug(n) ? n : slug(n), n.startsWith('symbols2') ? 'const SYMBOLS = [];\n' + s : s)]);
 const keep = new Set(packs.map(([n]) => `pack-${n}.js`)); fs.readdirSync(OUT).filter(f => f.startsWith('pack-') && !keep.has(f)).forEach(f => fs.unlinkSync(path.join(OUT, f)));
 packs.forEach(([n, s]) => put(`pack-${n}.js`, s));
 
