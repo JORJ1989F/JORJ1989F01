@@ -81,7 +81,7 @@ async function load(f, v = 0, at = 1, go = false) {
 }
 /* paint the page as it should look at the current step */
 function show(animate = false) {
-  cancelAnimationFrame(raf); $('pencil').setAttribute('visibility', 'hidden'); const end = step === last(), G = $('lines').children;
+  cancelAnimationFrame(raf); const end = step === last(); if (!animate || end) tool.away(); const G = $('lines').children;
   for (let i = 0; i < G.length; i++) { const g = G[i], hide = i >= step || (g.classList.contains('guide') && (end || !opt.guides)); g.style.display = hide ? 'none' : ''; g.classList.toggle('now', i === step - 1); if (g.live) { g.live = 0; for (const p of g.children) { p.style.strokeDasharray = p.style.strokeDashoffset = p.style.visibility = ''; } } }
   const was = $('top').classList.contains('done'); $('top').classList.toggle('done', end); $('fills').classList.toggle('on', end || opt.colour); $('stage').classList.toggle('trace', opt.trace); $('stage').classList.toggle('mine', opt.trace && opt.only);
   const s = draw.steps[step - 1], word = unit(item);
@@ -92,20 +92,38 @@ function show(animate = false) {
   if (end) { const key = keyOf(item, view); if (!done.has(key)) { done.add(key); store.set('done', [...done]); ticks(); } if (animate && !was) party(); }
   return animate && !end ? trail(G[step - 1], s) : 0;
 }
-/* draw the new line stroke by stroke with the pencil; returns how long it takes */
+/* the pencil or pen. Its tip follows the line; between lines it lifts off the paper and glides over */
+const tool = {
+  x: 200, y: 200,
+  put(x, y, lift = 0, wob = 0) { this.x = x; this.y = y; const a = 34 + (x / (draw ? draw.W : 400) - .5) * 14 + wob; $('held').setAttribute('transform', `translate(${r1(x)} ${r1(y - lift)}) rotate(${r1(a)})`); $('shade').setAttribute('transform', `translate(${r1(x + lift * .7)} ${r1(y + lift * .2)}) rotate(${r1(a + 15)})`); },
+  here() { return !$('pencil').classList.contains('off'); }, come() { $('pencil').classList.remove('off'); }, away() { $('pencil').classList.add('off'); },
+  pick(k) { $('stage').classList.toggle('pen', k === 'pen'); $('stage').classList.toggle('none', k === 'none'); $('tool').value = k; }
+};
+tool.pick(store.get('tool', 'pencil')); $('tool').onchange = e => { store.set('tool', e.target.value); tool.pick(e.target.value); };
+/* draw the new line stroke by stroke; returns how long it takes */
 function trail(g, s) {
-  const speed = +$('speed').value, L = s.lines.reduce((a, l) => a + l.l, 0), ms = Math.min(isTech(item) ? 8000 : 2400, Math.max(260, L * 2.1)) / speed;
-  if (calm.matches || g.style.display === 'none') { lineNote(); return calm.matches ? 500 / speed : 0; }
-  const P = [...g.children], len = P.map(p => p.getTotalLength() || .1), t0 = performance.now(), pen = $('pencil'), showPen = !opt.trace; let on = 0; g.live = 1;
-  P.forEach((p, i) => { if (!s.lines[i].dot) { p.style.strokeDasharray = `${len[i]} ${len[i] + 9}`; p.style.strokeDashoffset = len[i]; } p.style.visibility = 'hidden'; });
-  const starts = []; s.lines.reduce((a, l, i) => (starts[i] = a, a + l.l), 0); lineNote();
+  const speed = +$('speed').value, L = s.lines.reduce((a, l) => a + l.l, 0) || 1, P = [...g.children], n = P.length, ms = Math.min(isTech(item) ? 8000 : n > 40 ? 5000 : 2400, Math.max(260, L * 2.1)) / speed;
+  if (g.style.display === 'none') { tool.away(); lineNote(); return calm.matches ? 500 / speed : 0; }
+  const len = P.map(p => p.getTotalLength() || .1), spot = (i, q) => P[i].getPointAtLength(len[i] * q), guide = !opt.trace; if (!guide) tool.away();
+  if (calm.matches) { if (guide) { const e = spot(n - 1, 1); tool.put(e.x, e.y); tool.come(); } lineNote(); return 500 / speed; }
+  /* when each stroke starts, and the hop through the air before it */
+  let end = 0, from = guide && tool.here() ? [tool.x, tool.y] : null; const begin = [], hop = [], took = [];
+  P.forEach((p, i) => { const a = spot(i, 0), gap = from ? Math.hypot(a.x - from[0], a.y - from[1]) : 0; hop[i] = !from ? 220 / speed : gap > 5 && (n <= 14 || !i) ? Math.min(420, 110 + gap * 1.1) / Math.max(1, speed) : 0; begin[i] = end; took[i] = s.lines[i].l / L * ms; end += hop[i] + took[i]; const z = n <= 14 ? spot(i, 1) : a; from = [z.x, z.y]; });
+  g.live = 1; P.forEach((p, i) => { if (!s.lines[i].dot) { p.style.strokeDasharray = `${len[i]} ${len[i] + 9}`; p.style.strokeDashoffset = len[i]; } p.style.visibility = 'hidden'; });
+  const t0 = performance.now(), first = spot(0, 0); let on = 0, was = [tool.x, tool.y], off = [0, 0], since = 0;
+  if (guide && !tool.here()) { tool.put(first.x, first.y); was = [first.x, first.y]; tool.come(); } lineNote();
   const tick = now => {
-    const at = Math.min(1, (now - t0) / ms) * L; while (on < P.length - 1 && at >= starts[on + 1]) { P[on].style.strokeDasharray = P[on].style.visibility = ''; on++; lineNote(); }
-    const q = Math.max(0, Math.min(1, (at - starts[on]) / s.lines[on].l)), p = P[on]; p.style.visibility = ''; if (!s.lines[on].dot) p.style.strokeDashoffset = len[on] * (1 - q);
-    if (showPen) { const pt = p.getPointAtLength(len[on] * q); pen.setAttribute('transform', `translate(${r1(pt.x)} ${r1(pt.y)})`); pen.setAttribute('visibility', 'visible'); }
-    if (now - t0 < ms) raf = requestAnimationFrame(tick); else { P.forEach(p => { p.style.strokeDasharray = p.style.visibility = ''; }); if (!playing) pen.setAttribute('visibility', 'hidden'); }
+    const t = now - t0, old = on; while (on < n - 1 && t >= begin[on + 1]) { P[on].style.strokeDasharray = P[on].style.visibility = ''; on++; if (n <= 60 || on % 6 === 0) lineNote(); }
+    if (on !== old) was = [tool.x, tool.y];
+    const p = P[on], u = t - begin[on], q = Math.max(0, Math.min(1, (u - hop[on]) / (took[on] || 1)));
+    if (u < hop[on]) { const a = spot(on, 0), e = u / hop[on], k = e * e * (3 - 2 * e); if (guide) tool.put(was[0] + (a.x - was[0]) * k, was[1] + (a.y - was[1]) * k, Math.sin(Math.PI * e) * Math.min(22, Math.hypot(a.x - was[0], a.y - was[1]) * .16)); }
+    else {
+      p.style.visibility = ''; if (!s.lines[on].dot) p.style.strokeDashoffset = len[on] * (1 - q);
+      if (guide) { const c = spot(on, q); if (on !== old && !hop[on]) { off = [was[0] - c.x, was[1] - c.y]; since = now; } const k = Math.exp((since - now) / 45), w = Math.min(1, len[on] / 40); tool.put(c.x + off[0] * k, c.y + off[1] * k, 0, Math.sin(now / 95) * 1.6 * w); }
+    }
+    if (t < end) raf = requestAnimationFrame(tick); else { P.forEach(p => { p.style.strokeDasharray = p.style.strokeDashoffset = p.style.visibility = ''; }); if (guide) { const c = spot(n - 1, 1); tool.put(c.x, c.y, playing ? 0 : 7); } }
   };
-  raf = requestAnimationFrame(tick); return ms;
+  raf = requestAnimationFrame(tick); return end;
 }
 /* the finish: the chord, and pencil strokes flying out in the drawing's colours (the colour flood is in the style sheet) */
 function party() {
@@ -120,7 +138,7 @@ function play() { if (step === last()) step = 1; playing = true; music.i = -1; c
 function go(n, animate = true) { if (!draw) return; const fwd = n > step; stop(); step = Math.max(1, Math.min(last(), n)); show(animate && fwd); }
 
 $('prev').onclick = () => go(step - 1); $('next').onclick = () => go(step + 1); $('play').onclick = () => { if (!draw) return; if (playing) { stop(); show(); } else play(); }; $('bar').oninput = e => go(+e.target.value, false);
-for (const k of ['colour', 'guides', 'trace', 'only']) $(k).onclick = () => { opt[k] = !opt[k]; $(k).setAttribute('aria-pressed', opt[k]); if (k === 'trace') { $('traceOpts').hidden = !opt.trace; if (opt.trace) stop(); } if (!draw) return; if (!playing) show(); else $('fills').classList.toggle('on', opt.colour); };
+for (const k of ['colour', 'guides', 'trace', 'only']) $(k).onclick = () => { opt[k] = !opt[k]; $(k).setAttribute('aria-pressed', opt[k]); if (k === 'trace') { $('traceOpts').hidden = !opt.trace; if (opt.trace) { stop(); tool.away(); } } if (!draw) return; if (!playing) show(); else $('fills').classList.toggle('on', opt.colour); };
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
   if (e.key === 'ArrowRight') { e.preventDefault(); go(step + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(step - 1); } else if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); $('play').click(); }
