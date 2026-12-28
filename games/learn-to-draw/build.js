@@ -8,7 +8,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
 const HERE = __dirname, OUT = path.join(HERE, 'built'), read = f => fs.readFileSync(path.join(HERE, f), 'utf8'), put = (f, s) => fs.writeFileSync(path.join(OUT, f), s);
 
-const SYSTEM = ['sketch', 'engine', 'harmony', 'build', 'app', 'counts', 'pic-kit', 'look-kit', 'scene', 'trace', 'decode'];
+const SYSTEM = ['sketch', 'engine', 'harmony', 'build', 'app', 'counts', 'pic-kit', 'look-kit', 'scene', 'trace', 'decode', 'flipbook'];
 /* files that share helpers stay together, in this order */
 const TOGETHER = { animals: ['rig-quad', 'mammals', 'mammals2', 'primates', 'rig-bird', 'birds', 'reptiles', 'sea', 'bugs', 'critters'], landscapes: ['scene-kit', 'scenes1', 'scenes2'] };
 /* the landscapes borrow a few helpers from the first animal file */

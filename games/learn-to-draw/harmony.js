@@ -229,9 +229,39 @@ const mixed = (id, seed, wish) => { const m = SCENE.pick(id, seed, ITEMS); retur
 async function scenery(wish = '') { const b = $('scene'); b.disabled = true; try { const S = await mixer(); await listed; const L = S.themes.filter(t => t.id !== item?.mix?.theme), id = wish || L[Math.floor(Math.random() * L.length)].id, f = mixed(id, 1 + Math.floor(Math.random() * 99999), wish); if (f) open(f); } finally { b.disabled = false; } }
 $('scene').onclick = () => scenery(); $('again').onclick = () => scenery($('theme').value); $('theme').onchange = e => scenery(e.target.value);
 
+/* ---------- the flipbook at the top. The moving picture shows a page of every kind; this flips through every single drawing, live ---------- */
+$('flipSay').textContent = `${TOTAL.toLocaleString()} drawings. Pick any page and learn to draw it.`;
+const flip = (() => {
+  let P = [], at = 0, on = false, held = false, desk = null, X = null, born = 0, raf = 0, air = [], shown = null; const pics = new Map();
+  const label = i => { const [f, v] = P[i]; return f.n; };
+  const get = i => { let q = pics.get(i); if (q) return q; const [f, v] = P[i], wide = f.k === 'animal' || f.k === 'scene'; q = { im: null }; q.job = crew.ask({ job: 'thumb', r: refOf(f, v), w: wide ? 500 : 400, h: wide ? 400 : 500 }, () => -5e6 + Math.max(0, i - at)); q.job.then(im => q.im = im, () => q.im = false); pics.set(i, q); return q; };
+  const ahead = () => { for (let i = at; i < Math.min(P.length, at + 14); i++) get(i); for (const [i, q] of pics) if (i < at - 4 || i > at + 16) { if (q.im === null) q.job.drop?.(); pics.delete(i); } };
+  const paintBook = now => { X.setTransform(1.5, 0, 0, 1.5, 0, 0); X.drawImage(desk, 0, 0, FLIP.W, FLIP.H); FLIP.book(X, shown, air.map(a => [a.im, Math.min(1, (now - a.t) / a.d)]), at / Math.max(1, P.length - 1)); };
+  const tell = () => { $('flipName').textContent = label(at); $('flipSay').textContent = `Page ${(at + 1).toLocaleString()} of ${P.length.toLocaleString()}`; $('flipAt').value = at; $('flipAt').setAttribute('aria-valuetext', label(at)); };
+  const tick = now => {
+    if (!on) return; raf = requestAnimationFrame(tick); const gap = +$('flipSpeed').value; air = air.filter(a => now - a.t < a.d);
+    if (!held && !document.hidden && now - born >= gap) { const n = shown === null ? at : at + 1, q = P[n] && get(n); if (!q) { held = true; $('flipPause').textContent = 'Play'; } else if (q.im !== null) { if (shown) air.push({ im: shown, t: now, d: Math.max(230, gap * 1.7) }); at = n; shown = q.im || null; born = now; tell(); ahead(); } }
+    paintBook(now);
+  };
+  const jump = async i => { at = Math.max(0, Math.min(P.length - 1, i)); air = []; tell(); ahead(); const me = at, q = get(at); await q.job.catch(() => { }); if (me === at) { shown = q.im || null; born = performance.now(); } };
+  return {
+    async open() {
+      const b = $('flipGo'); b.disabled = true; try { await Promise.all([listed, extra('flipbook.js')]); } finally { b.disabled = false; }
+      /* in the order of the gallery, every version of every drawing */
+      P = ITEMS.filter(f => !f.own).map((f, i) => [f, i]).sort((a, b) => a[0].t - b[0].t || a[1] - b[1]).flatMap(([f]) => f.k === 'animal' ? [0, 1, 2, 3, 4].map(v => [f, v]) : [[f, 0]]);
+      if (!desk) { desk = document.createElement('canvas'); desk.width = FLIP.W * 1.5; desk.height = FLIP.H * 1.5; const d = desk.getContext('2d'); d.scale(1.5, 1.5); FLIP.desk(d); const c = $('flipLive'); c.width = desk.width; c.height = desk.height; X = c.getContext('2d'); }
+      $('flipAt').max = P.length - 1; $('flipGif').parentElement.hidden = true; $('flipLive').hidden = false; $('flipBtns').hidden = true; $('flipCtl').hidden = false; on = true; held = calm.matches; $('flipPause').textContent = held ? 'Play' : 'Pause'; shown = null; paintBook(0); await jump(at); raf = requestAnimationFrame(tick); $('flipPause').focus({ preventScroll: true });
+    },
+    shut() { on = false; cancelAnimationFrame(raf); for (const q of pics.values()) if (q.im === null) q.job.drop?.(); pics.clear(); air = []; $('flipGif').parentElement.hidden = false; $('flipLive').hidden = true; $('flipBtns').hidden = false; $('flipCtl').hidden = true; $('flipName').textContent = 'Everything Harmony can draw, in one flipbook'; $('flipSay').textContent = `${TOTAL.toLocaleString()} drawings. Pick any page and learn to draw it.`; $('flipGo').focus({ preventScroll: true }); },
+    hold(v = !held) { held = v; $('flipPause').textContent = held ? 'Play' : 'Pause'; born = 0; }, jump, here: () => P[at]
+  };
+})();
+$('flipGo').onclick = $('flipGif').onclick = () => flip.open(); $('flipShut').onclick = () => flip.shut(); $('flipPause').onclick = () => flip.hold(); $('flipLive').onclick = () => flip.hold(); $('flipAt').oninput = e => flip.jump(+e.target.value);
+$('flipDraw').onclick = () => { const [f, v] = flip.here(); flip.hold(true); open(f, v, false); $('lesson').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); };
+
 const find = key => { const mx = /^mix-([a-z]+)-(\d{1,6})$/.exec(key || ''); if (mx && typeof SCENE === 'object') { const f = mixed(mx[1], +mx[2], ''); return f && [f, 0]; } let f = byId.get(key); if (f) return [f, 0]; const m = /^(.+)-([1-5])$/.exec(key || ''); f = m && byId.get(m[1]); return f && f.k === 'animal' ? [f, m[2] - 1] : null; };
 const setHash = key => { if (location.hash !== '#' + key) history.replaceState(null, '', '#' + key); };
-function open(f, v = 0, top = true) { setHash(keyOf(f, v)); if (top) scrollTo({ top: 0 }); load(f, v, 1, true); }
+function open(f, v = 0, top = true) { setHash(keyOf(f, v)); if (top) $('lesson').scrollIntoView(); load(f, v, 1, true); }
 addEventListener('hashchange', async () => { if (/^#mix-/.test(location.hash)) { await mixer(); await listed; } const r = find(location.hash.slice(1)); if (r && item && keyOf(...r) !== keyOf(item, view)) load(...r, 1, true); });
 
 /* ---------- your own pictures: turned into lines on this device, and never sent anywhere ---------- */

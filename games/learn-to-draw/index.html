@@ -7,10 +7,10 @@
 <script src="../shared/hubpad.js" data-app="learn-to-draw"></script>
 <!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Produced by Jack Orville Rose Jr"><meta name="theme-color" content="#ffffff">
-<meta name="description" content="Harmony draws everything, one line at a time, and shows you how: 65,000 drawings of animals, dinosaurs, dragons, food, robots, hearts, stars, houses, vehicles, cities, flowers, leaves, people, mandalas, landscapes, letters and symbols.">
+<meta name="description" content="Harmony draws everything, one line at a time, and shows you how: 81,000 drawings of animals, dinosaurs, dragons, food, robots, hearts, stars, houses, vehicles, cities, flowers, leaves, people, mandalas, landscapes, letters and symbols.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ffd23f'/%3E%3Cpath d='M4 24q4-7 8 0t8 0 8 0' fill='none' stroke='%231b1c24' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M9 16l2-6L22 3l4 6-11 7z' fill='%23ef3e6d' stroke='%231b1c24' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Harmony Draws Everything</title>
-<meta name="claude:search" content="A drawing teacher with more than 65,000 step by step drawings: animals, dinosaurs, dragons, unicorns, mermaids, monsters, robots, space, food, sweets, toys, Christmas, Halloween, pirates, mazes, optical illusions, cats, dogs, birds, hearts, stars, trees, houses, vehicles, cityscapes, naturescapes, flowers, wildflowers, leaves, fish, mandalas, stained glass, people, buildings, landscapes, 3D shapes, shading techniques such as hatching, stippling and blending, art styles, perspective, art history from cave painting to pop art, stick figure comics, letters and symbols. A pencil draws each one line by line while every line plays a note, and the whole page takes its colours from the picture. Play, step back and forward, trace on top, search, or ask for a surprise. Also: learn to draw, how to draw, sketching lessons, tracing.">
+<meta name="claude:search" content="A drawing teacher with more than 81,000 step by step drawings: animals, dinosaurs, dragons, unicorns, mermaids, monsters, robots, space, food, sweets, toys, Christmas, Halloween, pirates, mazes, optical illusions, cats, dogs, birds, hearts, stars, trees, houses, vehicles, cityscapes, naturescapes, flowers, wildflowers, leaves, fish, mandalas, stained glass, people, buildings, landscapes, 3D shapes, shading techniques such as hatching, stippling and blending, art styles, perspective, art history from cave painting to pop art, stick figure comics, letters and symbols. Make random scenes, import your own pictures, and flip through everything in a flipbook. A pencil draws each one line by line while every line plays a note, and the whole page takes its colours from the picture. Play, step back and forward, trace on top, search, or ask for a surprise. Also: learn to draw, how to draw, sketching lessons, tracing.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/shantell-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -41,6 +41,10 @@ header nav{display:flex;gap:10px;flex:none}header a.btn{display:flex;align-items
 </style>
 <style>
 #top{position:relative;overflow:clip}
+#flip{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 max(46px,5vw);align-items:center;padding-bottom:22px}
+#book{max-width:520px;width:100%;justify-self:center;border:3px solid var(--ink);border-radius:22px;overflow:hidden;background:#b0804f}#book img,#book canvas{display:block;width:100%;height:auto;aspect-ratio:640/350}
+#flipSide{max-width:560px}#flip h2{font-size:clamp(25px,2.7vw,42px)}#flipSay{margin-top:8px;min-height:1.45em}#flipBtns{margin-top:14px}
+#flipCtl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#flipAt{flex:1 0 100%;height:34px;margin:0;accent-color:var(--ink);cursor:pointer}
 /* two copies of the spread: the flood is the finished one, and grows out from the drawing */
 .spread{position:absolute;inset:0;background:var(--sheet);pointer-events:none}
 .spread i{position:absolute;inset:0 0 0 calc(50% + 20px);background:var(--field);transition:background-color .7s}
@@ -49,7 +53,7 @@ header nav{display:flex;gap:10px;flex:none}header a.btn{display:flex;align-items
 #calm{--sheet:#fff;--field:var(--a)}
 #flood{--sheet:var(--tint);--field:var(--b);clip-path:circle(0 at 25% 46%);transition:clip-path .35s ease-in}
 .done #flood{clip-path:circle(150% at 25% 46%);transition:clip-path 1.25s cubic-bezier(.3,.1,.2,1)}
-#lesson{position:relative;min-height:calc(100svh - 240px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+#lesson{position:relative;scroll-margin-top:16px;min-height:calc(100svh - 240px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
 #panel{padding:4px max(18px,calc((100vw - 1320px)/2)) 0 clamp(46px,4.6vw,84px)}
 #paper{position:relative;justify-self:center;width:min(100% - 56px,calc((100svh - 224px)*.8));min-width:min(100% - 56px,290px);max-width:600px;aspect-ratio:4/5}
 #paper.wide{width:min(100% - 44px,calc((100svh - 224px)*1.25));max-width:760px;aspect-ratio:5/4}
@@ -89,6 +93,7 @@ header nav{display:flex;gap:10px;flex:none}header a.btn{display:flex;align-items
 #reel button{position:absolute;top:0;width:var(--fw);height:var(--fh);padding:4px 8px;border:2.5px solid var(--ink);border-radius:13px;background:#fff;text-align:left;font-size:14px;font-weight:800;line-height:1;display:flex;align-items:flex-start}
 #reel button[aria-current=true]{box-shadow:0 0 0 4px var(--ink)}
 @media(max-width:760px){
+ #flip{grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:14px}#flip h2{font-size:23px}#flipSay{margin-top:4px}#flipBtns{margin-top:9px}
  header{padding-block:12px 4px;flex-wrap:wrap}header h1{width:100%}header nav{width:100%;gap:7px}header nav .btn{flex:1 1 auto;padding:0 6px;font-size:14px;min-height:44px}header nav .browse{display:none}
  #lesson{grid-template-columns:minmax(0,1fr);min-height:0}
  #paper{width:min(100% - 36px,calc((100svh - 410px)*.8));min-width:min(100% - 36px,250px);margin-bottom:34px}#paper.wide{width:min(100% - 24px,calc((100svh - 420px)*1.25))}
@@ -108,6 +113,24 @@ header nav{display:flex;gap:10px;flex:none}header a.btn{display:flex;align-items
     <h1>Harmony Draws Everything<svg viewBox="0 0 118 11" aria-hidden="true"><path d="M2 7q7-9 14 0t14 0 14 0 14 0 14 0 14 0 14 0 14 0"/></svg></h1>
     <nav><button class="btn" id="scene">Make a scene</button><button class="btn" id="import">Import image</button><input type="file" id="file" hidden multiple accept="image/*,.tif,.tiff,.tga,.psd,.ppm,.pgm,.pbm,.qoi,.pcx,.heic,.heif,.avif,.ico,.svg"><button class="btn" id="lucky">Surprise me</button><a class="btn browse" href="#gallery">Browse all <span id="total">65,000</span></a></nav>
   </header>
+  <section class="band" id="flip" aria-label="Flipbook">
+    <div id="book">
+      <picture><source media="(prefers-reduced-motion:reduce)" srcset="flipbook.jpg"><source media="(max-width:760px)" srcset="flipbook-small.gif"><img id="flipGif" src="flipbook.gif" width="640" height="350" alt="A flipbook on a wooden desk. The pages flick past, each with a different drawing." decoding="async"></picture>
+      <canvas id="flipLive" width="640" height="350" hidden></canvas>
+    </div>
+    <div id="flipSide">
+      <h2 id="flipName">Everything Harmony can draw, in one flipbook</h2>
+      <p id="flipSay"></p>
+      <div id="flipBtns"><button class="btn main" id="flipGo">Flip through every one</button></div>
+      <div id="flipCtl" hidden>
+        <input type="range" id="flipAt" min="0" value="0" aria-label="Page of the flipbook">
+        <button class="btn main" id="flipPause">Pause</button>
+        <select class="btn" id="flipSpeed" aria-label="Flipping speed"><option value="420">Slow flips</option><option value="150" selected>Normal flips</option><option value="65">Fast flips</option></select>
+        <button class="btn" id="flipDraw">Draw this one</button>
+        <button class="btn" id="flipShut">Close the book</button>
+      </div>
+    </div>
+  </section>
   <section id="lesson" aria-label="Drawing lesson">
     <div id="paper">
       <svg id="stage" viewBox="0 0 400 500" role="img" aria-label="Drawing"><defs id="defs"></defs><g id="fills"></g><g id="lines"></g><g id="mine"></g>
