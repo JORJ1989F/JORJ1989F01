@@ -3457,6 +3457,7 @@ function drawTemple(){
   const T=TP,c=ctx,w=T.w,t=WT[w];
   c.save();
   if(T.shake>.5)c.translate((Math.random()-.5)*T.shake,(Math.random()-.5)*T.shake);
+  if(!(window.CQT3D&&CQT3D.draw())){
   const g=c.createLinearGradient(0,0,0,THOR+10);g.addColorStop(0,t.sky[0]);g.addColorStop(1,t.sky[1]);c.fillStyle=g;c.fillRect(-20,-20,840,THOR+40);
   // sun/moon & mountains
   const dk=w===5||w===6||w===8||w===3;
@@ -3489,6 +3490,7 @@ function drawTemple(){
     tpObj(c,it.o,it.d);
   }
   if(!pd)drawTpPlayer();
+  }
   for(const q of T.parts){c.globalAlpha=Math.max(0,q.l/q.m);c.fillStyle=q.c;c.fillRect(q.x-2,q.y-2,5,5);}c.globalAlpha=1;
   c.font='bold 15px system-ui';c.textAlign='center';
   for(const q of T.txt){c.globalAlpha=1-q.t/55;c.lineWidth=3;c.strokeStyle='rgba(0,0,0,.65)';c.strokeText(q.s,q.x,q.y-q.t*.9);c.fillStyle=q.c;c.fillText(q.s,q.x,q.y-q.t*.9);}c.globalAlpha=1;
@@ -3496,7 +3498,7 @@ function drawTemple(){
   // dark / rain / big dog
   if(T.G.dark){const vg=c.createRadialGradient(400,300,120,400,300,470);vg.addColorStop(0,'rgba(0,0,20,0)');vg.addColorStop(1,'rgba(0,0,20,.72)');c.fillStyle=vg;c.fillRect(0,0,800,448);}
   if(T.G.rain){c.strokeStyle='rgba(200,230,255,.55)';c.lineWidth=1.4;for(let i=0;i<46;i++){const rx=(hsh(i*7.1)*900+T.t*3)%860-30,ry=(hsh(i*3.3)*500+T.t*17)%470;c.beginPath();c.moveTo(rx,ry);c.lineTo(rx-5,ry+14);c.stroke();}}
-  if(T.hp<3||T.G.boss)drawBigDog();
+  if((T.hp<3||T.G.boss)&&!(window.CQT3D&&CQT3D.on))drawBigDog();
   if(T.flash>0){c.fillStyle='rgba(255,60,80,'+(T.flash/24)+')';c.fillRect(0,0,800,448);}
   if(T.nip>0){c.strokeStyle='rgba(192,139,255,.5)';c.lineWidth=10;c.strokeRect(5,5,790,438);}
   drawTpHUD();
@@ -4503,9 +4505,9 @@ drawTemple=function(){
   // 2 sky glow at horizon 3 sun halo 4 sun rays 5 lens flare
   c.globalCompositeOperation='lighter';
   const hg=c.createLinearGradient(0,THOR-70,0,THOR+14);hg.addColorStop(0,'rgba(255,230,180,0)');hg.addColorStop(1,'rgba(255,230,180,'+(dk?.10:.25)+')');c.fillStyle=hg;c.fillRect(0,THOR-70,800,84);
-  const sx=640-T.cv*40;glow(c,sx,60,90,dk?'200,200,255':'255,230,150',.35);
+  const on3=window.CQT3D&&CQT3D.on,sx=640-T.cv*40;if(!on3){glow(c,sx,60,90,dk?'200,200,255':'255,230,150',.35);
   c.save();c.translate(sx,60);c.rotate(T.t*.004);c.fillStyle='rgba(255,240,180,'+(dk?.04:.08)+')';for(let i=0;i<10;i++){c.rotate(Math.PI/5);c.beginPath();c.moveTo(0,0);c.lineTo(170,-10);c.lineTo(170,10);c.fill();}c.restore();
-  if(!dk){glow(c,400+(400-sx)*.3,224+(224-60)*.2,34,'255,220,150',.10);}
+  if(!dk){glow(c,400+(400-sx)*.3,224+(224-60)*.2,34,'255,220,150',.10);}}
   c.globalCompositeOperation='source-over';
   // 6 drifting clouds (day) / 7 stars twinkle (night) / 8 birds / 9 far mountain layer
   c.save();c.beginPath();c.rect(0,0,800,THOR-6);c.clip();
@@ -4518,14 +4520,14 @@ drawTemple=function(){
   // 12 road edge neon strips 13 lane divider glow 14 lane highlight under cat 15 finish glow beam
   c.globalCompositeOperation='lighter';
   for(const sg of [-1.55,1.55]){c.strokeStyle='rgba('+h2r(t.r1)+',.35)';c.lineWidth=3;c.beginPath();for(let y=THOR+4;y<=TPY+60;y+=8){const s=(y-THOR)/(TPY-THOR),sh=T.curve*T.cv*Math.pow(1-Math.min(1,s),1.5)*170,x=400+sh+sg*TLW*s;y===THOR+4?c.moveTo(x,y):c.lineTo(x,y);}c.stroke();}
-  const lx=400+T.pl*TLW;const lgr=c.createLinearGradient(0,TPY-120,0,TPY+60);lgr.addColorStop(0,'rgba(255,255,255,0)');lgr.addColorStop(1,'rgba(255,255,255,.12)');c.fillStyle=lgr;c.fillRect(lx-TLW*.5,TPY-120,TLW,180);
+  const lx=400+T.pl*TLW;const lgr=c.createLinearGradient(0,TPY-120,0,TPY+60);lgr.addColorStop(0,'rgba(255,255,255,0)');lgr.addColorStop(1,'rgba(255,255,255,.12)');c.fillStyle=lgr;if(!on3)c.fillRect(lx-TLW*.5,TPY-120,TLW,180);
   c.globalCompositeOperation='source-over';
   // 16 obstacle approach warnings (chevrons on the road ahead)
   for(const o of T.obs){if(o.dead||o.k==='fish'||o.k==='heart'||o.k==='nip')continue;const d=o.z-T.cz;if(d<120||d>620)continue;const p=projT(o.k==='saw'?(o.lp||0):o.l,d);c.globalAlpha=Math.min(.5,(620-d)/500)*(.6+.4*Math.sin(T.t*.3));c.fillStyle='#ff4d4d';c.beginPath();c.moveTo(p.x-14*p.s*2,p.y+2);c.lineTo(p.x,p.y-8*p.s*2);c.lineTo(p.x+14*p.s*2,p.y+2);c.lineTo(p.x,p.y-1);c.fill();}c.globalAlpha=1;
   // 17 fish sparkle 
   for(const o of T.obs){if(o.dead||o.k!=='fish')continue;const d=o.z-T.cz;if(d<0||d>900)continue;const p=projT(o.l,d);if((T.t+Math.floor(o.z/55)*7)%40<5)vspark(c,p.x+8*p.s,p.y-(o.h+16)*p.s,4*p.s+2,.9);}
   // 18 cat afterimage 19 foot dust 20 landing ring
-  for(let i=0;i<F.trail.length;i++){c.globalAlpha=i/F.trail.length*.12;c.fillStyle='#fff';c.fillRect(F.trail[i][0]-14,F.trail[i][1]-8,28,38);}c.globalAlpha=1;
+  for(let i=0;i<F.trail.length&&!(window.CQT3D&&CQT3D.on);i++){c.globalAlpha=i/F.trail.length*.12;c.fillStyle='#fff';c.fillRect(F.trail[i][0]-14,F.trail[i][1]-8,28,38);}c.globalAlpha=1;
   for(let i=F.dust.length-1;i>=0;i--){const d=F.dust[i];d.x+=d.vx;d.y+=d.vy;d.l--;if(d.l<=0){F.dust.splice(i,1);continue;}c.globalAlpha=d.l/18*.5;c.fillStyle='#e8e0d0';c.fillRect(d.x,d.y,4,4);}c.globalAlpha=1;
   c.save();c.scale(1,.3);F.ring.forEach(r=>{r.y*=1;});c.restore();
   for(let i=F.ring.length-1;i>=0;i--){const r=F.ring[i];r.t++;if(r.t>r.m){F.ring.splice(i,1);continue;}const k=r.t/r.m;c.globalAlpha=(1-k)*.8;c.strokeStyle='#fff';c.lineWidth=2.5;c.beginPath();c.ellipse(r.x,r.y,r.r0+k*r.r1,(r.r0+k*r.r1)*.28,0,0,7);c.stroke();}c.globalAlpha=1;
@@ -4547,7 +4549,7 @@ drawTemple=function(){
   vpanel(c,6,6,92,34,'rgba(255,255,255,.6)');vpanel(c,692,6,102,34,'rgba(255,255,255,.6)');vpanel(c,242,6,316,26,'rgba(255,255,255,.6)','rgba(12,8,34,.4)');
   const pr=Math.min(1,T.cz/T.G.len);for(let i=1;i<4;i++){c.fillStyle='rgba(255,255,255,.55)';c.fillRect(250+300*i/4-1,12,2,14);}
   c.font='900 11px system-ui';c.textAlign='left';c.fillStyle='#46e0a0';c.fillText('🏁',538,26);c.fillText('🐾',250+300*pr-6,9+6);
-  c.textAlign='right';c.font='800 11px system-ui';c.fillStyle='#fff';c.fillText(Math.max(0,Math.round((T.G.len-T.cz)/20))+' m to go',794,60);
+  c.textAlign='right';c.font='800 11px system-ui';c.fillStyle='#fff';if(on3){c.lineWidth=3;c.strokeStyle='rgba(0,0,0,.6)';c.strokeText(Math.max(0,Math.round((T.G.len-T.cz)/20))+' m to go',794,60);}c.fillText(Math.max(0,Math.round((T.G.len-T.cz)/20))+' m to go',794,60);
   // speed gauge
   vpanel(c,6,44,92,14,'rgba(255,255,255,.4)','rgba(12,8,34,.4)');c.fillStyle=spd>1.15?'#ff7a3a':'#46e0a0';c.fillRect(9,48,Math.min(1,(spd-.6)/1)*86,6);
   c.font='800 8px system-ui';c.textAlign='left';c.fillStyle='#fff';c.fillText('SPEED',10,54.5);

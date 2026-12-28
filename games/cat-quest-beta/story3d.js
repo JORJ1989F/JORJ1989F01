@@ -392,3 +392,6 @@ window.CQ3D = {
     return true;
   }
 };
+
+/* shared with the other 3D modes */
+window.CQ3DKit = { THREE, ball, box, cyl, cone, put, grp, std, cloth, flat, eye, SPH, PLN, TOR, canvasTex, geo, catModel, poseCat, fishModel, nipModel, PETS3, mergeScenery, SHADOW };
