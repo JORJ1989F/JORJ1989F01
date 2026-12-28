@@ -143,8 +143,9 @@ const PACKS = {
   Techniques: ['Drawing techniques', 'Painting techniques', 'Printmaking techniques', 'Ceramics and glass', 'Embroidery and stitching', 'Fiber and textile arts', 'Sculpture and carving', 'Metalwork and jewelry', 'Wood, leather and surfaces', 'Paper and photography'],
   'Everyday signs': ['Keyboard symbols', 'Punctuation and marks', 'Money and letterlike', 'Signs and fun symbols', 'Music, weather and zodiac', 'Keys and technical'], 'Arrows and shapes': ['Arrows', 'Shapes', 'Stars, flowers and sparkles', 'Lines and boxes', 'More symbols'], 'Maths and numbers': ['Maths', 'Maths letters', 'Numbers and fractions'], 'Games and faces': ['Cards, chess and dice', 'Game pieces and cards', 'Faces and pictures'],
   Alphabets: ['Latin letters', 'Accents and marks', 'Greek letters', 'Greek', 'Cyrillic', 'Armenian', 'Georgian', 'Hebrew', 'Arabic', 'Braille', 'Japanese, Korean and Bopomofo', 'Other alphabets'],
+  'Cartoon friends': ['Goofy turtles and axolotls', 'Goofy jellyfish and urchins', 'Goofy walruses and otters', 'Goofy penguins and whales', 'Goofy clams and narwhals'],
 };
-const ORDER = ['Flowers', 'Wildflowers', 'Leaves', 'Garden', 'Stained glass', 'Buildings', 'People', 'Techniques', 'Art styles', 'Two lines', 'Three lines', 'Five lines', ...Object.keys(PACKS).slice(5)];
+const ORDER = ['Flowers', 'Wildflowers', 'Leaves', 'Garden', 'Stained glass', 'Buildings', 'People', 'Cartoon friends', 'Techniques', 'Art styles', 'Two lines', 'Three lines', 'Five lines', ...Object.keys(PACKS).slice(5)];
 const cap = s => s[0].toUpperCase() + s.slice(1), packed = new Map();
 const packOf = g => { if (!packed.has(g)) { const own = Object.keys(PACKS).find(p => PACKS[p].includes(g)), m = /^(.+?): (.+)$/.exec(g); packed.set(g, own ? [own, g] : g.startsWith('3-line ') ? ['Three lines', cap(g.slice(7))] : m ? [m[1] === 'Art' ? 'Art styles' : m[1], cap(m[2])] : ['', g]); } return packed.get(g); };
 const pills = (id, L, on) => $(id).innerHTML = L.map(([g, name]) => `<button class="pill" data-g="${g}" aria-pressed="${g === on}">${name}</button>`).join('');
