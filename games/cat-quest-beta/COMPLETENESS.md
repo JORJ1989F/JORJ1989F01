@@ -41,3 +41,7 @@ Level reached: **1 to 2 (not publishable)**. Verified means seen in the running 
 | Controller, iPhone and iPad passes | Can't test | No real devices here |
 | 4K frame rate | Can't test | No graphics card here |
 | Every level finished from a new save | Missing | |
+
+## Published
+
+Put on the live site on 2026-12-28 at the owner's request, as an unfinished Beta. The rows marked Missing above are still to do.
