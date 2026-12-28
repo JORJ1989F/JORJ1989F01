@@ -1,12 +1,27 @@
-# Learn to Draw
+# Harmony Draws Everything
 
-Shows how to draw a picture one line at a time: press Play and watch the pencil, or step with Prev and Next. "Draw on top" lets you trace on the page.
+Draws a picture one line at a time and shows you how. Press Play and watch the pencil, or use Back and Next. "Draw on top" lets you trace on the page. (It used to be called Learn to Draw, and the folder and the id keep that name so that nothing saved is lost.)
 
-- 9,736 drawings (including 500 goofy sea characters, 500 wildflowers, 500 leaves, 500 clouds, rain and lightning, 500 3D shapes, 500 art and craft techniques, 500 three-line pictures, 500 buildings, 500 portraits, 500 stained glass windows, 2,000 mandalas, 500 sun and moon pictures and 500 fish), 326 animals with five versions each, 500 landscapes of 5 to 24 lines, and 5,938 symbols and letters
-- `sketch.js` is the drawing engine. It hides the lines that pass behind something in front
-- Flowers: `flowers.js`, `simple.js`. Animals: `rig-quad.js`, `mammals.js`, `mammals2.js`, `primates.js`, `rig-bird.js`, `birds.js`, `reptiles.js`, `sea.js`, `bugs.js`, `critters.js`. More drawings: `three-line-drawings.js`, `technique-drawings.js`, `more-drawings.js`, `five-line-drawings.js`, `two-line-drawings.js`, `art-styles.js`, `buildings.js`, `portraits.js`, `stained-glass.js`, `wildflowers.js`, `leaves.js`, `3d-shapes.js`, `weather.js`, `mandalas.js`, `star_mandalas.js`, `heart_mandalas.js`, `cat_mandalas.js`, `sun-moon.js`, `fish.js`, `goofy-sea.js`. Symbols and letters: `symbols.js`, `symbols2.js`, shapes from the DejaVu and Noto Sans CJK fonts. Landscapes: `scene-kit.js`, `scenes1.js`, `scenes2.js`
-- `counts.js` holds the number of steps in the drawings, for the difficulty filter. Work it out again when a drawing changes
-- `app.js` is the lesson page and the gallery. Finished drawings are remembered in this browser
-- Lettering: Caprasimo and Figtree, under the SIL Open Font License (`fonts/`)
+- 17,804 drawings: 326 animals in five versions each, 500 landscapes, 5,938 symbols and letters, and 9,736 flowers, leaves, fish, mandalas, people, buildings, stained glass windows and more
+- The page takes its colours from the drawing: the opposite colour while you draw, then the drawing's own colour when it is finished
+- Every line plays a note, and every colour has its own key. "Notes on" turns it off
+
+## How to add drawings
+
+1. Put your file in this folder, for example `boats.js`. It adds to the list `FLOWERS` with the tools in `sketch.js`, like `fish.js` does. Every drawing needs its own `id`.
+2. Run `node build.js`. The first run looks at every drawing (about three minutes); after that only new or changed files are looked at.
+3. Commit your file and the folder `built`.
+
+That is all. **Do not add script tags to `index.html`, and do not add counts anywhere.** The new file gets its own tile in the gallery by itself. To give it a nicer name, a place in the order or another cover picture, add a line to `TILES` and `ORDER` at the top of `build.js`.
+
+## What is what
+
+- `index.html`, `harmony.js`: the page, the player, the colours, the notes and the gallery
+- `engine.js`: works out drawings and paints the small pictures, in the background. A file of drawings is fetched only when somebody opens something from it
+- `build.js`: makes the folder `built` from the drawing files. Each file is wrapped on its own, so a helper with the same name in two files cannot break anything
+- `sketch.js`: the drawing engine. It hides the lines that pass behind something in front
+- Every other `.js` file here holds drawings. The animals are `rig-quad.js` to `critters.js`, and the landscapes are `scene-kit.js`, `scenes1.js` and `scenes2.js`
+- Finished drawings are remembered in this browser
+- Lettering: Shantell Sans, under the SIL Open Font License (`fonts/`). Symbol shapes come from DejaVu Sans and Noto Sans CJK
 
 Produced by Jack Orville Rose Jr

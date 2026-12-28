@@ -18,7 +18,7 @@ This repo holds 20 games and apps, about 857 MB in all.
 | Hollowbrook Library | `games/hollowbrook-library/` |  |
 | LabSim | `games/biosim-3d/` | `game-data` branch |
 | Lanternwake | `games/lanternwake/` |  |
-| Learn to Draw | `games/learn-to-draw/` |  |
+| Harmony Draws Everything | `games/learn-to-draw/` |  |
 | Melody Steps | `games/melody-steps/` |  |
 | Paint Runner | `games/paint-runner/` |  |
 | Pelagic | `games/pelagic/` |  |
