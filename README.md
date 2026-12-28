@@ -6,7 +6,7 @@ Produced by Jack Orville Rose Jr
 
 How each game was made to load faster: [SPEED.md](SPEED.md)
 
-This repo holds 20 games and apps, about 857 MB in all.
+This repo holds 21 games and apps, about 868 MB in all.
 
 | Title | Folder | Extra files |
 | --- | --- | --- |
@@ -19,6 +19,7 @@ This repo holds 20 games and apps, about 857 MB in all.
 | LabSim | `games/biosim-3d/` | `game-data` branch |
 | Lanternwake | `games/lanternwake/` |  |
 | Harmony Draws Everything | `games/learn-to-draw/` |  |
+| Learn to Fold | `games/learn-to-fold/` |  |
 | Melody Steps | `games/melody-steps/` |  |
 | Paint Runner | `games/paint-runner/` |  |
 | Pelagic | `games/pelagic/` |  |
