@@ -320,7 +320,7 @@ class Sketch {
 
   /* turn shapes into visible lines and fit them to the sheet */
   finish(W = 400, H = 500, pad = 26) {
-    const ph = this.ph, warp = ([x, y]) => [x + 1.7 * Math.sin(y * .041 + ph) + .7 * Math.sin(y * .13 + x * .05 + ph), y + 1.7 * Math.sin(x * .045 + ph * 2) + .7 * Math.sin(x * .12 - y * .04)];
+    const ph = this.ph, wb = this.wob ?? 1 /* 1: a relaxed hand, 0: ruler straight */, warp = ([x, y]) => [x + wb * (1.7 * Math.sin(y * .041 + ph) + .7 * Math.sin(y * .13 + x * .05 + ph)), y + wb * (1.7 * Math.sin(x * .045 + ph * 2) + .7 * Math.sin(x * .12 - y * .04))];
     const dense = P => { if (!P.length) return []; const out = [P[0]]; for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], m = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2.4); for (let j = 1; j <= m; j++) out.push([lerp(a[0], b[0], j / m), lerp(a[1], b[1], j / m)]); } return out; };
     const off = it => it.pts.some(q => !(q[0] > -5000)) || (it.loops && it.loops[0].some(q => !(q[0] > -5000)));
     const gone = new Set(this.items.filter(off)); if (gone.size) { this.items = this.items.filter(i => !gone.has(i)); this.steps.forEach(s => { s.items = s.items.filter(i => !gone.has(i)); }); }

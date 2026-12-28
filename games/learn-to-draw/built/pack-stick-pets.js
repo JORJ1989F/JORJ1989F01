@@ -11,7 +11,7 @@ const cmR = d => d * Math.PI / 180;
 const CM_K = 1.3, CM_SEAT = 18 * CM_K;
 /* the first stroke after a step starts it; later strokes join it */
 const cmTake = Q => { const o = Q.pend ? { say: Q.pend[0], hint: Q.pend[1] } : {}; Q.pend = null; return o; };
-const cmLine = (Q, P, w) => Q.S.ln(P, { ...cmTake(Q), w: w || 2 });
+const cmLine = (Q, P, w) => Q.S.ln(P, { ...cmTake(Q), w: w || 1.1 });
 const cmDot = (Q, p) => Q.S.dots([p], cmTake(Q));
 const cmCircle = (Q, x, y, r, ry) => cmLine(Q, ell(x, y, r, ry ?? r));
 const cmBox = (Q, x0, y0, x1, y1) => cmLine(Q, [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]);
@@ -30,13 +30,16 @@ const CM_POSE = {
 const cmMan = (Q, x, gy, p, o = {}) => {
   const k = o.k ?? CM_K, d = o.d ?? 1, [a1, a2, l1, l2, lean = 0] = p;
   const hip = [x, gy - 18 * k], sh = [x + lean * k * d, gy - 33 * k], hc = [sh[0] + .4 * k * d, gy - 40 * k];
-  const hand = a => [sh[0] + Math.sin(cmR(a)) * d * 13 * k, sh[1] + Math.cos(cmR(a)) * 13 * k];
+  /* a raised arm bends out at the elbow, so it goes round the head and not across it */
+  const up = a => Math.abs(a) > 115, side = a => Math.sign(a) * d;
+  const hand = a => up(a) ? [sh[0] + side(a) * 10.5 * k, sh[1] - 12.5 * k] : [sh[0] + Math.sin(cmR(a)) * d * 13 * k, sh[1] + Math.cos(cmR(a)) * 13 * k];
+  const arm = a => up(a) ? [sh, [sh[0] + side(a) * 9 * k, sh[1] + .5 * k], hand(a)] : [sh, hand(a)];
   const foot = a => [hip[0] + Math.sin(cmR(a)) * d * 18 * k, hip[1] + Math.cos(cmR(a)) * 18 * k];
-  cmLine(Q, [hip, sh], 2.6);
-  cmLine(Q, [sh, hand(a1)], 2.4);
-  cmLine(Q, [sh, hand(a2)], 2.4);
-  cmLine(Q, [hip, foot(l1)], 2.4);
-  cmLine(Q, [hip, foot(l2)], 2.4);
+  cmLine(Q, [hip, sh], 1.7);
+  cmLine(Q, arm(a1), 1.5);
+  cmLine(Q, arm(a2), 1.5);
+  cmLine(Q, [hip, foot(l1)], 1.5);
+  cmLine(Q, [hip, foot(l2)], 1.5);
   cmCircle(Q, hc[0], hc[1], 6 * k, 6 * k);
   cmDot(Q, [hc[0] + d * 2.4 * k, hc[1] - k]);
   if (o.hat) {
@@ -91,7 +94,7 @@ const CM_BEAT = {
   wave: { t: 'Waves hello', h: 'One arm high. The other person faces back the other way.', f(Q, B) { cmMan(Q, B.cx - 30, B.gy, CM_POSE.wave); cmMan(Q, B.cx + 30, B.gy, CM_POSE.stand, { d: -1 }); } },
   point: { t: 'Points', h: 'One arm straight out. Draw the thing it points at.', f(Q, B) { cmMan(Q, B.cx - 40, B.gy, CM_POSE.point); cmSun(Q, B.R - 22, B.top + 20, 7); } },
   think: { t: 'Thinks', h: 'Hand near the chin. Add a thought bubble of small circles.', f(Q, B) { cmMan(Q, B.cx - 10, B.gy, CM_POSE.think); cmCircle(Q, B.cx + 36, B.top + 14, 9, 6); cmCircle(Q, B.cx + 24, B.top + 28, 2); cmCircle(Q, B.cx + 19, B.top + 34, 1.5); } },
-  talk: { t: 'Talks', h: 'A speech bubble with a tail that points to the other person.', f(Q, B) { cmBubble(Q, B.cx - 24, B.top + 7, 14, 7, B.cx - 18, B.top + 21); cmMan(Q, B.cx - 34, B.gy, CM_POSE.point); cmMan(Q, B.cx + 34, B.gy, CM_POSE.stand, { d: -1 }); } },
+  talk: { t: 'Talks', h: 'A speech bubble with a tail that points to the other person.', f(Q, B) { cmBubble(Q, B.cx + 1, B.top + 13, 15, 8, B.cx - 22, B.top + 21); for (const u of [-6, 0, 6]) cmDot(Q, [B.cx + 1 + u, B.top + 13]); cmMan(Q, B.cx - 34, B.gy, CM_POSE.point); cmMan(Q, B.cx + 34, B.gy, CM_POSE.stand, { d: -1 }); } },
   cheer: { t: 'Cheers', h: 'Both arms up. Add a burst on each side.', f(Q, B) { cmMan(Q, B.cx, B.gy, CM_POSE.cheer); cmBurst(Q, B.cx - 40, B.top + 22); cmBurst(Q, B.cx + 40, B.top + 22); } },
   run: { t: 'Runs', h: 'Long legs apart. Three short lines show the speed.', f(Q, B) { cmMan(Q, B.cx + 6, B.gy, CM_POSE.run); for (let i = 0; i < 3; i++) cmLine(Q, [[B.cx - 16, B.gy - 30 + i * 7], [B.cx - 30 - i * 2, B.gy - 30 + i * 7]]); } },
   jump: { t: 'Jumps', h: 'Feet off the ground and arms up. Keep the ground line where it is.', f(Q, B) { cmMan(Q, B.cx, B.gy - 4, CM_POSE.jump); cmLine(Q, [[B.cx - 16, B.gy], [B.cx - 8, B.gy]]); cmLine(Q, [[B.cx + 8, B.gy], [B.cx + 16, B.gy]]); } },
