@@ -214,7 +214,7 @@ function filter() {
 }
 function enter(t) {
   pack = t; group = ''; $('q').value = ''; $('q').placeholder = t < 0 ? 'Search, like lion or tulip' : `Search ${SHELF[t].name.toLowerCase()}`; const L = t < 0 ? [] : G.filter(g => g.t === t);
-  $('groups').innerHTML = t === MINE ? '<button class="btn main" data-g="+">Import a picture</button>' : L.length > 1 ? [['', 'All'], ...L.map(g => [g.g, g.s])].map(([g, s]) => `<button class="btn" data-g="${esc(g)}" aria-pressed="${!g}">${esc(s)}</button>`).join('') : ''; filter(); $('gallery').scrollIntoView({ behavior: 'auto' }); $('pick').focus({ preventScroll: true });
+  $('groups').innerHTML = t === MINE ? '<button class="btn main" data-g="+">Import image</button>' : L.length > 1 ? [['', 'All'], ...L.map(g => [g.g, g.s])].map(([g, s]) => `<button class="btn" data-g="${esc(g)}" aria-pressed="${!g}">${esc(s)}</button>`).join('') : ''; filter(); $('gallery').scrollIntoView({ behavior: 'auto' }); $('pick').focus({ preventScroll: true });
 }
 $('tiles').onclick = e => { const b = e.target.closest('button'); if (!b) return; b.dataset.t === 'any' ? surprise() : b.dataset.t === 'mix' ? scenery() : b.dataset.t === 'mine' ? enter(MINE) : enter(+b.dataset.t); };
 $('groups').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.g === '+') return $('file').click(); group = b.dataset.g; [...$('groups').children].forEach(x => x.setAttribute('aria-pressed', x === b)); filter(); };
@@ -242,7 +242,7 @@ const ownItem = o => ({ l: '', s: '', d: '2', c: 'x', p: 'mine', k: 'flower', t:
 /* a small box in this browser keeps them. Where that is not allowed they last until the page is closed */
 const box = (mode, fn) => new Promise(ok => { try { const q = indexedDB.open('harmony-pictures', 1); q.onupgradeneeded = () => q.result.createObjectStore('p', { keyPath: 'id' }); q.onerror = q.onblocked = () => ok(null); q.onsuccess = () => { try { const t = q.result.transaction('p', mode), v = fn(t.objectStore('p')); t.oncomplete = () => { ok(v && v.result); q.result.close(); }; t.onerror = t.onabort = () => ok(null); } catch { ok(null); } }; } catch { ok(null); } });
 const save = f => box('readwrite', s => s.put({ id: f.id, n: f.n, detail: f.detail, blob: f.blob }));
-const extra = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
+const fetched = {}, extra = src => fetched[src] || (fetched[src] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); }));
 /* any picture file to a canvas of 640 at most */
 async function openPicture(blob, name) {
   let w, h, from; const url = URL.createObjectURL(/\.svg$/i.test(name) && blob.type !== 'image/svg+xml' ? new Blob([blob], { type: 'image/svg+xml' }) : blob);

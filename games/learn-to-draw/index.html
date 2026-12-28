@@ -89,7 +89,7 @@ header nav{display:flex;gap:10px;flex:none}header a.btn{display:flex;align-items
 #reel button{position:absolute;top:0;width:var(--fw);height:var(--fh);padding:4px 8px;border:2.5px solid var(--ink);border-radius:13px;background:#fff;text-align:left;font-size:14px;font-weight:800;line-height:1;display:flex;align-items:flex-start}
 #reel button[aria-current=true]{box-shadow:0 0 0 4px var(--ink)}
 @media(max-width:760px){
- header{padding-block:12px 4px;flex-wrap:wrap}header h1{width:100%}header nav{width:100%;gap:7px}header nav .btn{flex:1 1 auto;padding:0 6px;font-size:14px;min-height:44px}header nav .browse,#import span{display:none}
+ header{padding-block:12px 4px;flex-wrap:wrap}header h1{width:100%}header nav{width:100%;gap:7px}header nav .btn{flex:1 1 auto;padding:0 6px;font-size:14px;min-height:44px}header nav .browse{display:none}
  #lesson{grid-template-columns:minmax(0,1fr);min-height:0}
  #paper{width:min(100% - 36px,calc((100svh - 410px)*.8));min-width:min(100% - 36px,250px);margin-bottom:34px}#paper.wide{width:min(100% - 24px,calc((100svh - 420px)*1.25))}
  #panel{padding:0 18px}
@@ -106,7 +106,7 @@ header nav{display:flex;gap:10px;flex:none}header a.btn{display:flex;align-items
   <div class="spread" id="flood" aria-hidden="true"><i></i><svg preserveAspectRatio="none"><path/><path class="edge"/></svg></div>
   <header class="band">
     <h1>Harmony Draws Everything<svg viewBox="0 0 118 11" aria-hidden="true"><path d="M2 7q7-9 14 0t14 0 14 0 14 0 14 0 14 0 14 0 14 0"/></svg></h1>
-    <nav><button class="btn" id="scene">Make a scene</button><button class="btn" id="import">Import<span> a picture</span></button><input type="file" id="file" hidden multiple accept="image/*,.tif,.tiff,.tga,.psd,.ppm,.pgm,.pbm,.qoi,.pcx,.heic,.heif,.avif,.ico,.svg"><button class="btn" id="lucky">Surprise me</button><a class="btn browse" href="#gallery">Browse all <span id="total">65,000</span></a></nav>
+    <nav><button class="btn" id="scene">Make a scene</button><button class="btn" id="import">Import image</button><input type="file" id="file" hidden multiple accept="image/*,.tif,.tiff,.tga,.psd,.ppm,.pgm,.pbm,.qoi,.pcx,.heic,.heif,.avif,.ico,.svg"><button class="btn" id="lucky">Surprise me</button><a class="btn browse" href="#gallery">Browse all <span id="total">65,000</span></a></nav>
   </header>
   <section id="lesson" aria-label="Drawing lesson">
     <div id="paper">
