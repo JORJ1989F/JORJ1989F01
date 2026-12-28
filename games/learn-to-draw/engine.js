@@ -8,13 +8,15 @@ const ENGINE = (() => {
   const need = async name => { if (packs[name]) return; await file('sketch.js'); await file(`built/pack-${name}.js`); };
   const find = r => packs[r.p].get(r.id) || packs[r.p].get(r.id.replace(/-drawing$/, ''));
 
+  const keep = (key, d) => { made.set(key, d); if (made.size > 24) made.delete(made.keys().next().value); };
   /* r = { p: pack, id, v: version, k: kind } */
   async function drawing(r) {
     const key = r.id + '/' + (r.v || 0); if (made.has(key)) return made.get(key);
+    if (r.mix) { await file('scene.js'); const d = await SCENE.compose(r.mix, drawing, sheet); keep(key, d); return d; }   /* a scene: several drawings on one page */
     await need(r.p); const f = find(r), wide = r.k === 'animal' || r.k === 'scene', s = new Sketch(f.views ? f.id + (r.v || 0) : f.id);
     (f.views ? f.views[r.v || 0] : f).draw(s); const d = { W: 400, H: 500, clips: [], ...(wide ? s.finish(500, 400) : s.finish()) };
     d.steps = Array.from(d.steps, t => ({ say: t.say, hint: t.hint, guide: t.guide, lines: Array.from(t.lines, l => ({ ...l })) }));   /* plain copies: the portraits hand back a list that cannot leave a worker */
-    d.tip = f.tip || ''; d.views = f.views ? f.views.map(v => v.name) : null; made.set(key, d); if (made.size > 24) made.delete(made.keys().next().value); return d;
+    d.tip = f.tip || ''; d.views = f.views ? f.views.map(v => v.name) : null; keep(key, d); return d;
   }
   const sheet = (w, h) => { if (typeof OffscreenCanvas !== 'undefined') return new OffscreenCanvas(w, h); const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
   const fit = (c, d, x, y, w, h, m = .04) => { const s = Math.min(w * (1 - 2 * m) / d.W, h * (1 - 2 * m) / d.H); c.translate(x + (w - d.W * s) / 2, y + (h - d.H * s) / 2); c.scale(s, s); };

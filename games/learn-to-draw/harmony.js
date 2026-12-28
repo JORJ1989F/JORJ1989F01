@@ -5,7 +5,7 @@
 const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg', calm = matchMedia('(prefers-reduced-motion:reduce)');
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('flowers-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('flowers-' + k, JSON.stringify(v)); } catch { } } };
 const LEVEL = ['Very easy', 'Easy', 'Medium', 'Detailed'], ONE = { flower: 'drawing', animal: 'animal', scene: 'landscape', symbol: 'symbol' };
-const isTech = f => /^(tech|contour|circulism|comic)-/.test(f.id), unit = f => f.k === 'animal' || isTech(f) ? 'Step' : 'Line';
+const isTech = f => /^(tech|contour|circulism|comic|mix)-/.test(f.id), unit = f => f.k === 'animal' || isTech(f) ? 'Step' : 'Line';
 const keyOf = (f, v = 0) => f.k === 'animal' ? `${f.id}-${v + 1}` : f.id, keysOf = f => f.k === 'animal' ? [0, 1, 2, 3, 4].map(v => keyOf(f, v)) : [f.id];
 $('total').textContent = TOTAL.toLocaleString();
 
@@ -31,7 +31,7 @@ const crew = (() => {
   if (!hire(1)) inPage(); else if ((navigator.hardwareConcurrency || 2) > 2) { hire(0); if (navigator.hardwareConcurrency > 5) hire(0); }
   return { ask(m, rank = () => 0, first = false) { let j; const p = new Promise((ok, no) => { j = { m, ok, no, rank, first }; jobs.push(j); }); kick(); p.drop = () => { const i = jobs.indexOf(j); if (i >= 0) jobs.splice(i, 1); }; return p; } };
 })();
-const refOf = (f, v = 0) => ({ p: f.p, id: f.id, k: f.k, v });
+const refOf = (f, v = 0) => ({ p: f.p, id: f.id, k: f.k, v, mix: f.mix });
 
 /* ---------- notes: every colour has its own key, and every line plays the next note of its scale ---------- */
 const music = { on: store.get('sound', true), at: 0, c: null };
@@ -70,11 +70,11 @@ const paint = c => c[0] === '@' ? `url(#s${c.slice(1)})` : c, esc = s => String(
 async function load(f, v = 0, at = 1, go = false) {
   const my = ++turn; stop(); let d; try { d = await crew.ask({ job: 'drawing', r: refOf(f, v) }, () => -1e9, true); } catch (e) { console.error(e); return; } if (my !== turn) return;
   const other = !item || item.id !== f.id; item = f; view = v; draw = d; mine = []; music.i = -1; setHue(hueDeg(f.c, f.id));
-  const wide = d.W > d.H; $('stage').setAttribute('viewBox', `0 0 ${d.W} ${d.H}`); $('paper').classList.toggle('wide', wide); $('paper').classList.toggle('scene', f.k === 'scene' || /^(city|nature)-/.test(f.id));
+  const wide = d.W > d.H; $('stage').setAttribute('viewBox', `0 0 ${d.W} ${d.H}`); $('paper').classList.toggle('wide', wide); $('paper').classList.toggle('scene', f.k === 'scene' || /^(city|nature|mix)-/.test(f.id));
   $('defs').innerHTML = d.grads.map((g, i) => `<radialGradient id="s${i}" gradientUnits="userSpaceOnUse" cx="${g.x}" cy="${g.y}" r="${g.r}">${g.c.map((c, k) => `<stop offset="${k / (g.c.length - 1)}" stop-color="${c}"/>`).join('')}</radialGradient>`).join('') + d.clips.map((c, i) => `<clipPath id="sc${i}"><path d="${c}"/></clipPath>`).join('');
   $('fills').innerHTML = d.fills.map((q, i) => `<path d="${q.d}"${q.e ? ' fill-rule="evenodd"' : ''}${q.k >= 0 ? ` clip-path="url(#sc${q.k})"` : ''} style="fill:${paint(q.c)};--d:${r1(i / d.fills.length * 1.1)}s"/>`).join('');
   $('lines').innerHTML = d.steps.map(s => `<g class="${s.guide ? 'guide' : ''}">${s.lines.map(l => `<path d="${l.d}"${l.w === 1 ? '' : ` style="stroke-width:${(2.6 * l.w).toFixed(2)}"`}/>`).join('')}</g>`).join('');
-  const N = $('name'); N.textContent = f.n; N.className = f.n.length > 34 ? 'xl' : f.n.length > 17 ? 'long' : ''; $('latin').textContent = f.l || ''; $('tip').textContent = d.tip; $('guides').hidden = !d.steps.some(s => s.guide);
+  const N = $('name'); N.textContent = f.n; N.className = f.n.length > 34 ? 'xl' : f.n.length > 17 ? 'long' : ''; $('latin').textContent = f.l || ''; $('tip').textContent = d.tip; $('guides').hidden = !d.steps.some(s => s.guide); $('mixer').hidden = !f.mix; if (f.mix) $('theme').value = f.mix.wish || '';
   $('bar').max = last(); $('stage').setAttribute('aria-label', `Line drawing: ${f.n}${d.views ? ', ' + d.views[v] : ''}`);
   step = Math.max(1, Math.min(at > 0 && at < 1 ? Math.ceil(d.steps.length * at) : at, last())); versions(other); reel(my); drawMine(); show(); edges(); store.set('last', keyOf(f, v)); store.set('lastref', { ...f, v });
   document.querySelectorAll('#wall .open').forEach(b => b.classList.remove('open')); wall.live.get(f.id)?.classList.add('open'); if (go) play();
@@ -180,9 +180,9 @@ const wall = { L: [], live: new Map(), kept: new Map(), cols: 1, w: 0, h: 0, th:
 /* a tile's ground: never close to the colour of its picture, nor to the tiles beside it */
 const WHEEL = [250, 330, 155, 85, 290, 25, 200, 120, 55, 310], far = (a, b) => Math.abs((a - b + 540) % 360 - 180), ground = [];
 SHELF.forEach((t, i) => { const own = hueDeg(t.hue, t.name), P = [...WHEEL.slice(i % 10), ...WHEEL.slice(0, i % 10)], ok = m => P.find(h => far(h, own) > m && ground.slice(-3).every(g => far(g, h) > 32)); ground.push(ok(65) ?? ok(40) ?? P[0]); });
-$('tiles').innerHTML = SHELF.map((t, i) => `<button data-t="${i}" class="${['Animals', 'Mandalas', 'Stained glass'].includes(t.name) ? 'big' : ''}${t.full ? ' full' : ''}${t.wide ? ' wide' : ''}" style="--c:${ground[i]}"><b>${t.name}</b><small>${t.n.toLocaleString()}</small><img src="built/${t.cover}" alt="" loading="lazy" decoding="async"></button>`).join('') + '<button class="any" data-t="any"><b>Surprise me</b><small>Any one of them</small></button>';
+$('tiles').innerHTML = `<button class="full wide" data-t="mix" style="--c:250"><b>Make a scene</b><small>A new one every time</small><img src="scene-cover.svg" alt="" loading="lazy"></button>` + SHELF.map((t, i) => `<button data-t="${i}" class="${['Animals', 'Mandalas', 'Stained glass'].includes(t.name) ? 'big' : ''}${t.full ? ' full' : ''}${t.wide ? ' wide' : ''}" style="--c:${ground[i]}"><b>${t.name}</b><small>${t.n.toLocaleString()}</small><img src="built/${t.cover}" alt="" loading="lazy" decoding="async"></button>`).join('') + '<button class="any" data-t="any"><b>Surprise me</b><small>Any one of them</small></button>';
 function lay() {
-  const T = $('tiles'); if (!T.hidden && T.clientWidth) { const cols = getComputedStyle(T).gridTemplateColumns.split(' ').length, cells = SHELF.length + 3 * T.querySelectorAll('.big').length; T.lastElementChild.style.gridColumn = `span ${cols - cells % cols}`; }
+  const T = $('tiles'); if (!T.hidden && T.clientWidth) { const cols = getComputedStyle(T).gridTemplateColumns.split(' ').length, cells = SHELF.length + 1 + 3 * T.querySelectorAll('.big').length; T.lastElementChild.style.gridColumn = `span ${cols - cells % cols}`; }
   const W = $('wall').clientWidth; if (!W) return; const gap = W < 700 ? 9 : 12, min = W < 700 ? 158 : 178, cols = Math.max(2, Math.floor((W + gap) / (min + gap))), w = (W - gap * (cols - 1)) / cols, th = Math.round(w * 1.06), h = th + 72;
   if (w !== wall.w || cols !== wall.cols) { Object.assign(wall, { w, cols, th, h, gap }); wall.live.forEach(b => b.remove()); wall.live.clear(); } look();
 }
@@ -214,17 +214,23 @@ function enter(t) {
   pack = t; group = ''; $('q').value = ''; $('q').placeholder = t < 0 ? 'Search, like lion or tulip' : `Search ${SHELF[t].name.toLowerCase()}`; const L = t < 0 ? [] : G.filter(g => g.t === t);
   $('groups').innerHTML = L.length > 1 ? [['', 'All'], ...L.map(g => [g.g, g.s])].map(([g, s]) => `<button class="btn" data-g="${esc(g)}" aria-pressed="${!g}">${esc(s)}</button>`).join('') : ''; filter(); $('gallery').scrollIntoView({ behavior: 'auto' }); $('pick').focus({ preventScroll: true });
 }
-$('tiles').onclick = e => { const b = e.target.closest('button'); if (!b) return; b.dataset.t === 'any' ? surprise() : enter(+b.dataset.t); };
+$('tiles').onclick = e => { const b = e.target.closest('button'); if (!b) return; b.dataset.t === 'any' ? surprise() : b.dataset.t === 'mix' ? scenery() : enter(+b.dataset.t); };
 $('groups').onclick = e => { const b = e.target.closest('button'); if (!b) return; group = b.dataset.g; [...$('groups').children].forEach(x => x.setAttribute('aria-pressed', x === b)); filter(); };
 $('back').onclick = () => { $('level').value = ''; enter(-1); }; $('q').oninput = $('level').onchange = () => { filter(); const g = $('find').getBoundingClientRect().top; if (g < 4) $('gallery').scrollIntoView(); };
 $('wall').onclick = e => { const b = e.target.closest('button'); if (b) { const K = keysOf(b.f), v = K.findIndex(k => !done.has(k)); open(b.f, Math.max(0, v)); } };
 const surprise = () => { const L = (wall.L.length > 1 && !$('wall').hidden && scrollY > $('top').offsetHeight * .7 ? wall.L : ITEMS).filter(f => f !== item); if (!L.length) return; /* pick a pack first, so the big alphabets do not take over */ const T = [...new Set(L.map(f => f.t))], t = T[Math.floor(Math.random() * T.length)], P = L.filter(f => f.t === t), f = P[Math.floor(Math.random() * P.length)]; open(f, f.k === 'animal' ? Math.floor(Math.random() * 5) : 0); };
 $('lucky').onclick = surprise; document.querySelector('.browse').onclick = e => { e.preventDefault(); if (pack >= 0 || $('q').value) enter(-1); $('gallery').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); };
 
-const find = key => { let f = byId.get(key); if (f) return [f, 0]; const m = /^(.+)-([1-5])$/.exec(key || ''); f = m && byId.get(m[1]); return f && f.k === 'animal' ? [f, m[2] - 1] : null; };
+/* ---------- scenes: things that belong together, on a background that suits them ---------- */
+const mixer = (() => { let p; return () => p || (p = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'scene.js'; s.onload = () => { $('theme').innerHTML = '<option value="">Any theme</option>' + SCENE.themes.map(t => `<option value="${t.id}">${t.name}</option>`).join(''); ok(SCENE); }; s.onerror = no; document.head.append(s); })); })();
+const mixed = (id, seed, wish) => { const m = SCENE.pick(id, seed, ITEMS); return m && Object.assign(m, { wish }) && { n: `${m.name} scene`, l: '', s: '', d: '2', c: m.back.own ? { sea: 'm', space: 's', spooky: 't', kitchen: 'f', room: '5', party: '0', stage: 'v', shop: '6', xmas: '2' }[m.back.own] : byId.get(m.back.id)?.c || 'c', id: `mix-${id}-${seed}`, p: 'mix', k: 'flower', mix: m }; };
+async function scenery(wish = '') { const b = $('scene'); b.disabled = true; try { const S = await mixer(); await listed; const L = S.themes.filter(t => t.id !== item?.mix?.theme), id = wish || L[Math.floor(Math.random() * L.length)].id, f = mixed(id, 1 + Math.floor(Math.random() * 99999), wish); if (f) open(f); } finally { b.disabled = false; } }
+$('scene').onclick = () => scenery(); $('again').onclick = () => scenery($('theme').value); $('theme').onchange = e => scenery(e.target.value);
+
+const find = key => { const mx = /^mix-([a-z]+)-(\d{1,6})$/.exec(key || ''); if (mx && typeof SCENE === 'object') { const f = mixed(mx[1], +mx[2], ''); return f && [f, 0]; } let f = byId.get(key); if (f) return [f, 0]; const m = /^(.+)-([1-5])$/.exec(key || ''); f = m && byId.get(m[1]); return f && f.k === 'animal' ? [f, m[2] - 1] : null; };
 const setHash = key => { if (location.hash !== '#' + key) history.replaceState(null, '', '#' + key); };
 function open(f, v = 0, top = true) { setHash(keyOf(f, v)); if (top) scrollTo({ top: 0 }); load(f, v, 1, true); }
-addEventListener('hashchange', () => { const r = find(location.hash.slice(1)); if (r && item && keyOf(...r) !== keyOf(item, view)) load(...r, 1, true); });
+addEventListener('hashchange', async () => { if (/^#mix-/.test(location.hash)) { await mixer(); await listed; } const r = find(location.hash.slice(1)); if (r && item && keyOf(...r) !== keyOf(item, view)) load(...r, 1, true); });
 
 /* the list of every drawing arrives after the first picture is already on its way */
 let ready; const listed = new Promise(ok => ready = ok);
@@ -237,9 +243,9 @@ window.CATALOG = groups => {
 const start = async d => {
   const saved = d && d.key, want = saved || location.hash.slice(1), ref = store.get('lastref', null), known = r => r && r.p && r.id;
   const begin = async (f, v) => { if (saved) { await load(f, v, d.step || 1); mine = d.mine || []; Object.assign(opt, d.opt || {}); for (const k in opt) $(k)?.setAttribute('aria-pressed', opt[k]); $('traceOpts').hidden = !opt.trace; drawMine(); show(); return; } load(f, v, calm.matches ? 1e9 : .5, !calm.matches); };
-  if (known(ref) && (!want || want === keyOf(ref, ref.v))) return begin(ref, ref.v || 0);
+  if (ref?.mix) mixer(); if (known(ref) && (!want || want === keyOf(ref, ref.v))) return begin(ref, ref.v || 0);
   if (!want && !store.get('last', '')) return begin(FIRST, FIRST.v || 0);
-  await listed; const r = find(want) || find(store.get('last', '')); r ? begin(...r) : begin(FIRST, FIRST.v || 0);
+  if (/^mix-/.test(want)) await mixer(); await listed; const r = find(want) || find(store.get('last', '')); r ? begin(...r) : begin(FIRST, FIRST.v || 0);
 };
 const hot = window.claude?.hot; hot?.snapshot?.(() => item && { key: keyOf(item, view), step, mine, opt }); if (hot?.ready) hot.ready(start); else start(hot?.data);
 }

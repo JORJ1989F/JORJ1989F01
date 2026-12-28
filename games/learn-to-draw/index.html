@@ -82,20 +82,20 @@ header nav{display:flex;gap:10px;flex:none}header a.btn{display:flex;align-items
 #ctl{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:10px;margin-top:2px;max-width:560px}
 #ctl button{min-height:60px;font-size:18px;border-radius:19px;display:flex;align-items:center;justify-content:center;gap:9px}
 #ctl button:disabled{opacity:.4;cursor:default}#ctl svg{width:17px;height:17px;fill:currentColor;flex:none}#play{font-size:21px!important}
-#opts,#traceOpts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+#opts,#traceOpts,#mixer{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
 #strip{position:relative;overflow-x:auto;padding-block:16px 26px;scrollbar-width:none}#strip::-webkit-scrollbar{display:none}
 #reel{position:relative;height:var(--fh)}#reel canvas{position:absolute;z-index:1;left:0;top:0;height:100%;pointer-events:none}
 #reel button{position:absolute;top:0;width:var(--fw);height:var(--fh);padding:4px 8px;border:2.5px solid var(--ink);border-radius:13px;background:#fff;text-align:left;font-size:14px;font-weight:800;line-height:1;display:flex;align-items:flex-start}
 #reel button[aria-current=true]{box-shadow:0 0 0 4px var(--ink)}
 @media(max-width:760px){
- header{padding-block:12px 4px}header nav .browse{display:none}
+ header{padding-block:12px 4px;flex-wrap:wrap}header h1{width:100%}header nav{width:100%;gap:7px}header nav .btn{flex:1 1 auto;padding:0 9px;font-size:15px;min-height:44px}header nav .browse{display:none}
  #lesson{grid-template-columns:minmax(0,1fr);min-height:0}
  #paper{width:min(100% - 36px,calc((100svh - 410px)*.8));min-width:min(100% - 36px,250px);margin-bottom:34px}#paper.wide{width:min(100% - 24px,calc((100svh - 420px)*1.25))}
  #panel{padding:0 18px}
  .spread i{inset:calc(var(--cut,50%) + 19px) 0 0}.spread svg{left:0;top:var(--cut,50%);width:100%;height:24px}
  #flood{clip-path:circle(0 at 50% 26%)}.done #flood{clip-path:circle(150% at 50% 26%)}
  #panel{display:flex;flex-direction:column}#panel h2{font-size:36px}#panel h2.long{font-size:27px}#panel h2.xl{font-size:22px}
- #now{margin-top:8px;min-height:102px}#latin{order:4;margin-top:16px}#tip{order:5}#versions{order:3;max-width:none}#opts{order:1}#traceOpts{order:2}#scrub{height:60px;margin-top:0}#ctl{max-width:none;grid-template-columns:auto minmax(0,1fr) auto;gap:8px}#ctl button{min-height:56px;font-size:16px;padding:0 13px}#play{font-size:18px!important;padding:0 5px!important}
+ #now{margin-top:8px;min-height:102px}#latin{order:4;margin-top:16px}#tip{order:5}#versions{order:3;max-width:none}#mixer,#opts{order:1}#traceOpts{order:2}#scrub{height:60px;margin-top:0}#ctl{max-width:none;grid-template-columns:auto minmax(0,1fr) auto;gap:8px}#ctl button{min-height:56px;font-size:16px;padding:0 13px}#play{font-size:18px!important;padding:0 5px!important}
  #strip{padding-top:20px}
 }
 </style>
@@ -105,7 +105,7 @@ header nav{display:flex;gap:10px;flex:none}header a.btn{display:flex;align-items
   <div class="spread" id="flood" aria-hidden="true"><i></i><svg preserveAspectRatio="none"><path/><path class="edge"/></svg></div>
   <header class="band">
     <h1>Harmony Draws Everything<svg viewBox="0 0 118 11" aria-hidden="true"><path d="M2 7q7-9 14 0t14 0 14 0 14 0 14 0 14 0 14 0 14 0"/></svg></h1>
-    <nav><button class="btn" id="lucky">Surprise me</button><a class="btn browse" href="#gallery">Browse all <span id="total">65,000</span></a></nav>
+    <nav><button class="btn" id="scene">Make a scene</button><button class="btn" id="lucky">Surprise me</button><a class="btn browse" href="#gallery">Browse all <span id="total">65,000</span></a></nav>
   </header>
   <section id="lesson" aria-label="Drawing lesson">
     <div id="paper">
@@ -130,6 +130,10 @@ header nav{display:flex;gap:10px;flex:none}header a.btn{display:flex;align-items
         <button class="btn" id="prev"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12 1v14L3 8z"/></svg>Back</button>
         <button class="btn main" id="play">Play</button>
         <button class="btn" id="next">Next<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1v14l9-7z"/></svg></button>
+      </div>
+      <div id="mixer" hidden>
+        <button class="btn main" id="again">New scene</button>
+        <select class="btn" id="theme" aria-label="Theme of the scene"><option value="">Any theme</option></select>
       </div>
       <div id="opts">
         <button class="btn" id="trace" aria-pressed="false">Draw on top</button>
