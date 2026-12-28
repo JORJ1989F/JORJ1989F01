@@ -2,7 +2,7 @@
 
 Draws a picture one line at a time and shows you how. Press Play and watch the pencil, or use Back and Next. "Draw on top" lets you trace on the page. (It used to be called Learn to Draw, and the folder and the id keep that name so that nothing saved is lost.)
 
-- 68,260 drawings: 326 animals in five versions each, 500 landscapes, 5,938 symbols and letters, and 60,192 plush toys, perspective drawings, art-history studies in 100 styles, stick figure comics, technique studies (hatching, stippling, blending and 41 more), dinosaurs, dragons, unicorns, mermaids, monsters, robots, planets, food, sweets, toys, tools, clothes, jewels, instruments, holidays, pirates, mazes, hearts, stars, cats, dogs, birds, trees, houses, vehicles, household objects, cityscapes, naturescapes, flowers, leaves, plush animals, fish, mandalas, people, buildings, stained glass windows and more
+- 68,760 drawings: 326 animals in five versions each, 500 landscapes, 5,938 symbols and letters, and 60,692 plush toys, perspective drawings, art-history studies in 100 styles, stick figure comics, technique studies (hatching, stippling, blending and 42 more), dinosaurs, dragons, unicorns, mermaids, monsters, robots, planets, food, sweets, toys, tools, clothes, jewels, instruments, holidays, pirates, mazes, hearts, stars, cats, dogs, birds, trees, houses, vehicles, household objects, cityscapes, naturescapes, flowers, leaves, plush animals, fish, mandalas, people, buildings, stained glass windows and more
 - The page takes its colours from the drawing: the opposite colour while you draw, then the drawing's own colour when it is finished
 - Every line plays a note, and every colour has its own key. "Notes on" turns it off
 
