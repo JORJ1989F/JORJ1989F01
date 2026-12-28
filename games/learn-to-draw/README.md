@@ -2,9 +2,9 @@
 
 Shows how to draw a picture one line at a time: press Play and watch the pencil, or step with Prev and Next. "Draw on top" lets you trace on the page.
 
-- 4,236 drawings (including 500 art and craft techniques, 500 three-line pictures, 500 buildings, 500 portraits and 500 stained glass windows), 326 animals with five versions each, 500 landscapes of 5 to 24 lines, and 5,938 symbols and letters
+- 6,236 drawings (including 500 art and craft techniques, 500 three-line pictures, 500 buildings, 500 portraits, 500 stained glass windows and 2,000 mandalas), 326 animals with five versions each, 500 landscapes of 5 to 24 lines, and 5,938 symbols and letters
 - `sketch.js` is the drawing engine. It hides the lines that pass behind something in front
-- Flowers: `flowers.js`, `simple.js`. Animals: `rig-quad.js`, `mammals.js`, `mammals2.js`, `primates.js`, `rig-bird.js`, `birds.js`, `reptiles.js`, `sea.js`, `bugs.js`, `critters.js`. More drawings: `three-line-drawings.js`, `technique-drawings.js`, `more-drawings.js`, `five-line-drawings.js`, `two-line-drawings.js`, `art-styles.js`, `buildings.js`, `portraits.js`, `stained-glass.js`. Symbols and letters: `symbols.js`, `symbols2.js`, shapes from the DejaVu and Noto Sans CJK fonts. Landscapes: `scene-kit.js`, `scenes1.js`, `scenes2.js`
+- Flowers: `flowers.js`, `simple.js`. Animals: `rig-quad.js`, `mammals.js`, `mammals2.js`, `primates.js`, `rig-bird.js`, `birds.js`, `reptiles.js`, `sea.js`, `bugs.js`, `critters.js`. More drawings: `three-line-drawings.js`, `technique-drawings.js`, `more-drawings.js`, `five-line-drawings.js`, `two-line-drawings.js`, `art-styles.js`, `buildings.js`, `portraits.js`, `stained-glass.js`, `mandalas.js`, `star_mandalas.js`, `heart_mandalas.js`, `cat_mandalas.js`. Symbols and letters: `symbols.js`, `symbols2.js`, shapes from the DejaVu and Noto Sans CJK fonts. Landscapes: `scene-kit.js`, `scenes1.js`, `scenes2.js`
 - `counts.js` holds the number of steps in the drawings, for the difficulty filter. Work it out again when a drawing changes
 - `app.js` is the lesson page and the gallery. Finished drawings are remembered in this browser
 - Lettering: Caprasimo and Figtree, under the SIL Open Font License (`fonts/`)
