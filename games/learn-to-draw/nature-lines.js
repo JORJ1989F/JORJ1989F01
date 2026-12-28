@@ -6,6 +6,6 @@ const ROWS = [["Alpine lake",[["The sun","A circle. Some of it may hide behind a
 const leng = P => { let s = 0; for (let i = 3; i < P.length; i += 2) s += Math.hypot(P[i] - P[i - 2], P[i + 1] - P[i - 1]); return s; };
 ROWS.forEach(([name, steps]) => FLOWERS.push({
   id: `nature-line-${name.toLowerCase().replace(/[^a-z]+/g, '-')}`, name, latin: '', group: 'Nature line drawings', size: 20, tip: 'Start with the sky, then work from far away to close up.',
-  draw: S => { S.finish = () => ({ W: 500, H: 400, fills: [], grads: [], clips: [], steps: steps.map(([say, hint, L]) => ({ say, hint, guide: false, lines: L.map(([w, ...p]) => ({ d: 'M' + p.map((v, i) => (i && i % 2 === 0 ? 'L' : i % 2 ? ' ' : '') + v).join(''), l: leng([w, ...p]), w, dot: undefined })) })) }); }
+  draw: S => { S.finish = () => ({ W: 500, H: 400, fills: [], grads: [], clips: [], steps: steps.map(([say, hint, L]) => ({ say, hint, guide: false, lines: L.map(([w, ...p]) => ({ d: 'M' + p.map((v, i) => (i && i % 2 === 0 ? 'L' : i % 2 ? ' ' : '') + v).join(''), l: leng([w, ...p]), w: w * .62, dot: undefined })) })) }); }
 }));
 }
