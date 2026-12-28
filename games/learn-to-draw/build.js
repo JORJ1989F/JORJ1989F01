@@ -14,7 +14,7 @@ const TOGETHER = { animals: ['rig-quad', 'mammals', 'mammals2', 'primates', 'rig
 /* the landscapes borrow a few helpers from the first animal file */
 const BORROWS = { landscapes: ['rig-quad'], cats: ['rig-quad'], dogs: ['rig-quad'], 'more-birds': ['rig-quad', 'rig-bird'], hearts: ['pic-kit'], stars: ['pic-kit'], trees: ['pic-kit'], 'more-houses': ['pic-kit'], vehicles: ['pic-kit'], 'at-home': ['pic-kit'], everyone: ['pic-kit'], cityscapes: ['pic-kit'], naturescapes: ['pic-kit'], 'food': ['pic-kit', 'look-kit'], 'fruit-and-veg': ['pic-kit', 'look-kit'], 'sweets': ['pic-kit', 'look-kit'], 'dinosaurs': ['pic-kit', 'look-kit'], 'dragons': ['pic-kit', 'look-kit'], 'fairy-tale': ['pic-kit', 'look-kit'], 'monsters': ['pic-kit', 'look-kit'], 'robots': ['pic-kit', 'look-kit'], 'space': ['pic-kit', 'look-kit'], 'instruments': ['pic-kit', 'look-kit'], 'sports-gear': ['pic-kit', 'look-kit'], 'tools': ['pic-kit', 'look-kit'], 'clothes': ['pic-kit', 'look-kit'], 'jewelry': ['pic-kit', 'look-kit'], 'toys': ['pic-kit', 'look-kit'], 'christmas': ['pic-kit', 'look-kit'], 'halloween': ['pic-kit', 'look-kit'], 'holidays': ['pic-kit', 'look-kit'], 'pirates': ['pic-kit', 'look-kit'], 'puzzles': ['pic-kit', 'look-kit'] };
 /* order of the other files in the gallery; anything new goes at the end */
-const ORDER = ['simple', 'flowers', 'more-drawings', 'wildflowers', 'leaves', 'fish', 'goofy-sea', 'plush', 'mandalas', 'star_mandalas', 'heart_mandalas', 'cat_mandalas', 'stained-glass', 'dogs', 'cats', 'more-birds', 'hearts', 'stars', 'trees', 'more-houses', 'vehicles', 'everyone', 'at-home', 'cityscapes', 'naturescapes', 'food', 'fruit-and-veg', 'sweets', 'dinosaurs', 'dragons', 'fairy-tale', 'monsters', 'robots', 'space', 'instruments', 'sports-gear', 'tools', 'clothes', 'jewelry', 'toys', 'christmas', 'halloween', 'holidays', 'pirates', 'puzzles', 'portraits', 'buildings', 'sun-moon', 'weather', '3d-shapes', 'technique-drawings', 'art-styles', 'two-line-drawings', 'three-line-drawings', 'five-line-drawings', 'symbols', 'symbols2'];
+const ORDER = ['simple', 'flowers', 'more-drawings', 'wildflowers', 'leaves', 'fish', 'goofy-sea', 'plush', 'mandalas', 'star_mandalas', 'heart_mandalas', 'cat_mandalas', 'stained-glass', 'dogs', 'cats', 'more-birds', 'hearts', 'stars', 'trees', 'more-houses', 'vehicles', 'everyone', 'at-home', 'cityscapes', 'naturescapes', 'food', 'fruit-and-veg', 'sweets', 'dinosaurs', 'dragons', 'fairy-tale', 'monsters', 'robots', 'space', 'instruments', 'sports-gear', 'tools', 'clothes', 'jewelry', 'toys', 'christmas', 'halloween', 'holidays', 'pirates', 'puzzles', 'portraits', 'buildings', 'sun-moon', 'weather', '3d-shapes', 'technique-drawings', 'hatching', 'cross-hatching', 'tick-hatching', 'woven-hatching', 'stippling', 'dashing', 'scribble-shading', 'scumbling', 'feathering', 'side-shading', 'gradation', 'layering', 'burnishing', 'smudging', 'stump-blending', 'powder-shading', 'lifting-out', 'reductive-drawing', 'mass-drawing', 'line-weight', 'cross-contour', 'modified-contour', 'tilted-contour', 'blind-contour', 'gesture', 'art-styles', 'two-line-drawings', 'three-line-drawings', 'five-line-drawings', 'symbols', 'symbols2'];
 
 /* tiles: name, cover drawing, the groups inside (names, or a test) */
 const has = (...L) => g => L.includes(g), starts = s => g => g.startsWith(s);
@@ -67,6 +67,31 @@ const TILES = [
   ['Weather', 'weather', has('Clouds', 'Rain', 'Lightning', 'Cloud characters', 'Skies and storms')],
   ['3D', '3d-shapes', starts('3D: ')],
   ['Techniques', 'technique-drawings', has('Drawing techniques', 'Painting techniques', 'Printmaking techniques', 'Ceramics and glass', 'Embroidery and stitching', 'Fiber and textile arts', 'Sculpture and carving', 'Metalwork and jewelry', 'Wood, leather and surfaces', 'Paper and photography')],
+  ['Hatching', 'line-hatch-pear-left-upright', starts('Hatching: ')],
+  ['Cross-hatching', 'hatch-teapot-left-upright', starts('Cross-hatching: ')],
+  ['Tick hatching', 'tick-hatch-cactus-left-upright', starts('Tick hatching: ')],
+  ['Woven hatching', 'woven-hatch-ball-of-yarn-left-upright', starts('Woven hatching: ')],
+  ['Stippling', 'stipple-mushroom-right-bold', starts('Stippling: ')],
+  ['Dashing', 'dash-mountain-right-level', starts('Dashing: ')],
+  ['Scribble shading', 'scribble-round-tree-right-level', starts('Scribble shading: ')],
+  ['Scumbling', 'scumble-cloud-right-larger', starts('Scumbling: ')],
+  ['Feathering', 'feather-acorn-right-curved', starts('Feathering: ')],
+  ['Side shading', 'side-boot-right-level', starts('Side shading: ')],
+  ['Gradation', 'gradation-vase-right-slanted', starts('Gradation: ')],
+  ['Layering', 'layered-apple-right-firm-touch', starts('Layering: ')],
+  ['Burnishing', 'burnish-bell-pepper-right-glossy', starts('Burnishing: ')],
+  ['Smudging', 'smudge-moon-right-deep', starts('Smudging: ')],
+  ['Stump blending', 'stump-egg-right-pale', starts('Stump blending: ')],
+  ['Powder shading', 'powder-pumpkin-right-light-dusting', starts('Powder shading: ')],
+  ['Lifting out', 'lift-drinking-glass-right-broad-lifts', starts('Lifting out: ')],
+  ['Reductive drawing', 'reductive-lamp-right-deep-ground', starts('Reductive drawing: ')],
+  ['Mass drawing', 'mass-hat-left-upright-blocks', starts('Mass drawing: ')],
+  ['Line weight', 'weight-cherries-right-bold-weight', starts('Line weight: ')],
+  ['Cross-contour', 'contour-shell-right-bands-around', starts('Cross-contour: ')],
+  ['Modified contour', 'modified-potted-plant-1-few-glances', starts('Modified contour: ')],
+  ['Tilted contour', 'contour-tilted-banana-left-bands-leaning-right', starts('Tilted contour: ')],
+  ['Blind contour', 'blind-goblet-1-quick-eye', starts('Blind contour: ')],
+  ['Gesture', 'gesture-jumping-for-joy-facing-one-way-30', starts('Gesture: ')],
   ['Art styles', 'art-styles', starts('Art: ')],
   ['Garden', 'watering-can', has('Garden friends', 'Garden things')],
   ['Two lines', 'two-line-drawings', starts('Two lines: ')],
@@ -79,7 +104,7 @@ const TILES = [
   ['Alphabets', 'sym-3042', has('Latin letters', 'Accents and marks', 'Greek letters', 'Greek', 'Cyrillic', 'Armenian', 'Georgian', 'Hebrew', 'Arabic', 'Braille', 'Japanese, Korean and Bopomofo', 'Other alphabets')],
 ];
 const cap = s => s[0].toUpperCase() + s.slice(1), slug = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const short = g => cap(g.replace(/^(Dinosaurs|Dragons and unicorns|Food|Sweets|Fruit and veg|Mermaids and fairies|Monsters|Robots|Space|Christmas|Halloween|Holidays|Pirates|Toys|Clothes|Jewelry|Instruments|Sports gear|Tools|Puzzles|Dogs|Cats|More birds|Everyone|Hearts|Stars|Vehicles|Cityscapes|Naturescapes|Trees|Houses|At home|Leaves|Stained glass|Wildflowers|Plush|3D|Art|Two lines|Five lines): |^3-line |^Goofy /, '').replace(/ mandalas$/, ''));
+const short = g => cap(g.replace(/^(Hatching|Cross-hatching|Tick hatching|Woven hatching|Stippling|Dashing|Scribble shading|Scumbling|Feathering|Side shading|Gradation|Layering|Burnishing|Smudging|Stump blending|Powder shading|Lifting out|Reductive drawing|Mass drawing|Line weight|Cross-contour|Modified contour|Tilted contour|Blind contour|Gesture|Dinosaurs|Dragons and unicorns|Food|Sweets|Fruit and veg|Mermaids and fairies|Monsters|Robots|Space|Christmas|Halloween|Holidays|Pirates|Toys|Clothes|Jewelry|Instruments|Sports gear|Tools|Puzzles|Dogs|Cats|More birds|Everyone|Hearts|Stars|Vehicles|Cityscapes|Naturescapes|Trees|Houses|At home|Leaves|Stained glass|Wildflowers|Plush|3D|Art|Two lines|Five lines): |^3-line |^Goofy /, '').replace(/ mandalas$/, ''));
 
 /* ---------- 1. wrap every file ---------- */
 fs.mkdirSync(OUT, { recursive: true });
