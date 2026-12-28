@@ -37,7 +37,7 @@ const DOME = () => geo('d', () => new THREE.SphereGeometry(1, 20, 10, 0, Math.PI
 const PETS3 = petBuilders({ THREE, ball, box, cyl, cone, put, grp, std, cloth, flat, eye, SPH, TOR, DOME });
 
 const KIT = themeKit({ THREE, ball, box, cyl, cone, put, grp, std, cloth, flat, eye, SPH, TOR, DOME, canvasTex, geo, D, CY });
-let fxList = [];
+let fxList = [], B0 = 0;
 
 /* ---------- the cats (and Jewels) ---------- */
 function catModel(c, w, h) {
@@ -101,9 +101,14 @@ function foeModel(T) {
   else if (T === 'crow' || T === 'bird') { const crow = T === 'crow', m = cloth(crow ? '#2e3150' : '#8d96c0'), d = cloth(crow ? '#1f2030' : '#4b5380'); ball(a, m, 0, 13, 0, 14, 9.5, 9); ball(a, m, 11, 19, 0, 6.8); cone(a, std('#ffb04d', { roughness: .4 }), 21, 17.5, 0, 3, 10, -Math.PI / 2); for (const s of [-1, 1]) eye(a, 14.5, 20.5, s * 4, 2.2, crow ? '#ff4a4a' : '#2a2a55'); if (crow) angry(16, 24.5, 4, 5); else ball(a, cloth('#4fd29a'), 8, 15, 0, 5, 3.5, 7); cone(a, d, -18, 12, 0, 4.5, 14, Math.PI / 2 - .2); P.wings = [-1, 1].map(s => { const w = grp(a, -2, 16, s * 8); ball(w, d, -2, 0, s * 8, 9, 2, 10); return w; }); }
   else if (T === 'bubble') { a.position.y = 15; put(a, SPH(), std('#bfe6ff', { transparent: true, opacity: .42, roughness: .02, metalness: .2, depthWrite: false }), 0, 0, 0, 15, 15, 15).castShadow = false; for (const s of [-1, 1]) { box(a, dark, s * 5, 2, 12, 5, 1.4, 1, -s * .45); box(a, dark, s * 5, -1, 12, 5, 1.4, 1, s * .45); } put(a, TOR(.25, Math.PI), dark, 0, -7, 12, 3, 3, 3); ball(a, flat('#ffffff'), -6, 7, 11, 3, 1.8, 1, .6); }
   else if (T === 'laser') { ball(a, flat('#ff2d2d'), 0, 0, 0, 9); ball(a, flat('#ffd0d0'), 3, 2, 7, 3.5); put(a, SPH(), flat('#ff3030', { transparent: true, opacity: .25, blending: THREE.AdditiveBlending, depthWrite: false }), 0, 0, 0, 20, 20, 20).castShadow = false; }
+  else if (T === 'squirrel') { const m = cloth('#b5703a'), d = cloth('#7e4a22'), c = cloth('#f6e2c0'); ball(a, m, 0, 11, 0, 12, 10, 9); ball(a, c, 3, 8, 4, 6, 6, 6); ball(a, m, 9, 21, 0, 8); for (const s of [-1, 1]) { cone(a, d, 6, 29.5, s * 4.5, 3, 8); eye(a, 13.5, 23, s * 3.6, 2.5); } ball(a, std('#5a3416'), 16.5, 19, 0, 1.8); box(a, std('#ffffff'), 15.4, 14.6, 0, 1.6, 4, 3.4); P.tail = grp(a, -10, 9, 0); [[-7, 3, 6], [-13, 10, 8], [-15, 19, 8.6], [-12, 27, 8], [-6, 31, 6]].forEach(([x, y, r]) => ball(P.tail, m, x, y, 0, r)); P.legs = [[-4, 5], [-4, -5], [6, 5], [6, -5]].map(([x, z]) => ball(a, d, x, 2.5, z, 4.4, 3, 3)); }
+  else if (T === 'skunk') { const m = cloth('#23232f'), w = cloth('#f6f6fa'); ball(a, m, 0, 12, 0, 15, 10, 9.5); ball(a, w, -1, 20.5, 0, 13, 2.6, 3.4); ball(a, m, 14, 15, 0, 7.6); ball(a, w, 15, 21.6, 0, 6, 1.6, 2); for (const s of [-1, 1]) { cone(a, m, 11.5, 22, s * 4.6, 2.6, 6); eye(a, 19, 17, s * 3.3, 2.3); } ball(a, cloth('#ff9ab8'), 21.6, 12.5, 0, 1.9); P.tail = grp(a, -12, 11, 0); [[-6, 5, 6], [-10, 13, 7.6], [-10, 22, 8], [-6, 30, 7]].forEach(([x, y, r]) => { ball(P.tail, m, x, y, 0, r); ball(P.tail, w, x + 1.5, y, r * .72, r * .34, r * .72, r * .34); }); P.legs = [[-7, 6], [-7, -6], [8, 6], [8, -6]].map(([x, z]) => ball(a, std('#101016'), x, 2.5, z, 4, 3, 3.4)); }
+  else if (T === 'porcupine') { const m = cloth('#7a5c40'), c = cloth('#ecd3a6'); ball(a, m, -2, 12, 0, 12, 10, 9.5); ball(a, c, 9, 9, 0, 8, 5.6, 6.5); ball(a, std('#14101c'), 17, 9.5, 0, 2); for (const s of [-1, 1]) eye(a, 10.5, 13.5, s * 4.6, 2.3); const up = new THREE.Vector3(0, 1, 0); for (let i = 0; i < 70; i++) { const y = 1 - i / 69 * 1.5, r = Math.sqrt(Math.max(0, 1 - y * y)), t = i * 2.39996, v = new THREE.Vector3(Math.cos(t) * r, y, Math.sin(t) * r); if (v.x > .45 && v.y < .6) continue; const q = cone(a, std(i % 2 ? '#4a3a2a' : '#b89a74'), -2 + v.x * 13, 12 + v.y * 11, v.z * 10.5, 1.2, 9); q.quaternion.setFromUnitVectors(up, v); } P.legs = [[-7, 5], [-7, -5], [5, 5], [5, -5]].map(([x, z]) => ball(a, cloth('#4e3a26'), x, 2.5, z, 3.6, 2.6, 3)); }
+  else if (T === 'toy') { const tilt = grp(a); tilt.rotation.x = 1.05; const o = std('#ff6a3a', { roughness: .35, emissive: '#801800', emissiveIntensity: .5 }); tilt.scale.setScalar(.72); cyl(tilt, o, 0, 0, 0, 14, 3); put(tilt, TOR(.2), o, 0, 0, 0, 13, 13, 13).rotation.x = Math.PI / 2; put(tilt, TOR(.18), std('#ffffff'), 0, 1.8, 0, 8, 8, 8).rotation.x = Math.PI / 2; put(a, SPH(), flat('#ff9628', { transparent: true, opacity: .2, blending: THREE.AdditiveBlending, depthWrite: false }), 0, 0, 0, 16, 16, 10).castShadow = false; P.spin = tilt; }
   else return null;
   return { g, a, P };
 }
+function powModel(k) { const g = new THREE.Group(); if (k === 'mag') { const red = std('#e83a40', { roughness: .25 }), tip = std('#dfe5f0', { metalness: .9, roughness: .2 }); put(g, TOR(.34, Math.PI), red, 0, -1, 0, 10, 10, 10).rotation.z = Math.PI; for (const s of [-1, 1]) { box(g, red, s * 10, 3, 0, 6.8, 8, 6.8); box(g, tip, s * 10, 10, 0, 6.8, 6, 6.8); } } else if (k === 'shield') { const sh = geo('shield', () => { const s = new THREE.Shape(); s.moveTo(0, 14); s.lineTo(12, 9); s.quadraticCurveTo(11, -8, 0, -14); s.quadraticCurveTo(-11, -8, -12, 9); s.closePath(); return new THREE.ExtrudeGeometry(s, { depth: 5, bevelEnabled: true, bevelSize: 1.5, bevelThickness: 2, bevelSegments: 2 }); }); put(g, sh, std('#3f8ee8', { metalness: .7, roughness: .3 }), 0, 0, -3); put(g, sh, std('#dff0ff', { metalness: .8, roughness: .2 }), 0, 0, 1.5, .55, .55, 1); } else { ball(g, std('#ff5a5a', { roughness: .2, emissive: '#801010', emissiveIntensity: .4 }), 0, 3, 0, 10, 12, 10); cone(g, std('#ff5a5a'), 0, -10, 0, 3, 4); ball(g, flat('#ffffff'), -4, 8, 8.5, 2, 3, 1); } put(g, SPH(), flat('#fff08c', { transparent: true, opacity: .2, blending: THREE.AdditiveBlending, depthWrite: false }), 0, 0, 0, 24, 24, 12).castShadow = false; return g; }
 const crownModel = () => { const g = new THREE.Group(), m = std('#ffd84a', { metalness: .85, roughness: .25, emissive: '#6a4a00' }); cyl(g, m, 0, 3, 0, 14, 7); for (let i = 0; i < 6; i++) { cone(g, m, Math.cos(i * 1.047) * 12, 12, Math.sin(i * 1.047) * 12, 3.6, 12); ball(g, std('#e83a50', { roughness: .1 }), Math.cos(i * 1.047) * 12, 19, Math.sin(i * 1.047) * 12, 2.4); } return g; };
 
 /* ---------- small things ---------- */
@@ -126,7 +131,7 @@ function fillTex(T) { return canvasTex(128, 128, g => { g.fillStyle = T.fill; g.
 
 /* ---------- backdrops ---------- */
 function backdrop(ti, w) {
-  const g = world, far = z => { const half = 420 * (D - z) / D; return [400 - half, w - 400 + half]; };
+  const g = world, far = z => { const half = 420 * (D - z) / D; return [400 - half + B0, w - 400 + half]; };
   const along = (z, step, fn) => { const [a, b] = far(z); for (let x = a, i = 0; x < b + step; x += step, i++) fn(x, i); };
   const nocast = m => { m.castShadow = m.receiveShadow = false; return m; };
   const groundPlane = (mat, y) => { const [a, b] = far(-2600); const p = nocast(put(g, PLN(), mat, (a + b) / 2, y, -1700, b - a + 800, 2000, 1)); p.rotation.x = -Math.PI / 2; };
@@ -180,46 +185,26 @@ function build() {
   for (const t of MADE.splice(0)) t.dispose();               // free the last level's pictures (anything still in use uploads again)
   const cfg = L.theme.cfg, ti = cfg ? -1 : THEMES.indexOf(L.theme), T = cfg ? KIT.style(cfg) : THEME[ti];
   fxList = [];
-  built = { L, tiles: new Map(), items: new Map(), foes: new Map(), shots: [], anim: [], ti };
+  const from = RUN ? Math.max(0, cam) : 0, to = RUN ? Math.min(from + 13600, L.goal ? L.goal.x + 2000 : Infinity) : L.W * TS;
+  built = { L, theme: L.theme, from, to, T, tiles: new Map(), items: new Map(), foes: new Map(), shots: [], anim: [], segs: [], cols: 0, ti, pows: new Map(), chaser: null };
   scene.background = canvasTex(4, 256, c => { const g = c.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, T.sky[0]); g.addColorStop(.6, T.sky[1]); g.addColorStop(1, T.sky[2]); c.fillStyle = g; c.fillRect(0, 0, 4, 256); });
   scene.fog = new THREE.Fog(T.fog[0], T.fog[1], T.fog[2]);
   hemi.color.set(T.hemi[0]); hemi.groundColor.set(T.hemi[1]); hemi.intensity = T.hemi[2]; sun.color.set(T.sun[0]); sun.intensity = T.sun[1]; built.sunAt = [T.sun[2], T.sun[3], T.sun[4]];
   if (cfg) {
     const first = world.children.length;
-    KIT.scenery(world, cfg, L.W * TS, fxList);
+    KIT.scenery(world, cfg, to, fxList, from);
     const holder = new THREE.Group(); for (const c of world.children.slice(first)) if (!c.userData.anim) holder.add(c);
     /* join still pieces in slices of the level, so what is off screen is skipped */
     const slices = new Map(); for (const c of [...holder.children]) { const k = Math.round(c.position.z / 50) + ':' + Math.floor(c.position.x / 900); (slices.get(k) || slices.set(k, new THREE.Group()).get(k)).add(c); }
     for (const sl of slices.values()) { world.add(sl); mergeScenery(THREE, sl, 0); sl.traverse(o => { if (o.isMesh) o.userData.merged = 1; }); }
     KIT.effects(world, cfg.fx, fxList);
-  } else backdrop(ti, L.W * TS);
+  } else { B0 = from; backdrop(ti, to); }
   world.traverse(o => { if (o.userData.drift !== undefined || o.userData.sway !== undefined || o.userData.flicker !== undefined || o.userData.follow !== undefined || o.userData.fly !== undefined) built.anim.push(o); });
 
-  /* solid ground: one instanced mesh for the body and one for the lip on top */
-  const cells = [], tops = [], pits = [];
-  for (let ty = 0; ty < ROWS; ty++) for (let tx = 0; tx < L.W; tx++) if (L.g[ty][tx] === '#') { cells.push([tx, ty]); if (!ty || L.g[ty - 1][tx] !== '#') tops.push([tx, ty]); }
-  for (let tx = 0; tx < L.W; tx++) if (L.g[ROWS - 1][tx] !== '#') pits.push(tx);
-  const fill = new THREE.MeshStandardMaterial({ map: T.tex ? T.tex() : fillTex(T), roughness: .92 }), o = new THREE.Object3D();
-  const inst = (gm, mat, list, fn, cast = true) => { if (!list.length) return; const im = new THREE.InstancedMesh(gm, mat, list.length); list.forEach((c, i) => { o.position.set(0, 0, 0); o.rotation.set(0, 0, 0); o.scale.set(1, 1, 1); fn(o, c, i); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }); im.castShadow = cast; im.receiveShadow = true; im.computeBoundingSphere(); world.add(im); return im; };
-  inst(BOX(), fill, cells, (o, [tx, ty]) => { o.position.set(tx * TS + 16, Y(ty * TS) - 16, -6); o.scale.set(TS, TS, 60); });
-  inst(BOX(), std(T.top, { roughness: ti === 3 || T.gloss ? .25 : .8 }), tops, (o, [tx, ty]) => { o.position.set(tx * TS + 16, Y(ty * TS) - 3.5, -5); o.scale.set(TS + .4, 7.4, 66); });
-  if (ti === 0 || T.tufts) { const tufts = []; for (const [tx, ty] of tops) for (let k = 0; k < 7; k++) tufts.push([tx * TS + rr_(1, 31), Y(ty * TS), rr_(-34, 24)]); inst(CONE(), std(T.top), tufts, (o, p) => { o.position.set(p[0], p[1] + 2, p[2]); o.scale.set(2.2, rr_(5, 9), 2.2); o.rotation.z = rr_(-.3, .3); }, false); }
-  if ((ti >= 0 && ti < 3) || T.lip) { const lip = []; for (const [tx, ty] of tops) for (let k = 0; k < 3; k++) lip.push([tx * TS + 6 + k * 10.6, Y(ty * TS) - 6]); inst(SPH(), std(T.top), lip, (o, p) => { o.position.set(p[0], p[1], 25); o.scale.set(6.4, rr_(4, 7), 4); }, false); }
-  if (pits.length) { const pt = canvasTex(4, 64, c => { const g = c.createLinearGradient(0, 0, 0, 64); g.addColorStop(0, 'rgba(10,6,20,.25)'); g.addColorStop(.55, 'rgba(10,6,20,.8)'); g.addColorStop(1, 'rgba(10,6,20,.95)'); c.fillStyle = g; c.fillRect(0, 0, 4, 64); }); inst(PLN(), new THREE.MeshBasicMaterial({ map: pt, transparent: true, depthWrite: false, fog: false }), pits, (o, tx) => { o.position.set(tx * TS + 16, 30, -34); o.scale.set(TS, 64, 1); }, false); }
-
-  /* platforms, crates, spikes, springs, checkpoints: one group per tile */
-  const plank = cloth(T.plank), plankD = cloth('#8a5a2c');
-  for (let ty = 0; ty < ROWS; ty++) for (let tx = 0; tx < L.W; tx++) {
-    const ch = L.g[ty][tx]; if ('=b^yC'.indexOf(ch) < 0) continue;
-    const g = grp(world, tx * TS + 16, Y(ty * TS) - TS, 0), e = { g, ch, tx, ty };
-    if (ch === '=') { box(g, plank, 0, 25, 0, 31.4, 13, 46); box(g, plankD, 0, 14, 0, 31, 9, 38); for (const dx of [-10, 10]) ball(g, std('#3a2a20', { metalness: .6 }), dx, 26, 23.4, 2); if (ti === 2 || T.neon) put(g, PLN(), flat('#60d8ff', { transparent: true, opacity: .28, blending: THREE.AdditiveBlending, depthWrite: false }), 0, 4, 0, 32, 14, 1).castShadow = false; }
-    else if (ch === 'b') { box(g, cloth('#e8ac48'), 0, 16, 0, 30, 30, 34); for (const [y, h] of [[3, 4], [29, 4]]) box(g, plankD, 0, y, 0, 31.6, h, 35.6); for (const a of [.785, -.785]) box(g, plankD, 0, 16, 17.4, 34, 3, 1.4, a); ball(g, std('#fff6dc'), 0, 16, 18.4, 9, 6.5, 1.6); ball(g, std('#4aa8e8', { emissive: '#104080' }), -1, 16, 19.8, 5.4, 3.2, 1.2); cone(g, std('#4aa8e8'), 6, 16, 19.8, 3.6, 5, Math.PI / 2); }
-    else if (ch === '^') for (const dx of [-8, 8]) for (const dz of [-13, 7]) cone(g, std('#c4cad8', { metalness: .85, roughness: .3 }), dx, 12, dz, 7.6, 24);
-    else if (ch === 'y') { e.top = grp(g, 0, 0, 0); const red = cloth('#e8426a'); ball(e.top, red, 0, 13, 0, 14, 13, 14); for (const a of [0, .9, -.9]) put(e.top, TOR(.07), std('#a01840'), 0, 13, 0, 14.2, 13.2, 14.2).rotation.set(1.1, a, a); put(g, TOR(.3, 4), std('#a01840'), 13, 2, 8, 6, 3, 6); }
-    else { box(g, cloth('#6b4423'), 0, 2, 0, 26, 7, 30); cyl(g, cloth('#e3c795'), 0, 24, 0, 6, 46); for (let k = 0; k < 9; k++) put(g, TOR(.2), std('#b89860'), 0, 6 + k * 4.6, 0, 6.3, 6.3, 6.3).rotation.x = 1.4; ball(g, cloth('#8a5a2c'), 0, 49, 0, 9, 4, 9); e.flagOff = std('#c8ccd6', { side: THREE.DoubleSide }); e.flagOn = std('#7bea6a', { side: THREE.DoubleSide, emissive: '#2a9a30', emissiveIntensity: .7 }); e.flag = put(g, geo('flag', () => { const s = new THREE.BufferGeometry(); s.setAttribute('position', new THREE.Float32BufferAttribute([0, 7, 0, 0, -7, 0, 18, 0, 0], 3)); s.computeVertexNormals(); return s; }), e.flagOff, 6, 42, 0); }
-    built.tiles.set(ty * 1000 + tx, e);
-  }
-
+  built.fill = new THREE.MeshStandardMaterial({ map: T.tex ? T.tex() : fillTex(T), roughness: .92 });
+  built.pitTex = canvasTex(4, 64, c => { const g = c.createLinearGradient(0, 0, 0, 64); g.addColorStop(0, 'rgba(10,6,20,.25)'); g.addColorStop(.55, 'rgba(10,6,20,.8)'); g.addColorStop(1, 'rgba(10,6,20,.95)'); c.fillStyle = g; c.fillRect(0, 0, 4, 64); });
+  built.pitMat = new THREE.MeshBasicMaterial({ map: built.pitTex, transparent: true, depthWrite: false, fog: false });
+  terrain(RUN ? Math.max(0, Math.floor(cam / TS) - 12) : 0, L.W);
   /* goal bowl and the halfway banner */
   if (L.goal) {
     const g = grp(world, L.goal.x + 16, Y(L.goal.y) - TS, 0); built.goal = g;
@@ -234,6 +219,36 @@ function build() {
     for (const dx of [-46, 46]) { cyl(g, cloth('#8a5a2a'), dx, 65, 0, 4.5, 130); ball(g, std('#ffd84a', { metalness: .8, roughness: .3 }), dx, 133, 0, 7); }
     const t = canvasTex(256, 96, c => { c.fillStyle = '#ffd84a'; c.fillRect(0, 0, 256, 96); c.strokeStyle = '#8a5a00'; c.lineWidth = 8; c.strokeRect(4, 4, 248, 88); c.fillStyle = '#17121f'; c.font = '900 38px system-ui'; c.textAlign = 'center'; c.fillText('HALFWAY!', 128, 62); });
     built.banner = put(g, PLN(), new THREE.MeshStandardMaterial({ map: t, side: THREE.DoubleSide, roughness: .9 }), 0, 112, 0, 92, 32, 1);
+  }
+}
+
+/* the ground, platforms and props of columns from..to (the runner adds more as you go) */
+function terrain(from, to) {
+  const T = built.T, ti = built.ti, seg = grp(world);
+  built.segs.push({ g: seg, to }); built.cols = to; seed = 17 + from * 7;
+  /* solid ground: one instanced mesh for the body and one for the lip on top */
+  const cells = [], tops = [], pits = [];
+  for (let ty = 0; ty < ROWS; ty++) for (let tx = from; tx < to; tx++) if (L.g[ty][tx] === '#') { cells.push([tx, ty]); if (!ty || L.g[ty - 1][tx] !== '#') tops.push([tx, ty]); }
+  for (let tx = from; tx < to; tx++) if (L.g[ROWS - 1][tx] !== '#') pits.push(tx);
+  const fill = built.fill, o = new THREE.Object3D();
+  const inst = (gm, mat, list, fn, cast = true) => { if (!list.length) return; const im = new THREE.InstancedMesh(gm, mat, list.length); list.forEach((c, i) => { o.position.set(0, 0, 0); o.rotation.set(0, 0, 0); o.scale.set(1, 1, 1); fn(o, c, i); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }); im.castShadow = cast; im.receiveShadow = true; im.computeBoundingSphere(); seg.add(im); return im; };
+  inst(BOX(), fill, cells, (o, [tx, ty]) => { o.position.set(tx * TS + 16, Y(ty * TS) - 16, -6); o.scale.set(TS, TS, 60); });
+  inst(BOX(), std(T.top, { roughness: ti === 3 || T.gloss ? .25 : .8 }), tops, (o, [tx, ty]) => { o.position.set(tx * TS + 16, Y(ty * TS) - 3.5, -5); o.scale.set(TS + .4, 7.4, 66); });
+  if (ti === 0 || T.tufts) { const tufts = []; for (const [tx, ty] of tops) for (let k = 0; k < 7; k++) tufts.push([tx * TS + rr_(1, 31), Y(ty * TS), rr_(-34, 24)]); inst(CONE(), std(T.top), tufts, (o, p) => { o.position.set(p[0], p[1] + 2, p[2]); o.scale.set(2.2, rr_(5, 9), 2.2); o.rotation.z = rr_(-.3, .3); }, false); }
+  if ((ti >= 0 && ti < 3) || T.lip) { const lip = []; for (const [tx, ty] of tops) for (let k = 0; k < 3; k++) lip.push([tx * TS + 6 + k * 10.6, Y(ty * TS) - 6]); inst(SPH(), std(T.top), lip, (o, p) => { o.position.set(p[0], p[1], 25); o.scale.set(6.4, rr_(4, 7), 4); }, false); }
+  if (pits.length) inst(PLN(), built.pitMat, pits, (o, tx) => { o.position.set(tx * TS + 16, 30, -34); o.scale.set(TS, 64, 1); }, false);
+
+  /* platforms, crates, spikes, springs, checkpoints: one group per tile */
+  const plank = cloth(T.plank), plankD = cloth('#8a5a2c');
+  for (let ty = 0; ty < ROWS; ty++) for (let tx = from; tx < to; tx++) {
+    const ch = L.g[ty][tx]; if ('=b^yC'.indexOf(ch) < 0) continue;
+    const g = grp(seg, tx * TS + 16, Y(ty * TS) - TS, 0), e = { g, ch, tx, ty };
+    if (ch === '=') { box(g, plank, 0, 25, 0, 31.4, 13, 46); box(g, plankD, 0, 14, 0, 31, 9, 38); for (const dx of [-10, 10]) ball(g, std('#3a2a20', { metalness: .6 }), dx, 26, 23.4, 2); if (ti === 2 || T.neon) put(g, PLN(), flat('#60d8ff', { transparent: true, opacity: .28, blending: THREE.AdditiveBlending, depthWrite: false }), 0, 4, 0, 32, 14, 1).castShadow = false; }
+    else if (ch === 'b') { box(g, cloth('#e8ac48'), 0, 16, 0, 30, 30, 34); for (const [y, h] of [[3, 4], [29, 4]]) box(g, plankD, 0, y, 0, 31.6, h, 35.6); for (const a of [.785, -.785]) box(g, plankD, 0, 16, 17.4, 34, 3, 1.4, a); ball(g, std('#fff6dc'), 0, 16, 18.4, 9, 6.5, 1.6); ball(g, std('#4aa8e8', { emissive: '#104080' }), -1, 16, 19.8, 5.4, 3.2, 1.2); cone(g, std('#4aa8e8'), 6, 16, 19.8, 3.6, 5, Math.PI / 2); }
+    else if (ch === '^') for (const dx of [-8, 8]) for (const dz of [-13, 7]) cone(g, std('#c4cad8', { metalness: .85, roughness: .3 }), dx, 12, dz, 7.6, 24);
+    else if (ch === 'y') { e.top = grp(g, 0, 0, 0); const red = cloth('#e8426a'); ball(e.top, red, 0, 13, 0, 14, 13, 14); for (const a of [0, .9, -.9]) put(e.top, TOR(.07), std('#a01840'), 0, 13, 0, 14.2, 13.2, 14.2).rotation.set(1.1, a, a); put(g, TOR(.3, 4), std('#a01840'), 13, 2, 8, 6, 3, 6); }
+    else { box(g, cloth('#6b4423'), 0, 2, 0, 26, 7, 30); cyl(g, cloth('#e3c795'), 0, 24, 0, 6, 46); for (let k = 0; k < 9; k++) put(g, TOR(.2), std('#b89860'), 0, 6 + k * 4.6, 0, 6.3, 6.3, 6.3).rotation.x = 1.4; ball(g, cloth('#8a5a2c'), 0, 49, 0, 9, 4, 9); e.flagOff = std('#c8ccd6', { side: THREE.DoubleSide }); e.flagOn = std('#7bea6a', { side: THREE.DoubleSide, emissive: '#2a9a30', emissiveIntensity: .7 }); e.flag = put(g, geo('flag', () => { const s = new THREE.BufferGeometry(); s.setAttribute('position', new THREE.Float32BufferAttribute([0, 7, 0, 0, -7, 0, 18, 0, 0], 3)); s.computeVertexNormals(); return s; }), e.flagOff, 6, 42, 0); }
+    built.tiles.set(tx * 16 + ty, e);
   }
 }
 
@@ -256,20 +271,22 @@ function syncItems(list, make, size) {
     m.position.set(it.x, Y(it.y) + Math.sin(tick * .08 + it.ph) * 3, 4); m.rotation.y = Math.sin(tick * .045 + it.ph) * .6;
   }
 }
+const SKIN = { mouse: 'squirrel', cucumber: 'skunk', hairball: 'porcupine', laser: 'toy' };
 const dogSkin = t => P && P.cat.dog && (t === 'mouse' || t === 'cucumber' || t === 'hairball' || t === 'laser');   // dog-themed foes keep their own art
 function syncFoes(flatList) {
   const alive = new Set();
   for (const en of L.enemies) {
     const boss = en.t === 'boss', T = boss ? en.kind : en.t;
     const x = en.x + en.w / 2;
-    if (dogSkin(T)) { flatList.push(en); continue; }
+    const skin = dogSkin(T) ? SKIN[T] : null;
     if (!near(x)) continue;
     let m = built.foes.get(en);
-    if (!m) { m = T === 'rival' ? catModel(RIVAL_CAT, en.w * ES * (boss ? en.sc / 1.4 : 1), en.h * ES * (boss ? en.sc / 1.4 : 1)) : T === 'pet' ? PETS3.pet(en.spc, en.role) : T === 'crit' ? PETS3.crit(en.v, en.w * 1.3, en.h * 1.25) : foeModel(T); if (!m) { flatList.push(en); continue; } if (boss) { m.crown = crownModel(); world.add(m.crown); const s0 = T === 'rival' ? 1 : ES * en.sc; m.g.scale.setScalar(s0); m.top = new THREE.Box3().setFromObject(m.g).max.y - m.g.position.y; } world.add(m.g); built.foes.set(en, m); }
+    if (!m) { m = T === 'rival' ? catModel(RIVAL_CAT, en.w * ES * (boss ? en.sc / 1.4 : 1), en.h * ES * (boss ? en.sc / 1.4 : 1)) : T === 'pet' ? PETS3.pet(en.spc, en.role) : T === 'crit' ? PETS3.crit(en.v, en.w * 1.3, en.h * 1.25) : foeModel(skin || T); if (!m) { flatList.push(en); continue; } if (boss) { m.crown = crownModel(); world.add(m.crown); const s0 = T === 'rival' ? 1 : ES * en.sc; m.g.scale.setScalar(s0); m.top = new THREE.Box3().setFromObject(m.g).max.y - m.g.position.y; } world.add(m.g); built.foes.set(en, m); }
     alive.add(en);
     const tm = en.tm, s = T === 'pet' ? ES * .82 : T === 'crit' ? 1 : ES * (boss ? en.sc : 1), face = en.dir < 0 && T !== 'bubble' ? Math.PI + .5 : -.5, show = !(boss && en.inv > 0 && Math.floor(en.inv / 4) % 2);
     m.g.visible = show;
     m.g.position.set(x, Y(T === 'laser' ? en.y + en.h / 2 : en.y + en.h), 0);
+    if (m.P && m.P.spin) m.P.spin.rotation.y = tm * .25;
     if (T === 'rival') poseCat(m, 1, 0, tm, 1);
     else {
       m.g.scale.setScalar(s); const Q = m.P, run = Math.sin(tm * .38);
@@ -281,8 +298,8 @@ function syncFoes(flatList) {
       if (Q.wings) Q.wings.forEach((w, i) => { w.rotation.x = (i ? 1 : -1) * Math.sin(tm * (T === 'bee' ? 1.1 : .32)) * .8; });
       if (Q.brush) Q.brush.rotation.y = tm * .6;
       if (Q.lamp) Q.lamp.visible = Math.floor(tm / 12) % 2 === 0;
-      if (Q.roll) Q.roll.rotation.z = -en.x * .09 * en.dir;
-      if (T === 'cucumber') m.a.rotation.x = Math.sin(tm * .12) * .09;
+      if (Q.roll && !skin) Q.roll.rotation.z = -en.x * .09 * en.dir;
+      if (T === 'cucumber' && !skin) m.a.rotation.x = Math.sin(tm * .12) * .09;
     }
     m.g.rotation.y = T === 'bubble' || T === 'laser' ? 0 : face;
     if (m.crown) { m.crown.visible = show; m.crown.position.set(x + en.dir * en.w * .12, m.g.position.y + m.top - 6, 6); m.crown.rotation.y = tm * .03; }
@@ -302,13 +319,32 @@ function syncPlayer() {
   m.g.position.set(p.x + p.w / 2, Y(p.y + p.h), 2);
   m.g.rotation.y = p.face < 0 ? Math.PI + .4 : -.4;
 }
+/* runner: add the new ground, drop what is behind, place the pick-ups and the chasing dog */
+function runKeep() {
+  if (L.W > built.cols) terrain(built.cols, L.W);
+  while (built.segs.length && built.segs[0].to * TS < cam - 500) {
+    const s = built.segs.shift(); world.remove(s.g); s.g.traverse(o => { if (o.isInstancedMesh) o.dispose(); });
+    for (const [k, e] of built.tiles) if (e.tx < s.to) built.tiles.delete(k);
+  }
+  for (const [it, m] of built.items) if (it.x < cam - 500) { world.remove(m); built.items.delete(it); }
+  for (const w of L.pows || []) {
+    let m = built.pows.get(w); if (!m) { if (w.got || !near(w.x)) continue; m = powModel(w.k); world.add(m); built.pows.set(w, m); }
+    m.visible = !w.got && near(w.x); m.position.set(w.x, Y(w.y + Math.sin(tick * .08 + w.ph) * 5), 6); m.rotation.y = Math.sin(tick * .05 + w.ph) * .7;
+  }
+  for (const [w, m] of built.pows) if (w.x < cam - 500) { world.remove(m); built.pows.delete(w); }
+  if (!built.chaser) { built.chaser = foeModel('dog'); world.add(built.chaser.g); }
+  const c = built.chaser, sz = ESZ.dog, rx = RS.runX, lift = tile(Math.floor(rx / TS), 12) === ' ' ? Math.abs(Math.sin(tick * .2)) * 24 : 0, tm = tick * (RS.lunge ? 1.6 : 1.2), run = Math.sin(tm * .38);
+  c.g.scale.setScalar(ES * 1.5); c.g.position.set(rx - 86 + sz[0] / 2, Y(12 * TS - lift), 8); c.g.rotation.y = -.5;
+  c.P.legs.forEach((l, i) => { l.rotation.z = run * (i % 2 ? .7 : -.7); }); c.P.tail.rotation.z = Math.sin(tm * .4) * .3;
+}
 function frame3d() {
   if (!R) { init(); RIVAL_CAT = { body: '#e8913d', stripe: '#a35a17', eye: '#ff3b3b', collar: '#333', hs: 1, fat: .5 }; }
   const c = ctx.canvas; if (cv.width !== c.width || cv.height !== c.height) R.setSize(c.width, c.height, false);
-  if (!built || built.L !== L) build();
+  if (!built || built.L !== L || built.theme !== L.theme || (RUN && cam + VW + 500 > built.to && (!L.goal || built.to < L.goal.x + 1500))) build();
+  if (RUN) runKeep();
   const flatList = [];
   for (const [k, e] of built.tiles) {
-    const ch = L.g[e.ty][e.tx]; if (ch !== e.ch) { world.remove(e.g); built.tiles.delete(k); continue; }
+    const ch = L.g[e.ty][e.tx]; if (ch !== e.ch) { e.g.removeFromParent(); built.tiles.delete(k); continue; }
     e.g.visible = near(e.g.position.x); if (!e.g.visible) continue;
     if (ch === 'y') { const sq = state === 'play' && Math.abs(P.x + P.w / 2 - e.g.position.x) < 24 && P.y + P.h > e.ty * TS - 6; e.top.scale.y = sq ? .72 : 1; }
     if (ch === 'C') { const on = !!(cp && cp.tx === e.tx); e.flag.material = on ? e.flagOn : e.flagOff; e.flag.rotation.y = Math.sin(tick * .12) * .3; }
@@ -338,11 +374,13 @@ function frame3d() {
   return flatList;
 }
 window.CQ3D = {
+  on: false,
   draw() {
-    if (broken || !L || !P || state === 'menu' || RUN || (!L.theme.cfg && THEMES.indexOf(L.theme) < 0)) return false;
+    this.on = false;
+    if (broken || !L || !P || state === 'menu' || (!L.theme.cfg && THEMES.indexOf(L.theme) < 0)) return false;
     let flatList;
     try { flatList = frame3d(); } catch (e) { broken = true; console.error('story3d', e); return false; }
-    ctx.drawImage(cv, 0, 0, VW, VH);
+    this.on = true; ctx.drawImage(cv, 0, 0, VW, VH);
     if (L.half) { const a = Math.max(0, Math.min(1, (cam + VW / 2 - L.half) / 260)); if (a > 0) { ctx.fillStyle = 'rgba(' + VARTINT[L.var] + ',' + (.12 * a) + ')'; ctx.fillRect(0, 0, VW, VH); } }
     if (P.nipT > 0) { ctx.save(); ctx.globalAlpha = .4; drawTieDye(); ctx.restore(); }
     for (const en of flatList) drawEnemy(en);                       // foes without a 3D model yet keep their original art

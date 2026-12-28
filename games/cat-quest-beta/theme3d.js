@@ -130,7 +130,7 @@ export function themeKit(H) {
   }
 
   /* ---- the layers ---- */
-  function scenery(world, cfg, len, anim) {
+  function scenery(world, cfg, len, anim, from = 0) {
     rs = 1000 + (cfg.seed || 1);
     const night = lum(cfg.sky[0]) < .28;
     const span = (par, pad) => (len - VW) * par + VW + pad;                       // how much of this layer can ever be seen, in screen pixels
@@ -139,24 +139,24 @@ export function themeKit(H) {
       const par = Math.max(.15, l.par), z = wz(par, li), k = 1 / par;
       if (l.k === 'h' || l.k === 'w') {
         const water = l.k === 'w', s = new THREE.Shape(), end = span(par, 500);
-        s.moveTo(toW(-400, par), wy(VH + 120, par));
-        for (let sx = -400; sx <= end; sx += 10) { const y = water ? l.base + Math.sin(sx * .02) * l.amp + Math.sin(sx * .05) * l.amp * .4 : l.base + Math.sin(sx * l.fq * 3) * l.amp * .6 + Math.sin(sx * l.fq * 8 + 1) * l.amp * .35; s.lineTo(toW(sx, par), wy(y, par)); }
+        const start = from * par - 400; s.moveTo(toW(start, par), wy(VH + 120, par));
+        for (let sx = start; sx <= end; sx += 10) { const y = water ? l.base + Math.sin(sx * .02) * l.amp + Math.sin(sx * .05) * l.amp * .4 : l.base + Math.sin(sx * l.fq * 3) * l.amp * .6 + Math.sin(sx * l.fq * 8 + 1) * l.amp * .35; s.lineTo(toW(sx, par), wy(y, par)); }
         s.lineTo(toW(end, par), wy(VH + 120, par));
         const gm = new THREE.ExtrudeGeometry(s, { depth: 30, bevelEnabled: true, bevelSize: 6 * k, bevelThickness: 14, bevelSegments: 3, curveSegments: 1 });
         const mat = water ? std(l.col, { roughness: .12, metalness: .3 }) : std(mix(l.c1, l.c2, .35));
         const m = still(put(world, gm, mat, 0, 0, z - 30)); m.userData.own = 1;
         if (water) { m.userData.anim = 1; const per = Math.PI * 2 / .02 / par; anim.push(t => { m.position.x = -((t * .05 * (par + .5) / .02 / par) % per) * 1; }); }
-        else for (let sx = -100; sx < end; sx += 90) still(ball(world, std(mix(l.c1, '#000000', .12), { flatShading: true }), toW(sx + rr(-30, 30), par), wy(l.base + l.amp * .5 + rr(20, 60), par), z + 6, rr(16, 34) * k, rr(12, 26) * k, 20));
+        else for (let sx = start + 300; sx < end; sx += 90) still(ball(world, std(mix(l.c1, '#000000', .12), { flatShading: true }), toW(sx + rr(-30, 30), par), wy(l.base + l.amp * .5 + rr(20, 60), par), z + 6, rr(16, 34) * k, rr(12, 26) * k, 20));
       } else if (l.k === 'm') {
         const cw = 150;
-        for (let i = -1; i * cw < span(par, 400); i++) { const h = l.hh * (.55 + rnd() * .6), x = toW(i * cw + cw / 2, par), top = wy(l.base - h, par), foot = wy(VH + 40, par), tall = top - foot, r = (cw / 2 + 60) * k * (tall / ((VH + 40 - l.base + h) * k)); const rock = still(put(world, geo('mtn', () => new THREE.ConeGeometry(1, 1, 7)), std(l.col, { flatShading: true }), x, foot + tall / 2, z - 60, r, tall, r * .4)); rock.rotation.y = rr(0, 6); const sn = still(put(world, geo('mtn', () => new THREE.ConeGeometry(1, 1, 7)), std('#eef3ff', { flatShading: true }), x, top - tall * .11, z - 60, r * .235, tall * .23, r * .1)); sn.rotation.y = rock.rotation.y; }
+        for (let i = Math.floor(from * par / cw) - 1; i * cw < span(par, 400); i++) { const h = l.hh * (.55 + rnd() * .6), x = toW(i * cw + cw / 2, par), top = wy(l.base - h, par), foot = wy(VH + 40, par), tall = top - foot, r = (cw / 2 + 60) * k * (tall / ((VH + 40 - l.base + h) * k)); const rock = still(put(world, geo('mtn', () => new THREE.ConeGeometry(1, 1, 7)), std(l.col, { flatShading: true }), x, foot + tall / 2, z - 60, r, tall, r * .4)); rock.rotation.y = rr(0, 6); const sn = still(put(world, geo('mtn', () => new THREE.ConeGeometry(1, 1, 7)), std('#eef3ff', { flatShading: true }), x, top - tall * .11, z - 60, r * .235, tall * .23, r * .1)); sn.rotation.y = rock.rotation.y; }
       } else if (l.k === 'c') {
         const lit = l.lit && l.lit.length ? l.lit : null;
         const walls = [0, 1, 2].map(n => { const t = canvasTex(128, 256, c => { c.fillStyle = mix(l.col, '#ffffff', n * .05); c.fillRect(0, 0, 128, 256); for (let y = 12; y < 240; y += 34) for (let x = 12; x < 112; x += 32) { c.fillStyle = lit && rnd() < .42 ? lit[rnd() * lit.length | 0] : mix(l.col, '#000000', .28); c.fillRect(x, y, 18, 22); } }); return new THREE.MeshStandardMaterial(lit ? { map: t, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .22 } : { map: t }); });
-        for (let sx = -100; sx < span(par, 300);) { const w = rr(70, 130), h = rr(l.mn, l.mx), x = toW(sx + w / 2, par), top = wy(440 - h, par), foot = wy(VH + 60, par); still(box(world, walls[rnd() * 3 | 0], x, (top + foot) / 2, z - rr(0, 60), w * k * .94, top - foot, 70)); still(box(world, std(mix(l.col, '#000000', .25)), x, top + 5 * k, z, w * k, 10 * k, 90)); sx += w + rr(0, 14); }
+        for (let sx = from * par - 100; sx < span(par, 300);) { const w = rr(70, 130), h = rr(l.mn, l.mx), x = toW(sx + w / 2, par), top = wy(440 - h, par), foot = wy(VH + 60, par); still(box(world, walls[rnd() * 3 | 0], x, (top + foot) / 2, z - rr(0, 60), w * k * .94, top - foot, 70)); still(box(world, std(mix(l.col, '#000000', .25)), x, top + 5 * k, z, w * k, 10 * k, 90)); sx += w + rr(0, 14); }
       } else if (l.k === 'p') {
         const kind = ALIAS[l.prop] || l.prop, make = P[kind] || P.other;
-        for (let i = -1; i * l.gap < span(par, l.gap * 2 + 200); i++) {
+        for (let i = Math.floor(from * par / l.gap) - 1; i * l.gap < span(par, l.gap * 2 + 200); i++) {
           if (rnd() < .12) continue;
           const g = grp(world, toW(i * l.gap + rnd() * l.gap * .45, par), wy(l.base, par), z); g.scale.setScalar(l.sc * k);
           const before = anim.length; make(g, anim, l.c1, l.c2);
