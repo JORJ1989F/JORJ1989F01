@@ -81,8 +81,17 @@ for(const x of [-3.4,3.4])mesh(new THREE.BoxGeometry(.4,.35,170),curbM,[x,.17,-7
 const river=new THREE.Mesh(new THREE.PlaneGeometry(8,170),std('#4fb3d9',{roughness:.2,metalness:.1}));
 river.rotation.x=-Math.PI/2;river.position.set(15,.02,-70);scene.add(river);
 
-// distant mountains
-for(let i=0;i<10;i++){const h=rnd(40,62);const m=new THREE.Mesh(new THREE.ConeGeometry(rnd(20,28),h,6),std(i%2?'#7d6aa6':'#5e5290',{flatShading:true,roughness:1}));m.position.set(-130+i*30+rnd(-6,6),h/2-6,-150);scene.add(m);}
+// distant mountains: a far range with snow caps and nearer green foothills
+const snowM=std('#fdf6ff',{flatShading:true,roughness:.8,fog:false});
+function peak(x,z,r,h,col,cap){
+  const geo=new THREE.ConeGeometry(r,h,9,4),p=geo.attributes.position;
+  for(let i=0;i<p.count;i++){const y=p.getY(i);if(y<h/2-.1&&y>-h/2+.1){const k=1+.16*Math.sin(p.getX(i)*.9+y*.7)+.1*Math.sin(p.getZ(i)*1.3-y);p.setX(i,p.getX(i)*k);p.setZ(i,p.getZ(i)*k);}}
+  geo.computeVertexNormals();
+  const m=new THREE.Mesh(geo,std(col,{flatShading:true,roughness:1,fog:false}));m.position.set(x,h/2-6,z);scene.add(m);
+  if(cap){const c=new THREE.Mesh(new THREE.ConeGeometry(r*.27,h*.26,9),snowM);c.position.set(x,h-6-h*.128,z);scene.add(c);}
+}
+for(let i=0;i<10;i++)peak(-135+i*31+rnd(-6,6),-165,rnd(21,30),rnd(38,60),i%2?'#8673b4':'#62549a',true);
+for(let i=0;i<12;i++){const x=-132+i*24+rnd(-5,5);if(Math.abs(x)>16){const m=new THREE.Mesh(new THREE.SphereGeometry(1,16,8,0,6.3,0,1.6),std(i%2?'#6ca86c':'#569468',{flatShading:true,roughness:1,fog:false}));m.position.set(x,-5,-128+rnd(-6,6));m.scale.set(rnd(15,21),rnd(13,21),11);scene.add(m);}}
 
 // sun + clouds
 const sunGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,color:'#ffe9a6',transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
@@ -120,14 +129,37 @@ function makePillar(broken,torch){
   }
   return g;
 }
+const leafM=leafCols.map(c=>std(c,{flatShading:true,roughness:1}));
+const blossomM=std('#ff9fc4',{flatShading:true,roughness:.9}),mossM=std('#6fae4a',{flatShading:true,roughness:1});
+const blobG=new THREE.IcosahedronGeometry(1,1),pebbleG=new THREE.DodecahedronGeometry(1,0);
+const blobAt=(g,m,x,y,z,sx,sy=sx,sz=sx)=>{const o=mesh(blobG,m,[x,y,z],g);o.scale.set(sx,sy,sz);return o;};
 function makeTree(){
-  const g=new THREE.Group();
-  mesh(new THREE.CylinderGeometry(.18,.25,1.6,8),trunkM,[0,.8,0],g);
-  [[1.3,1.6,2.1],[1,1.3,2.9],[.6,1,3.5]].forEach(([r,h,y],i)=>mesh(new THREE.ConeGeometry(r,h,7),std(pick(leafCols),{flatShading:true,roughness:1}),[0,y,0],g));
+  const g=new THREE.Group(),kind=Math.random();
+  mesh(new THREE.CylinderGeometry(.16,.3,1.9,9),trunkM,[0,.95,0],g);
+  for(let i=0;i<4;i++){const a=i*1.57+.4;const root=mesh(new THREE.ConeGeometry(.14,.6,6),trunkM,[Math.cos(a)*.28,.14,Math.sin(a)*.28],g);root.rotation.set(Math.sin(a)*1.1,0,-Math.cos(a)*1.1);}
+  if(kind<.35){[[1.3,1.5,2.0],[1.05,1.35,2.75],[.75,1.15,3.45],[.45,.9,4.05]].forEach(([r,h,y],i)=>mesh(new THREE.ConeGeometry(r,h,11),leafM[(i+1)%4],[0,y,0],g));}
+  else{const m=kind<.82?leafM[Math.floor(rnd(0,4))]:blossomM;const br=mesh(new THREE.CylinderGeometry(.07,.11,1,7),trunkM,[.36,1.9,0],g);br.rotation.z=-.8;
+    for(const [x,y,z,r] of [[0,2.8,0,1.05],[.75,2.45,.2,.7],[-.7,2.5,-.1,.75],[.15,3.55,-.15,.7],[-.2,2.6,.65,.62],[.3,2.6,-.7,.6]])blobAt(g,m,x,y,z,r,r*.86,r);}
   return g;
 }
-function makeRock(){const m=mesh(new THREE.DodecahedronGeometry(rnd(.6,1.1),0),rockM,[0,.4,0]);m.scale.set(rnd(.9,1.4),rnd(.6,.9),rnd(.8,1.2));m.rotation.set(rnd(0,3),rnd(0,3),0);const g=new THREE.Group();g.add(m);return g;}
-function makeBush(){const g=new THREE.Group();mesh(new THREE.IcosahedronGeometry(.6,0),bushM,[0,.3,0],g).scale.set(1.2,.8,1.1);mesh(new THREE.IcosahedronGeometry(.4,0),bushM,[.5,.22,.2],g);return g;}
+function makeRock(){const g=new THREE.Group(),r=rnd(.65,1.1);
+  const m=mesh(pebbleG,rockM,[0,r*.5,0],g);m.scale.set(r*1.2,r*.8,r);m.rotation.set(rnd(0,3),rnd(0,3),0);
+  for(const [x,z,k] of [[r*1.1,.3,.42],[-r*.9,.5,.3],[r*.3,r,.22]]){const p=mesh(pebbleG,rockM,[x,k*r*.5,z],g);p.scale.setScalar(k*r);p.rotation.set(rnd(0,3),rnd(0,3),0);}
+  blobAt(g,mossM,-r*.2,r*1.05,0,r*.55,r*.2,r*.5);return g;}
+function makeBush(){const g=new THREE.Group();
+  for(const [x,y,z,r] of [[0,.42,0,.62],[.55,.3,.18,.42],[-.5,.28,.1,.4],[.1,.34,-.45,.4]])blobAt(g,bushM,x,y,z,r,r*.85,r);
+  const col=std(pick(['#ff6f91','#ffd84a','#ffffff']),{roughness:.6});
+  for(let i=0;i<8;i++){const a=i*.8;blobAt(g,col,Math.cos(a)*.5,.6+Math.sin(i*2.1)*.18,Math.sin(a)*.4,.09);}
+  return g;}
+/* a stone cat sitting on a plinth, watching the path */
+function makeStatue(side){const g=new THREE.Group();
+  mesh(new THREE.BoxGeometry(1.35,.35,1.35),stoneM,[0,.18,0],g);mesh(new THREE.BoxGeometry(1.05,.7,1.05),stoneM,[0,.7,0],g);
+  const c=new THREE.Group();c.position.y=1.05;c.rotation.y=-side*.75;g.add(c);
+  blobAt(c,stoneM,0,.55,-.1,.48,.62,.46);blobAt(c,stoneM,0,1.35,.08,.45,.4,.4);
+  for(const x of [-.28,.28]){mesh(new THREE.ConeGeometry(.17,.36,6),stoneM,[x,1.74,.08],c);blobAt(c,stoneM,x*.7,.12,.34,.15,.14,.22);blobAt(c,torchM,x*.6,1.4,.45,.06,.085,.04);}
+  blobAt(c,torchM,0,1.25,.48,.06,.045,.04);blobAt(c,stoneM,.42,.12,-.1,.16,.13,.42);
+  mesh(new THREE.TorusGeometry(.31,.07,8,18),std('#d63a3a'),[0,1.0,.06],c).rotation.x=Math.PI/2;
+  return g;}
 const decor=[];
 function addDecor(side,i){
   const r=Math.random();let g,x;
@@ -135,6 +167,7 @@ function addDecor(side,i){
   else if(r<.66){g=makeTree();x=side*rnd(7,18);}
   else if(r<.84){g=makeRock();x=side*rnd(5.5,9);}
   else{g=makeBush();x=side*rnd(4.6,11);}
+  if(i%5===2){g=makeStatue(side);x=side*5.2;}
   g.position.set(x,0,-i*11-rnd(0,4));scene.add(g);decor.push(g);
 }
 for(const side of [-1,1])for(let i=0;i<18;i++)addDecor(side,i);
@@ -148,15 +181,26 @@ const lanternM=new THREE.MeshStandardMaterial({color:'#ffcf6b',emissive:'#ff9a2a
 const coinM=new THREE.MeshStandardMaterial({color:'#ffd34a',metalness:.8,roughness:.3,emissive:'#5a3b00',emissiveIntensity:.4});
 const coinGlowM=new THREE.SpriteMaterial({map:glowT,color:'#fff1a0',transparent:true,opacity:.5,blending:THREE.AdditiveBlending,depthWrite:false});
 const coinGeo=new THREE.CylinderGeometry(.24,.24,.07,20);coinGeo.rotateX(Math.PI/2);
+const ringM=std('#8a5a30'),ropeM=std('#e8d29a'),capM=std('#e8483a',{roughness:.5}),dotM=std('#fff4e0');
 function makeObstacle(type){
   const g=new THREE.Group();
   if(type==='low'){
-    if(Math.random()<.5){const m=mesh(new THREE.CylinderGeometry(.45,.45,1.4,14),logM,[0,.45,0],g);m.rotation.z=Math.PI/2;}
-    else{const m=mesh(new THREE.DodecahedronGeometry(.6,0),rockM,[0,.45,0],g);m.scale.set(1.1,.85,.9);m.rotation.set(rnd(0,1),rnd(0,1),0);}
+    if(Math.random()<.5){
+      const m=mesh(new THREE.CylinderGeometry(.45,.45,1.4,18),logM,[0,.45,0],g);m.rotation.z=Math.PI/2;
+      for(const sx of [-.71,.71])for(const r of [.14,.3]){const t=mesh(new THREE.TorusGeometry(r,.025,6,20),ringM,[sx,.45,0],g,false);t.rotation.y=Math.PI/2;}
+      blobAt(g,mossM,-.2,.87,0,.38,.09,.25);
+      for(const [x,k] of [[.3,1],[.5,.65]]){mesh(new THREE.CylinderGeometry(.04,.05,.18*k,7),dotM,[x,.93,.05],g);blobAt(g,capM,x,.93+.11*k,.05,.14*k,.09*k,.14*k);}
+    }else{
+      const m=mesh(pebbleG,rockM,[0,.42,0],g);m.scale.set(.68,.52,.55);m.rotation.set(rnd(0,.5),rnd(0,3),0);
+      for(const sx of [-.55,.55]){const p=mesh(pebbleG,rockM,[sx,.2,.15],g);p.scale.setScalar(.27);p.rotation.set(rnd(0,3),rnd(0,3),0);}
+      blobAt(g,mossM,0,.88,0,.42,.1,.34);
+    }
   }else{
     mesh(new THREE.BoxGeometry(1.4,.6,.4),gateMat,[0,1.4,0],g);
-    for(const sx of [-.6,.6])mesh(new THREE.BoxGeometry(.25,1.1,.25),postM,[sx,.55,0],g);
-    for(const sx of [-.55,.55])mesh(new THREE.SphereGeometry(.18,12,10),lanternM,[sx,1.8,0],g,false);
+    for(const sx of [-.6,.6]){mesh(new THREE.BoxGeometry(.25,1.1,.25),postM,[sx,.55,0],g);mesh(new THREE.BoxGeometry(.38,.14,.38),stoneM,[sx,.07,0],g);
+      for(const y of [1.02,1.14]){const t=mesh(new THREE.TorusGeometry(.17,.035,6,16),ropeM,[sx,y,0],g,false);t.rotation.x=Math.PI/2;}}
+    mesh(new THREE.BoxGeometry(1.56,.12,.52),postM,[0,1.76,0],g);
+    for(const sx of [-.55,.55])mesh(new THREE.SphereGeometry(.18,12,10),lanternM,[sx,1.98,0],g,false);
   }
   return g;
 }
@@ -479,5 +523,12 @@ function fxUpdate(dt){
   // HUD pop on coin pickup happens above; keep score fresh
   if(over&&ran)pzEl.classList.add('hide');
 }
+/* tufts of grass beside the path: two strips that take turns */
+const tuftG=(()=>{const pts=[],add=(a,lean,h)=>{const c=Math.cos(a),n=Math.sin(a);pts.push(-c*.05,0,-n*.05,c*.05,0,n*.05,n*lean,h,-c*lean);};for(let i=0;i<5;i++)add(i*1.25,.06+.03*(i%3),.3+.08*(i%2));const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));q.computeVertexNormals();return q;})();
+const tuftM=new THREE.MeshStandardMaterial({color:'#ffffff',side:THREE.DoubleSide,roughness:1});
+const strips=[0,1].map(k=>{const im=new THREE.InstancedMesh(tuftG,tuftM,700),o=new THREE.Object3D(),c=new THREE.Color();
+  for(let i=0;i<700;i++){const side=Math.random()<.5?-1:1,near=Math.random()<.5;o.position.set(side*(near?rnd(3.7,5):rnd(5,13)),0,rnd(-60,0));o.rotation.y=rnd(0,6.3);o.scale.setScalar(rnd(.7,1.5));o.updateMatrix();im.setMatrixAt(i,o.matrix);
+    im.setColorAt(i,c.set(pick(['#5da83f','#74bd4a','#4c9436','#96cf5a'])));}
+  im.receiveShadow=true;im.frustumCulled=false;im.position.z=8-k*60;scene.add(im);return im;});
 const _render=render;
-render=function(dt){const d=paused?0:dt;_render(d);fxUpdate(d);};
+render=function(dt){const d=paused?0:dt;if(!over)for(const g of strips){g.position.z+=speed*d;if(g.position.z>68)g.position.z-=120;}_render(d);fxUpdate(d);};

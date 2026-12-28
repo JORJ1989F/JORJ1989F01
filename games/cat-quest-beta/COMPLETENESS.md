@@ -23,6 +23,7 @@ Level reached: **1 to 2 (not publishable)**. Verified means seen in the running 
 | Kitty Pong in 3D (10 worlds) | Verified | One match in each world screenshotted; keyboard movement, a paddle return, win, loss and the flat fallback ran with no errors |
 | Pong matches played to the end by hand | Can't test | Too slow without a graphics card; ball and paddle code is unchanged |
 | Kitty Pac in 3D (10 worlds) | Verified | One maze in each world screenshotted; keyboard play with kibble eaten, a lost life, win, loss and the flat fallback ran with no errors |
+| Run 3D (endless run) scenery and obstacles | Verified | Snow peaks and hills, fuller trees and bushes, cat statues, grass tufts, new logs, rocks and gates. A short run by keyboard; both obstacle types end the run when hit. Jumping and sliding past them and the dusk colours not tried |
 | Pac mazes cleared by hand | Can't test | Too slow without a graphics card; maze and hit-check code is unchanged |
 | Kitty Tetris pieces as modelled toys, larger cat and dog | Verified | Two levels loaded and pieces dropped and held by keyboard with no errors; a line clear was not tried |
 | Cat Jewels pieces as modelled toys | Verified | One level loaded; one match made by dragging, score and move count updated, no errors |
