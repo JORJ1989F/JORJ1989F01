@@ -8,13 +8,13 @@
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
 const HERE = __dirname, OUT = path.join(HERE, 'built'), read = f => fs.readFileSync(path.join(HERE, f), 'utf8'), put = (f, s) => fs.writeFileSync(path.join(OUT, f), s);
 
-const SYSTEM = ['sketch', 'engine', 'harmony', 'build', 'app', 'counts', 'pic-kit'];
+const SYSTEM = ['sketch', 'engine', 'harmony', 'build', 'app', 'counts', 'pic-kit', 'look-kit'];
 /* files that share helpers stay together, in this order */
 const TOGETHER = { animals: ['rig-quad', 'mammals', 'mammals2', 'primates', 'rig-bird', 'birds', 'reptiles', 'sea', 'bugs', 'critters'], landscapes: ['scene-kit', 'scenes1', 'scenes2'] };
 /* the landscapes borrow a few helpers from the first animal file */
-const BORROWS = { landscapes: ['rig-quad'], cats: ['rig-quad'], dogs: ['rig-quad'], 'more-birds': ['rig-quad', 'rig-bird'], hearts: ['pic-kit'], stars: ['pic-kit'], trees: ['pic-kit'], 'more-houses': ['pic-kit'], vehicles: ['pic-kit'], 'at-home': ['pic-kit'], everyone: ['pic-kit'], cityscapes: ['pic-kit'], naturescapes: ['pic-kit'] };
+const BORROWS = { landscapes: ['rig-quad'], cats: ['rig-quad'], dogs: ['rig-quad'], 'more-birds': ['rig-quad', 'rig-bird'], hearts: ['pic-kit'], stars: ['pic-kit'], trees: ['pic-kit'], 'more-houses': ['pic-kit'], vehicles: ['pic-kit'], 'at-home': ['pic-kit'], everyone: ['pic-kit'], cityscapes: ['pic-kit'], naturescapes: ['pic-kit'], 'food': ['pic-kit', 'look-kit'], 'fruit-and-veg': ['pic-kit', 'look-kit'], 'sweets': ['pic-kit', 'look-kit'], 'dinosaurs': ['pic-kit', 'look-kit'], 'dragons': ['pic-kit', 'look-kit'], 'fairy-tale': ['pic-kit', 'look-kit'], 'monsters': ['pic-kit', 'look-kit'], 'robots': ['pic-kit', 'look-kit'], 'space': ['pic-kit', 'look-kit'], 'instruments': ['pic-kit', 'look-kit'], 'sports-gear': ['pic-kit', 'look-kit'], 'tools': ['pic-kit', 'look-kit'], 'clothes': ['pic-kit', 'look-kit'], 'jewelry': ['pic-kit', 'look-kit'], 'toys': ['pic-kit', 'look-kit'], 'christmas': ['pic-kit', 'look-kit'], 'halloween': ['pic-kit', 'look-kit'], 'holidays': ['pic-kit', 'look-kit'], 'pirates': ['pic-kit', 'look-kit'], 'puzzles': ['pic-kit', 'look-kit'] };
 /* order of the other files in the gallery; anything new goes at the end */
-const ORDER = ['simple', 'flowers', 'more-drawings', 'wildflowers', 'leaves', 'fish', 'goofy-sea', 'plush', 'mandalas', 'star_mandalas', 'heart_mandalas', 'cat_mandalas', 'stained-glass', 'dogs', 'cats', 'more-birds', 'hearts', 'stars', 'trees', 'more-houses', 'vehicles', 'everyone', 'at-home', 'cityscapes', 'naturescapes', 'portraits', 'buildings', 'sun-moon', 'weather', '3d-shapes', 'technique-drawings', 'art-styles', 'two-line-drawings', 'three-line-drawings', 'five-line-drawings', 'symbols', 'symbols2'];
+const ORDER = ['simple', 'flowers', 'more-drawings', 'wildflowers', 'leaves', 'fish', 'goofy-sea', 'plush', 'mandalas', 'star_mandalas', 'heart_mandalas', 'cat_mandalas', 'stained-glass', 'dogs', 'cats', 'more-birds', 'hearts', 'stars', 'trees', 'more-houses', 'vehicles', 'everyone', 'at-home', 'cityscapes', 'naturescapes', 'food', 'fruit-and-veg', 'sweets', 'dinosaurs', 'dragons', 'fairy-tale', 'monsters', 'robots', 'space', 'instruments', 'sports-gear', 'tools', 'clothes', 'jewelry', 'toys', 'christmas', 'halloween', 'holidays', 'pirates', 'puzzles', 'portraits', 'buildings', 'sun-moon', 'weather', '3d-shapes', 'technique-drawings', 'art-styles', 'two-line-drawings', 'three-line-drawings', 'five-line-drawings', 'symbols', 'symbols2'];
 
 /* tiles: name, cover drawing, the groups inside (names, or a test) */
 const has = (...L) => g => L.includes(g), starts = s => g => g.startsWith(s);
@@ -34,6 +34,26 @@ const TILES = [
   ['Trees', 'trees', starts('Trees: ')],
   ['Houses', 'more-houses', starts('Houses: ')],
   ['Around the house', 'at-home', starts('At home: ')],
+  ['Dinosaurs', 'dinosaurs', starts('Dinosaurs: ')],
+  ['Dragons and unicorns', 'dragons', starts('Dragons and unicorns: ')],
+  ['Food', 'food', starts('Food: ')],
+  ['Sweets', 'sweets', starts('Sweets: ')],
+  ['Fruit and veg', 'fruit-and-veg', starts('Fruit and veg: ')],
+  ['Mermaids and fairies', 'fairy-tale', starts('Mermaids and fairies: ')],
+  ['Monsters', 'monsters', starts('Monsters: ')],
+  ['Robots', 'robots', starts('Robots: ')],
+  ['Space', 'space-saturn', starts('Space: ')],
+  ['Christmas', 'christmas', starts('Christmas: ')],
+  ['Halloween', 'halloween', starts('Halloween: ')],
+  ['Holidays', 'holidays', starts('Holidays: ')],
+  ['Pirates', 'pirates', starts('Pirates: ')],
+  ['Toys', 'toys', starts('Toys: ')],
+  ['Clothes', 'clothes', starts('Clothes: ')],
+  ['Jewelry', 'jewelry', starts('Jewelry: ')],
+  ['Instruments', 'instruments', starts('Instruments: ')],
+  ['Sports gear', 'sports-gear', starts('Sports gear: ')],
+  ['Tools', 'tools', starts('Tools: ')],
+  ['Illusions and mazes', 'maze-heart-maze-from-the-mouse-to-the-heart', starts('Puzzles: ')],
   ['Fish', 'fish', has('Cute cartoon fish', 'Fish with patterns', 'Kinds of fish', 'Unusual fish', 'Underwater scenes', 'Fish bowls and ponds')],
   ['Mandalas', 'mandalas', g => / mandalas$/.test(g)],
   ['Leaves', 'leaf-split-leaf-monstera-leaf', starts('Leaves: ')],
@@ -59,7 +79,7 @@ const TILES = [
   ['Alphabets', 'sym-3042', has('Latin letters', 'Accents and marks', 'Greek letters', 'Greek', 'Cyrillic', 'Armenian', 'Georgian', 'Hebrew', 'Arabic', 'Braille', 'Japanese, Korean and Bopomofo', 'Other alphabets')],
 ];
 const cap = s => s[0].toUpperCase() + s.slice(1), slug = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const short = g => cap(g.replace(/^(Dogs|Cats|More birds|Everyone|Hearts|Stars|Vehicles|Cityscapes|Naturescapes|Trees|Houses|At home|Leaves|Stained glass|Wildflowers|Plush|3D|Art|Two lines|Five lines): |^3-line |^Goofy /, '').replace(/ mandalas$/, ''));
+const short = g => cap(g.replace(/^(Dinosaurs|Dragons and unicorns|Food|Sweets|Fruit and veg|Mermaids and fairies|Monsters|Robots|Space|Christmas|Halloween|Holidays|Pirates|Toys|Clothes|Jewelry|Instruments|Sports gear|Tools|Puzzles|Dogs|Cats|More birds|Everyone|Hearts|Stars|Vehicles|Cityscapes|Naturescapes|Trees|Houses|At home|Leaves|Stained glass|Wildflowers|Plush|3D|Art|Two lines|Five lines): |^3-line |^Goofy /, '').replace(/ mandalas$/, ''));
 
 /* ---------- 1. wrap every file ---------- */
 fs.mkdirSync(OUT, { recursive: true });
