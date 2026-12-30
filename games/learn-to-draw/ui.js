@@ -22,8 +22,8 @@ const UI = (() => {
     behind(s, () => { const v = V.get.call(s); B.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); word.textContent = s.options[s.selectedIndex]?.textContent || ''; }, box); box.onclick = e => { const b = e.target.closest('button'); if (b) pick(s, b.dataset.v === s.value ? '' : b.dataset.v); };
   }
 
-  /* a colored pencil, sharpened and standing up */
-  const stub = c => `<svg viewBox="0 0 26 58" aria-hidden="true"><path d="M13 1.500 24 22V57H2V22Z" fill="#f3cf9f"/><path d="M13 1.500 17.600 10H8.400Z" fill="${c}" stroke="none"/><path d="M2 22Q5.700 17 9.300 22 13 17 16.700 22 20.300 17 24 22V57H2Z" fill="${c}"/><path d="M13 1.500 24 22V57H2V22Z" fill="none"/></svg>`;
+  /* a colored pencil, cut with a knife and standing up */
+  const stub = c => `<svg viewBox="0 0 14 60" aria-hidden="true"><path d="M7 0 13 20H1Z" fill="#f2dcc0"/><path d="M7 0 13 20H9Z" fill="#d6b388"/><path d="M7 0 9.200 7.400H4.800Z" fill="${c}"/><path d="M1 19 5 15 9 18.500 13 14.500V60H1Z" fill="${c}"/><path d="M1 19 5 15V60H1Z" fill="#fff" opacity=".22"/><path d="M9 18.500 13 14.500V60H9Z" opacity=".18"/></svg>`;
 
   /* things that fold out: they close again with Esc, with a press beside them, and when something in them is chosen */
   const open = new Set(), menu = document.querySelector('script[data-game]')?.dataset;

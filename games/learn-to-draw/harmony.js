@@ -55,9 +55,9 @@ $('sound').onclick = () => { music.on = !music.on; store.set('sound', music.on);
 /* ---------- the colour of the sheet, and the wire ---------- */
 let hue = 40;
 const hueDeg = (c, id) => { if (c && c !== 'x') return parseInt(c, 36) * 10 + 5; let h = 0; for (const x of id) h = (h * 31 + x.charCodeAt(0)) % 36; return h * 10 + 5; };
-/* a finished drawing turns the desk into a sheet of colored paper. There are ten in the pack, and the closest one is taken. A drawing without colors lies on white card and is drawn with a red pencil */
-const PACK = [[12, '#eba394'], [52, '#efb67c'], [88, '#e5cd70'], [122, '#bccb86'], [152, '#98c89f'], [190, '#88c7c1'], [238, '#95c3e1'], [282, '#b5b8e6'], [322, '#d8b0d6'], [352, '#eea9b8']];
-const setHue = (h, plain) => { hue = h; const S = document.documentElement.style, far = q => Math.min(Math.abs(q[0] - h), 360 - Math.abs(q[0] - h)); S.setProperty('--h', plain ? 25 : h); S.setProperty('--done', plain ? '#dde1e1' : PACK.reduce((a, q) => far(q) < far(a) ? q : a)[1]); };
+/* a finished drawing tints the desk. There are ten tints, all of them equally dark and quiet, so the words beside the drawing stay readable, and the closest one is taken. A drawing without colors gets a plain lighter gray and is drawn with a red pencil */
+const PACK = [[12, '#5f494b'], [52, '#5e4b41'], [88, '#574f3d'], [122, '#4d5340'], [152, '#445548'], [190, '#3d5553'], [238, '#41525f'], [282, '#4d4e60'], [322, '#584b5a'], [352, '#5d4951']];
+const setHue = (h, plain) => { hue = h; const S = document.documentElement.style, far = q => Math.min(Math.abs(q[0] - h), 360 - Math.abs(q[0] - h)); S.setProperty('--h', plain ? 25 : h); S.setProperty('--done', plain ? '#54585b' : PACK.reduce((a, q) => far(q) < far(a) ? q : a)[1]); };
 const r1 = v => Math.round(v * 10) / 10;
 /* the wire of the pad is the timeline: a hole for every step, and a loop of wire through each one that is drawn. Long drawings share a loop between a few steps */
 function scrub() {
@@ -217,26 +217,26 @@ $('undo').onclick = () => { mine.pop(); drawMine(); }; $('clear').onclick = () =
 /* ---------- gallery: tiles on the front, then one pack at a time. Only the cards on screen exist ---------- */
 let G = [], ITEMS = [], byId = new Map(), pack = -1, group = '';
 const wall = { L: [], live: new Map(), kept: new Map(), cols: 1, w: 0, h: 0, th: 0 };
-/* the index: every category under a heading. A category that is not named here goes under the last one */
+/* the index: every category under a heading. A category that is not named here goes under Learn a technique */
 const INDEX = [
-  ['Animals', 'Animals|Showpiece animals|Dogs|Cats|Cat line drawings|Horses|Farm animals|Baby animals|Birds|Birds in flight|Butterflies and moths|Bugs and spiders|Fish|Coral reef fish|Reptiles and frogs|Goofy sea friends|Dinosaurs|Animal eyes|Animal tracks|Animal skeletons|Plush animals|Plush toys'],
-  ['Just for fun', 'Funny|Funnier|Fun drawings|Surreal ink|Cartoon skulls|Fun things to draw|Stick comics|Illusions and mazes'],
+  ['Art through history', 'Ancient art|Medieval and world art|Renaissance to Rococo|Nineteenth century art|Modern art|Tribal symbols|Art styles'],
   ['People and stories', 'People|Portraits|Realistic face guide|Facial expressions|Human eyes|Noses, mouths and ears|Hairstyles|Hands|Feet and shoes|Body poses|Dancers|Athletes|Christian|Mermaids and fairies|Dragons and unicorns|Monsters|Robots|Pirates'],
+  ['Animals', 'Animals|Showpiece animals|Dogs|Cats|Cat line drawings|Horses|Farm animals|Baby animals|Birds|Birds in flight|Butterflies and moths|Bugs and spiders|Fish|Coral reef fish|Reptiles and frogs|Goofy sea friends|Dinosaurs|Animal eyes|Animal tracks|Animal skeletons|Plush animals|Plush toys'],
   ['Flowers and trees', 'Flowers|Showpiece flowers|Wildflowers|Leaves|Trees|Forest|Garden|Mushrooms|Houseplants|Cacti and succulents|Herbs and vegetables'],
   ['Outdoors', 'Landscapes|Mountains|Waterfalls|Deserts|Naturescapes|Nature scenes|Nature line drawings|River scenes|Ocean drawings|Camping|Sunrises|Sunsets|Spring|Summer|Fall|Winter|Weather|Sun and moon|Space'],
   ['Places and machines', 'Cityscapes|City skylines|Famous landmarks|Houses|Buildings|Castles|Barns|Lighthouses|Bridges|Doors and windows|Vehicles|Technical drawings|Pipes and valves'],
-  ['Food', 'Food|Showpiece food|Sweets|Fruit and veg|Plush fruit and veg'],
   ['Things', 'Around the house|Showpiece household|Toys|Clothes|Jewelry|Instruments|Sports gear|Tools'],
-  ['Holidays and hearts', 'Christmas|Halloween|Holidays|Greeting cards|Hearts|Stars'],
-  ['Slow and relaxing', 'Relaxing drawings|Hippy drawings|Psychedelic|Mandalas|Stained glass|Two lines|Three lines|Five lines|Ten strokes|Five strokes|Fifteen strokes|Twenty strokes'],
-  ['The world', 'Countries and flags|US states|Geography'],
+  ['Food', 'Food|Showpiece food|Sweets|Fruit and veg|Plush fruit and veg'],
+  ['Learn a technique', '2D shapes|3D|Showpiece shapes|Perspective'],
   ['Science and school', 'Biology|Chemistry|Physics|Astronomy|Educational diagrams|Visual tools'],
-  ['Art through history', 'Ancient art|Medieval and world art|Renaissance to Rococo|Nineteenth century art|Modern art|Tribal symbols|Art styles'],
+  ['The world', 'Countries and flags|US states|Geography'],
   ['Letters and signs', 'Alphabets|Graffiti|Everyday signs|Arrows and shapes|Maths and numbers|Games and faces'],
-  ['Learn a technique', '2D shapes|3D|Showpiece shapes|Perspective']
+  ['Slow and relaxing', 'Relaxing drawings|Hippy drawings|Psychedelic|Mandalas|Stained glass|Two lines|Three lines|Five lines|Ten strokes|Five strokes|Fifteen strokes|Twenty strokes'],
+  ['Holidays and hearts', 'Christmas|Halloween|Holidays|Greeting cards|Hearts|Stars'],
+  ['Just for fun', 'Funny|Funnier|Fun drawings|Surreal ink|Cartoon skulls|Fun things to draw|Stick comics|Illusions and mazes']
 ];
 {
-  const spot = new Map(INDEX.flatMap(([, L], i) => L.split('|').map((n, j) => [n, [i, j]]))), rows = INDEX.map(() => []); SHELF.forEach((t, i) => { const [a, j] = spot.get(t.name) || [INDEX.length - 1, 99 + i]; rows[a].push([j, i, t]); });
+  const spot = new Map(INDEX.flatMap(([, L], i) => L.split('|').map((n, j) => [n, [i, j]]))), rows = INDEX.map(() => []); SHELF.forEach((t, i) => { const [a, j] = spot.get(t.name) || [INDEX.findIndex(r => r[0] === 'Learn a technique'), 99 + i]; rows[a].push([j, i, t]); });
   const entry = (k, n, c, img) => `<button data-t="${k}"><img src="${img}" alt="" loading="lazy" decoding="async"><b>${n}</b> <small>${c}</small></button>`, drawer = (n, L) => `<section class="drawer"><h3>${n}</h3><div class="row">${L}</div></section>`;
   $('tiles').innerHTML = '<div class="makers">' + entry('flower', 'Flower scene', 'Plant your own flowers', 'covers/flower-scene.webp') + entry('own', 'Make a scene', 'Put anything anywhere', 'covers/own-scene.webp') + entry('comic', 'Comic strip', 'With speech bubbles', 'covers/comic-strip.webp') + entry('card', 'Card maker', 'Write it, then print it', 'covers/card.webp') + entry('fav', 'Favorites', 'Everything with a heart', 'covers/favorites.webp') + entry('mix', 'Random scene', 'A new one every time', 'scene-cover.webp') + entry('mine', 'My pictures', 'Import your own', 'mine-cover.webp') + entry('any', 'Surprise me', 'Any one of them', 'built/cover-dragons-and-unicorns.svg') + '</div>' + rows.map((L, a) => drawer(INDEX[a][0], L.sort((p, q) => p[0] - q[0]).map(([, i, t]) => entry(i, t.name, t.n.toLocaleString(), 'built/' + t.cover)).join(''))).join('');
 }

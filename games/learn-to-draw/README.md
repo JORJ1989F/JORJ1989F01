@@ -8,7 +8,7 @@ Draws a picture one line at a time and shows you how. Press Play and watch the p
 - **Every drawing is a whole lesson** in seven parts: look, warm up, plan, draw, check, color, your turn. See "The lessons" below
 - The page is a spiral pad on a sheet of coloured paper. The sheet takes its colour from the drawing: the opposite colour while you draw, then the drawing's own colour when it is finished
 - The wire of the pad is the timeline: one loop for every step. Drag along it to move through the drawing
-- The categories stand under headings, like the index of a book. The headings are the list `INDEX` in `harmony.js`; a new category that is not in it goes under the last one
+- The categories stand under headings, like the index of a book. The headings are the list `INDEX` in `harmony.js`; a new category that is not in it goes under Learn a technique
 - Every line plays a note, and every colour has its own key. "Notes on" turns it off
 - **The flipbook** stands above the gallery with a still picture of itself (`flipbook.jpg`). "Flip through every one" turns it into a live book with every drawing as a page (`flipbook.js`), and the two menus choose a category and a sub-category. `flipbook.gif` and `flipbook-small.gif` (9 and 5 MB) are kept for sharing; the page does not load them
 - **Flower scene, Make a scene, Comic strip and Card maker** are one maker (`arrange.js`): choose drawings, put them where you want, change their size, turn, flip and stack them, add speech bubbles and words, and "Show me how to draw it" turns the picture into a lesson, one line at a time. "Bring it to life" makes fish swim, birds fly and flowers sway; the list `WAY` in `arrange.js` says who moves how. Finished pictures are kept in this browser under **My pictures** and can be changed later
@@ -65,14 +65,16 @@ Several chats may add sets of drawings at the same time.
 
 ## How it looks, and why
 
-The page is a school drawing pad and a box of pencils on a desk. Please keep to this when you add something.
+The page is a professional drawing studio. Please keep to this when you add something.
 
-- **Colors** are at the top of the styles in `index.html`, and each has one job: `--paper` for what you draw on and read from, `--desk` (blue-gray sugar paper) for what lies under it, `--graphite` for every line and letter, `--pencil` (yellow) only for the next thing to press, `--eraser` (pink) only for going back, `--helper` (blue) only for what the teacher draws. A finished drawing turns the desk its own color, one of the ten sheets of construction paper in `PACK` in `harmony.js`
-- **The pencil you steer with** (`#ctl`) is the one special thing: the eraser goes back, the barrel does the next thing, the point goes to the next line. A button that matters most on a screen is a sharpened pencil too (`.btn.main`), one to a screen
-- **Everything else is plain**: words with a line under them, no boxes, no shadows, no rounded cards, no icons as decoration. A frame only where something lies on top of the page
-- **Lettering**: Andika in five sizes, `--t-small` to `--t-head`. Spacing: `--s1` to `--s6`. Use those and not numbers of your own
+- **Colors** are at the top of the styles in `index.html`, and each has one job: `--desk` (a neutral gray, because gray does not change how you see the colors of a drawing) to work on, `--paper` to draw on and read from, `--graphite` for lines and letters, `--cedar` only for the next thing to press, `--mark` (the red of a grease pencil) only for what you have picked, `--helper` (blue) only for what the teacher draws. A finished drawing gives the desk a quiet tint, one of the ten in `PACK` in `harmony.js`
+- **White paper and gray desk** have words of their own: `--ink`, `--soft`, `--rule`, `--line`, `--field`. Use those and never a fixed color, then a control is right in both places
+- **The pencil you steer with** (`#ctl`) is the one special thing: the dipped end goes back, the barrel does the next thing, the point goes to the next line
+- **Controls**: words in the top bar go somewhere, a framed word does something, a box with a tick is on or off, framed words side by side are a choice, and cedar (`.btn.main`) is the next thing to do, one to a screen
+- **The lesson** is laid out like a drawing program: the drawing in the middle of the desk with its steps under it, and everything about it in one column at the side
+- **Lettering**: Libre Franklin, from `--t-small` to `--t-say`. Andika stands in for the few signs it does not have. Spacing: `--s1` to `--s6`
 - **Words** say what happens, the way a person would say it: "Show me again", "Print a coloring page"
-- Things to press are at least 44 high, the keyboard mark is always visible, and nothing moves when the device asks for less motion
+- Things to press are at least 44 high to the finger (their frames are drawn 36 high), the keyboard mark is always visible, and nothing moves when the device asks for less motion
 
 ## What is what
 
@@ -88,7 +90,7 @@ The page is a school drawing pad and a box of pencils on a desk. Please keep to 
 - `sketch.js`: the drawing engine. It hides the lines that pass behind something in front
 - Every other `.js` file here holds drawings. The animals are `rig-quad.js` to `critters.js`, and the landscapes are `scene-kit.js`, `scenes1.js` and `scenes2.js`
 - Finished drawings are remembered in this browser
-- Lettering: Andika, made for people who are learning to read, under the SIL Open Font License (`fonts/`). Symbol shapes come from DejaVu Sans and Noto Sans CJK
+- Lettering: Libre Franklin and Andika, both under the SIL Open Font License (`fonts/`). Symbol shapes come from DejaVu Sans and Noto Sans CJK
 
 Produced by Jack Orville Rose Jr
 
