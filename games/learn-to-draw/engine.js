@@ -4,7 +4,7 @@ const ENGINE = (() => {
   const page = typeof document !== 'undefined', packs = {}, coming = {}, made = new Map();
   /* a file of drawings also leaves its list in a global that nothing reads. Taking that away lets the whole file go when it is no longer needed */
   self.PACK = (name, make) => { const had = new Set(Object.keys(self)), L = make(); for (const k of Object.keys(self)) if (!had.has(k)) delete self[k]; packs[name] = new Map(L.map(f => [f.id, f])); };
-  const script = src => page ? new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = () => { s.remove(); ok(); }; s.onerror = () => { s.remove(); no(Error('could not load ' + src)); }; document.head.append(s); }) : new Promise(ok => { importScripts(src); ok(); });
+  const script = src => page ? new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = () => { s.remove(); ok(); }; s.onerror = () => { s.remove(); no(Error('could not load ' + src)); }; document.head.append(s); }) : new Promise(ok => { importScripts(src + (/^built/.test(src) ? '' : self.location.search)); ok(); });   /* the same number behind the name as this file has, so that old and new parts are never mixed */
   /* on the page itself these two may be here already */
   const here = { 'hand.js': () => typeof HAND !== 'undefined', 'scene.js': () => typeof SCENE !== 'undefined' };
   const file = src => here[src]?.() ? Promise.resolve() : coming[src] || (coming[src] = script(src).catch(e => { delete coming[src]; throw e; }));
@@ -48,18 +48,19 @@ const ENGINE = (() => {
   /* the whole finished picture on a sheet of its own */
   const picture = (d, w, h, at, fat) => { const s = sheet(w, h), c = s.getContext('2d'), crop = c => { at(c); c.beginPath(); c.rect(0, 0, d.W, d.H); c.clip(); }; if (d.fills.length) c.drawImage(layer(w, h, crop, d.paper || 'fill', c => colours(c, d)), 0, 0); c.drawImage(layer(w, h, crop, 'line', c => pencil(c, d, fat)), 0, 0); return s; };
 
-  /* one finished picture */
-  async function thumb({ r, w, h, only }) { let d = await drawing(r); /* the lines or the colours alone, for files with layers */ if (only) d = only === 'lines' ? { ...d, fills: [] } : { ...d, steps: [] }; const k = Math.min(w / d.W, h / d.H); return picture(d, w, h, c => fit(c, d, 0, 0, w, h), k > 1 ? 0 : Math.min(1.1, .55 / k)); }
+  /* one finished picture, in color or shaded with graphite (lead) */
+  const shown = async (r, lead) => { const d = await drawing(r); return lead ? HAND.shade(d) : d; };
+  async function thumb({ r, w, h, only, lead }) { let d = await shown(r, lead); /* the lines or the colours alone, for files with layers */ if (only) d = only === 'lines' ? { ...d, fills: [] } : { ...d, steps: [] }; const k = Math.min(w / d.W, h / d.H); return picture(d, w, h, c => fit(c, d, 0, 0, w, h), k > 1 ? 0 : Math.min(1.1, .55 / k)); }
   /* a drawing cut out along its edges, to be placed on a page by hand (arrange.js) */
-  async function sprite({ r, size }) {
-    const d = await drawing(r), L = []; if (typeof SCENE === 'undefined') await file('scene.js'); let b = [1e9, 1e9, -1e9, -1e9]; for (const t of d.steps) if (!t.guide) for (const l of t.lines) for (const P of HAND.flat(l.d)) { L.push(P); for (const p of P) { if (p[0] < b[0]) b[0] = p[0]; if (p[1] < b[1]) b[1] = p[1]; if (p[0] > b[2]) b[2] = p[0]; if (p[1] > b[3]) b[3] = p[1]; } }
+  async function sprite({ r, size, lead }) {
+    const d = await shown(r, lead), L = []; if (typeof SCENE === 'undefined') await file('scene.js'); let b = [1e9, 1e9, -1e9, -1e9]; for (const t of d.steps) if (!t.guide) for (const l of t.lines) for (const P of HAND.flat(l.d)) { L.push(P); for (const p of P) { if (p[0] < b[0]) b[0] = p[0]; if (p[1] < b[1]) b[1] = p[1]; if (p[0] > b[2]) b[2] = p[0]; if (p[1] > b[3]) b[3] = p[1]; } }
     if (!(b[2] > b[0])) b = [0, 0, d.W, d.H]; const w = Math.max(b[2] - b[0], 4), h = Math.max(b[3] - b[1], 4), k = size / Math.max(w, h), m = 3; const at = c => { c.scale(k, k); c.translate(m - b[0], m - b[1]); }, p = picture(d, Math.round((w + 2 * m) * k), Math.round((h + 2 * m) * k), at, k > 1 ? 0 : Math.min(1.1, .5 / k)); const O = SCENE.silhouette(L, d.fills.map(f => ({ e: f.e, L: HAND.flat(f.d) })), b, sheet);
     /* the grain of the paper is no window: what lies behind the drawing does not show through it */
     const s = sheet(p.width, p.height), c = s.getContext('2d'); c.save(); at(c); colours(c, { ...d, grads: [], fills: [...O.map(P => ({ d: 'M' + P.map(p => p.join(' ')).join('L') + 'Z', k: -1 })), ...d.fills].map(f => ({ ...f, c: '#fdfdfb' })) }); c.restore(); c.drawImage(p, 0, 0); return s;
   }
   /* every stage side by side on one long sheet: earlier lines in pencil, the newest in colour */
-  async function strip({ r, w, h, top, gap, now }) {
-    const d = await drawing(r), n = d.steps.length, s = sheet((w + gap) * (n + 1), h), c = s.getContext('2d'), base = sheet(w, h), b = base.getContext('2d'); fit(b, d, 0, top, w, h - top, .05); ink(b);
+  async function strip({ r, w, h, top, gap, now, lead }) {
+    const d = await shown(r, lead), n = d.steps.length, s = sheet((w + gap) * (n + 1), h), c = s.getContext('2d'), base = sheet(w, h), b = base.getContext('2d'); fit(b, d, 0, top, w, h - top, .05); ink(b);
     d.steps.forEach((t, i) => { const x = i * (w + gap); c.drawImage(base, x, 0); c.save(); c.beginPath(); c.rect(x, 0, w, h); c.clip(); fit(c, d, x, top, w, h - top, .05); c.lineCap = c.lineJoin = 'round'; c.strokeStyle = t.guide ? '#6fb1dc' : now; pen(c, t.lines, t.guide ? 5 : 9); c.restore(); if (t.guide) b.strokeStyle = '#a9d0ea'; pen(b, t.lines, t.guide ? 4 : 5.5); b.strokeStyle = GRAPHITE; });
     c.drawImage(picture(d, w, h, c => fit(c, d, 0, top, w, h - top, .05), 2.2), n * (w + gap), 0); return s;
   }

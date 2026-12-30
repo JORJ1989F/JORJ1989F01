@@ -19,11 +19,13 @@
   }
 
   /* ---------- small pictures ---------- */
+  /* finished pictures in the list are shaded with graphite unless color is chosen, here or in Harmony Draws Everything. A lesson itself always shows its true colors */
+  const tone = { lead: true, key: 'flowers-tone', read() { try { this.lead = JSON.parse(localStorage.getItem(this.key)) !== 'color'; } catch { } }, set(v) { this.lead = v; try { localStorage.setItem(this.key, JSON.stringify(v ? 'graphite' : 'color')); } catch { } } }; tone.read();
   function small(c, l, upto = 99, hot = -1) {
     const w = c.clientWidth || 160, k = Math.min(3, devicePixelRatio || 1); c.width = Math.round(w * k); c.height = Math.round(w * .8 * k); const x = c.getContext('2d'), z = c.width / 500, S = stepsOf(l), pop = getComputedStyle(document.documentElement).getPropertyValue('--pop'); x.scale(z, z); x.lineCap = x.lineJoin = 'round';
-    const path = P => { x.beginPath(); P.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); };
-    for (const s of S.slice(0, upto + 1)) if (s.F) for (const f of s.F) { path(f.P); x.fillStyle = f.c; x.fill(); }
-    S.slice(0, upto + 1).forEach((s, i) => { for (const o of s.L) { path(o.P); if (o.c) { x.fillStyle = o.c === '#ffffff' ? PAPER : o.c; x.fill(); } x.strokeStyle = i === hot ? pop : o.r ? '#cf4338' : o.g ? '#6fb1dc' : '#33363a'; x.lineWidth = Math.max(1.15 / z * k * (o.w < .7 ? .6 : 1), 2.7 * o.w * (o.g ? .7 : 1)); x.stroke(); } });
+    const tint = c => upto === 99 && tone.lead ? HAND.lead(c) : c, path = P => { x.beginPath(); P.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); };
+    for (const s of S.slice(0, upto + 1)) if (s.F) for (const f of s.F) { path(f.P); x.fillStyle = tint(f.c); x.fill(); }
+    S.slice(0, upto + 1).forEach((s, i) => { for (const o of s.L) { path(o.P); if (o.c) { x.fillStyle = o.c === '#ffffff' ? PAPER : tint(o.c); x.fill(); } x.strokeStyle = i === hot ? pop : o.r ? '#cf4338' : o.g ? '#6fb1dc' : '#33363a'; x.lineWidth = Math.max(1.15 / z * k * (o.w < .7 ? .6 : 1), 2.7 * o.w * (o.g ? .7 : 1)); x.stroke(); } });
   }
   const eye = new IntersectionObserver(E => { for (const e of E) if (e.isIntersecting) { eye.unobserve(e.target); e.target.paint(); } }, { rootMargin: '300px' });
   const picture = (l, upto, hot) => { const c = el('canvas', { width: 5, height: 4, 'aria-hidden': 'true' }); c.paint = () => small(c, l, upto, hot); eye.observe(c); return c; };
@@ -180,6 +182,7 @@
   for (const w of document.querySelectorAll('.wire')) { w.setAttribute('viewBox', '0 0 500 30'); w.setAttribute('preserveAspectRatio', 'none'); let h = ''; for (let i = 0; i < 24; i++) { const x = 16 + i * 20.35; h += `<circle cx="${x}" cy="21" r="3.1" fill="#4a4f52"/><path d="M${x} 21C${x - 5} 8 ${x - 2.5} 1 ${x + 1.5} 1S${x + 6.5} 10 ${x + 3} 20" fill="none" stroke="var(--wire)" stroke-width="1.9" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`; } w.innerHTML = h; }
   stage = new Paper($('stage')); demo = new Paper($('demo'));
   const keep = () => store.set('opts', opt), box = (id, f) => { $(id).setAttribute('aria-pressed', !!opt[id]); $(id).onclick = () => { opt[id] = !opt[id]; $(id).setAttribute('aria-pressed', opt[id]); keep(); f && f(); }; };
+  { const B = [...$('tone').children], say = () => B.forEach(b => b.setAttribute('aria-pressed', (b.dataset.t === 'graphite') === tone.lead)); $('tone').onclick = e => { const b = e.target.closest('button'); if (!b || (b.dataset.t === 'graphite') === tone.lead) return; tone.set(b.dataset.t === 'graphite'); say(); document.querySelectorAll('#open canvas').forEach(c => { if (c.width > 5) c.paint?.(); }); }; say(); }
   if (!mouth) $('voice').hidden = true; const onHere = () => { $('stage').classList.toggle('here', opt.here); if (S.l) looks(); if (S.phase === 'you') $('turnSay').textContent = opt.here ? 'Your turn. Go over the pale lines.' : 'Your turn. Draw it on your own paper.'; };
   box('voice', () => { if (!opt.voice) hush(); else if (S.phase === 'you' || S.phase === 'watch') tell($('say').textContent + ' ' + $('how').textContent); }); box('sound', wake); box('here', onHere); onHere();
   for (const id of ['speed', 'pace']) { $(id).value = String(opt[id]).replace(/^0\./, '.'); if ($(id).selectedIndex < 0) $(id).value = '1'; $(id).onchange = () => { opt[id] = +$(id).value; keep(); if (id === 'pace' && S.phase === 'you') turn.begin(S.i); if (id === 'speed' && stage.job && !stage.job.ghost) stage.job.rate = opt.speed; if (S.phase === 'ready') ready(); }; }

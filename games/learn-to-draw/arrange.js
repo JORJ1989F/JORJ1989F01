@@ -34,7 +34,7 @@ const ARRANGE = (() => {
   /* ---------- the window ---------- */
   function build() {
     document.head.append(el('style', '', CSS)); box = el('section'); box.id = 'studio'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'stTitle');
-    box.innerHTML = `<header><h2 id="stTitle" tabindex="-1"></h2><div id="stModes">${Object.entries(MODES).map(([k, m]) => `<button class="btn" data-m="${k}" aria-pressed="false">${m.name}</button>`).join('')}<button class="btn" id="stShut">Close</button></div><p id="stSay"></p></header>
+    box.innerHTML = `<header><h2 id="stTitle" tabindex="-1"></h2><select id="stTone" aria-label="Show pictures in"></select><div id="stModes">${Object.entries(MODES).map(([k, m]) => `<button class="btn" data-m="${k}" aria-pressed="false">${m.name}</button>`).join('')}<button class="btn" id="stShut">Close</button></div><p id="stSay"></p></header>
 <div id="stMain"><div><div id="stPaper"><div id="stView"></div><div id="stPanel" hidden></div><div id="stSel" hidden><div id="stGrip" title="Pull to make it bigger or smaller"></div></div><div id="stTail" title="Pull the point of the bubble" hidden></div></div>
 <div id="stTools" role="group" aria-label="Change the chosen drawing"></div>
 <div id="stDo"><button class="btn main" id="stDraw">Show me how to draw it</button><button class="btn" id="stLife" aria-pressed="false">Bring it to life</button><button class="btn" id="stPrint">Print or save</button><button class="btn" id="stUndo">Undo</button><button class="btn" id="stClear">Start again</button><select class="btn" id="stSaved" aria-label="Pictures you made"></select></div></div>
@@ -44,6 +44,7 @@ const ARRANGE = (() => {
     $('stDraw').onclick = draw; $('stLife').onclick = () => live(!alive); $('stPrint').onclick = async () => { const f = await finished(); if (f) A.exporter(f); };
     $('stUndo').onclick = undo; $('stClear').onclick = () => { if (!S.things.length) return; keep(); mark(); S.id = Date.now().toString(36); S.rev = 1; S.things = []; sel = -1; live(0); paint(); }; $('stSaved').onchange = e => { const v = e.target.value; e.target.value = ''; const s = saved().find(s => s.id === v); if (s) { keep(); reopen(s); } };
     $('stFrom').onchange = () => { shown = 60; fill(); }; let t = 0; $('stQ').oninput = () => { clearTimeout(t); t = setTimeout(() => { shown = 60; fill(); }, 140); };
+    A.toneChoice($('stTone'), () => { sprites.clear(); $('stView').querySelectorAll('.st-t').forEach(e => e.remove()); if (!S || box.hidden) return; live(0); ground(); paint(); fill(); });
     hands(); keys();
   }
   const saved = () => (A.store.get('scenes', []) || []).filter(s => s && s.id && Array.isArray(s.things) && MODES[s.mode]);

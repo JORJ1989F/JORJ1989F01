@@ -121,6 +121,21 @@ const HAND = (() => {
     return tooth[kind] = o; };
   /* as a canvas of one colour, to lay over a drawing or to take away from it */
   const paper = (kind, make, rgb = [253, 253, 251]) => { const g = grain(kind), c = make(N, N), x = c.getContext('2d'), p = x.createImageData(N, N); for (let i = 0; i < N * N; i++) { p.data[i * 4] = rgb[0]; p.data[i * 4 + 1] = rgb[1]; p.data[i * 4 + 2] = rgb[2]; p.data[i * 4 + 3] = g[i]; } x.putImageData(p, 0, 0); return c; };
-  return { draw, outline, part, at, paper, flat, N };
+  /* Shading instead of coloring. Every color gets a graphite of its own: as light or dark as the color is, a red a little darker and a green a little lighter so that the two stay apart,
+     and with a breath of the color left in it, the way tinted graphite pencils have it. White stays paper */
+  const leads = new Map(); let ask = null;
+  function lead(c) {
+    const was = leads.get(c); if (was) return was; let s = c;
+    if (!/^#[0-9a-f]{6}$/i.test(s)) { if (!ask) ask = (typeof document === 'undefined' ? new OffscreenCanvas(1, 1) : document.createElement('canvas')).getContext('2d'); ask.fillStyle = '#888888'; ask.fillStyle = c; s = ask.fillStyle; }
+    const m = s[0] === '#' ? [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)) : (s.match(/[\d.]+/g) || [136, 136, 136]).map(Number), [r, g, b] = m.map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+    const l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), p = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), q = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
+    const L = .2104542553 * l + .793617785 * p - .0040720468 * q, A = 1.9779984951 * l - 2.428592205 * p + .4505937099 * q, B = .0259040371 * l + .7827717662 * p - .808675766 * q, C = Math.hypot(A, B), H = Math.atan2(B, A);
+    const t = Math.max(0, Math.min(1, L - C * .42 * Math.cos(H - .17))), T = .31 + .675 * t ** 1.4, K = Math.min(.019, C * .115), a = K * Math.cos(H) - .001, e = K * Math.sin(H) - .003 * (1 - t);
+    const x = (T + .3963377774 * a + .2158037573 * e) ** 3, y = (T - .1055613458 * a - .0638541728 * e) ** 3, z = (T - .0894841775 * a - 1.291485548 * e) ** 3;
+    const out = [4.0767416621 * x - 3.3077115913 * y + .2309699292 * z, -1.2684380046 * x + 2.6097574011 * y - .3413193965 * z, -.0041960863 * x - .7034186147 * y + 1.707614701 * z].map(v => Math.round(255 * Math.max(0, Math.min(1, v <= .0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - .055))));
+    const k = m.length > 3 ? `rgba(${out},${m[3]})` : '#' + out.map(v => v.toString(16).padStart(2, '0')).join(''); leads.set(c, k); return k;
+  }
+  const shade = d => ({ ...d, fills: d.fills.map(q => q.c[0] === '@' ? q : { ...q, c: lead(q.c) }), grads: d.grads.map(g => ({ ...g, c: g.c.map(lead) })) });
+  return { draw, outline, part, at, paper, flat, N, lead, shade };
 })();
 if (typeof module !== 'undefined') module.exports = HAND;

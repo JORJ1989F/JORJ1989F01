@@ -125,7 +125,7 @@ function start(kit) {
   const keep = (id, c) => { kept.delete(id); kept.set(id, c); if (kept.size > (few ? 150 : 420)) kept.delete(kept.keys().next().value); };
   function fill(r) {
     r.on = true; r.querySelectorAll('[data-i]').forEach(b => { if (b.job || b.querySelector('canvas')) return; const f = r.L[b.dataset.i], had = kept.get(f.id); if (had && !had.isConnected) { keep(f.id, had); b.append(had); return; }
-      const w = Math.max(60, Math.round((b.clientWidth || 100) * Math.min(2, devicePixelRatio || 1))), job = b.job = kit.thumb(f, w, w, rank(r)); job.then(p => { b.job = null; const c = kit.canvas(p); if (!f.own) keep(f.id, c); if (r.on && b.isConnected) b.append(c); }, () => { b.job = null; }); });
+      const was = kit.tone(), w = Math.max(60, Math.round((b.clientWidth || 100) * Math.min(2, devicePixelRatio || 1))), job = b.job = kit.thumb(f, w, w, rank(r)); job.then(p => { b.job = null; if (was !== kit.tone()) return; const c = kit.canvas(p); if (!f.own) keep(f.id, c); if (r.on && b.isConnected) b.append(c); }, () => { b.job = null; }); });
   }
   const drain = r => { r.on = false; r.querySelectorAll('[data-i]').forEach(b => { b.job?.drop?.(); b.job = null; b.querySelector('canvas')?.remove(); }); };
   const wipe = () => { rows.forEach(r => { see.unobserve(r); drain(r); }); rows = []; };
@@ -183,7 +183,7 @@ function start(kit) {
   function marks() { rows.forEach(r => r.classList.contains('qg') && r.querySelectorAll('.qc').forEach(b => { const f = b.f, on = (c, v) => b.classList.toggle(c, !!v); on('ok', kit.keysOf(f).every(k => kit.done.has(k))); on('here', kit.item()?.id === f.id); on('fav', kit.favs?.has(f.id)); on('pick', kit.chosen?.has(f.id)); })); }
   let busy = false; new MutationObserver(() => { const c = document.body.classList.contains('choosing'); if (c !== busy) { busy = c; marks(); } }).observe(document.body, { attributeFilter: ['class'] }); box.addEventListener('keydown', e => { if (e.key === 'f') setTimeout(marks); });
   /* back from a lesson to the same small group */
-  return { show, hide() { now = null; wipe(); box.replaceChildren(); spot = null; }, back() { if (!spot?.isConnected) return false; marks(); spot.scrollIntoView({ block: 'center' }); spot.querySelector('.here')?.focus({ preventScroll: true }); return true; }, marks };
+  return { forget() { kept.clear(); }, show, hide() { now = null; wipe(); box.replaceChildren(); spot = null; }, back() { if (!spot?.isConnected) return false; marks(); spot.scrollIntoView({ block: 'center' }); spot.querySelector('.here')?.focus({ preventScroll: true }); return true; }, marks };
 }
 return { split, TOPICS, start };
 })();

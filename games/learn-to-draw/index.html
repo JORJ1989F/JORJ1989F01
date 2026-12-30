@@ -3,7 +3,7 @@
      To add drawings: put your file in this folder, then run "node build.js". It gets its own tile by itself. Do not add script tags here. README.md has the details. -->
 <html lang="en">
 <head>
-<meta charset="utf-8"><script src="kit/gamekit.js?v=c4660c1b" data-game="learn-to-draw" data-kind="app" data-levels="open" data-esc="1" data-tab="0"></script><script src="../shared/stamp.js" data-updated="2026-12-30 02:11 ET" defer></script>
+<meta charset="utf-8"><script src="kit/gamekit.js?v=c4660c1b" data-game="learn-to-draw" data-kind="app" data-levels="open" data-esc="1" data-tab="0"></script><script src="../shared/stamp.js" data-updated="2026-12-30 02:19 ET" defer></script>
 <script src="kit/hubpad.js" data-app="learn-to-draw"></script>
 <!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Produced by Jack Orville Rose Jr"><meta name="theme-color" content="#434648">
@@ -90,7 +90,7 @@ select.btn{appearance:none;display:block;max-width:100%;padding-right:22px;text-
 #parts{grid-area:parts;display:flex;gap:0 18px;margin-top:var(--s2);overflow-x:auto;scrollbar-width:none;box-shadow:inset 0 -1px var(--rule);font-size:15px}#parts::-webkit-scrollbar{display:none}
 #parts .btn{flex:none;color:var(--soft);gap:3px}#parts .btn:hover:not(:disabled){color:var(--ink);text-decoration:none}#parts [aria-current]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px var(--ink)}#parts :focus-visible{outline-offset:-3px}
 #parts .ok::after{content:"";width:14px;height:14px;background:var(--done-tick) center/14px no-repeat}
-#pad{grid-area:pad;justify-self:center;margin-top:34px;width:min(calc(var(--room)*.8),100%);background:var(--paper);box-shadow:0 1px 1px rgb(0 0 0/.3),0 24px 40px -18px rgb(0 0 0/.5)}
+#pad{grid-area:pad;justify-self:center;align-self:start;margin-top:34px;width:min(calc(var(--room)*.8),100%);background:var(--paper);box-shadow:0 1px 1px rgb(0 0 0/.3),0 24px 40px -18px rgb(0 0 0/.5)}
 #pad:has(.wide){width:min(calc(var(--room)*1.25),100%)}
 #scrub{position:relative;height:40px;touch-action:pan-y}#scrub svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 #scrub:has(:focus-visible){outline:2px solid var(--ink);outline-offset:9px}
@@ -109,7 +109,8 @@ select.btn{appearance:none;display:block;max-width:100%;padding-right:22px;text-
 #teach path{fill:none;stroke-linecap:round;stroke-linejoin:round}#teach .ghost path{stroke:var(--blue);stroke-width:2.6;opacity:.6}#teach .mark{fill:var(--pop)}#teach .ring{fill:none;stroke:var(--pop);stroke-width:2.2}
 #teach .frame{stroke:#2f7fb4;stroke-width:1.8;stroke-dasharray:9 7}#teach .faint{opacity:.4}#teach .thin{stroke:var(--blue);stroke-width:1.4}#teach .form{stroke:var(--blue);stroke-width:2.4}#teach .here{stroke:#2f7fb4;stroke-width:3;fill:rgb(111 177 220/.16)}
 #teach .rule{stroke:var(--pop);stroke-width:2.2;stroke-dasharray:9 7}#teach .solid{stroke-dasharray:none;stroke-width:2.8}#teach .begin{fill:none;stroke:#2f7fb4;stroke-width:2.2}#teach text{font:600 16px "Libre Franklin",Andika,sans-serif;fill:#256a98}
-#fills path{stroke:none;opacity:0;transition:opacity .25s}#fills.on path{opacity:1;transition:opacity .45s var(--d,0s)}
+#fills path{fill:var(--c);stroke:none;opacity:0;transition:opacity .25s}/* shaded with graphite, everywhere but in the color part of the lesson */.lead #stage:not(.t-color) #fills path{fill:var(--l)}.lead :is(.row,.makers,.qindex,.qend) img,.lead #flipGif{filter:saturate(.12) contrast(.97)}
+#fills.on path{opacity:1;transition:opacity .45s var(--d,0s)}
 #stage.trace #lines{opacity:.3}#stage.trace #fills{opacity:.25}#stage.mine #lines,#stage.mine #fills{opacity:0}
 #stage.t-warm :is(#lines,#fills,#toothF),#stage:is(.t-plan,.t-check) #fills{display:none}#stage.t-plan #lines{opacity:.15}#stage.t-turn :is(#lines,#fills){opacity:0}#stage.t-peek #lines{opacity:.32}#stage.t-color #fills path{transition-delay:0s}
 #stage #mine path{stroke:var(--graphite);stroke-width:3.4}#stage.trace{touch-action:none;cursor:crosshair}
@@ -138,7 +139,7 @@ select.btn{appearance:none;display:block;max-width:100%;padding-right:22px;text-
 #opts{display:grid;gap:var(--s1);margin-top:var(--s4);padding-top:var(--s2);border-top:1px solid var(--rule);font-size:15px}#opts>div:first-child{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:0 var(--s4);justify-items:start}#opts>div+div{display:grid;gap:var(--s1)}
 .pair{display:grid;grid-template-columns:104px auto;align-items:center;justify-content:start}#traceOpts,#mixer,#mineOpts,#take{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s2);font-size:15px}#traceOpts{margin-top:var(--s2)}#traceOpts span{flex:1 0 100%;color:var(--soft)}.say{color:var(--soft)}#mixer,#mineOpts{gap:0 var(--s3);margin-top:var(--s3)}
 #take{margin-top:var(--s3);padding-top:var(--s2);border-top:1px solid var(--rule)}#tags{margin-top:var(--s2);font-size:var(--t-small);color:var(--soft)}#tags .btn{margin-left:12px;color:var(--ink)}
-#panel:not([data-part=draw]) :is(#colour,#guides),#panel:not([data-part=draw],[data-part=turn],[data-part=warm]) #trace,#panel:not([data-part=draw],[data-part=warm]) .pair,#panel:not([data-part=draw]) #only,#panel:is([data-part=plan],[data-part=check],[data-part=color]) #opts,#panel[data-part=turn]:not([data-at="0"]) #opts{display:none}
+#panel:not([data-part=draw]) :is(#colour,#guides),#panel:not([data-part=draw],[data-part=turn],[data-part=warm]) #trace,#panel:not([data-part=draw],[data-part=warm]) .pair:not(.tone),#panel:not([data-part=draw]) #only,#panel:is([data-part=plan],[data-part=check],[data-part=color]) #opts,#panel[data-part=turn]:not([data-at="0"]) #opts{display:none}
 #versions{margin-top:var(--s3)}#versions p{font-size:var(--t-small);color:var(--soft)}
 #vlist{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s2);margin-top:6px}
 #vlist button{position:relative;display:flex;flex-direction:column;align-items:center;min-height:44px;padding:0 0 5px;border:0;border-bottom:2px solid transparent;background:none;color:var(--soft);font-size:13px;line-height:1.2}
@@ -291,7 +292,7 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:13px}
       </div>
       <div id="opts">
         <div><button class="btn" id="redo" hidden>Show me again</button><button class="btn" id="trace" aria-pressed="false">Draw on top</button><button class="btn" id="colour" aria-pressed="false">Show the colors</button><button class="btn" id="guides" aria-pressed="true">Helper lines</button><button class="btn" id="sound" aria-pressed="true">Sound</button></div>
-        <div><span class="pair"><span class="say">Speed</span><select id="speed" autocomplete="off" aria-label="Speed"><option value=".5" selected>Slow</option><option value="1">Normal</option><option value="2.4">Fast</option></select></span><span class="pair"><span class="say">Drawn with</span><select id="tool" autocomplete="off" aria-label="Drawn with"><option value="pencil">Pencil</option><option value="pen">Pen</option><option value="none">Nothing</option></select></span></div>
+        <div><span class="pair tone"><span class="say">Shown in</span><select id="tone" autocomplete="off" aria-label="Show pictures in"></select></span><span class="pair"><span class="say">Speed</span><select id="speed" autocomplete="off" aria-label="Speed"><option value=".5" selected>Slow</option><option value="1">Normal</option><option value="2.4">Fast</option></select></span><span class="pair"><span class="say">Drawn with</span><select id="tool" autocomplete="off" aria-label="Drawn with"><option value="pencil">Pencil</option><option value="pen">Pen</option><option value="none">Nothing</option></select></span></div>
       </div>
       <div id="traceOpts" hidden>
         <span>Trace with a finger, pen or mouse.</span>
@@ -325,7 +326,7 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:13px}
 </section>
 <section class="band" id="gallery" aria-label="All drawings">
   <div id="where"><h2 id="pick" tabindex="-1">All the drawings</h2><p id="prog"></p><button class="btn" id="back" hidden>Back to all categories</button>
-    <div id="shows"><button class="btn" id="choose" aria-pressed="false" hidden>Choose several</button><div id="looks" role="group" aria-label="How to show the drawings"><button class="btn" id="asBig" aria-pressed="true"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M1 1h14v14H1zM19 1h14v14H19zM1 20h9M19 20h9"/></svg>Big pictures</button><button class="btn" id="asQuick" aria-pressed="false"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M1 2h9M1 5h5v5H1zM8 5h5v5H8zM21 2h9M21 5h5v5h-5zM28 5h5v5h-5zM1 15h9M1 18h5v5H1zM8 18h5v5H8zM21 15h9M21 18h5v5h-5zM28 18h5v5h-5z"/></svg>Quick Gallery</button></div></div></div>
+    <div id="shows"><select id="toneG" autocomplete="off" aria-label="Show pictures in"></select><button class="btn" id="choose" aria-pressed="false" hidden>Choose several</button><div id="looks" role="group" aria-label="How to show the drawings"><button class="btn" id="asBig" aria-pressed="true"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M1 1h14v14H1zM19 1h14v14H19zM1 20h9M19 20h9"/></svg>Big pictures</button><button class="btn" id="asQuick" aria-pressed="false"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M1 2h9M1 5h5v5H1zM8 5h5v5H8zM21 2h9M21 5h5v5h-5zM28 5h5v5h-5zM1 15h9M1 18h5v5H1zM8 18h5v5H8zM21 15h9M21 18h5v5h-5zM28 18h5v5h-5z"/></svg>Quick Gallery</button></div></div></div>
   <div id="find">
     <input id="q" type="search" placeholder="Search, like lion" aria-label="Search the drawings" autocomplete="off">
     <div id="howmuch" role="group" aria-label="How much there is to draw"></div><select id="level" autocomplete="off" aria-label="Difficulty"><option value="">Any difficulty</option><option value="0">Very easy</option><option value="1">Easy</option><option value="2">Medium</option><option value="3">Detailed</option></select>
@@ -342,10 +343,10 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:13px}
 <footer class="band"><p>Lettering: Libre Franklin and Andika. Symbol shapes: DejaVu Sans and Noto Sans CJK.</p></footer>
 
 <script src="built/shelf.js"></script>
-<script src="hand.js?v=adc34139"></script>
+<script src="hand.js?v=7aa7ad83"></script>
 <script src="ui.js?v=ece95c39"></script>
 <script src="lesson-page.js?v=a8934f89"></script>
-<script src="harmony.js?v=d5d6d296"></script>
+<script src="harmony.js?v=91b3e936"></script>
 <script src="built/catalog.js" async onerror="window.NOCATALOG&&NOCATALOG()"></script>
 </body>
 </html>

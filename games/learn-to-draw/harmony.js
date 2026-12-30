@@ -11,9 +11,11 @@ $('total').textContent = TOTAL.toLocaleString();
 for (const id of ['speed', 'tool', 'flipSpeed', 'detail']) UI.choice($(id)); UI.scale($('howmuch'), $('level'));
 
 /* ---------- asking the engine ---------- */
+/* how finished pictures are shown: shaded with graphite, or in color. The color part of a lesson and the pages for the printer always have their true colors */
+let lead = store.get('tone', 'graphite') !== 'color'; const PART = '?v=' + (document.querySelector('script[data-updated]')?.dataset.updated || '').replace(/\D/g, '');
 const crew = (() => {
   const jobs = [], hands = []; let n = 0, own = null;
-  const alone = () => own || (own = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'engine.js'; s.onload = () => ok(ENGINE); s.onerror = e => { own = null; no(e); }; document.head.append(s); }));
+  const alone = () => own || (own = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'engine.js' + PART; s.onload = () => ok(ENGINE); s.onerror = e => { own = null; no(e); }; document.head.append(s); }));
   const next = h => {
     if (h.busy) return; let j = null;
     if (h.first) { const i = jobs.findIndex(j => j.first); if (i >= 0) j = jobs.splice(i, 1)[0]; }
@@ -27,13 +29,13 @@ const crew = (() => {
   const lose = h => { const i = hands.indexOf(h); if (i < 0) return; clearTimeout(h.t); hands.splice(i, 1); if (h.busy) { if (h.busy.tried) h.busy.no(Error('this one stops the engine')); else { h.busy.tried = 1; jobs.unshift(h.busy); } h.busy = null; } h.w.terminate(); if (!hands.length) inPage(); else { hands[0].first = 1; kick(); } };
   let spare = 8;   /* how many helpers may be replaced before giving up on helpers */
   const hire = (first, instead) => {
-    let w; try { w = new Worker('engine.js'); } catch { return false; }
+    let w; try { w = new Worker('engine.js' + PART); } catch { return false; }
     const h = { w, first, busy: true, used: new Set(), run(j) { j.m.n = ++n; if (j.m.r) { h.used.add(j.m.r.p); j.m.r.mix?.cast?.forEach(c => h.used.add(c.p)); } if (j.limit) h.t = setTimeout(() => { h.busy = null; j.no(Error('took too long')); if (spare-- > 0) hire(0); lose(h); }, j.limit); w.postMessage(j.m); } }; hands.push(h);
     w.onmessage = ({ data: d }) => { if ('ready' in d) { h.busy = null; if (!d.ready) lose(h); else { if (instead && hands.includes(instead)) { if (instead.busy) instead.old = true; else retire(instead); } next(h); } return; } const j = h.busy; done(h, j, d.v, d.error); };
     w.onerror = e => { e.preventDefault?.(); if (h.busy === true) h.busy = null; else if (spare-- > 0) hire(0); lose(h); }; return true;
   };
   if (!hire(1)) inPage(); else if ((navigator.hardwareConcurrency || 2) > 2) { hire(0); if (navigator.hardwareConcurrency > 5) hire(0); }
-  return { ask(m, rank = () => 0, first = false, limit = 0) { let j; const p = new Promise((ok, no) => { j = { m, ok, no, rank, first, limit }; jobs.push(j); }); kick(); p.drop = () => { const i = jobs.indexOf(j); if (i >= 0) jobs.splice(i, 1); return i >= 0; }; return p; } };
+  return { ask(m, rank = () => 0, first = false, limit = 0) { if (m.lead === undefined && /^(thumb|strip|sprite)$/.test(m.job)) m.lead = lead; let j; const p = new Promise((ok, no) => { j = { m, ok, no, rank, first, limit }; jobs.push(j); }); kick(); p.drop = () => { const i = jobs.indexOf(j); if (i >= 0) jobs.splice(i, 1); return i >= 0; }; return p; } };
 })();
 /* pictures that will never be shown again give their memory back at once */
 const free = im => { if (im && im.close) im.close(); };
@@ -57,7 +59,7 @@ let hue = 40;
 const hueDeg = (c, id) => { if (c && c !== 'x') return parseInt(c, 36) * 10 + 5; let h = 0; for (const x of id) h = (h * 31 + x.charCodeAt(0)) % 36; return h * 10 + 5; };
 /* a finished drawing tints the desk. There are ten tints, all of them equally dark and quiet, so the words beside the drawing stay readable, and the closest one is taken. A drawing without colors gets a plain lighter gray and is drawn with a red pencil */
 const PACK = [[12, '#5f494b'], [52, '#5e4b41'], [88, '#574f3d'], [122, '#4d5340'], [152, '#445548'], [190, '#3d5553'], [238, '#41525f'], [282, '#4d4e60'], [322, '#584b5a'], [352, '#5d4951']];
-const setHue = (h, plain) => { hue = h; const S = document.documentElement.style, far = q => Math.min(Math.abs(q[0] - h), 360 - Math.abs(q[0] - h)); S.setProperty('--h', plain ? 25 : h); S.setProperty('--done', plain ? '#54585b' : PACK.reduce((a, q) => far(q) < far(a) ? q : a)[1]); };
+const setHue = (h, plain) => { hue = h; const S = document.documentElement.style, far = q => Math.min(Math.abs(q[0] - h), 360 - Math.abs(q[0] - h)); S.setProperty('--h', plain ? 25 : h); S.setProperty('--done', plain || lead ? '#54585b' : PACK.reduce((a, q) => far(q) < far(a) ? q : a)[1]); };
 const r1 = v => Math.round(v * 10) / 10;
 /* the wire of the pad is the timeline: a hole for every step, and a loop of wire through each one that is drawn. Long drawings share a loop between a few steps */
 function scrub() {
@@ -94,8 +96,8 @@ async function load(f, v = 0, at = 1, go = false, stay = false) {
   const other = !item || item.id !== f.id; item = f; view = v; draw = d; mine = []; music.i = -1; setHue(hueDeg(f.c, f.id), !f.c || f.c === 'x');
   const wide = d.W > d.H; $('stage').setAttribute('viewBox', `0 0 ${d.W} ${d.H}`); $('paper').classList.toggle('wide', wide); $('paper').style.aspectRatio = d.W * 4 === d.H * 5 || d.W * 5 === d.H * 4 ? '' : `${d.W}/${d.H}`; $('paper').classList.toggle('scene', f.k === 'scene' || /^(city|nature|mix|arr|sunrise|sunset|ocean|winter|spring|summer|fall|campfire|camping|christian)-/.test(f.id));
   tooth(d.paper || 'fill'); for (const id of ['sheet', 'toothF', 'toothL']) { $(id).setAttribute('width', d.W); $(id).setAttribute('height', d.H); }
-  $('defs').innerHTML = d.grads.map((g, i) => `<radialGradient id="s${i}" gradientUnits="userSpaceOnUse" cx="${g.x}" cy="${g.y}" r="${g.r}">${g.c.map((c, k) => `<stop offset="${k / (g.c.length - 1)}" stop-color="${c}"/>`).join('')}</radialGradient>`).join('') + d.clips.map((c, i) => `<clipPath id="sc${i}"><path d="${c}"/></clipPath>`).join('');
-  $('fills').innerHTML = d.fills.map((q, i) => `<path d="${q.d}"${q.e ? ' fill-rule="evenodd"' : ''}${q.k >= 0 ? ` clip-path="url(#sc${q.k})"` : ''} style="fill:${paint(q.c)};--d:${r1(i / d.fills.length * 1.1)}s"/>`).join('');
+  $('defs').innerHTML = [['s', c => c], ['l', HAND.lead]].map(([n, to]) => d.grads.map((g, i) => `<radialGradient id="${n}${i}" gradientUnits="userSpaceOnUse" cx="${g.x}" cy="${g.y}" r="${g.r}">${g.c.map((c, k) => `<stop offset="${k / (g.c.length - 1)}" stop-color="${to(c)}"/>`).join('')}</radialGradient>`).join('')).join('') + d.clips.map((c, i) => `<clipPath id="sc${i}"><path d="${c}"/></clipPath>`).join('');
+  $('fills').innerHTML = d.fills.map((q, i) => `<path d="${q.d}"${q.e ? ' fill-rule="evenodd"' : ''}${q.k >= 0 ? ` clip-path="url(#sc${q.k})"` : ''} style="--c:${paint(q.c)};--l:${q.c[0] === '@' ? `url(#l${q.c.slice(1)})` : HAND.lead(q.c)};--d:${r1(i / d.fills.length * 1.1)}s"/>`).join('');
   $('lines').innerHTML = d.steps.map(s => `<g class="${s.guide ? 'guide' : ''}">${s.lines.map(l => `<path d="${l.o}"/>`).join('')}</g>`).join('');
   const N = $('name'); N.textContent = f.n; N.className = f.n.length > 34 ? 'xl' : f.n.length > 17 ? 'long' : ''; $('latin').textContent = (f.l || '').replace(/  also .*/, ''); $('tip').textContent = d.tip; $('mixer').hidden = !f.mix; for (const k of ['again', 'theme']) $(k).hidden = !!f.mix?.placed; for (const k of ['rework', 'alive', 'unmake']) $(k).hidden = !f.mix?.placed; $('put').hidden = !!f.mix; hearts(); hints(f); $('mineOpts').hidden = !f.own; if (f.own) { $('detail').value = f.detail; $('drop').hidden = f.url; } if (f.mix) $('theme').value = f.mix.wish || '';
   $('bar').max = last(); $('stage').setAttribute('aria-label', `Line drawing: ${f.n}${d.views ? ', ' + d.views[v] : ''}`);
@@ -264,7 +266,7 @@ function card(f) {
   const b = document.createElement('button'), n = f.s.split(','); b.f = f; b.innerHTML = `<span class="cv"></span><b>${esc(f.n)}</b><small>${f.own ? f.url ? 'From the folder' : 'Imported by you' : f.k === 'animal' ? (m => m === 5 ? 'Five versions' : `${m} of its five versions`)(suits(f, $('level').value).length) : f.made ? 'Made by you' : `${n[0]} ${unit(f).toLowerCase()}${n[0] === '1' ? '' : 's'}, ${LEVEL[f.d[0]].toLowerCase()}`}</small><span class="heart" title="Favorite (F)"></span>`; b.className = (favs.has(f.id) ? 'fav ' : '') + (chosen.has(f.id) ? 'pick ' : '') + (keysOf(f).every(k => done.has(k)) ? 'ok ' : '') + (item && item.id === f.id ? 'open' : '');
   const had = wall.kept.get(f.id); if (had) { wall.kept.delete(f.id); wall.kept.set(f.id, had); b.firstChild.append(had); return b; }
   const k = Math.min(2, devicePixelRatio || 1), ask = async () => { if (f.mix?.placed) await whole(f); return small(); }, small = () => crew.ask({ job: 'thumb', r: refOf(f), w: Math.round(wall.w * k), h: Math.round(wall.th * k) }, () => Math.abs((b.row ?? 0) - wall.mid + .5)), job = b.job = f.own ? slowly(f, small, () => Math.abs((b.row ?? 0) - wall.mid + .5)) : f.mix?.placed ? Object.assign(ask(), { drop() { } }) : small();
-  job.then(p => { b.job = null; const c = canvas(p); b.firstChild.append(c); wall.kept.set(f.id, c); if (wall.kept.size > (Math.min(screen.width, screen.height) < 700 ? 60 : 140)) wall.kept.delete(wall.kept.keys().next().value); }, () => { b.job = null; }); return b;
+  const was = lead; job.then(p => { b.job = null; if (was !== lead) return free(p); const c = canvas(p); b.firstChild.append(c); wall.kept.set(f.id, c); if (wall.kept.size > (Math.min(screen.width, screen.height) < 700 ? 60 : 140)) wall.kept.delete(wall.kept.keys().next().value); }, () => { b.job = null; }); return b;
 }
 /* capitals, accents and curly quotes make no difference */
 const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019`\u00b4]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ');
@@ -309,6 +311,14 @@ $('tiles').onclick = e => { const b = e.target.closest('button'); if (!b) return
 $('groups').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.g === '+') return $('file').click(); group = b.dataset.g; [...$('groups').children].forEach(x => x.setAttribute('aria-pressed', x === b)); filter(); };
 $('back').onclick = () => { $('level').value = ''; enter(-1); }; let typing = 0; const sift = () => { clearTimeout(typing); filter(); const g = $('find').getBoundingClientRect().top; if (g < 4) $('gallery').scrollIntoView(); }; $('level').onchange = sift; $('q').oninput = () => { clearTimeout(typing); typing = setTimeout(sift, 120); };
 $('wall').onclick = e => { const b = e.target.closest('button'); if (b && e.target.closest('.heart')) return love(b.f); if (b && choosing) return pickOne(b.f); if (b) { const V = suits(b.f, $('level').value), v = V.find(v => !done.has(keyOf(b.f, v))); open(b.f, v ?? V[0] ?? 0); } };
+/* the switch between graphite and color. There is one beside the drawing, one above the gallery and one in the maker, and they always say the same */
+const tones = [], toneChoice = (s, then) => { s.innerHTML = '<option value="graphite">Graphite</option><option value="color">Color</option>'; UI.choice(s); tones.push([s, then]); s.value = lead ? 'graphite' : 'color'; s.onchange = () => setTone(s.value); };
+const sayTone = () => { document.documentElement.classList.toggle('lead', lead); $('colour').textContent = lead ? 'Show the shading' : 'Show the colors'; for (const [s] of tones) s.value = lead ? 'graphite' : 'color'; };
+function setTone(v) {
+  if (lead === (v !== 'color')) return; lead = v !== 'color'; store.set('tone', lead ? 'graphite' : 'color'); sayTone(); setHue(hue, !item?.c || item.c === 'x');
+  wall.kept.clear(); quick.forget(); filter(); flip.again(); if (draw) { const at = $('strip').scrollLeft; reel(turn); frame(); $('strip').scrollLeft = at; versions(true); } for (const [, then] of tones) then?.();
+}
+toneChoice($('tone')); toneChoice($('toneG')); sayTone();
 let hoping = false; const surprise = async () => { if (!G.length) { if (hoping) return; hoping = true; told('Getting the list of drawings…'); await listed; hoping = false; told(''); } const L = (wall.L.length > 1 && !$('wall').hidden && scrollY > $('top').offsetHeight * .7 ? wall.L : ITEMS).filter(f => f !== item && !f.own && !f.made); if (!L.length) return; /* pick a pack first, so the big alphabets do not take over */ const T = [...new Set(L.map(f => f.t))], t = T[Math.floor(Math.random() * T.length)], P = L.filter(f => f.t === t), f = P[Math.floor(Math.random() * P.length)]; open(f, f.k === 'animal' ? Math.floor(Math.random() * 5) : 0); };
 $('lucky').onclick = surprise; $('askForm').onsubmit = e => { e.preventDefault(); const s = $('askQ').value.trim(); $('askQ').blur(); $('askQ').value = ''; quick.set(false); pack = -1; group = ''; $('level').value = ''; $('q').value = s; subs(); filter(); $('gallery').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); }; document.querySelector('.browse').onclick = e => { e.preventDefault(); quick.set(false); if (picked()) { $('level').value = ''; enter(-1); } $('gallery').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); };
 
@@ -328,7 +338,7 @@ const shelveMade = f => { if (!G.length || byId.has(f.id)) return; f.t = MINE; f
 function remember(f) { const old = made.filter(m => m.id !== f.id && f.mix.placed && baseOf(m.id) === baseOf(f.id)); old.forEach(m => { unshelve(byId.get(m.id) || m); if (favs.delete(m.id)) favs.add(f.id); }); if (old.length) store.set('favs', [...favs]); made = [f, ...made.filter(m => m.id !== f.id && !old.includes(m))]; while (made.length > 60) { const i = made.findLastIndex ? made.findLastIndex(m => !favs.has(m.id)) : made.length - 1; if (i < 1) break; unshelve(byId.get(made[i].id) || made[i]); made.splice(i, 1); } store.set('made', made.map(bareItem)); shelveMade(f); }
 function seek(L, text) { const raw = text.trim().toLowerCase(), q = fold(raw).trim() || raw, also = loose(q), tag = tagged(q); return L.map(f => { let z = score(f, q, raw); if (z > 4) z = Math.min(z, also(f)); return [Math.min(z, tag(f)), f]; }).filter(p => p[0] < 9).sort((a, b) => a[0] - b[0] || a[1].n.length - b[1].n.length).map(p => p[1]); }
 async function exporter(f, v = 0) { try { await extra('export.js'); if (f.own) await lines(f); if (f.mix?.placed) await whole(f); const d = item && f.id === item.id && v === view && draw ? draw : await crew.ask({ job: 'drawing', r: refOf(f, v) }, () => -1e9, true); stop(); await EXPORT.open(kit, f, v, d); } catch (e) { console.warn(e); told(OFFLINE); } }
-const menu = document.querySelector('script[data-game]')?.dataset, kit = { esc, store, crew, free, canvas: b => canvas(b), refOf, calm, favs, chosen, byId, SHELF, INDEX, MINE, G: () => G, ITEMS: () => ITEMS.filter(f => !f.made), lines: f => lines(f), get listed() { return listed; }, seek, told: s => told(s), open(f) { remember(f); open(f); }, exporter, shut() { document.querySelector('main').inert = false; if (menu) menu.esc = '1'; } };
+const menu = document.querySelector('script[data-game]')?.dataset, kit = { esc, store, crew, free, canvas: b => canvas(b), refOf, calm, favs, chosen, byId, SHELF, INDEX, MINE, G: () => G, ITEMS: () => ITEMS.filter(f => !f.made), lines: f => lines(f), get listed() { return listed; }, seek, told: s => told(s), open(f) { remember(f); open(f); }, exporter, shut() { document.querySelector('main').inert = false; if (menu) menu.esc = '1'; }, get lead() { return lead; }, toneChoice: (s, then) => toneChoice(s, then) };
 /* the maker lies over the page like a second sheet. Esc closes it, so meanwhile Esc does not open the menu */
 async function studio(mode, o = {}) { if (studio.busy) return; studio.busy = true; const slow = setTimeout(() => told('Getting the paper ready\u2026'), 400); try { await Promise.all([mixer(), extra('arrange.js')]); stop(); away = false; mode = mode || store.get('studio', 'any'); store.set('studio', mode); document.querySelector('main').inert = true; if (menu) menu.esc = ''; clearTimeout(slow); told(''); await ARRANGE.open(kit, mode, o); } catch (e) { console.warn(e); kit.shut(); told(OFFLINE); } finally { clearTimeout(slow); studio.busy = false; } }
 $('make').onclick = () => studio('any'); $('plant').onclick = () => studio('flower'); $('strips').onclick = () => studio('comic'); $('cards').onclick = () => studio('card'); $('loved').onclick = () => enter(FAV); $('fav').onclick = () => item && love(item); $('put').onclick = () => item && studio(null, { put: [item] }); $('keep').onclick = () => item && draw && exporter(item, view);
@@ -376,6 +386,7 @@ const flip = (() => {
       if (!desk) { desk = document.createElement('canvas'); desk.width = FLIP.W * 1.5; desk.height = FLIP.H * 1.5; const d = desk.getContext('2d'); d.scale(1.5, 1.5); FLIP.desk(d); const c = $('flipLive'); c.width = desk.width; c.height = desk.height; X = c.getContext('2d'); }
       $('flipGif').parentElement.hidden = true; $('flipLive').hidden = false; $('flipBtns').hidden = true; $('flipCtl').hidden = false; on = true; held = calm.matches; $('flipPause').textContent = held ? 'Play' : 'Pause'; shown = null; blank = false; paintBook(0); seen = true; $('flipPause').focus({ preventScroll: true }); stir(); jump(at);
     },
+    again() { if (!on) return; tossAll(); air = []; sweep(); jump(at); },
     shut() { on = false; cancelAnimationFrame(raf); raf = 0; tossAll(); air = []; shown = null; blank = false; sweep(); $('flipGif').parentElement.hidden = false; $('flipLive').hidden = true; $('flipBtns').hidden = false; $('flipCtl').hidden = true; $('flipName').textContent = 'The flipbook'; $('flipSay').textContent = FLIPSAY; $('flipGo').focus({ preventScroll: true }); },
     hold(v = !held) { held = v; $('flipPause').textContent = held ? 'Play' : 'Pause'; born = 0; if (!held && at > 0 && at >= P.length - 1) jump(0); /* played to the end: start again from the front */ stir(); }, jump, here: () => P[at]
   };
@@ -400,7 +411,7 @@ const ownItem = o => ({ l: '', s: '', d: '2', c: 'x', p: 'mine', k: 'flower', t:
 const boxOf = (name, mode, fn) => new Promise(ok => { try { const q = indexedDB.open(name, 1); q.onupgradeneeded = () => q.result.createObjectStore('p', { keyPath: 'id' }); q.onerror = q.onblocked = () => ok(null); q.onsuccess = () => { try { const t = q.result.transaction('p', mode), v = fn(t.objectStore('p')); t.oncomplete = () => { ok(v && v.result); q.result.close(); }; t.onerror = t.onabort = () => ok(null); } catch { ok(null); } }; } catch { ok(null); } });
 const box = (mode, fn) => boxOf('harmony-pictures', mode, fn);
 const save = f => box('readwrite', s => s.put({ id: f.id, n: f.n, detail: f.detail, blob: f.blob }));
-const fetched = {}, extra = src => fetched[src] || (fetched[src] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = src + '?v=' + (document.querySelector('script[data-updated]')?.dataset.updated || '').replace(/\D/g, ''); s.onload = ok; s.onerror = () => { delete fetched[src]; s.remove(); no(Error(src + ' did not load')); }; document.head.append(s); }));
+const fetched = {}, extra = src => fetched[src] || (fetched[src] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = src + PART; s.onload = ok; s.onerror = () => { delete fetched[src]; s.remove(); no(Error(src + ' did not load')); }; document.head.append(s); }));
 /* ---------- the Quick Gallery: the same drawings in small groups that are easy to skim. quick-gallery.js makes it and is fetched the first time it is wanted.
    Everything that chooses drawings (a category, the search, the difficulty) works in it as it does in the big gallery, because filter() hands it the same list ---------- */
 const quick = {
@@ -408,9 +419,10 @@ const quick = {
   show(front, L, q, lv) {
     $('gallery').classList.toggle('quick', this.on); $('asBig').setAttribute('aria-pressed', !this.on); $('asQuick').setAttribute('aria-pressed', this.on); $('quick').hidden = !this.on; $('wall').hidden = this.on; if (!this.on) return this.view?.hide(); $('tiles').hidden = true;
     if (this.view) return this.view.show({ front, L, pack, q, lv, near: !!near });
-    this.coming = this.coming || extra('quick-gallery.js').then(() => { this.view = QUICK.start({ $, crew, SHELF, MINE, esc, canvas, enter, done, keysOf, G: () => G, item: () => item, favs, chosen, choosing: () => choosing, thumb: (f, w, h, rank) => { const ask = () => crew.ask({ job: 'thumb', r: refOf(f), w, h }, rank); return f.own ? slowly(f, ask, rank) : f.mix?.placed ? Object.assign(whole(f).then(ask), { drop() { } }) : ask(); }, take: f => { if (choosing) return pickOne(f); const V = suits(f, $('level').value), v = V.find(v => !done.has(keyOf(f, v))); open(f, v ?? V[0] ?? 0); } }); filter(); }, e => { console.warn(e); this.coming = null; this.set(false); told(OFFLINE); });
+    this.coming = this.coming || extra('quick-gallery.js').then(() => { this.view = QUICK.start({ $, crew, SHELF, MINE, esc, canvas, enter, done, keysOf, G: () => G, item: () => item, favs, chosen, choosing: () => choosing, tone: () => lead, thumb: (f, w, h, rank) => { const ask = () => crew.ask({ job: 'thumb', r: refOf(f), w, h }, rank); return f.own ? slowly(f, ask, rank) : f.mix?.placed ? Object.assign(whole(f).then(ask), { drop() { } }) : ask(); }, take: f => { if (choosing) return pickOne(f); const V = suits(f, $('level').value), v = V.find(v => !done.has(keyOf(f, v))); open(f, v ?? V[0] ?? 0); } }); filter(); }, e => { console.warn(e); this.coming = null; this.set(false); told(OFFLINE); });
   },
   set(on) { if (on === this.on) return; this.on = on; store.set('quick', on); group = ''; subs(); filter(); },
+  forget() { this.view?.forget(); },
   /* the link at the top: back to the small group a drawing was opened from, or else to the front page of the Quick Gallery */
   go() { if (this.on && this.view?.back()) return; const was = this.on; this.set(true); if (!was) { $('level').value = ''; enter(-1); } else $('gallery').scrollIntoView(); }
 };
