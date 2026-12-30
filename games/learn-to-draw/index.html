@@ -3,7 +3,7 @@
      To add drawings: put your file in this folder, then run "node build.js". It gets its own tile by itself. Do not add script tags here. README.md has the details. -->
 <html lang="en">
 <head>
-<meta charset="utf-8"><script src="kit/gamekit.js?v=c4660c1b" data-game="learn-to-draw" data-kind="app" data-levels="open" data-esc="1" data-tab="0"></script><script src="../shared/stamp.js" data-updated="2026-12-30 02:19 ET" defer></script>
+<meta charset="utf-8"><script src="kit/gamekit.js?v=c4660c1b" data-game="learn-to-draw" data-kind="app" data-levels="open" data-esc="1" data-tab="0"></script><script src="../shared/stamp.js" data-updated="2026-12-30 02:34 ET" defer></script>
 <script src="kit/hubpad.js" data-app="learn-to-draw"></script>
 <!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Produced by Jack Orville Rose Jr"><meta name="theme-color" content="#434648">
@@ -86,7 +86,7 @@ select.btn{appearance:none;display:block;max-width:100%;padding-right:22px;text-
 @media(min-width:1320px){#cover{grid-template:"name ask rest" 60px/auto minmax(0,1fr) auto;padding-block:0;gap:0 28px}#browse{flex-wrap:nowrap}#ask form{flex:0 1 320px;min-width:200px}#lesson{--room:calc(100svh - 292px)!important}}
 
 /* ---------- the lesson: the drawing in the middle of the desk, and everything about it in one column beside it ---------- */
-#lesson{--room:calc(100svh - 342px);position:relative;scroll-margin-top:0;display:grid;grid-template:"pad parts" auto "pad panel" minmax(0,1fr) "strip panel" auto/minmax(0,1fr) var(--side);gap:0 calc(var(--s5) + 32px);padding:0 var(--edge);background:linear-gradient(to left,rgb(0 0 0/.15) calc(var(--edge) + var(--side) + 32px),var(--rule) 0,var(--rule) calc(var(--edge) + var(--side) + 33px),transparent 0)}
+#lesson{--room:calc(100svh - 342px);position:relative;scroll-margin-top:0;display:grid;grid-template:"pad parts" 52px "pad panel" auto "strip panel" 1fr/minmax(0,1fr) var(--side);gap:0 calc(var(--s5) + 32px);padding:0 var(--edge);background:linear-gradient(to left,rgb(0 0 0/.15) calc(var(--edge) + var(--side) + 32px),var(--rule) 0,var(--rule) calc(var(--edge) + var(--side) + 33px),transparent 0)}
 #parts{grid-area:parts;display:flex;gap:0 18px;margin-top:var(--s2);overflow-x:auto;scrollbar-width:none;box-shadow:inset 0 -1px var(--rule);font-size:15px}#parts::-webkit-scrollbar{display:none}
 #parts .btn{flex:none;color:var(--soft);gap:3px}#parts .btn:hover:not(:disabled){color:var(--ink);text-decoration:none}#parts [aria-current]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px var(--ink)}#parts :focus-visible{outline-offset:-3px}
 #parts .ok::after{content:"";width:14px;height:14px;background:var(--done-tick) center/14px no-repeat}
@@ -136,7 +136,7 @@ select.btn{appearance:none;display:block;max-width:100%;padding-right:22px;text-
 .swatches button{padding:12px 8px 0;margin-left:-4px;border:0;background:none;display:flex;gap:3px;transition:translate .15s}.swatches [aria-current]{translate:0 -10px}.swatches .later{opacity:.38}
 #more .nextup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);flex:1 0 100%}.nextup button{display:flex;flex-direction:column;padding:0;border:0;background:none;text-align:left}.nextup span{display:grid;place-items:center;aspect-ratio:4/5;margin-bottom:var(--s2);background:var(--paper)}.nextup canvas{width:100%;height:auto}.nextup small{font-size:13px;color:var(--soft)}.nextup b{line-height:1.25}.nextup button:hover b{text-decoration:underline 1px;text-underline-offset:3px}
 /* the settings: a word on the left, what you can set on the right. What does not belong to this part of the lesson is not shown */
-#opts{display:grid;gap:var(--s1);margin-top:var(--s4);padding-top:var(--s2);border-top:1px solid var(--rule);font-size:15px}#opts>div:first-child{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:0 var(--s4);justify-items:start}#opts>div+div{display:grid;gap:var(--s1)}
+#opts{display:grid;gap:var(--s1);margin-top:var(--s4);padding-top:var(--s2);border-top:1px solid var(--rule);font-size:15px}#opts>div:first-child{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:0 var(--s4);justify-items:start}#opts>div+div{display:grid;gap:var(--s1)}
 .pair{display:grid;grid-template-columns:104px auto;align-items:center;justify-content:start}#traceOpts,#mixer,#mineOpts,#take{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s2);font-size:15px}#traceOpts{margin-top:var(--s2)}#traceOpts span{flex:1 0 100%;color:var(--soft)}.say{color:var(--soft)}#mixer,#mineOpts{gap:0 var(--s3);margin-top:var(--s3)}
 #take{margin-top:var(--s3);padding-top:var(--s2);border-top:1px solid var(--rule)}#tags{margin-top:var(--s2);font-size:var(--t-small);color:var(--soft)}#tags .btn{margin-left:12px;color:var(--ink)}
 #panel:not([data-part=draw]) :is(#colour,#guides),#panel:not([data-part=draw],[data-part=turn],[data-part=warm]) #trace,#panel:not([data-part=draw],[data-part=warm]) .pair:not(.tone),#panel:not([data-part=draw]) #only,#panel:is([data-part=plan],[data-part=check],[data-part=color]) #opts,#panel[data-part=turn]:not([data-at="0"]) #opts{display:none}
@@ -144,7 +144,7 @@ select.btn{appearance:none;display:block;max-width:100%;padding-right:22px;text-
 #vlist{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s2);margin-top:6px}
 #vlist button{position:relative;display:flex;flex-direction:column;align-items:center;min-height:44px;padding:0 0 5px;border:0;border-bottom:2px solid transparent;background:none;color:var(--soft);font-size:13px;line-height:1.2}
 #vlist canvas{display:block;width:100%;aspect-ratio:5/4;margin-bottom:5px;background:var(--paper)}#vlist [aria-pressed=true]{border-color:var(--ink);color:var(--ink);font-weight:600}
-#strip{grid-area:strip;position:relative;overflow-x:auto;margin-top:26px;padding-bottom:20px;scrollbar-width:none}#strip::-webkit-scrollbar{display:none}
+#strip{grid-area:strip;align-self:start;position:relative;overflow-x:auto;margin-top:26px;padding-bottom:20px;scrollbar-width:none}#strip::-webkit-scrollbar{display:none}
 #reel{position:relative;height:var(--fh);margin-inline:auto}#reel canvas{position:absolute;z-index:1;left:0;top:0;height:100%;pointer-events:none}
 #reel button{position:absolute;top:0;width:var(--fw);height:var(--fh);padding:3px 7px;border:0;background:var(--paper);color:var(--soft);text-align:left;font-size:12px;line-height:1.2;display:flex;align-items:flex-start}
 #reel button[aria-current=true]{box-shadow:0 5px 0 -1px #f4f4f1,0 0 0 1px #f4f4f1;color:var(--ink);font-weight:700}#reel button:focus-visible{z-index:2;outline-offset:-3px}
@@ -203,7 +203,7 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:13px}
 /* ---------- smaller screens ---------- */
 @media (max-width:760px){.qindex section{grid-template-columns:minmax(0,1fr);gap:var(--s2)}.qindex h3{padding-top:0}.qindex section>div{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3) var(--s2)}.qindex img{height:60px}.qindex b{font-size:13px;hyphens:auto}.qjump{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--edge)*-1);padding-inline:var(--edge);scrollbar-width:none}.qg h4 i{display:none}}
 @media(min-width:761px) and (max-width:1180px){:root{--side:372px;--t-say:27px}#lesson{gap:0 56px}#parts{gap:0 13px;font-size:14px}#ctl{grid-template-columns:86px minmax(0,1fr) 108px}#ctl:has(#next[hidden]) #play::after{width:108px}#howmuch span{display:none}.makers{grid-template-columns:repeat(3,minmax(0,1fr))}.drawer{grid-template-columns:150px minmax(0,1fr)}}
-@media(min-width:761px) and (max-width:900px){:root{--side:340px}#lesson{gap:0 50px;padding-right:20px}#parts{gap:0 10px;font-size:13.5px}.makers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:761px) and (max-width:900px){:root{--side:340px}#lesson{gap:0 50px;padding-right:20px}#parts{gap:0 8px;font-size:13px}#browse,#ways{gap:0 14px;font-size:14px}#ask{gap:0 14px}#ask form{flex-basis:230px}.makers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
  :root{--t-head:24px;--edge:16px}
  #cover{display:block;padding:4px 16px 10px}#cover h1{font-size:17px;line-height:40px;padding-right:44px}
@@ -212,7 +212,7 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:13px}
  #lesson{--room:calc(100svh - 344px);display:block;background:none;padding-inline:16px}
  #parts{gap:0 16px;margin:0 -16px;padding-inline:16px 56px}
  #pad{margin:26px auto 0;width:min(100%,calc(var(--room)*.8));min-width:min(100%,240px)}#pad:has(.wide){width:min(100%,calc(var(--room)*1.25))}#scrub{height:36px}
- #panel{display:flex;flex-direction:column;padding:6px 0 0}#who{margin:0}#name{font-size:17px}#now{order:1;margin-top:var(--s3);min-height:96px}#say{font-size:25px}#say.long{font-size:20px}
+ #panel{display:flex;flex-direction:column;padding:6px 0 0}#who{margin:0}#name{font-size:17px}#name:is(.long,.xl)~#fav{gap:0;font-size:0}#now{order:1;margin-top:var(--s3);min-height:96px}#say{font-size:25px}#say.long{font-size:20px}
  #ctl{margin-top:2px;grid-template-columns:86px minmax(0,1fr) 108px}#ctl:has(#next[hidden]) #play::after{width:108px}
  #more{order:2;margin-top:var(--s3)}#opts,#traceOpts,#mixer,#mineOpts{order:3}#versions{order:4}#take{order:5}#latin,#tip{order:6}#tip:not(:empty){margin-top:var(--s2)}#tags{order:7}
  #strip{margin-top:var(--s4)}
@@ -232,7 +232,7 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:13px}
  #parts{gap:0 12px;margin:0;padding-inline:0 48px;font-size:14px}
  #panel{display:flex;flex-direction:column;padding:0}#who{margin:0}#now{order:1;min-height:96px;margin-top:var(--s2)}#say{font-size:23px}#say.long{font-size:19px}#ctl{margin-top:0}#more{order:2}#opts,#traceOpts,#mixer,#mineOpts{order:3}#versions{order:4}#take{order:5}#latin,#tip{order:6}#tags{order:7}
 }
-@media(max-width:380px){#ctl{grid-template-columns:78px minmax(0,1fr) 94px}#ctl #play{font-size:16px}#ctl:has(#next[hidden]) #play::after{width:94px}#ctl #next{padding-left:20px;font-size:15px}#opts>div:first-child{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s2)}.pair{grid-template-columns:86px auto}.pair .choice button{padding:0 9px}}
+@media(max-width:380px){#ctl{grid-template-columns:78px minmax(0,1fr) 94px}#ctl #play{font-size:15px}#ctl:has(#next[hidden]) #play::after{width:94px}#ctl #next{padding-left:20px;font-size:15px}#opts>div:first-child{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s2)}.pair{grid-template-columns:86px auto}.pair .choice button{padding:0 9px}}
 </style>
 </head>
 <body>
@@ -346,7 +346,7 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:13px}
 <script src="hand.js?v=7aa7ad83"></script>
 <script src="ui.js?v=ece95c39"></script>
 <script src="lesson-page.js?v=a8934f89"></script>
-<script src="harmony.js?v=91b3e936"></script>
+<script src="harmony.js?v=674d22aa"></script>
 <script src="built/catalog.js" async onerror="window.NOCATALOG&&NOCATALOG()"></script>
 </body>
 </html>

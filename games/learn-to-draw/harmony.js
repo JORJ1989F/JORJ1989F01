@@ -59,7 +59,7 @@ let hue = 40;
 const hueDeg = (c, id) => { if (c && c !== 'x') return parseInt(c, 36) * 10 + 5; let h = 0; for (const x of id) h = (h * 31 + x.charCodeAt(0)) % 36; return h * 10 + 5; };
 /* a finished drawing tints the desk. There are ten tints, all of them equally dark and quiet, so the words beside the drawing stay readable, and the closest one is taken. A drawing without colors gets a plain lighter gray and is drawn with a red pencil */
 const PACK = [[12, '#5f494b'], [52, '#5e4b41'], [88, '#574f3d'], [122, '#4d5340'], [152, '#445548'], [190, '#3d5553'], [238, '#41525f'], [282, '#4d4e60'], [322, '#584b5a'], [352, '#5d4951']];
-const setHue = (h, plain) => { hue = h; const S = document.documentElement.style, far = q => Math.min(Math.abs(q[0] - h), 360 - Math.abs(q[0] - h)); S.setProperty('--h', plain ? 25 : h); S.setProperty('--done', plain || lead ? '#54585b' : PACK.reduce((a, q) => far(q) < far(a) ? q : a)[1]); };
+const setHue = (h, plain) => { hue = h; const S = document.documentElement.style, far = q => Math.min(Math.abs(q[0] - h), 360 - Math.abs(q[0] - h)); S.setProperty('--h', plain ? 25 : h); S.setProperty('--done', plain || lead ? '#4e5255' : PACK.reduce((a, q) => far(q) < far(a) ? q : a)[1]); };
 const r1 = v => Math.round(v * 10) / 10;
 /* the wire of the pad is the timeline: a hole for every step, and a loop of wire through each one that is drawn. Long drawings share a loop between a few steps */
 function scrub() {
