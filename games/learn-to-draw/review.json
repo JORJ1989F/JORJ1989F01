@@ -2,7 +2,8 @@
 "about": "Which files of drawings have been sent for review, by whom and when. Each name is a file built/pack-NAME.js. Before reviewing any drawings: get the newest version of this file, skip every file that somebody else has already sent, add your own name to the ones you take, and push that first. status is \"sent for review\" until it is \"reviewed\". review/sent.json holds the same list by set; keep the two alike.",
 "making": {
 "fifteen-strokes": {"status":"being made, do not start another one","by":"claude-harmony-1229","sent":"2026-12-29 21:35 ET","drawings":2000,"about":"2,000 new drawings of exactly 15 strokes each, asked for by the owner on 2026-12-29 at 21:33 ET"},
-"ten-strokes": {"status":"being made, do not start another one","by":"harmony-qa-c41d","sent":"2026-12-29 21:35 ET","drawings":2000,"about":"2,000 new drawings of exactly 10 strokes each, asked for by the owner on 2026-12-29 at 21:33 ET"}
+"ten-strokes": {"status":"being made, do not start another one","by":"harmony-qa-c41d","sent":"2026-12-29 21:35 ET","drawings":2000,"about":"2,000 new drawings of exactly 10 strokes each, asked for by the owner on 2026-12-29 at 21:33 ET"},
+"twenty-strokes": {"status":"being made, do not start another one","by":"Claude, Harmony look review (chat of Dec 29, 2026)","sent":"2026-12-29 21:37 ET","drawings":2000,"about":"2,000 new drawings of exactly 20 strokes each, asked for by the owner on 2026-12-29 at 21:33 ET"}
 },
 "files": {
 "animals": {"status":"sent for review","by":"Claude, Harmony look review (chat of Dec 29, 2026)","sent":"2026-12-29 21:31 ET","drawings":1630},
