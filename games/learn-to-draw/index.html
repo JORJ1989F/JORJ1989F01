@@ -3,7 +3,7 @@
      To add drawings: put your file in this folder, then run "node build.js". It gets its own tile by itself. Do not add script tags here. README.md has the details. -->
 <html lang="en" data-mode="home">
 <head>
-<meta charset="utf-8"><script src="kit/gamekit.js?v=c4660c1b" data-game="learn-to-draw" data-kind="app" data-levels="open" data-esc="1" data-tab="0"></script><script src="../shared/stamp.js" data-updated="2026-12-30 11:21 ET" defer></script>
+<meta charset="utf-8"><script src="kit/gamekit.js?v=c4660c1b" data-game="learn-to-draw" data-kind="app" data-levels="open" data-esc="1" data-tab="0"></script><script src="../shared/stamp.js" data-updated="2026-12-30 11:36 ET" defer></script>
 <script src="kit/hubpad.js" data-app="learn-to-draw"></script>
 <!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Produced by Jack Orville Rose Jr"><meta name="theme-color" content="#434648">
@@ -14,7 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="studio.css?v=2ce4c606">
+<link rel="stylesheet" href="studio.css?v=4c787f30">
 <script src="screen.js?v=ec8c260c"></script>
 </head>
 <body>
@@ -55,13 +55,14 @@
       <div id="scrub"><svg aria-hidden="true"></svg><input type="range" id="bar" min="1" max="10" value="1" aria-label="Step"></div>
       <div id="paper">
       <svg id="stage" viewBox="0 0 400 500" role="img" aria-label="Drawing"><defs><clipPath id="edge"><rect id="sheet" width="400" height="500"/></clipPath><pattern id="patF" width="256" height="256" patternUnits="userSpaceOnUse"><image id="paperF" width="256" height="256"/></pattern><pattern id="patL" width="170" height="170" patternUnits="userSpaceOnUse"><image id="paperL" width="170" height="170"/></pattern></defs><defs id="defs"></defs><g id="fills" clip-path="url(#edge)"></g><rect id="toothF" width="400" height="500" fill="url(#patF)" aria-hidden="true"/><g id="lines"></g><g id="teach"></g><g id="mine"></g><rect id="toothL" width="400" height="500" fill="url(#patL)" aria-hidden="true"/>
-        <g id="pencil" class="off" aria-hidden="true"><g id="hand">
+      </svg>
+      <!-- the pencil has a sheet of its own on top, larger than the paper, so that it has room above and beside it. harmony.js gives it the units of the drawing -->
+      <svg id="hands" viewBox="-80 -300 720 800" aria-hidden="true"><g id="pencil" class="off"><g id="hand">
           <path id="shade" d="M0 0-5-39V-182Q0-190 5-182V-39Z" fill="#1b1c24" opacity=".14"/>
           <g id="held">
             <g class="a-pencil"><path d="M0 0-6-39H6Z" fill="#f2dcc0"/><path d="M0 0 2-39H6Z" fill="#d6b388"/><path d="M0 0-2.300-15H2.300Z" fill="#232628"/><path class="body" d="M-6-37-2-43 2-38 6-44V-176H-6Z"/><path d="M-6-37-2-43V-176H-6Z" fill="#fff" opacity=".24"/><path d="M2-38 6-44V-176H2Z" fill="#000" opacity=".2"/><path d="M-6-176H6V-190Q6-193 3-193H-3Q-6-193-6-190Z" fill="#232628"/><path d="M-6-176H6V-178.500H-6Z" fill="#e4e6e5"/></g>
             <g class="a-pen"><path d="M-.900 0H.900V-10H-.900Z" fill="#8d9396"/><path d="M-2.400-9H2.400L3.800-22H-3.800Z" fill="#cdd1d3"/><path d="M-4.400-22H4.400L6-62H-6Z" fill="#232628"/><path class="body" d="M-6-62H6V-74H-6Z"/><path d="M-6-74H6V-180Q6-184 2-184H-2Q-6-184-6-180Z" fill="#34383b"/><path d="M-6-74H-2.500V-183.800H-2Q-6-184-6-180Z" fill="#fff" opacity=".18"/></g>
-          </g></g></g>
-      </svg>
+          </g></g></g></svg>
       <p id="wait" role="status" hidden></p>
       </div>
     </div></div>
@@ -147,7 +148,7 @@
 <script src="ui.js?v=350c7a84"></script>
 <script src="lesson-page.js?v=79afc24d"></script>
 <script src="shelves.js?v=2ef484b3"></script>
-<script src="harmony.js?v=81803936"></script>
+<script src="harmony.js?v=b2ddcdb8"></script>
 <script src="built/catalog.js" async onerror="window.NOCATALOG&&NOCATALOG()"></script>
 </body>
 </html>
