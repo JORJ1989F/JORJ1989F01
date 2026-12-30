@@ -1,0 +1,931 @@
+{
+ "about": "Every set of drawings and where its review stands. Mark a set \"sent for review\" and push BEFORE looking it over. Leave the sets that somebody else has marked. The rules are in ../README.md.",
+ "sets": {
+  "3d-shapes": {
+   "status": "not sent"
+  },
+  "ancient-art-styles": {
+   "status": "not sent"
+  },
+  "animals": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "art-styles": {
+   "status": "not sent"
+  },
+  "astronomy-drawings": {
+   "status": "not sent"
+  },
+  "at-home": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "biology-drawings": {
+   "status": "not sent"
+  },
+  "blind-contour": {
+   "status": "not sent"
+  },
+  "buildings": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "burnishing": {
+   "status": "not sent"
+  },
+  "calligraphic-line": {
+   "status": "not sent"
+  },
+  "campfires": {
+   "status": "not sent"
+  },
+  "camping": {
+   "status": "not sent"
+  },
+  "card-fronts-1": {
+   "status": "not sent"
+  },
+  "card-fronts-10": {
+   "status": "not sent"
+  },
+  "card-fronts-2": {
+   "status": "not sent"
+  },
+  "card-fronts-3": {
+   "status": "not sent"
+  },
+  "card-fronts-4": {
+   "status": "not sent"
+  },
+  "card-fronts-5": {
+   "status": "not sent"
+  },
+  "card-fronts-6": {
+   "status": "not sent"
+  },
+  "card-fronts-7": {
+   "status": "not sent"
+  },
+  "card-fronts-8": {
+   "status": "not sent"
+  },
+  "card-fronts-9": {
+   "status": "not sent"
+  },
+  "cartoon-skulls": {
+   "status": "not sent"
+  },
+  "cat-line-drawings": {
+   "status": "not sent"
+  },
+  "cat-mandalas": {
+   "status": "not sent"
+  },
+  "cats": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "chemistry-drawings": {
+   "status": "not sent"
+  },
+  "chiaroscuro": {
+   "status": "not sent"
+  },
+  "christian-drawings": {
+   "status": "not sent"
+  },
+  "christmas": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "circulism-drawings": {
+   "status": "not sent"
+  },
+  "cityscapes": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "clothes": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "construction-drawing": {
+   "status": "not sent"
+  },
+  "contour-hatching-drawings": {
+   "status": "not sent"
+  },
+  "country-flags-1": {
+   "status": "not sent"
+  },
+  "country-flags-2": {
+   "status": "not sent"
+  },
+  "country-maps-1": {
+   "status": "not sent"
+  },
+  "country-maps-2": {
+   "status": "not sent"
+  },
+  "country-maps-3": {
+   "status": "not sent"
+  },
+  "country-maps-4": {
+   "status": "not sent"
+  },
+  "cross-contour": {
+   "status": "not sent"
+  },
+  "cross-hatching": {
+   "status": "not sent"
+  },
+  "dashing": {
+   "status": "not sent"
+  },
+  "dinosaurs": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "dogs": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "dragons": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "educational-diagrams-1": {
+   "status": "not sent"
+  },
+  "educational-diagrams-2": {
+   "status": "not sent"
+  },
+  "empire-art-styles": {
+   "status": "not sent"
+  },
+  "envelope-method": {
+   "status": "not sent"
+  },
+  "everyone": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "face-guide": {
+   "status": "not sent"
+  },
+  "fairy-tale": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "fall-drawings": {
+   "status": "not sent"
+  },
+  "feathering": {
+   "status": "not sent"
+  },
+  "fish": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "five-line-drawings": {
+   "status": "not sent"
+  },
+  "flowers": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "food": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "foreshortening": {
+   "status": "not sent"
+  },
+  "forest-drawings": {
+   "status": "not sent"
+  },
+  "frottage": {
+   "status": "not sent"
+  },
+  "fruit-and-veg": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "fun-drawings-a": {
+   "status": "not sent"
+  },
+  "fun-drawings-b-1": {
+   "status": "not sent"
+  },
+  "fun-drawings-b-2": {
+   "status": "not sent"
+  },
+  "fun-things": {
+   "status": "not sent"
+  },
+  "funnier": {
+   "status": "not sent"
+  },
+  "funny": {
+   "status": "not sent"
+  },
+  "geography-drawings": {
+   "status": "not sent"
+  },
+  "gesture": {
+   "status": "not sent"
+  },
+  "goldpoint": {
+   "status": "not sent"
+  },
+  "goofy-sea": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "gradation": {
+   "status": "not sent"
+  },
+  "graffiti-1": {
+   "status": "not sent"
+  },
+  "graffiti-2": {
+   "status": "not sent"
+  },
+  "graffiti-3": {
+   "status": "not sent"
+  },
+  "graffiti-4": {
+   "status": "not sent"
+  },
+  "grid-method": {
+   "status": "not sent"
+  },
+  "halloween": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "hatching": {
+   "status": "not sent"
+  },
+  "heart-mandalas": {
+   "status": "not sent"
+  },
+  "hearts": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "heightening-with-white": {
+   "status": "not sent"
+  },
+  "hippy-drawings": {
+   "status": "not sent"
+  },
+  "holidays": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "implied-line": {
+   "status": "not sent"
+  },
+  "indented-line": {
+   "status": "not sent"
+  },
+  "ink-wash": {
+   "status": "not sent"
+  },
+  "instruments": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "jewelry": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "landscapes": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "layering": {
+   "status": "not sent"
+  },
+  "leaves": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "lifting-out": {
+   "status": "not sent"
+  },
+  "line-and-wash": {
+   "status": "not sent"
+  },
+  "line-art-1": {
+   "status": "not sent"
+  },
+  "line-art-10": {
+   "status": "not sent"
+  },
+  "line-art-11": {
+   "status": "not sent"
+  },
+  "line-art-12": {
+   "status": "not sent"
+  },
+  "line-art-13": {
+   "status": "not sent"
+  },
+  "line-art-14": {
+   "status": "not sent"
+  },
+  "line-art-15": {
+   "status": "not sent"
+  },
+  "line-art-16": {
+   "status": "not sent"
+  },
+  "line-art-17": {
+   "status": "not sent"
+  },
+  "line-art-18": {
+   "status": "not sent"
+  },
+  "line-art-19": {
+   "status": "not sent"
+  },
+  "line-art-2": {
+   "status": "not sent"
+  },
+  "line-art-20": {
+   "status": "not sent"
+  },
+  "line-art-21": {
+   "status": "not sent"
+  },
+  "line-art-22": {
+   "status": "not sent"
+  },
+  "line-art-23": {
+   "status": "not sent"
+  },
+  "line-art-24": {
+   "status": "not sent"
+  },
+  "line-art-25": {
+   "status": "not sent"
+  },
+  "line-art-26": {
+   "status": "not sent"
+  },
+  "line-art-3": {
+   "status": "not sent"
+  },
+  "line-art-4": {
+   "status": "not sent"
+  },
+  "line-art-5": {
+   "status": "not sent"
+  },
+  "line-art-6": {
+   "status": "not sent"
+  },
+  "line-art-7": {
+   "status": "not sent"
+  },
+  "line-art-8": {
+   "status": "not sent"
+  },
+  "line-art-9": {
+   "status": "not sent"
+  },
+  "line-weight": {
+   "status": "not sent"
+  },
+  "lost-and-found-edges": {
+   "status": "not sent"
+  },
+  "mandalas": {
+   "status": "not sent"
+  },
+  "mass-drawing": {
+   "status": "not sent"
+  },
+  "modern-art-styles": {
+   "status": "not sent"
+  },
+  "modified-contour": {
+   "status": "not sent"
+  },
+  "monsters": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "more-birds": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "more-cat-line-drawings": {
+   "status": "not sent"
+  },
+  "more-drawings": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "more-forest-drawings": {
+   "status": "not sent"
+  },
+  "more-houses": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "nature-lines": {
+   "status": "not sent"
+  },
+  "nature-scenes-1": {
+   "status": "not sent"
+  },
+  "nature-scenes-2": {
+   "status": "not sent"
+  },
+  "nature-scenes-3": {
+   "status": "not sent"
+  },
+  "nature-scenes-4": {
+   "status": "not sent"
+  },
+  "naturescapes": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "negative-space-drawing": {
+   "status": "not sent"
+  },
+  "nineteenth-century-styles": {
+   "status": "not sent"
+  },
+  "notan-study": {
+   "status": "not sent"
+  },
+  "ocean-drawings": {
+   "status": "not sent"
+  },
+  "pen-flicking": {
+   "status": "not sent"
+  },
+  "perspective-drawings": {
+   "status": "not sent"
+  },
+  "physics-drawings": {
+   "status": "not sent"
+  },
+  "pipes-valves-fittings": {
+   "status": "not sent"
+  },
+  "pirates": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "plush-fruit-and-veg": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "plush-toys": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "plush": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "portraits": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "powder-shading": {
+   "status": "not sent"
+  },
+  "psychedelic": {
+   "status": "not sent"
+  },
+  "puzzles": {
+   "status": "not sent"
+  },
+  "reductive-drawing": {
+   "status": "not sent"
+  },
+  "relaxing-drawings": {
+   "status": "not sent"
+  },
+  "renaissance-art-styles": {
+   "status": "not sent"
+  },
+  "river-scenes": {
+   "status": "not sent"
+  },
+  "robots": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "scribble-shading": {
+   "status": "not sent"
+  },
+  "scumbling": {
+   "status": "not sent"
+  },
+  "shapes-2d-1": {
+   "status": "not sent"
+  },
+  "shapes-2d-2": {
+   "status": "not sent"
+  },
+  "shapes-2d-3": {
+   "status": "not sent"
+  },
+  "shapes-2d-4": {
+   "status": "not sent"
+  },
+  "shapes-2d-5": {
+   "status": "not sent"
+  },
+  "shapes-2d-6": {
+   "status": "not sent"
+  },
+  "shapes-2d-7": {
+   "status": "not sent"
+  },
+  "shapes-2d-8": {
+   "status": "not sent"
+  },
+  "shapes-2d-9": {
+   "status": "not sent"
+  },
+  "showpiece-3d-shapes": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "showpiece-animals": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "showpiece-flowers": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "showpiece-food": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "showpiece-household-objects": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "side-shading": {
+   "status": "not sent"
+  },
+  "sighting": {
+   "status": "not sent"
+  },
+  "silverpoint": {
+   "status": "not sent"
+  },
+  "simple": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "smudging": {
+   "status": "not sent"
+  },
+  "space": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "sports-gear": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "spring-drawings": {
+   "status": "not sent"
+  },
+  "stained-glass": {
+   "status": "not sent"
+  },
+  "star-mandalas": {
+   "status": "not sent"
+  },
+  "stars": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "stick-house": {
+   "status": "not sent"
+  },
+  "stick-kitchen": {
+   "status": "not sent"
+  },
+  "stick-outdoors": {
+   "status": "not sent"
+  },
+  "stick-pets": {
+   "status": "not sent"
+  },
+  "stick-sports": {
+   "status": "not sent"
+  },
+  "stippling": {
+   "status": "not sent"
+  },
+  "stump-blending": {
+   "status": "not sent"
+  },
+  "summer-drawings": {
+   "status": "not sent"
+  },
+  "sun-moon": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "sunrise-drawings": {
+   "status": "not sent"
+  },
+  "sunset-drawings": {
+   "status": "not sent"
+  },
+  "surreal-ink-1": {
+   "status": "not sent"
+  },
+  "surreal-ink-10": {
+   "status": "not sent"
+  },
+  "surreal-ink-11": {
+   "status": "not sent"
+  },
+  "surreal-ink-12": {
+   "status": "not sent"
+  },
+  "surreal-ink-13": {
+   "status": "not sent"
+  },
+  "surreal-ink-14": {
+   "status": "not sent"
+  },
+  "surreal-ink-15": {
+   "status": "not sent"
+  },
+  "surreal-ink-16": {
+   "status": "not sent"
+  },
+  "surreal-ink-2": {
+   "status": "not sent"
+  },
+  "surreal-ink-3": {
+   "status": "not sent"
+  },
+  "surreal-ink-4": {
+   "status": "not sent"
+  },
+  "surreal-ink-5": {
+   "status": "not sent"
+  },
+  "surreal-ink-6": {
+   "status": "not sent"
+  },
+  "surreal-ink-7": {
+   "status": "not sent"
+  },
+  "surreal-ink-8": {
+   "status": "not sent"
+  },
+  "surreal-ink-9": {
+   "status": "not sent"
+  },
+  "sweets": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "symbols-arrows": {
+   "status": "not sent"
+  },
+  "symbols-cards-chess-and-dice": {
+   "status": "not sent"
+  },
+  "symbols-greek-letters": {
+   "status": "not sent"
+  },
+  "symbols-keyboard-symbols": {
+   "status": "not sent"
+  },
+  "symbols-keys-and-technical": {
+   "status": "not sent"
+  },
+  "symbols-lines-and-boxes": {
+   "status": "not sent"
+  },
+  "symbols-maths": {
+   "status": "not sent"
+  },
+  "symbols-money-and-letterlike": {
+   "status": "not sent"
+  },
+  "symbols-music-weather-and-zodiac": {
+   "status": "not sent"
+  },
+  "symbols-punctuation-and-marks": {
+   "status": "not sent"
+  },
+  "symbols-shapes": {
+   "status": "not sent"
+  },
+  "symbols-signs-and-fun-symbols": {
+   "status": "not sent"
+  },
+  "symbols-stars-flowers-and-sparkles": {
+   "status": "not sent"
+  },
+  "symbols2-accents-and-marks": {
+   "status": "not sent"
+  },
+  "symbols2-arabic": {
+   "status": "not sent"
+  },
+  "symbols2-armenian": {
+   "status": "not sent"
+  },
+  "symbols2-braille": {
+   "status": "not sent"
+  },
+  "symbols2-cyrillic": {
+   "status": "not sent"
+  },
+  "symbols2-faces-and-pictures": {
+   "status": "not sent"
+  },
+  "symbols2-game-pieces-and-cards": {
+   "status": "not sent"
+  },
+  "symbols2-georgian": {
+   "status": "not sent"
+  },
+  "symbols2-greek": {
+   "status": "not sent"
+  },
+  "symbols2-hebrew": {
+   "status": "not sent"
+  },
+  "symbols2-japanese-korean-and-bopomofo": {
+   "status": "not sent"
+  },
+  "symbols2-latin-letters": {
+   "status": "not sent"
+  },
+  "symbols2-maths-letters": {
+   "status": "not sent"
+  },
+  "symbols2-more-symbols": {
+   "status": "not sent"
+  },
+  "symbols2-numbers-and-fractions": {
+   "status": "not sent"
+  },
+  "symbols2-other-alphabets": {
+   "status": "not sent"
+  },
+  "technical-drawings": {
+   "status": "not sent"
+  },
+  "technique-drawings": {
+   "status": "not sent"
+  },
+  "three-line-drawings": {
+   "status": "not sent"
+  },
+  "tick-hatching": {
+   "status": "not sent"
+  },
+  "tilted-contour": {
+   "status": "not sent"
+  },
+  "tonal-ground-drawing": {
+   "status": "not sent"
+  },
+  "tools": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "toys": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "trees": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "tribal-symbols": {
+   "status": "not sent"
+  },
+  "trois-crayons": {
+   "status": "not sent"
+  },
+  "two-line-drawings": {
+   "status": "not sent"
+  },
+  "underdrawing": {
+   "status": "not sent"
+  },
+  "us-states-1": {
+   "status": "not sent"
+  },
+  "us-states-2": {
+   "status": "not sent"
+  },
+  "us-states-3": {
+   "status": "not sent"
+  },
+  "value-blocking": {
+   "status": "not sent"
+  },
+  "vehicles": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "visual-tools": {
+   "status": "not sent"
+  },
+  "weather": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "where-is-it-1": {
+   "status": "not sent"
+  },
+  "where-is-it-2": {
+   "status": "not sent"
+  },
+  "where-is-it-3": {
+   "status": "not sent"
+  },
+  "where-is-it-4": {
+   "status": "not sent"
+  },
+  "wildflowers": {
+   "status": "sent for review",
+   "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
+   "sent": "2026-12-29 21:31 ET"
+  },
+  "winter-drawings": {
+   "status": "not sent"
+  },
+  "woven-hatching": {
+   "status": "not sent"
+  }
+ }
+}
