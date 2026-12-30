@@ -59,7 +59,7 @@ const r1 = v => Math.round(v * 10) / 10;
 /* the wire of the pad is the timeline: a hole for every step, and a loop of wire through each one that is drawn. Long drawings share a loop between a few steps */
 function scrub() {
   const s = $('scrub').firstElementChild, w = $('scrub').clientWidth; if (!draw || !w) return; const n = last(), m = Math.min(n, Math.floor((w - 24) / 13)), at = Math.min(m - 1, Math.floor((step - 1) / Math.max(1, n - 1) * (m - 1) + 1e-6)), gap = (w - 24) / m, k = Math.min(1.35, Math.max(1, gap / 16)); let d = '';
-  for (let i = 0; i < m; i++) { const x = r1(12 + gap * (i + .5)); d += `<rect class="hole" x="${r1(x - 3 * k)}" y="${27 - 3.5 * k}" width="${6 * k}" height="${7 * k}" rx="1"/>`; if (i <= at) for (const o of [-1.7 * k, 1.7 * k]) d += `<path class="loop${i === at ? ' here' : ''}" d="M${r1(x + o)} 27C${r1(x + o - 7 * k)} 18 ${r1(x + o - 6 * k)} -9 ${r1(x + o + .5)} -9S${r1(x + o + 5 * k)} 4 ${r1(x + o + 3 * k)} 9"/>`; }
+  for (let i = 0; i < m; i++) { const x = r1(12 + gap * (i + .5)); d += `<rect class="hole" x="${r1(x - 3 * k)}" y="${27 - 3.5 * k}" width="${6 * k}" height="${7 * k}"/>`; if (i <= at) for (const o of [-1.7 * k, 1.7 * k]) d += `<path class="loop${i === at ? ' here' : ''}" d="M${r1(x + o)} 27C${r1(x + o - 7 * k)} 18 ${r1(x + o - 6 * k)} -9 ${r1(x + o + .5)} -9S${r1(x + o + 5 * k)} 4 ${r1(x + o + 3 * k)} 9"/>`; }
   s.innerHTML = d;
 }
 new ResizeObserver(() => { scrub(); lay(); }).observe($('top'));
@@ -248,14 +248,19 @@ const words = f => f.q || (f.q = fold(`${f.n}  ${f.l}  ${G[f.g].s} ${SHELF[f.t].
 /* best matches first: the exact name or sign, then names that start with it, then whole words, then anything */
 const score = (f, q, raw) => { if (f.k === 'symbol') { const [sign, , , ...also] = f.l.toLowerCase().split(/\s+/); if (sign === raw || (raw && [...raw].length === 1 && also.join('').includes(raw))) return sign === raw ? 0 : .5; } if (!words(f).includes(q)) return 9; const n = fold(f.n); if (n === q || (/^[a-z]{4,}$/.test(q) && f.l && fold(f.l).split(' ')[0] === q)) return 0; if ((' ' + n + ' ').includes(` ${q} `)) return 1; if (n.startsWith(q)) return 3; return n.includes(q) ? (n.includes(' ' + q) ? 4 : 5) : 6; };
 /* and then the words one by one, in any order, one or many: "lions" finds Lion, "dog golden" finds Golden retriever dog */
-const ODD = { men: 'man', women: 'woman', mice: 'mouse', geese: 'goose', feet: 'foot', teeth: 'tooth', children: 'child', people: 'person', knives: 'knife', trex: 'tyrannosaurus' }, one = w => [w, ...(ODD[w] ? [ODD[w]] : w.length > 3 && /[^su]s$/.test(w) ? [w.slice(0, -1), ...(/ies$/.test(w) ? [w.slice(0, -3) + 'y'] : []), ...(/ves$/.test(w) ? [w.slice(0, -3) + 'f', w.slice(0, -3) + 'fe'] : []), ...(/(ch|sh|x|s|z|o)es$/.test(w) ? [w.slice(0, -2)] : [])] : /(ss|x)es$/.test(w) ? [w.slice(0, -2)] : [])];
+const ODD = { men: 'man', women: 'woman', mice: 'mouse', geese: 'goose', feet: 'foot', teeth: 'tooth', children: 'child', people: 'person', knives: 'knife', trex: 'tyrannosaurus' },
+  SAME = { jewellery: 'jewelry', donut: 'doughnut', doughnut: 'donut', airplane: 'aeroplane', aeroplane: 'airplane', plane: 'aeroplane', gray: 'grey', grey: 'gray', color: 'colour', colour: 'color', ladybug: 'ladybird', ladybird: 'ladybug', bunny: 'rabbit', kitty: 'kitten', santa: 'father christmas', autumn: 'fall', ladybugs: 'ladybird', donuts: 'doughnut', airplanes: 'aeroplane', bunnies: 'rabbit' }, one = w => [w, ...(SAME[w] ? [SAME[w]] : []), ...(ODD[w] ? [ODD[w]] : w.length > 3 && /[^su]s$/.test(w) ? [w.slice(0, -1), ...(/ies$/.test(w) ? [w.slice(0, -3) + 'y'] : []), ...(/ves$/.test(w) ? [w.slice(0, -3) + 'f', w.slice(0, -3) + 'fe'] : []), ...(/(ch|sh|x|s|z|o)es$/.test(w) ? [w.slice(0, -2)] : [])] : /(ss|x)es$/.test(w) ? [w.slice(0, -2)] : [])];
 const loose = q => { const L = bare(q.replace(/\bt[ .-]{1,2}rex\b/, 'trex')).trim().split(' ').filter(Boolean).filter((w, i, A) => A.length === 1 || !/^(a|an|the|of|and|with|in|on)$/.test(w)).map(w => one(w).map(x => ` ${x} `)); const all = w => L.every(A => A.some(x => w.includes(x))); return f => { if (!L.length || !all(f.b || (f.b = bare(words(f))))) return 9; const n = bare(fold(f.n)); return L.length === 1 && L[0].includes(n) ? 2 : all(n) ? 4.5 : 8; }; };
+let near = '';
 function filter() {
   const raw = $('q').value.trim().toLowerCase(), q = fold(raw).trim() || raw, lv = $('level').value, front = pack < 0 && !q && !lv; $('level').classList.toggle('set', !!lv); $('tiles').hidden = !front; $('back').hidden = pack < 0 && !q && !lv;
-  let L = []; if (!front) { L = ITEMS.filter(f => (pack < 0 || f.t === pack) && (!group || G[f.g].g === group) && (!lv || f.d.includes(lv))); if (q) { const also = loose(q); L.forEach(f => { f.z = score(f, q, raw); if (f.z > 4) f.z = Math.min(f.z, also(f)); }); L = L.filter(f => f.z < 9).sort((a, b) => a.z - b.z || a.n.length - b.n.length); } }
+  let L = []; if (!front) { L = ITEMS.filter(f => (pack < 0 || f.t === pack) && (!group || G[f.g].g === group) && (!lv || f.d.includes(lv))); if (q) { const also = loose(q); L.forEach(f => { f.z = score(f, q, raw); if (f.z > 4) f.z = Math.min(f.z, also(f)); }); const All = L, found = () => All.filter(f => f.z < 9), only = w => { const s = loose(w); All.forEach(f => f.z = s(f)); return found(); }; L = found(); near = '';
+    /* nothing has all of these words: "lady bug" may be ladybug, and for "red rose" a rose is the next best thing */
+    if (!L.length && /\S\s+\S/.test(q)) { const one1 = q.replace(/\s+/g, ''); L = only(one1); if (L.length) near = one1; else { for (const w of q.split(/\s+/)) if (w.length > 2) { const F = only(w); if (F.length && (!near || F.length < L.length)) { L = F; near = w; } } if (near) L = only(near); } }
+    L.sort((a, b) => a.z - b.z || a.n.length - b.n.length); } else near = ''; }
   wall.L = L; wall.live.forEach(b => { b.job?.drop(); b.remove(); }); wall.live.clear(); empty(!front && !L.length && !!ITEMS.length, q, lv); const n = L.reduce((a, f) => a + (f.k === 'animal' ? 5 : 1), 0);
   $('pick').textContent = pack >= 0 ? SHELF[pack].name : q ? `Found for “${$('q').value.trim()}”` : lv ? `${LEVEL[lv]} drawings` : 'All the drawings';
-  const ok = L.reduce((a, f) => a + keysOf(f).filter(k => done.has(k)).length, 0); $('prog').textContent = front ? '' : !G.length ? 'Getting the list of drawings…' : `${n.toLocaleString()} drawing${n === 1 ? '' : 's'}${ok ? `, ${ok} finished` : ''}`; lay();
+  const ok = L.reduce((a, f) => a + keysOf(f).filter(k => done.has(k)).length, 0); $('prog').textContent = front ? '' : near && near !== q.replace(/\s+/g, '') ? `Nothing has all of those words. Here ${n === 1 ? 'is' : 'are'} ${n.toLocaleString()} for “${near}”` : !G.length ? 'Getting the list of drawings…' : `${n.toLocaleString()} drawing${n === 1 ? '' : 's'}${ok ? `, ${ok} finished` : ''}`; lay();
 }
 /* nothing to show: say why, and offer the way out */
 function empty(on, q, lv) {
@@ -265,7 +270,7 @@ function empty(on, q, lv) {
 }
 /* the buttons for the sub-categories, and what the search box says it searches */
 function subs() {
-  const t = pack, L = t < 0 ? [] : G.filter(g => g.t === t); $('q').placeholder = t < 0 ? 'Search, like lion or tulip' : `Search ${SHELF[t].name.toLowerCase()}`;
+  const t = pack, L = t < 0 ? [] : G.filter(g => g.t === t); $('q').placeholder = t < 0 ? 'Search, like lion' : `Search ${SHELF[t].name.toLowerCase()}`;
   $('groups').innerHTML = t === MINE ? '<button class="btn main" data-g="+">Import image</button>' : L.length > 1 ? [['', 'All'], ...L.map(g => [g.g, g.s])].map(([g, s]) => `<button class="btn" data-g="${esc(g)}" aria-pressed="${g === group}">${esc(s)}</button>`).join('') : '';
 }
 const picked = () => pack >= 0 || !!$('q').value.trim() || !!$('level').value;   /* the gallery shows a choice, not the front page */
@@ -289,7 +294,7 @@ $('scene').onclick = () => scenery(); $('again').onclick = () => scenery($('them
 /* ---------- the flipbook at the top. The moving picture shows a page of every kind; this flips through every single drawing, live ---------- */
 const FLIPSAY = `Every one of the ${TOTAL.toLocaleString()} drawings, or just one category.`; $('flipSay').textContent = FLIPSAY;
 const flip = (() => {
-  let P = [], at = 0, on = false, held = false, desk = null, X = null, born = 0, raf = 0, air = [], shown = null, opening = false, dirty = true, seen = true, bin = []; const pics = new Map();
+  let P = [], at = 0, on = false, held = false, desk = null, X = null, born = 0, raf = 0, air = [], shown = null, blank = false, opening = false, dirty = true, seen = true, bin = []; const pics = new Map();
   /* old pages give their memory back as soon as they are neither on the book nor in the air */
   const sweep = () => { bin = bin.filter(im => { if (im === shown || air.some(a => a.im === im)) return true; free(im); return false; }); }, toss = q => { q.gone = true; if (q.im === null) q.job.drop?.(); else if (q.im) bin.push(q.im); }, tossAll = () => { pics.forEach(toss); pics.clear(); };
   const label = i => { const [f, v] = P[i]; return f.n; };
@@ -301,23 +306,24 @@ const flip = (() => {
   const run = () => { if (on && seen && !raf) raf = requestAnimationFrame(tick); }, stir = () => { dirty = true; run(); };
   const tick = now => {
     raf = 0; if (!on || !seen) return; const gap = +$('flipSpeed').value, flying = air.length; air = air.filter(a => now - a.t < a.d); if (air.length !== flying) dirty = true;
-    if (!held && !document.hidden && now - born >= gap) { const n = shown === null ? at : at + 1, q = P[n] && get(n); if (!q) { held = true; $('flipPause').textContent = 'Play'; } else if (q.im !== null) { if (shown) air.push({ im: shown, t: now, d: Math.max(230, gap * 1.7) }); at = n; shown = q.im || null; born = now; dirty = true; tell(); ahead(); } }
+    if (!held && !document.hidden && now - born >= gap) { const n = shown === null && !blank ? at : at + 1, q = P[n] && get(n);   /* a page that did not load is turned over like any other */
+      if (!q) { held = true; $('flipPause').textContent = 'Play'; } else if (q.im !== null) { if (shown) air.push({ im: shown, t: now, d: Math.max(230, gap * 1.7) }); at = n; shown = q.im || null; blank = !shown; born = now; dirty = true; tell(); ahead(); } }
     if (dirty || air.length) { dirty = false; paintBook(now); } if (!held || air.length) run();
   };
   if ('IntersectionObserver' in window) new IntersectionObserver(L => { seen = L[L.length - 1].isIntersecting; if (seen) stir(); }).observe($('flipLive'));
-  const jump = async i => { at = Math.max(0, Math.min(P.length - 1, i)); air = []; tell(); ahead(); const me = at, q = get(at); await q.job.catch(() => { }); if (me === at && on && !q.gone) { shown = q.im || null; born = performance.now(); sweep(); stir(); } };
+  const jump = async i => { at = Math.max(0, Math.min(P.length - 1, i)); air = []; tell(); ahead(); const me = at, q = get(at); await q.job.catch(() => { }); if (me === at && on && !q.gone) { shown = q.im || null; blank = !shown; born = performance.now(); sweep(); stir(); } };
   /* the pages of the book: everything, one category, or one sub-category */
   const fill = () => { const c = $('flipCat').value, s = $('flipSub').value; P = ITEMS.filter(f => !f.own && (c === '' || f.t === +c) && (c === '' || s === '' || f.g === +s)).map((f, i) => [f, i]).sort((a, b) => a[0].t - b[0].t || a[1] - b[1]).flatMap(([f]) => f.k === 'animal' ? [0, 1, 2, 3, 4].map(v => [f, v]) : [[f, 0]]); at = Math.min(at, P.length - 1); $('flipAt').max = P.length - 1; };
   return {
-    async pick() { await listed; at = 0; if (!on) return this.open(); tossAll(); shown = null; air = []; sweep(); fill(); this.hold(false); await jump(0); },
+    async pick() { await listed; at = 0; if (!on) return this.open(); tossAll(); shown = null; blank = false; air = []; sweep(); fill(); this.hold(false); await jump(0); },
     async open() {
       if (on || opening) return; opening = true; const b = $('flipGo'); b.disabled = true; try { await Promise.all([listed, extra('flipbook.js')]); } catch (e) { console.warn(e); told(OFFLINE); return; } finally { b.disabled = false; opening = false; }
       /* in the order of the gallery, every version of every drawing */
       fill();
       if (!desk) { desk = document.createElement('canvas'); desk.width = FLIP.W * 1.5; desk.height = FLIP.H * 1.5; const d = desk.getContext('2d'); d.scale(1.5, 1.5); FLIP.desk(d); const c = $('flipLive'); c.width = desk.width; c.height = desk.height; X = c.getContext('2d'); }
-      $('flipGif').parentElement.hidden = true; $('flipLive').hidden = false; $('flipBtns').hidden = true; $('flipCtl').hidden = false; on = true; held = calm.matches; $('flipPause').textContent = held ? 'Play' : 'Pause'; shown = null; paintBook(0); seen = true; $('flipPause').focus({ preventScroll: true }); stir(); jump(at);
+      $('flipGif').parentElement.hidden = true; $('flipLive').hidden = false; $('flipBtns').hidden = true; $('flipCtl').hidden = false; on = true; held = calm.matches; $('flipPause').textContent = held ? 'Play' : 'Pause'; shown = null; blank = false; paintBook(0); seen = true; $('flipPause').focus({ preventScroll: true }); stir(); jump(at);
     },
-    shut() { on = false; cancelAnimationFrame(raf); raf = 0; tossAll(); air = []; shown = null; sweep(); $('flipGif').parentElement.hidden = false; $('flipLive').hidden = true; $('flipBtns').hidden = false; $('flipCtl').hidden = true; $('flipName').textContent = 'The flipbook'; $('flipSay').textContent = FLIPSAY; $('flipGo').focus({ preventScroll: true }); },
+    shut() { on = false; cancelAnimationFrame(raf); raf = 0; tossAll(); air = []; shown = null; blank = false; sweep(); $('flipGif').parentElement.hidden = false; $('flipLive').hidden = true; $('flipBtns').hidden = false; $('flipCtl').hidden = true; $('flipName').textContent = 'The flipbook'; $('flipSay').textContent = FLIPSAY; $('flipGo').focus({ preventScroll: true }); },
     hold(v = !held) { held = v; $('flipPause').textContent = held ? 'Play' : 'Pause'; born = 0; if (!held && at > 0 && at >= P.length - 1) jump(0); /* played to the end: start again from the front */ stir(); }, jump, here: () => P[at]
   };
 })();
@@ -392,7 +398,7 @@ const start = async d => {
   const saved = d && d.key, want = saved || location.hash.slice(1), ref = store.get('lastref', null), known = r => r && [r.p, r.id, r.n].every(x => x && typeof x === 'string') && r.k in ONE && typeof (r.s ?? '') === 'string', ver = r => r.k === 'animal' && r.v >= 0 && r.v < 5 ? Math.floor(r.v) : 0;
   const begin = async (f, v) => { if (saved) { await load(f, v, d.step || 1); mine = d.mine || []; Object.assign(opt, d.opt || {}); for (const k in opt) $(k)?.setAttribute('aria-pressed', opt[k]); $('traceOpts').hidden = !opt.trace; drawMine(); show(); return; } const my = turn + 1, ok = await load(f, v, calm.matches ? 1e9 : .5, !calm.matches);
     /* the drawing from last time may be gone since an update */
-    if (ok === false && my === turn && f.id !== FIRST.id) { await listed; if (my === turn && (f.mix || !byId.has(f.id))) load(FIRST, FIRST.v || 0, .5, !calm.matches); } };
+    if (ok === false && my === turn && f.id !== FIRST.id) { await listed; const now = f.mix ? null : byId.get(f.id); /* or it may have moved to another file */ if (my === turn) { if (now && now.p !== f.p) load(now, now.k === 'animal' ? v : 0, .5, !calm.matches); else if (!now) load(FIRST, FIRST.v || 0, .5, !calm.matches); } } };
   if (ref?.mix) mixer().catch(() => { }); if (known(ref) && (!want || want === keyOf(ref, ver(ref)))) return begin(ref, ver(ref));
   if (!want && !store.get('last', '')) return begin(FIRST, FIRST.v || 0);
   if (/^mix-/.test(want)) await mixer().catch(() => { }); const key = want || store.get('last', ''); if (/^(mine|pic)-/.test(key)) await mineKept; await listed; if (/^pic-/.test(key) && !find(key)) await mineReady; const r = find(want) || find(store.get('last', '')); r ? begin(...r) : begin(FIRST, FIRST.v || 0);
