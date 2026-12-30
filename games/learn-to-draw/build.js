@@ -9,7 +9,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
 const HERE = __dirname, OUT = path.join(HERE, 'built'), read = f => fs.readFileSync(path.join(HERE, f), 'utf8'), put = (f, s) => fs.writeFileSync(path.join(OUT, f), s);
 
-const SYSTEM = ['lesson', 'lesson-notes', 'lesson-page', 'sketch', 'engine', 'harmony', 'build', 'app', 'counts', 'pic-kit', 'look-kit', 'scene', 'trace', 'decode', 'flipbook', 'quick-gallery', 'hand', 'arrange', 'export', 'keywords'];
+const SYSTEM = ['ui', 'lesson', 'lesson-notes', 'lesson-page', 'sketch', 'engine', 'harmony', 'build', 'app', 'counts', 'pic-kit', 'look-kit', 'scene', 'trace', 'decode', 'flipbook', 'quick-gallery', 'hand', 'arrange', 'export', 'keywords'];
 /* files that share helpers stay together, in this order */
 const TOGETHER = { animals: ['rig-quad', 'mammals', 'mammals2', 'primates', 'rig-bird', 'birds', 'reptiles', 'sea', 'bugs', 'critters'], landscapes: ['scene-kit', 'scenes1', 'scenes2'] };
 /* the landscapes borrow a few helpers from the first animal file */
@@ -292,3 +292,8 @@ put('catalog.js', `/* made by build.js: one line for every drawing */\nCATALOG(J
 { const { five } = require('./keywords.js'), W = [], no = new Map(), sign = v => String.fromCharCode(v < 57 ? 35 + v : 36 + v); let code = ''; tiles.forEach(t => t.groups.forEach(q => q.rows.forEach(r => { const K = five({ n: r[0], l: r[1], s: short(q.g), t: t.name, c: r[4], d: r[3], id: r[5] }); if (new Set(K).size !== 5) throw Error(`${r[5]} needs five keywords: ${K}`); for (const w of K) { if (!no.has(w)) { no.set(w, W.length); W.push(w); } const i = no.get(w); code += sign(Math.floor(i / 91)) + sign(i % 91); } }))); if (W.length > 8281) throw Error('too many different keywords'); put('keywords.js', `/* made by build.js from keywords.js: five more words for every drawing */\nKEYWORDS(${JSON.stringify(W)}, "${code}");\n`); }
 console.log(`${ids.size} drawings, ${total} with every version, ${tiles.length} tiles, ${packs.length} packs (${fresh} new) in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 console.log(shelf.map(t => `${t.name} ${t.n} ${t.hue}`).join(' | '));
+
+/* The page asks for its own scripts by a number worked out from what is in them, so nobody gets the new page with an old script the browser kept. */
+{ const F = require('fs'), P = require('path').join(__dirname, 'index.html'), was = F.readFileSync(P, 'utf8');
+  const now = was.replace(/src="((?:kit\/gamekit|hand|ui|lesson-page|harmony)\.js)(?:\?v=\w+)?"/g, (m, f) => `src="${f}?v=${require('crypto').createHash('md5').update(F.readFileSync(require('path').join(__dirname, f))).digest('hex').slice(0, 8)}"`);
+  if (now !== was) F.writeFileSync(P, now); }

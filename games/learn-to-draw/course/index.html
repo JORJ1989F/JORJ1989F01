@@ -2,7 +2,7 @@
 <!-- How to Draw: 500 animated lessons. The words and shapes are in level-01.txt to level-10.txt. Change those, then run "node build.js" in this folder. -->
 <html lang="en">
 <head>
-<meta charset="utf-8"><script src="../kit/gamekit.js" data-game="learn-to-draw" data-kind="app" data-levels="open" data-esc="1"></script><script src="../../shared/stamp.js" data-updated="2026-12-29 23:07 ET" defer></script>
+<meta charset="utf-8"><script src="../kit/gamekit.js" data-game="learn-to-draw" data-kind="app" data-levels="open" data-esc="1"></script><script src="../../shared/stamp.js" data-updated="2026-12-30 00:16 ET" defer></script>
 <script src="../kit/hubpad.js" data-app="learn-to-draw"></script>
 <!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Produced by Jack Orville Rose Jr"><meta name="theme-color" content="#ffffff">
@@ -29,6 +29,8 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer}[hidden]{di
 .btn:hover:not(:disabled){text-decoration-color:currentColor}.btn:disabled{opacity:.38;cursor:default;text-decoration:none}
 .btn.main{justify-content:center;min-height:52px;padding:0 24px;text-decoration:none;font-size:20px;background:linear-gradient(var(--yellow-lit) 0 27%,var(--yellow) 27% 73%,var(--yellow-dim) 73%)}
 .btn.main:hover:not(:disabled){background:linear-gradient(#ffd873 0 27%,#f6bf3c 27% 73%,#e2a51f 73%)}.btn.main:active{translate:0 1px}
+/* the button is the sharpened pencil of the main page */
+.btn.main{position:relative;height:52px;margin-right:50px;padding:0 12px 0 24px;border:2px solid var(--graphite);border-right:0}.btn.main::after{content:"";position:absolute;left:100%;top:-2px;width:50px;height:52px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 60' preserveAspectRatio='none'%3E%3Cpath d='M0 1 106 26.500Q112 30 106 33.500L0 59Z' fill='%23f3cf9f'/%3E%3Cpath d='M0 1 12 3.800Q1 11 10 20H0Z' fill='%23f8cb5c'/%3E%3Cpath d='M0 20H10Q-1 30 10 40H0Z' fill='%23f0b429'/%3E%3Cpath d='M0 40H10Q1 49 12 56.200L0 59Z' fill='%23d99a14'/%3E%3Cpath d='M84 21.200 106 26.500Q112 30 106 33.500L84 38.800Q89 30 84 21.200Z' fill='%232b2e31'/%3E%3Cpath d='M0 1 106 26.500Q112 30 106 33.500L0 59' fill='none' stroke='%232b2e31' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}.btn.main:active{translate:3px}[tabindex="-1"]:focus-visible{outline:none}
 .btn[aria-pressed]{text-decoration:none}
 .btn[aria-pressed]::before{content:"";flex:none;width:18px;height:18px;border:2px solid currentColor;background:var(--pad)}
 .btn[aria-pressed=true]::before{background:var(--pad) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3.5 9.5l4 4.5 7.5-11' fill='none' stroke='%232b2e31' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px}

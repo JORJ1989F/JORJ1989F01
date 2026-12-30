@@ -8,6 +8,7 @@ const LEVEL = ['Very easy', 'Easy', 'Medium', 'Detailed'], ONE = { flower: 'draw
 const isTech = f => /^(tech|contour|circulism|comic|mix|arr|mine|pic)-/.test(f.id), unit = f => f.k === 'animal' || isTech(f) ? 'Step' : 'Line';
 const keyOf = (f, v = 0) => f.k === 'animal' ? `${f.id}-${v + 1}` : f.id, keysOf = f => f.k === 'animal' ? [0, 1, 2, 3, 4].map(v => keyOf(f, v)) : [f.id];
 $('total').textContent = TOTAL.toLocaleString();
+for (const id of ['speed', 'tool', 'flipSpeed', 'detail']) UI.choice($(id)); UI.scale($('howmuch'), $('level'));
 
 /* ---------- asking the engine ---------- */
 const crew = (() => {
@@ -48,13 +49,15 @@ const pluck = (m, when = 0, vol = .5, len = .9) => { const c = music.c; if (!mus
 const lineNote = () => { const now = performance.now(); if (now - music.at < 95) return; music.at = now; const i = music.i = (music.i ?? -1) + 1, k = Math.floor(step / last() * 8) + [0, 2, 1, 3, 2, 4, 1, 2][i % 8]; pluck(root() + 12 * Math.floor(k / 5) + [0, 2, 4, 7, 9][k % 5], 0, .42); };
 const chord = () => [0, 7, 12, 16, 19, 24].forEach((d, i) => pluck(root() + d, i * .1, .4, 2.6));
 addEventListener('pointerdown', wake, true); addEventListener('keydown', wake, true);
-const soundLabel = () => { $('sound').textContent = music.on ? 'Notes on' : 'Notes off'; $('sound').setAttribute('aria-pressed', music.on); };
+const soundLabel = () => { $('sound').setAttribute('aria-pressed', music.on); };
 $('sound').onclick = () => { music.on = !music.on; store.set('sound', music.on); soundLabel(); if (music.on) { wake(); setTimeout(() => pluck(root() + 12), 80); } }; soundLabel();
 
 /* ---------- the colour of the sheet, and the wire ---------- */
 let hue = 40;
 const hueDeg = (c, id) => { if (c && c !== 'x') return parseInt(c, 36) * 10 + 5; let h = 0; for (const x of id) h = (h * 31 + x.charCodeAt(0)) % 36; return h * 10 + 5; };
-const setHue = h => { hue = h; document.documentElement.style.setProperty('--h', h); };
+/* a finished drawing turns the desk into a sheet of colored paper. There are ten in the pack, and the closest one is taken. A drawing without colors lies on white card and is drawn with a red pencil */
+const PACK = [[12, '#eba394'], [52, '#efb67c'], [88, '#e5cd70'], [122, '#bccb86'], [152, '#98c89f'], [190, '#88c7c1'], [238, '#95c3e1'], [282, '#b5b8e6'], [322, '#d8b0d6'], [352, '#eea9b8']];
+const setHue = (h, plain) => { hue = h; const S = document.documentElement.style, far = q => Math.min(Math.abs(q[0] - h), 360 - Math.abs(q[0] - h)); S.setProperty('--h', plain ? 25 : h); S.setProperty('--done', plain ? '#dde1e1' : PACK.reduce((a, q) => far(q) < far(a) ? q : a)[1]); };
 const r1 = v => Math.round(v * 10) / 10;
 /* the wire of the pad is the timeline: a hole for every step, and a loop of wire through each one that is drawn. Long drawings share a loop between a few steps */
 function scrub() {
@@ -78,7 +81,7 @@ const paint = c => c[0] === '@' ? `url(#s${c.slice(1)})` : c, esc = s => String(
 /* the paper is a little rough, so pencil and colour do not cover it completely. Two rectangles in the colour of the pad, see-through except for its tooth, lie over the colours and over the lines */
 const papers = {}, tooth = kind => { const make = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }), get = k => papers[k] || (papers[k] = HAND.paper(k, make).toDataURL()); if (!papers.line) $('paperL').setAttribute('href', get('line')); if (tooth.now === kind) return; tooth.now = kind; const size = kind === 'wash' ? 384 : 256; for (const id of ['patF', 'paperF']) { $(id).setAttribute('width', size); $(id).setAttribute('height', size); } $('paperF').setAttribute('href', get(kind)); };   /* coloured pencil, wash or brush: hand.js says which */
 /* a word on the paper while a drawing is on its way, or when it did not arrive */
-const waiting = (s, again) => { const w = $('wait'); w.hidden = !s; w.textContent = s; $('stage').style.opacity = s ? .15 : ''; if (again) { const b = document.createElement('button'); b.className = 'btn'; b.textContent = 'Try again'; b.onclick = again; w.append(document.createElement('br'), b); } };
+const waiting = (s, again) => { const w = $('wait'); w.hidden = !s; w.textContent = s; $('stage').style.opacity = s ? .15 : ''; $('ctl').inert = !!s; if (again) { const b = document.createElement('button'); b.className = 'btn'; b.textContent = 'Try again'; b.onclick = again; w.append(document.createElement('br'), b); } };
 let tied = [];   /* work asked for by the drawing on the page. The next drawing cancels what has not started */
 const tie = p => { tied.push(p); return p; };
 /* the lesson for a drawing is worked out in the background. Before the list of drawings is here its category is not known, so then the teacher's note follows a little later */
@@ -88,7 +91,7 @@ function lessonOf(f, v) {
 }
 async function load(f, v = 0, at = 1, go = false, stay = false) {
   const my = ++turn; stop(); live = null; tied.splice(0).forEach(p => p.drop()); const slow = setTimeout(() => my === turn && waiting('Getting the drawing…'), 500); let d; try { if (f.own) { if (!f.data) f.now = true; await lines(f); } if (f.mix?.placed) await whole(f); d = await tie(crew.ask({ job: 'drawing', r: refOf(f, v) }, () => -1e9, true)); } catch (e) { console.error(e); clearTimeout(slow); if (my !== turn) return; if (f.own) { waiting(''); told(why(e)); } else waiting(`“${f.n}” did not load. Check your internet connection.`, () => load(f, v, at, go)); return false; } clearTimeout(slow); if (my !== turn) return; waiting('');
-  const other = !item || item.id !== f.id; item = f; view = v; draw = d; mine = []; music.i = -1; setHue(hueDeg(f.c, f.id));
+  const other = !item || item.id !== f.id; item = f; view = v; draw = d; mine = []; music.i = -1; setHue(hueDeg(f.c, f.id), !f.c || f.c === 'x');
   const wide = d.W > d.H; $('stage').setAttribute('viewBox', `0 0 ${d.W} ${d.H}`); $('paper').classList.toggle('wide', wide); $('paper').style.aspectRatio = d.W * 4 === d.H * 5 || d.W * 5 === d.H * 4 ? '' : `${d.W}/${d.H}`; $('paper').classList.toggle('scene', f.k === 'scene' || /^(city|nature|mix|arr|sunrise|sunset|ocean|winter|spring|summer|fall|campfire|camping|christian)-/.test(f.id));
   tooth(d.paper || 'fill'); for (const id of ['sheet', 'toothF', 'toothL']) { $(id).setAttribute('width', d.W); $(id).setAttribute('height', d.H); }
   $('defs').innerHTML = d.grads.map((g, i) => `<radialGradient id="s${i}" gradientUnits="userSpaceOnUse" cx="${g.x}" cy="${g.y}" r="${g.r}">${g.c.map((c, k) => `<stop offset="${k / (g.c.length - 1)}" stop-color="${c}"/>`).join('')}</radialGradient>`).join('') + d.clips.map((c, i) => `<clipPath id="sc${i}"><path d="${c}"/></clipPath>`).join('');
@@ -108,7 +111,7 @@ function show(animate = false) {
   if (!on) teach.words(); else {
   $('count').textContent = end ? last() === 2 ? `${word} done` : `All ${last() - 1} ${word.toLowerCase()}s done` : `${word} ${step} of ${last() - 1}`;
   $('say').textContent = end ? 'Finished' : s.say; $('say').className = !end && s.say.length > 30 ? 'long' : '';
-  $('hint').textContent = end ? item.k === 'animal' ? 'Check it now, or try another version.' : 'Now look at it the way a teacher would.' : (teach.L?.hints[step - 1] ?? s.hint); $('where').textContent = end ? '' : teach.L?.where[step - 1] || ''; teach.mark(end ? -1 : step - 1); }
+  $('hint').textContent = end ? item.k === 'animal' ? 'Check it now, or try another version.' : 'Now look at it the way a teacher would.' : (teach.L?.hints[step - 1] ?? s.hint); $('aim').textContent = end ? '' : teach.L?.where[step - 1] || ''; teach.mark(end ? -1 : step - 1); }
   $('bar').value = step; $('bar').setAttribute('aria-valuetext', end ? 'Finished' : `${word} ${step}: ${s.say}`); scrub(); $('prev').disabled = teach.first(); $('next').hidden = !on || end; $('redo').hidden = !(on ? end : teach.shows()); playLabel(); frame();
   if (end && on) { teach.finished(); const key = keyOf(item, view); if (!done.has(key)) { for (const k of [].concat(store.get('done', []))) if (typeof k === 'string') done.add(mend(k)); /* finished in another tab meanwhile */ done.add(key); store.set('done', [...done]); ticks(); } } if (end && animate && !was) party();
   return animate && !end ? trail(G[step - 1], s) : 0;
@@ -147,14 +150,8 @@ function trail(g, s) {
   };
   raf = requestAnimationFrame(tick); return end;
 }
-/* the finish: the chord, and pencil strokes flying out in the drawing's colours (the colour flood is in the style sheet) */
-let bang = 0;
-function party() {
-  chord(); if (calm.matches) return; const c = $('burst'), b = c.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1); c.width = b.width * k; c.height = b.height * k; const x = c.getContext('2d'), X = c.width / 2, Y = c.height / 2, R = Math.min(X, Y), my = ++bang, at = turn, t0 = performance.now();
-  const S = Array.from({ length: 46 }, (_, i) => ({ a: i / 46 * 6.283 + Math.random() * .1, r: .5 + Math.random() * .1, go: .14 + Math.random() * .22, len: .05 + Math.random() * .07, h: hue + [0, 180, 40, -40, 150][i % 5], w: (3 + Math.random() * 5) * k }));
-  const tick = now => { if (my !== bang) return; const t = (now - t0) / 1000; x.clearRect(0, 0, c.width, c.height); if (t > 1 || at !== turn) { c.width = c.height = 1; return; } const e = 1 - (1 - t) ** 3; for (const s of S) { const r = R * (s.r + s.go * e), l = R * s.len * Math.sin(Math.PI * Math.min(1, t * 1.02)); x.strokeStyle = `oklch(.68 .19 ${s.h})`; x.lineWidth = s.w; x.lineCap = 'round'; x.beginPath(); x.moveTo(X + Math.cos(s.a) * r, Y + Math.sin(s.a) * r); x.lineTo(X + Math.cos(s.a) * (r + l), Y + Math.sin(s.a) * (r + l)); x.stroke(); } requestAnimationFrame(tick); };
-  requestAnimationFrame(tick);
-}
+/* the finish */
+function party() { chord(); }   /* the desk takes the color of the drawing (that is in the style sheet), and the chord sounds */
 const pace = () => teach.quick || +$('speed').value;   /* the first look at a drawing goes fast */
 function playLabel() { const plain = teach.drawing() && !(draw && step === last()); $('play').innerHTML = !plain ? teach.label() : playing ? ICON.pause + 'Pause' : ICON.play + 'Play'; }
 function stop() { playing = false; clearTimeout(timer); cancelAnimationFrame(raf); if (draw) playLabel(); }
@@ -240,13 +237,13 @@ const INDEX = [
 ];
 {
   const spot = new Map(INDEX.flatMap(([, L], i) => L.split('|').map((n, j) => [n, [i, j]]))), rows = INDEX.map(() => []); SHELF.forEach((t, i) => { const [a, j] = spot.get(t.name) || [INDEX.length - 1, 99 + i]; rows[a].push([j, i, t]); });
-  const entry = (k, n, c, img) => `<button data-t="${k}"><img src="${img}" alt="" loading="lazy" decoding="async"><b>${n}</b><small>${c}</small></button>`, drawer = (n, L) => `<section class="drawer"><h3>${n}</h3><div class="row">${L}</div></section>`;
-  $('tiles').innerHTML = drawer('Make your own', entry('flower', 'Flower scene', 'Plant your own flowers', 'covers/flower-scene.webp') + entry('own', 'Make a scene', 'Put anything anywhere', 'covers/own-scene.webp') + entry('comic', 'Comic strip', 'With speech bubbles', 'covers/comic-strip.webp') + entry('card', 'Card maker', 'Write it, then print it', 'covers/card.webp') + entry('fav', 'Favorites', 'Everything with a heart', 'covers/favorites.webp') + entry('mix', 'Random scene', 'A new one every time', 'scene-cover.webp') + entry('mine', 'My pictures', 'Import your own', 'mine-cover.webp') + entry('any', 'Surprise me', 'Any one of them', 'built/cover-dragons-and-unicorns.svg')) + rows.map((L, a) => drawer(INDEX[a][0], L.sort((p, q) => p[0] - q[0]).map(([, i, t]) => entry(i, t.name, t.n.toLocaleString(), 'built/' + t.cover)).join(''))).join('');
+  const entry = (k, n, c, img) => `<button data-t="${k}"><img src="${img}" alt="" loading="lazy" decoding="async"><b>${n}</b> <small>${c}</small></button>`, drawer = (n, L) => `<section class="drawer"><h3>${n}</h3><div class="row">${L}</div></section>`;
+  $('tiles').innerHTML = '<div class="makers">' + entry('flower', 'Flower scene', 'Plant your own flowers', 'covers/flower-scene.webp') + entry('own', 'Make a scene', 'Put anything anywhere', 'covers/own-scene.webp') + entry('comic', 'Comic strip', 'With speech bubbles', 'covers/comic-strip.webp') + entry('card', 'Card maker', 'Write it, then print it', 'covers/card.webp') + entry('fav', 'Favorites', 'Everything with a heart', 'covers/favorites.webp') + entry('mix', 'Random scene', 'A new one every time', 'scene-cover.webp') + entry('mine', 'My pictures', 'Import your own', 'mine-cover.webp') + entry('any', 'Surprise me', 'Any one of them', 'built/cover-dragons-and-unicorns.svg') + '</div>' + rows.map((L, a) => drawer(INDEX[a][0], L.sort((p, q) => p[0] - q[0]).map(([, i, t]) => entry(i, t.name, t.n.toLocaleString(), 'built/' + t.cover)).join(''))).join('');
 }
 /* the last tile is the visitor's own: imported pictures and the ones in the folder my-pictures */
 const MINE = SHELF.push({ name: 'My pictures', n: 0 }) - 1, FAV = SHELF.push({ name: 'Favorites', n: 0 }) - 1;
 function lay() {
-  const W = $('wall').clientWidth; if (!W) return; const gap = W < 700 ? 16 : 28, min = W < 700 ? 148 : 160, cols = Math.max(2, Math.floor((W + gap) / (min + gap))), w = (W - gap * (cols - 1)) / cols, th = Math.round(w), h = th + 72;
+  const W = $('wall').clientWidth; if (!W) return; const gap = W < 700 ? 16 : 28, min = W < 700 ? 148 : 178, cols = Math.max(2, Math.floor((W + gap) / (min + gap))), w = (W - gap * (cols - 1)) / cols, th = Math.round(w), h = th + 72;
   if (w !== wall.w || cols !== wall.cols) { Object.assign(wall, { w, cols, th, h, gap }); wall.live.forEach(b => { b.job?.drop(); b.remove(); }); wall.live.clear(); } look();
 }
 let due = 0; const look = () => { if (!due) due = requestAnimationFrame(() => { due = 0; cards(); }); };
@@ -296,7 +293,7 @@ function filter() {
 function empty(on, q, lv) {
   const N = $('none'); N.hidden = !on; if (!on) return; const typed = $('q').value.trim(), at = pack >= 0 ? SHELF[pack].name : '', part = group && G.find(g => g.t === pack && g.g === group)?.s; N.innerHTML = '<p></p>'; const add = (s, f) => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = s; b.onclick = f; N.append(b); };
   N.firstChild.textContent = !q && !lv && pack === FAV ? 'No favorites yet. Press the heart on any drawing, and you find it here again.' : !q && pack === MINE ? 'No pictures here yet. Import one and Harmony works out how to draw it, line by line.' : `${lv ? `No “${LEVEL[lv].toLowerCase()}” drawings` : 'No drawings'}${q ? ` called “${typed}”` : ''}${part ? ` in ${at}, ${part}` : at ? ` in ${at}` : ''}. ${q ? 'Try one short word, like “cat”.' : ''}`;
-  if (part) add(`Look in all of ${at}`, () => { group = ''; subs(); filter(); }); if (q && pack >= 0) add('Search every category instead', () => { pack = -1; group = ''; subs(); filter(); }); if (lv) add('Show any difficulty', () => { $('level').value = ''; filter(); }); if (q) add('Clear the search', () => { $('q').value = ''; filter(); $('q').focus(); });
+  if (!q && !lv && pack === FAV) add('Find something to draw', () => enter(-1)); if (!q && !lv && pack === MINE) add('Import a picture', () => $('file').click()); if (part) add(`Look in all of ${at}`, () => { group = ''; subs(); filter(); }); if (q && pack >= 0) add('Search every category instead', () => { pack = -1; group = ''; subs(); filter(); }); if (lv) add('Show any difficulty', () => { $('level').value = ''; filter(); }); if (q) add('Clear the search', () => { $('q').value = ''; filter(); $('q').focus(); });
 }
 /* the buttons for the sub-categories, and what the search box says it searches */
 function subs() {
@@ -313,7 +310,7 @@ $('groups').onclick = e => { const b = e.target.closest('button'); if (!b) retur
 $('back').onclick = () => { $('level').value = ''; enter(-1); }; let typing = 0; const sift = () => { clearTimeout(typing); filter(); const g = $('find').getBoundingClientRect().top; if (g < 4) $('gallery').scrollIntoView(); }; $('level').onchange = sift; $('q').oninput = () => { clearTimeout(typing); typing = setTimeout(sift, 120); };
 $('wall').onclick = e => { const b = e.target.closest('button'); if (b && e.target.closest('.heart')) return love(b.f); if (b && choosing) return pickOne(b.f); if (b) { const V = suits(b.f, $('level').value), v = V.find(v => !done.has(keyOf(b.f, v))); open(b.f, v ?? V[0] ?? 0); } };
 let hoping = false; const surprise = async () => { if (!G.length) { if (hoping) return; hoping = true; told('Getting the list of drawings…'); await listed; hoping = false; told(''); } const L = (wall.L.length > 1 && !$('wall').hidden && scrollY > $('top').offsetHeight * .7 ? wall.L : ITEMS).filter(f => f !== item && !f.own && !f.made); if (!L.length) return; /* pick a pack first, so the big alphabets do not take over */ const T = [...new Set(L.map(f => f.t))], t = T[Math.floor(Math.random() * T.length)], P = L.filter(f => f.t === t), f = P[Math.floor(Math.random() * P.length)]; open(f, f.k === 'animal' ? Math.floor(Math.random() * 5) : 0); };
-$('lucky').onclick = surprise; document.querySelector('.browse').onclick = e => { e.preventDefault(); quick.set(false); if (picked()) { $('level').value = ''; enter(-1); } $('gallery').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); };
+$('lucky').onclick = surprise; $('askForm').onsubmit = e => { e.preventDefault(); const s = $('askQ').value.trim(); $('askQ').blur(); $('askQ').value = ''; quick.set(false); pack = -1; group = ''; $('level').value = ''; $('q').value = s; subs(); filter(); $('gallery').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); }; document.querySelector('.browse').onclick = e => { e.preventDefault(); quick.set(false); if (picked()) { $('level').value = ''; enter(-1); } $('gallery').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); };
 
 /* ---------- scenes: things that belong together, on a background that suits them ---------- */
 const mixer = (() => { let p; return () => p || (p = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'scene.js'; const come = s.onload = () => { $('theme').innerHTML = '<option value="">Any theme</option>' + SCENE.themes.map(t => `<option value="${t.id}">${t.name}</option>`).join(''); $('theme').value = item?.mix?.wish || ''; ok(SCENE); }; s.onerror = () => { p = null; s.remove(); no(Error('scene.js did not load')); }; typeof SCENE === 'object' ? come() : document.head.append(s); })); })();
@@ -403,7 +400,7 @@ const ownItem = o => ({ l: '', s: '', d: '2', c: 'x', p: 'mine', k: 'flower', t:
 const boxOf = (name, mode, fn) => new Promise(ok => { try { const q = indexedDB.open(name, 1); q.onupgradeneeded = () => q.result.createObjectStore('p', { keyPath: 'id' }); q.onerror = q.onblocked = () => ok(null); q.onsuccess = () => { try { const t = q.result.transaction('p', mode), v = fn(t.objectStore('p')); t.oncomplete = () => { ok(v && v.result); q.result.close(); }; t.onerror = t.onabort = () => ok(null); } catch { ok(null); } }; } catch { ok(null); } });
 const box = (mode, fn) => boxOf('harmony-pictures', mode, fn);
 const save = f => box('readwrite', s => s.put({ id: f.id, n: f.n, detail: f.detail, blob: f.blob }));
-const fetched = {}, extra = src => fetched[src] || (fetched[src] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { delete fetched[src]; s.remove(); no(Error(src + ' did not load')); }; document.head.append(s); }));
+const fetched = {}, extra = src => fetched[src] || (fetched[src] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = src + '?v=' + (document.querySelector('script[data-updated]')?.dataset.updated || '').replace(/\D/g, ''); s.onload = ok; s.onerror = () => { delete fetched[src]; s.remove(); no(Error(src + ' did not load')); }; document.head.append(s); }));
 /* ---------- the Quick Gallery: the same drawings in small groups that are easy to skim. quick-gallery.js makes it and is fetched the first time it is wanted.
    Everything that chooses drawings (a category, the search, the difficulty) works in it as it does in the big gallery, because filter() hands it the same list ---------- */
 const quick = {

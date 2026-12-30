@@ -32,7 +32,9 @@ const TEACH = api => {
     if (p !== 'draw') { tool.away(); api.still(); }
     ({ look, warm, plan, check, color, turn })[p]?.();
   }
-  function look() { if (!L) return; row('You will learn', L.learn); row('You need', L.need); }
+  /* the pencils you need stand there in their own colors */
+  const stubs = L => L.flatMap(c => c.swatches || (c.swatch ? [c.swatch] : [])).slice(0, 12).map(UI.stub).join('');
+  function look() { if (!L) return; row('You will learn', L.learn); row('You need', L.need); const s = stubs(L.color.filter(c => c.swatch)); if (s) { const d = document.createElement('div'); d.className = 'stubs'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = s; more.append(d); } }
   function warm() {
     const w = L.warm[at]; paths(w.ghost, 'ghost'); if (w.kind === 'hardest') paths(w.paths, 'ghost'); for (const [x, y] of w.dots || []) el('circle', { cx: x, cy: y, r: 4.5, class: 'mark' }); again();
   }
@@ -50,7 +52,7 @@ const TEACH = api => {
   }
   function color() {
     const F = $('fills').children, on = new Set([...L.loose, ...L.color.slice(0, at + 1).flatMap(c => c.at)]); [...F].forEach((f, i) => { if (!on.has(i)) f.style.opacity = 0; });
-    const P = L.color.filter(c => c.swatch); if (P.length) { const d = document.createElement('div'); d.className = 'swatches'; d.innerHTML = L.color.map((c, i) => c.at.length ? `<button data-i="${i}"${i === at ? ' aria-current="true"' : ''} aria-label="${esc(c.say)}">${(c.swatches || [c.swatch]).slice(0, 4).map(s => `<i style="background:${esc(s)}"></i>`).join('')}</button>` : '').join(''); d.onclick = e => { const b = e.target.closest('button'); if (b) to('color', +b.dataset.i); }; more.append(d); }
+    const P = L.color.filter(c => c.swatch); if (P.length) { const d = document.createElement('div'); d.className = 'swatches'; d.innerHTML = L.color.map((c, i) => c.at.length ? `<button data-i="${i}"${i === at ? ' aria-current="true"' : i > at ? ' class="later"' : ''} aria-label="${esc(c.say)}">${(c.swatches || [c.swatch]).slice(0, 4).map(s => UI.stub(esc(s))).join('')}</button>` : '').join(''); d.onclick = e => { const b = e.target.closest('button'); if (b) to('color', +b.dataset.i); }; more.append(d); }
   }
   function turn() {
     if (at === 0) { button('Show the drawing', b => { peek = !peek; b.setAttribute('aria-pressed', peek); stage.classList.toggle('t-peek', peek); }, false); return; }
@@ -73,7 +75,7 @@ const TEACH = api => {
     const n = pages(part), of = n > 1 ? ` ${at + 1} of ${n}` : ''; let c = '', s = '', h = '';
     if (part === 'look') { c = L ? `Lesson, about ${L.minutes} minutes` : 'Lesson'; s = 'Look first'; h = L ? L.idea : ''; }
     else { const q = { warm: 'warm', plan: 'plan', check: 'checks', color: 'color', turn: 'alone' }[part], w = L[q][at]; c = `${{ warm: 'Warm-up', plan: 'Plan', check: 'Check', color: 'Color', turn: 'Your turn' }[part]}${of}`; s = w.say; h = w.hint; if (part === 'turn' && at === 2 && (bits() | 64) === 127) c = 'Lesson finished'; }
-    $('count').textContent = c; $('say').textContent = s; $('say').className = s.length > 26 ? 'long' : ''; $('hint').textContent = h; $('where').textContent = part === 'warm' ? 'Go over the pale lines here, or copy them on paper.' : '';
+    $('count').textContent = c; $('say').textContent = s; $('say').className = s.length > 26 ? 'long' : ''; $('hint').textContent = h; $('aim').textContent = part === 'warm' ? 'Go over the pale lines here, or copy them on paper.' : '';
   }
 
   const race = () => { const T = api.steps().reduce((a, s) => a + Math.min(s.lines.length > 40 ? 5000 : 2400, Math.max(260, s.lines.reduce((q, l) => q + l.l, 0) * 2.1)) + 480, 0); quick = Math.max(1, T / 6500); };

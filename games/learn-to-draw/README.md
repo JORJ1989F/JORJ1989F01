@@ -10,7 +10,7 @@ Draws a picture one line at a time and shows you how. Press Play and watch the p
 - The wire of the pad is the timeline: one loop for every step. Drag along it to move through the drawing
 - The categories stand under headings, like the index of a book. The headings are the list `INDEX` in `harmony.js`; a new category that is not in it goes under the last one
 - Every line plays a note, and every colour has its own key. "Notes on" turns it off
-- **The flipbook** at the top (`flipbook.gif`, and `flipbook-small.gif` for phones) shows one page from each of the groups. "Flip through every one" turns it into a live book with every drawing as a page (`flipbook.js`), and the two menus choose a category and a sub-category
+- **The flipbook** stands above the gallery with a still picture of itself (`flipbook.jpg`). "Flip through every one" turns it into a live book with every drawing as a page (`flipbook.js`), and the two menus choose a category and a sub-category. `flipbook.gif` and `flipbook-small.gif` (9 and 5 MB) are kept for sharing; the page does not load them
 - **Flower scene, Make a scene, Comic strip and Card maker** are one maker (`arrange.js`): choose drawings, put them where you want, change their size, turn, flip and stack them, add speech bubbles and words, and "Show me how to draw it" turns the picture into a lesson, one line at a time. "Bring it to life" makes fish swim, birds fly and flowers sway; the list `WAY` in `arrange.js` says who moves how. Finished pictures are kept in this browser under **My pictures** and can be changed later
 - **Favorites**: a heart on every drawing and every card, and a gallery of the favorites by category. **Choose several** in the gallery collects drawings for one picture
 - **Print or save** (`export.js`): a coloring page, a step-by-step sheet, the picture in color and a folding card on paper; and 24 kinds of file: PNG, JPG, WebP, GIF, BMP, TIFF, ICO, PSD in layers, TGA, QOI, PCX, PPM, PGM, PBM, a GIF, an APNG and an SVG that draw themselves, and the vector files SVG, PDF, EPS, PostScript, DXF, PLT and G-code
@@ -63,10 +63,22 @@ Several chats may add sets of drawings at the same time.
 
 `review.json` lists the files of drawings that have been sent for review, who took them and when. Get the newest version first, leave alone what somebody else has already sent, then mark the ones you take and push that before you look at a single picture.
 
+## How it looks, and why
+
+The page is a school drawing pad and a box of pencils on a desk. Please keep to this when you add something.
+
+- **Colors** are at the top of the styles in `index.html`, and each has one job: `--paper` for what you draw on and read from, `--desk` (blue-gray sugar paper) for what lies under it, `--graphite` for every line and letter, `--pencil` (yellow) only for the next thing to press, `--eraser` (pink) only for going back, `--helper` (blue) only for what the teacher draws. A finished drawing turns the desk its own color, one of the ten sheets of construction paper in `PACK` in `harmony.js`
+- **The pencil you steer with** (`#ctl`) is the one special thing: the eraser goes back, the barrel does the next thing, the point goes to the next line. A button that matters most on a screen is a sharpened pencil too (`.btn.main`), one to a screen
+- **Everything else is plain**: words with a line under them, no boxes, no shadows, no rounded cards, no icons as decoration. A frame only where something lies on top of the page
+- **Lettering**: Andika in five sizes, `--t-small` to `--t-head`. Spacing: `--s1` to `--s6`. Use those and not numbers of your own
+- **Words** say what happens, the way a person would say it: "Show me again", "Print a coloring page"
+- Things to press are at least 44 high, the keyboard mark is always visible, and nothing moves when the device asks for less motion
+
 ## What is what
 
 - `index.html`, `harmony.js`: the page, the player, the colours, the notes and the gallery
 - `lesson.js`, `lesson-notes.js`, `lesson-page.js`: the lessons, see above
+- `ui.js`: the controls the page draws itself: a list of choices in a row, the four hatched difficulty boxes, the pencil stubs, and the menus that fold out
 - `engine.js`: works out drawings and paints the small pictures, in the background. A file of drawings is fetched only when somebody opens something from it
 - `build.js`: makes the folder `built` from the drawing files. Each file is wrapped on its own, so a helper with the same name in two files cannot break anything
 - `hand.js`: the hand that draws. Every drawing passes through it on its way to the page, so no file of drawings has to do anything for it: pencil lines that press harder and softer, wander a little and do not quite close, and coloured pencil that misses the line here and there. `STEADY` lists the files that are drawn with a ruler. `WASH` and `BRUSH` list the ones coloured with water or a paint brush instead of coloured pencil, and `STUDY` the ones that are made smaller when they would run off the page. Change the look here, once, not in the drawings

@@ -329,13 +329,13 @@ h2{font:750 22px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0 0 14
   window.addEventListener('gamepadconnected', () => poll());
 
   /* the button on the edge, and the thumb controls */
-  let tabAt = parseFloat(store.get(KEY + ':tab')); const free = isNaN(tabAt); if (free) tabAt = .3;
+  let tabAt = parseFloat(store.get(KEY + ':tab')); const free = isNaN(tabAt); if (free) tabAt = D.tab === undefined ? .3 : +D.tab;   /* this app keeps the pause button at the top, where there is room for it */
   function place() { if (!tab) return; const left = set.tab === 'left'; tab.className = 'x ' + (left ? 'l' : 'r') + (set.tab !== 'hide' && !open ? ' on' : ''); tab.style.cssText = `top:${tabAt * (innerHeight - 48)}px;${left ? 'left' : 'right'}:0`; }
   const CLICKY = 'button,a[href],input,select,textarea,summary,label,[role=button],[role=tab],[onclick],[tabindex="0"]';
   function dodge() { // keep off the game's own buttons unless the player has put it somewhere
     if (!free || open || set.tab === 'hide' || !store || store.get(KEY + ':tab')) return; const spots = [...document.querySelectorAll(CLICKY)].map(e => [e, e.getBoundingClientRect()]).filter(([e, r]) => r.width > 6 && r.height > 6 && !(r.width > innerWidth * .8 && r.height > innerHeight * .5) && (r.left < 44 || r.right > innerWidth - 44));
     const clear = (side, a) => { const y = a * (innerHeight - 48), x = side === 'left' ? 0 : innerWidth - 40; return !spots.some(([e, r]) => { const l = Math.max(r.left, x), R = Math.min(r.right, x + 40), t = Math.max(r.top, y), b = Math.min(r.bottom, y + 48); if (R - l < 2 || b - t < 2) return false; const h = document.elementsFromPoint((l + R) / 2, (t + b) / 2).find(q => q !== host); return !!h && (h === e || e.contains(h) || h.contains(e)); }); };
-    if (clear(set.tab, tabAt)) return; for (const side of [set.tab, set.tab === 'left' ? 'right' : 'left']) for (const a of [.3, .42, .54, .2, .66, .1, .78, .9, 0, 1]) if (clear(side, a)) { tabAt = a; const keep = set.tab; set.tab = side; place(); set.tab = side; if (keep !== side) set.tab = side; return; }
+    if (D.tab !== undefined || clear(set.tab, tabAt)) return; for (const side of [set.tab, set.tab === 'left' ? 'right' : 'left']) for (const a of [.3, .42, .54, .2, .66, .1, .78, .9, 0, 1]) if (clear(side, a)) { tabAt = a; const keep = set.tab; set.tab = side; place(); set.tab = side; if (keep !== side) set.tab = side; return; }
   }
   // a player who picks a layout here gets it in place of the game's own on-screen stick and buttons
   const OWN = /(^|[-_ ])(touch\w*|joy\w*|sticks?|dpad|thumbs?|tk|tpad|vpad|gamepad)([-_ ]|$)/i, stowed = new Set();
