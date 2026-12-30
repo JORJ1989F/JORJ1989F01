@@ -212,6 +212,8 @@ FAM.forEach(([group, n, fn, tip]) => {
     for (const w of ['soft', 'bright', 'dreamy', 'quiet', 'little']) { if (!used.has(name)) break; name = `${c[0]} ${w} ${got.name}`; }
     used.add(name);
     const f = { id: 'sm-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), name, latin: '', group, tip }, sd = seed, jj = j;
+    /* a sun with no sky round it is called after its own colour. The id keeps the first name, so that finished drawings stay finished */
+    if (/^Sun/.test(group) && !/Sunsets/.test(group) && (/^(Suns with|Sun rays)/.test(group) || /circling moons|half sun/.test(name))) f.name = name = name.replace(/^\w+/, w => ({ Mint: 'Buttercup', Lavender: 'Apricot', Berry: 'Marigold', Ocean: 'Honey' })[w] || w);
     f.draw = S => { S.finish = () => make(fn, sd, c, jj).P.finish(); }; OUT.push(f);
   }
 });
