@@ -105,7 +105,7 @@ async function load(f, v = 0, at = 1, go = false, stay = false) {
   document.querySelectorAll('#wall .open').forEach(b => b.classList.remove('open')); wall.live.get(f.id)?.classList.add('open'); teach.open(keyOf(f, v), lessonOf(f, v), go, stay); if (stay) show(); return true;
 }
 /* in graphite mode a drawing that has just been finished is shown in color for five seconds, and then settles into graphite. The five seconds begin when the last color is in */
-const BLOOM = 5000, bloom = { t: 0, was: false, key: '', start() { clearTimeout(this.t); if (!lead) return; $('top').classList.add('bloom'); this.t = setTimeout(() => this.stop(), BLOOM + (calm.matches ? 0 : 1600)); }, stop() { clearTimeout(this.t); $('top').classList.remove('bloom'); },
+const BLOOM = 5000, bloom = { t: 0, was: false, key: '', start() { clearTimeout(this.t); if (!lead) return; $('top').classList.add('bloom'); this.t = setTimeout(() => { this.stop(); /* a mouse that happens to lie on the drawing does not hold the color: it has to leave and come back */ $('stage').classList.remove('peek'); }, BLOOM + (calm.matches ? 0 : 1600)); }, stop() { clearTimeout(this.t); $('top').classList.remove('bloom'); },
   look(full, drawn) { const key = keyOf(item, view); if (!full) { if (this.was) this.stop(); this.was = false; return; } if (this.was && this.key === key) return; const fresh = drawn || this.key !== key; this.was = true; this.key = key; if (fresh) this.start(); } };
 /* paint the page as it should look at the current step */
 function show(animate = false) {
