@@ -3,7 +3,7 @@
      To add drawings: put your file in this folder, then run "node build.js". It gets its own tile by itself. Do not add script tags here. README.md has the details. -->
 <html lang="en">
 <head>
-<meta charset="utf-8"><script src="kit/gamekit.js" data-game="learn-to-draw" data-kind="app" data-levels="open" data-esc="1"></script><script src="../shared/stamp.js" data-updated="2026-12-29 21:26 ET" defer></script>
+<meta charset="utf-8"><script src="kit/gamekit.js" data-game="learn-to-draw" data-kind="app" data-levels="open" data-esc="1"></script><script src="../shared/stamp.js" data-updated="2026-12-29 21:32 ET" defer></script>
 <script src="kit/hubpad.js" data-app="learn-to-draw"></script>
 <!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Produced by Jack Orville Rose Jr"><meta name="theme-color" content="#ffffff">
@@ -67,9 +67,11 @@ nav{display:flex;flex-wrap:wrap;gap:0 var(--s4);margin-top:var(--s2)}nav a.btn{c
 #paper svg,#burst{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}#burst{inset:-20%;width:140%;height:140%;pointer-events:none}
 #paper.scene #stage{overflow:hidden}
 #wait{position:absolute;inset:auto 12% 46%;text-align:center}
-#lines path,#mine path{fill:none;stroke:var(--graphite);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-#stage .guide path{stroke:var(--blue);stroke-width:1.7}
-#stage .now path{stroke:var(--pop);stroke-width:3.5}#stage .now.guide path{stroke:#3f8fc4;stroke-width:2.4}
+/* a line is the outline of a pencil stroke, thicker where the hand presses. hand.js makes them */
+#lines path{fill:#33363a;stroke:none}#mine path{fill:none;stroke:var(--graphite);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#stage .guide path{fill:var(--blue)}
+#stage .now path{fill:var(--pop);stroke:var(--pop);stroke-width:.9;stroke-linejoin:round}#stage .now.guide path{fill:#3f8fc4;stroke:#3f8fc4;stroke-width:.5}
+#toothF,#toothL{pointer-events:none}
 #fills path{stroke:none;opacity:0;transition:opacity .25s}#fills.on path{opacity:1;transition:opacity .45s var(--d,0s)}
 #stage.trace #lines{opacity:.3}#stage.trace #fills{opacity:.25}#stage.mine #lines,#stage.mine #fills{opacity:0}
 #stage #mine path{stroke:var(--graphite);stroke-width:3.4}#stage.trace{touch-action:none;cursor:crosshair}
@@ -166,7 +168,7 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:14px}
     <div id="pad">
       <div id="scrub"><svg aria-hidden="true"></svg><input type="range" id="bar" min="1" max="10" value="1" aria-label="Step"></div>
       <div id="paper">
-      <svg id="stage" viewBox="0 0 400 500" role="img" aria-label="Drawing"><defs id="defs"></defs><g id="fills"></g><g id="lines"></g><g id="mine"></g>
+      <svg id="stage" viewBox="0 0 400 500" role="img" aria-label="Drawing"><defs><clipPath id="edge"><rect id="sheet" width="400" height="500"/></clipPath><pattern id="patF" width="256" height="256" patternUnits="userSpaceOnUse"><image id="paperF" width="256" height="256"/></pattern><pattern id="patL" width="170" height="170" patternUnits="userSpaceOnUse"><image id="paperL" width="170" height="170"/></pattern></defs><defs id="defs"></defs><g id="fills" clip-path="url(#edge)"></g><rect id="toothF" width="400" height="500" fill="url(#patF)" aria-hidden="true"/><g id="lines"></g><g id="mine"></g><rect id="toothL" width="400" height="500" fill="url(#patL)" aria-hidden="true"/>
         <g id="pencil" class="off" aria-hidden="true"><g id="hand" stroke="#1b1c24" stroke-width="1.7" stroke-linejoin="round">
           <path id="shade" d="M0 0-8-28V-150Q0-158 8-150V-28Z" fill="#1b1c24" stroke="none" opacity=".13"/>
           <g id="held">
@@ -229,6 +231,7 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:14px}
 <footer class="band"><p>Lettering: Andika. Symbol shapes: DejaVu Sans and Noto Sans CJK.</p></footer>
 
 <script src="built/shelf.js"></script>
+<script src="hand.js"></script>
 <script src="harmony.js"></script>
 <script src="built/catalog.js" async onerror="window.NOCATALOG&&NOCATALOG()"></script>
 </body>

@@ -5,7 +5,9 @@ const ENGINE = (() => {
   /* a file of drawings also leaves its list in a global that nothing reads. Taking that away lets the whole file go when it is no longer needed */
   self.PACK = (name, make) => { const had = new Set(Object.keys(self)), L = make(); for (const k of Object.keys(self)) if (!had.has(k)) delete self[k]; packs[name] = new Map(L.map(f => [f.id, f])); };
   const script = src => page ? new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = () => { s.remove(); ok(); }; s.onerror = () => { s.remove(); no(Error('could not load ' + src)); }; document.head.append(s); }) : new Promise(ok => { importScripts(src); ok(); });
-  const file = src => coming[src] || (coming[src] = script(src).catch(e => { delete coming[src]; throw e; }));
+  /* on the page itself these two may be here already */
+  const here = { 'hand.js': () => typeof HAND !== 'undefined', 'scene.js': () => typeof SCENE !== 'undefined' };
+  const file = src => here[src]?.() ? Promise.resolve() : coming[src] || (coming[src] = script(src).catch(e => { delete coming[src]; throw e; }));
   /* only the packs used last stay in memory. The others are fetched again from the browser's store if they are needed */
   const KEEP = 10, need = async name => {
     if (packs[name]) { const p = packs[name]; delete packs[name]; packs[name] = p; return; }
@@ -15,10 +17,16 @@ const ENGINE = (() => {
 
   const keep = (key, d) => { made.set(key, d); if (made.size > 24) made.delete(made.keys().next().value); };
   /* r = { p: pack, id, v: version, k: kind } */
-  async function drawing(r) {
-    const key = r.id + '/' + (r.v || 0); if (made.has(key)) return made.get(key);
+  /* as it is drawn by hand: hand.js gives every line its pressure and its small slips */
+  const drawn = new Map(); async function drawing(r) {
+    const key = r.id + '/' + (r.v || 0), was = !r.d && drawn.get(key); if (was) return was; await file('hand.js'); const d = HAND.draw(await perfect(r), key, r.p); if (r.d) return d;
+    drawn.set(key, d); if (drawn.size > 24) drawn.delete(drawn.keys().next().value); return d;
+  }
+  /* as the file of drawings has it, before the hand */
+  async function perfect(r) {
+    const key = r.id + '/' + (r.v || 0); if (!r.d && made.has(key)) return made.get(key);
     if (r.d) return r.d;   /* somebody's own picture, already turned into lines */
-    if (r.mix) { await file('scene.js'); const d = await SCENE.compose(r.mix, drawing, sheet); keep(key, d); return d; }   /* a scene: several drawings on one page */
+    if (r.mix) { await file('scene.js'); const d = await SCENE.compose(r.mix, perfect, sheet); keep(key, d); return d; }   /* a scene: several drawings on one page */
     await need(r.p); const f = find(r), wide = r.k === 'animal' || r.k === 'scene', s = new Sketch(f.views ? f.id + (r.v || 0) : f.id);
     (f.views ? f.views[r.v || 0] : f).draw(s); const d = { W: 400, H: 500, clips: [], ...(wide ? s.finish(500, 400) : s.finish()) };
     d.steps = Array.from(d.steps, t => ({ say: t.say, hint: t.hint, guide: t.guide, lines: Array.from(t.lines, l => ({ ...l })) }));   /* plain copies: the portraits hand back a list that cannot leave a worker */
@@ -30,16 +38,22 @@ const ENGINE = (() => {
     const G = d.grads.map(g => { const q = c.createRadialGradient(g.x, g.y, 0, g.x, g.y, g.r); g.c.forEach((k, i) => q.addColorStop(i / (g.c.length - 1), k)); return q; }), K = d.clips.map(p => new Path2D(p));
     for (const f of d.fills) { c.fillStyle = f.c[0] === '@' ? G[+f.c.slice(1)] : f.c; const p = new Path2D(f.d), rule = f.e ? 'evenodd' : 'nonzero'; if (f.k >= 0) { c.save(); c.clip(K[f.k]); c.fill(p, rule); c.restore(); } else c.fill(p, rule); }
   }
+  const GRAPHITE = '#33363a', teeth = {}, tooth = kind => teeth[kind] || (teeth[kind] = HAND.paper(kind, sheet));
+  /* one layer of the picture, with the paper showing through it */
+  const layer = (w, h, at, kind, paint) => { const s = sheet(w, h), c = s.getContext('2d'); at(c); paint(c); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'destination-out'; const p = c.createPattern(tooth(kind), 'repeat'); c.fillStyle = p; if (kind === 'fill') { const k = Math.max(.75, Math.min(w, h) / 420); c.scale(k, k); } c.fillRect(0, 0, w * 2, h * 2); return s; };
   const pen = (c, L, w) => { for (const l of L) { c.lineWidth = w * l.w; c.stroke(new Path2D(l.d)); } };
-  const ink = c => { c.lineCap = c.lineJoin = 'round'; c.strokeStyle = '#2b2e31'; };
+  const ink = c => { c.lineCap = c.lineJoin = 'round'; c.strokeStyle = c.fillStyle = GRAPHITE; };
+  const pencil = (c, d, fat) => { ink(c); c.lineWidth = fat; for (const t of d.steps) if (!t.guide) for (const l of t.lines) { const p = new Path2D(l.o); c.fill(p); if (fat) c.stroke(p); } };
+  /* the whole finished picture on a sheet of its own */
+  const picture = (d, w, h, at, fat) => { const s = sheet(w, h), c = s.getContext('2d'), crop = c => { at(c); c.beginPath(); c.rect(0, 0, d.W, d.H); c.clip(); }; if (d.fills.length) c.drawImage(layer(w, h, crop, 'fill', c => colours(c, d)), 0, 0); c.drawImage(layer(w, h, crop, 'line', c => pencil(c, d, fat)), 0, 0); return s; };
 
   /* one finished picture */
-  async function thumb({ r, w, h }) { const d = await drawing(r), s = sheet(w, h), c = s.getContext('2d'); fit(c, d, 0, 0, w, h); ink(c); colours(c, d); for (const t of d.steps) if (!t.guide) pen(c, t.lines, 3.3); return s; }
-  /* every stage side by side on one long sheet: earlier lines in ink, the newest in colour */
+  async function thumb({ r, w, h }) { const d = await drawing(r), k = Math.min(w / d.W, h / d.H); return picture(d, w, h, c => fit(c, d, 0, 0, w, h), k > 1 ? 0 : Math.min(1.1, .55 / k)); }
+  /* every stage side by side on one long sheet: earlier lines in pencil, the newest in colour */
   async function strip({ r, w, h, top, gap, now }) {
     const d = await drawing(r), n = d.steps.length, s = sheet((w + gap) * (n + 1), h), c = s.getContext('2d'), base = sheet(w, h), b = base.getContext('2d'); fit(b, d, 0, top, w, h - top, .05); ink(b);
-    d.steps.forEach((t, i) => { const x = i * (w + gap); c.drawImage(base, x, 0); c.save(); c.beginPath(); c.rect(x, 0, w, h); c.clip(); fit(c, d, x, top, w, h - top, .05); c.lineCap = c.lineJoin = 'round'; c.strokeStyle = t.guide ? '#6fb1dc' : now; pen(c, t.lines, t.guide ? 5 : 9); c.restore(); if (t.guide) b.strokeStyle = '#a9d0ea'; pen(b, t.lines, t.guide ? 4 : 5.5); b.strokeStyle = '#2b2e31'; });
-    const x = n * (w + gap); c.save(); fit(c, d, x, top, w, h - top, .05); ink(c); colours(c, d); for (const t of d.steps) if (!t.guide) pen(c, t.lines, 5); c.restore(); return s;
+    d.steps.forEach((t, i) => { const x = i * (w + gap); c.drawImage(base, x, 0); c.save(); c.beginPath(); c.rect(x, 0, w, h); c.clip(); fit(c, d, x, top, w, h - top, .05); c.lineCap = c.lineJoin = 'round'; c.strokeStyle = t.guide ? '#6fb1dc' : now; pen(c, t.lines, t.guide ? 5 : 9); c.restore(); if (t.guide) b.strokeStyle = '#a9d0ea'; pen(b, t.lines, t.guide ? 4 : 5.5); b.strokeStyle = GRAPHITE; });
+    c.drawImage(picture(d, w, h, c => fit(c, d, 0, top, w, h - top, .05), 2.2), n * (w + gap), 0); return s;
   }
   /* turn a photo or picture into lines */
   async function trace(m) { await file('trace.js'); return TRACE(m); }

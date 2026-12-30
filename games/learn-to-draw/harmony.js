@@ -70,6 +70,8 @@ const opt = { colour: false, guides: true, trace: false, only: false }, last = (
 const ICON = { play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z"/></svg>', pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h4v14H3zM9 1h4v14H9z"/></svg>' };
 const paint = c => c[0] === '@' ? `url(#s${c.slice(1)})` : c, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+/* the paper is a little rough, so pencil and colour do not cover it completely. Two rectangles in the colour of the pad, see-through except for its tooth, lie over the colours and over the lines */
+let rough = false; const tooth = () => { if (rough) return; rough = true; const make = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }); for (const k of ['fill', 'line']) $(k === 'fill' ? 'paperF' : 'paperL').setAttribute('href', HAND.paper(k, make).toDataURL()); };
 /* a word on the paper while a drawing is on its way, or when it did not arrive */
 const waiting = (s, again) => { const w = $('wait'); w.hidden = !s; w.textContent = s; $('stage').style.opacity = s ? .15 : ''; if (again) { const b = document.createElement('button'); b.className = 'btn'; b.textContent = 'Try again'; b.onclick = again; w.append(document.createElement('br'), b); } };
 let tied = [];   /* work asked for by the drawing on the page. The next drawing cancels what has not started */
@@ -78,9 +80,10 @@ async function load(f, v = 0, at = 1, go = false) {
   const my = ++turn; stop(); live = null; tied.splice(0).forEach(p => p.drop()); const slow = setTimeout(() => my === turn && waiting('Getting the drawing…'), 500); let d; try { if (f.own) { if (!f.data) f.now = true; await lines(f); } d = await tie(crew.ask({ job: 'drawing', r: refOf(f, v) }, () => -1e9, true)); } catch (e) { console.error(e); clearTimeout(slow); if (my !== turn) return; if (f.own) { waiting(''); told(why(e)); } else waiting(`“${f.n}” did not load. Check your internet connection.`, () => load(f, v, at, go)); return false; } clearTimeout(slow); if (my !== turn) return; waiting('');
   const other = !item || item.id !== f.id; item = f; view = v; draw = d; mine = []; music.i = -1; setHue(hueDeg(f.c, f.id));
   const wide = d.W > d.H; $('stage').setAttribute('viewBox', `0 0 ${d.W} ${d.H}`); $('paper').classList.toggle('wide', wide); $('paper').style.aspectRatio = d.W * 4 === d.H * 5 || d.W * 5 === d.H * 4 ? '' : `${d.W}/${d.H}`; $('paper').classList.toggle('scene', f.k === 'scene' || /^(city|nature|mix|sunrise|sunset|ocean|winter|spring|summer|fall|campfire|camping|christian)-/.test(f.id));
+  tooth(); for (const id of ['sheet', 'toothF', 'toothL']) { $(id).setAttribute('width', d.W); $(id).setAttribute('height', d.H); }
   $('defs').innerHTML = d.grads.map((g, i) => `<radialGradient id="s${i}" gradientUnits="userSpaceOnUse" cx="${g.x}" cy="${g.y}" r="${g.r}">${g.c.map((c, k) => `<stop offset="${k / (g.c.length - 1)}" stop-color="${c}"/>`).join('')}</radialGradient>`).join('') + d.clips.map((c, i) => `<clipPath id="sc${i}"><path d="${c}"/></clipPath>`).join('');
   $('fills').innerHTML = d.fills.map((q, i) => `<path d="${q.d}"${q.e ? ' fill-rule="evenodd"' : ''}${q.k >= 0 ? ` clip-path="url(#sc${q.k})"` : ''} style="fill:${paint(q.c)};--d:${r1(i / d.fills.length * 1.1)}s"/>`).join('');
-  $('lines').innerHTML = d.steps.map(s => `<g class="${s.guide ? 'guide' : ''}">${s.lines.map(l => `<path d="${l.d}"${l.w === 1 ? '' : ` style="stroke-width:${(2.6 * l.w).toFixed(2)}"`}/>`).join('')}</g>`).join('');
+  $('lines').innerHTML = d.steps.map(s => `<g class="${s.guide ? 'guide' : ''}">${s.lines.map(l => `<path d="${l.o}"/>`).join('')}</g>`).join('');
   const N = $('name'); N.textContent = f.n; N.className = f.n.length > 34 ? 'xl' : f.n.length > 17 ? 'long' : ''; $('latin').textContent = (f.l || '').replace(/  also .*/, ''); $('tip').textContent = d.tip; $('guides').hidden = !d.steps.some(s => s.guide); $('mixer').hidden = !f.mix; $('mineOpts').hidden = !f.own; if (f.own) { $('detail').value = f.detail; $('drop').hidden = f.url; } if (f.mix) $('theme').value = f.mix.wish || '';
   $('bar').max = last(); $('stage').setAttribute('aria-label', `Line drawing: ${f.n}${d.views ? ', ' + d.views[v] : ''}`);
   step = Math.max(1, Math.min(at > 0 && at < 1 ? Math.ceil(d.steps.length * at) : at, last())); versions(other); reel(my); drawMine(); show(); store.set('last', keyOf(f, v)); store.set('lastref', f.own ? null : { ...f, v });
@@ -89,7 +92,7 @@ async function load(f, v = 0, at = 1, go = false) {
 /* paint the page as it should look at the current step */
 function show(animate = false) {
   cancelAnimationFrame(raf); const end = step === last(); if (!animate || end) tool.away(); const G = $('lines').children;
-  for (let i = 0; i < G.length; i++) { const g = G[i], hide = i >= step || (g.classList.contains('guide') && (end || !opt.guides)); g.style.display = hide ? 'none' : ''; g.classList.toggle('now', i === step - 1); if (g.live) { g.live = 0; for (const p of g.children) { p.style.strokeDasharray = p.style.strokeDashoffset = p.style.visibility = ''; } } }
+  for (let i = 0; i < G.length; i++) { const g = G[i], hide = i >= step || (g.classList.contains('guide') && (end || !opt.guides)); g.style.display = hide ? 'none' : ''; g.classList.toggle('now', i === step - 1); if (g.live) { g.live = 0; for (const p of g.children) { if (p.full) p.setAttribute('d', p.full); p.style.visibility = ''; } } }
   const was = $('top').classList.contains('done'); $('top').classList.toggle('done', end); $('fills').classList.toggle('on', end || opt.colour); $('stage').classList.toggle('trace', opt.trace); $('stage').classList.toggle('mine', opt.trace && opt.only);
   const s = draw.steps[step - 1], word = unit(item);
   $('count').textContent = end ? last() === 2 ? `${word} done` : `All ${last() - 1} ${word.toLowerCase()}s done` : `${word} ${step} of ${last() - 1}`;
@@ -112,24 +115,24 @@ tool.pick(store.get('tool', 'pencil')); $('tool').onchange = e => { store.set('t
 function trail(g, s) {
   const speed = +$('speed').value, L = s.lines.reduce((a, l) => a + l.l, 0) || 1, P = [...g.children], n = P.length, ms = Math.min(isTech(item) ? 8000 : n > 40 ? 5000 : 2400, Math.max(260, L * 2.1)) / speed;
   if (g.style.display === 'none') { tool.away(); lineNote(); return calm.matches ? 500 / speed : 0; }
-  const len = P.map(p => p.getTotalLength() || .1), spot = (i, q) => P[i].getPointAtLength(len[i] * q), guide = !opt.trace; if (!guide) tool.away();
+  const len = s.lines.map(l => l.l || .1), spot = (i, q) => HAND.at(s.lines[i], q), guide = !opt.trace, whole = p => { p.setAttribute('d', p.full); p.style.visibility = ''; }; if (!guide) tool.away();
   if (calm.matches) { if (guide) { const e = spot(n - 1, 1); tool.put(e.x, e.y); tool.come(); } lineNote(); return 500 / speed; }
   /* when each stroke starts, and the hop through the air before it */
   let end = 0, from = guide && tool.here() ? [tool.x, tool.y] : null; const begin = [], hop = [], took = [];
   P.forEach((p, i) => { const a = spot(i, 0), gap = from ? Math.hypot(a.x - from[0], a.y - from[1]) : 0; hop[i] = !from ? 220 / speed : gap > 5 && (n <= 14 || !i) ? Math.min(420, 110 + gap * 1.1) / Math.max(1, speed) : 0; begin[i] = end; took[i] = s.lines[i].l / L * ms; end += hop[i] + took[i]; const z = n <= 14 ? spot(i, 1) : a; from = [z.x, z.y]; });
-  g.live = 1; P.forEach((p, i) => { if (!s.lines[i].dot) { p.style.strokeDasharray = `${len[i]} ${len[i] + 9}`; p.style.strokeDashoffset = len[i]; } p.style.visibility = 'hidden'; });
+  g.live = 1; P.forEach((p, i) => { p.full = s.lines[i].o; p.style.visibility = 'hidden'; });
   const t0 = performance.now(), first = spot(0, 0); let on = 0, was = [tool.x, tool.y], off = [0, 0], since = 0;
   if (guide && !tool.here()) { tool.put(first.x, first.y); was = [first.x, first.y]; tool.come(); } lineNote();
   const tick = now => {
-    const t = now - t0, old = on; while (on < n - 1 && t >= begin[on + 1]) { P[on].style.strokeDasharray = P[on].style.visibility = ''; on++; if (n <= 60 || on % 6 === 0) lineNote(); }
+    const t = now - t0, old = on; while (on < n - 1 && t >= begin[on + 1]) { whole(P[on]); on++; if (n <= 60 || on % 6 === 0) lineNote(); }
     if (on !== old) was = [tool.x, tool.y];
     const p = P[on], u = t - begin[on], q = Math.max(0, Math.min(1, (u - hop[on]) / (took[on] || 1)));
     if (u < hop[on]) { const a = spot(on, 0), e = u / hop[on], k = e * e * (3 - 2 * e); if (guide) tool.put(was[0] + (a.x - was[0]) * k, was[1] + (a.y - was[1]) * k, Math.sin(Math.PI * e) * Math.min(22, Math.hypot(a.x - was[0], a.y - was[1]) * .16)); }
     else {
-      p.style.visibility = ''; if (!s.lines[on].dot) p.style.strokeDashoffset = len[on] * (1 - q);
+      p.style.visibility = ''; if (!s.lines[on].dot) p.setAttribute('d', q < 1 ? HAND.part(s.lines[on].q, q) || 'M0 0' : p.full);
       if (guide) { const c = spot(on, q); if (on !== old && !hop[on]) { off = [was[0] - c.x, was[1] - c.y]; since = now; } const k = Math.exp((since - now) / 45), w = Math.min(1, len[on] / 40); tool.put(c.x + off[0] * k, c.y + off[1] * k, 0, Math.sin(now / 95) * 1.6 * w); }
     }
-    if (t < end) raf = requestAnimationFrame(tick); else { P.forEach(p => { p.style.strokeDasharray = p.style.strokeDashoffset = p.style.visibility = ''; }); if (guide) { const c = spot(n - 1, 1); tool.put(c.x, c.y, playing ? 0 : 7); } }
+    if (t < end) raf = requestAnimationFrame(tick); else { P.forEach(whole); if (guide) { const c = spot(n - 1, 1); tool.put(c.x, c.y, playing ? 0 : 7); } }
   };
   raf = requestAnimationFrame(tick); return end;
 }
@@ -212,7 +215,7 @@ const INDEX = [
 {
   const spot = new Map(INDEX.flatMap(([, L], i) => L.split('|').map((n, j) => [n, [i, j]]))), rows = INDEX.map(() => []); SHELF.forEach((t, i) => { const [a, j] = spot.get(t.name) || [INDEX.length - 1, 99 + i]; rows[a].push([j, i, t]); });
   const entry = (k, n, c, img) => `<button data-t="${k}"><img src="${img}" alt="" loading="lazy" decoding="async"><b>${n}</b><small>${c}</small></button>`, drawer = (n, L) => `<section class="drawer"><h3>${n}</h3><div class="row">${L}</div></section>`;
-  $('tiles').innerHTML = drawer('Make your own', entry('mix', 'Make a scene', 'A new one every time', 'scene-cover.svg') + entry('mine', 'My pictures', 'Import your own', 'mine-cover.svg') + entry('any', 'Surprise me', 'Any one of them', 'built/cover-dragons-and-unicorns.svg')) + rows.map((L, a) => drawer(INDEX[a][0], L.sort((p, q) => p[0] - q[0]).map(([, i, t]) => entry(i, t.name, t.n.toLocaleString(), 'built/' + t.cover)).join(''))).join('');
+  $('tiles').innerHTML = drawer('Make your own', entry('mix', 'Make a scene', 'A new one every time', 'scene-cover.webp') + entry('mine', 'My pictures', 'Import your own', 'mine-cover.webp') + entry('any', 'Surprise me', 'Any one of them', 'built/cover-dragons-and-unicorns.svg')) + rows.map((L, a) => drawer(INDEX[a][0], L.sort((p, q) => p[0] - q[0]).map(([, i, t]) => entry(i, t.name, t.n.toLocaleString(), 'built/' + t.cover)).join(''))).join('');
 }
 /* the last tile is the visitor's own: imported pictures and the ones in the folder my-pictures */
 const MINE = SHELF.push({ name: 'My pictures', n: 0 }) - 1;

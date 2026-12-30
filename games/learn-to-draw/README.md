@@ -34,6 +34,7 @@ That is all. **Do not add script tags to `index.html`, and do not add counts any
 - `index.html`, `harmony.js`: the page, the player, the colours, the notes and the gallery
 - `engine.js`: works out drawings and paints the small pictures, in the background. A file of drawings is fetched only when somebody opens something from it
 - `build.js`: makes the folder `built` from the drawing files. Each file is wrapped on its own, so a helper with the same name in two files cannot break anything
+- `hand.js`: the hand that draws. Every drawing passes through it on its way to the page, so no file of drawings has to do anything for it: pencil lines that press harder and softer, wander a little and do not quite close, and coloured pencil that misses the line here and there. `STEADY` lists the files that are drawn with a ruler. Change the look here, once, not in the drawings
 - `sketch.js`: the drawing engine. It hides the lines that pass behind something in front
 - Every other `.js` file here holds drawings. The animals are `rig-quad.js` to `critters.js`, and the landscapes are `scene-kit.js`, `scenes1.js` and `scenes2.js`
 - Finished drawings are remembered in this browser
