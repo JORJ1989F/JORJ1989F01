@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><script src="../shared/gamekit.js" data-game="learn-to-fold" data-kind="app" data-levels="open" data-esc="1"></script><script src="../shared/stamp.js" data-updated="2026-12-28 15:32 ET" defer></script>
+<meta charset="utf-8"><script src="../shared/gamekit.js" data-game="learn-to-fold" data-kind="app" data-levels="open" data-esc="1"></script><script src="../shared/stamp.js" data-updated="2026-12-29 22:13 ET" defer></script>
 <script src="../shared/hubpad.js" data-app="learn-to-fold"></script>
 <title>Learn to fold</title>
 <meta name="claude:search" content="A bookcase full of finished origami models, 500 paper airplanes and 100 folding techniques. Pick one, and realistic paper on an oak table folds itself step by step, with a dashed line showing where to fold and an arrow showing which way, so you can copy each fold with your own sheet. Play, step, drag the slider, slow it down or turn the table. Also: how to make origami, paper crane, paper airplane folding instructions, animated origami diagrams.">
@@ -89,7 +89,7 @@ select option{color:#10254a;background:#fff}
 #say{font-size:24px;line-height:1.18;font-weight:700;margin-top:3px;text-wrap:balance}
 #hint{margin-top:7px;max-width:46ch;font-size:17px}
 #facts{margin-top:6px;font-size:15px;max-width:46ch}#back{align-self:flex-start;margin-bottom:10px;background:var(--btn)}
-#refs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#refs button{min-height:36px;padding:0 12px;border:0;border-radius:18px;background:var(--mark);color:#fff;font-weight:600;font-size:14px}#refs button::before{content:"\25B6";font-size:10px;margin-right:7px;vertical-align:1px}
+#refs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#refs:not(:empty){margin-bottom:8px}#refs button{min-height:36px;padding:0 12px;border:0;border-radius:18px;background:var(--mark);color:#fff;font-weight:600;font-size:14px}#refs button::before{content:"\25B6";font-size:10px;margin-right:7px;vertical-align:1px}
 #say.long{font-size:19px;line-height:1.3}#keyfold{margin-top:12px}#keyfold summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}#keyfold p{font-size:16px;max-width:48ch}
 #ctl{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:10px;margin-top:10px}
 #ctl button{min-height:58px;border:0;border-radius:29px;background:var(--btn);font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:9px}
@@ -102,15 +102,16 @@ select option{color:#10254a;background:#fff}
 #papers [aria-pressed=true] i{box-shadow:0 0 0 2px var(--bg),0 0 0 5px var(--ink)}
 /* the whole screen for the paper, with the words and buttons below it, or beside it on a phone held sideways, so that they never cover the paper */
 #lesson.big{position:fixed;inset:0;z-index:20;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);gap:0;padding:0;background:#10254a}
-.big #stage{height:auto;min-height:0;margin:0;border-radius:0}.big #about,.big #name,.big #opts,.big #papers,.big #facts,.big #keyfold,.big #back{display:none}
+.big #stage{height:auto;min-height:0;margin:0;border-radius:0}.big #about,.big #name,.big #opts,.big #papers,.big #facts,.big #keyfold{display:none}
+.big #back{position:fixed;left:max(10px,env(safe-area-inset-left));top:10px;z-index:1;margin:0;max-width:calc(100vw - 190px);border:0;background:#10254ad9;color:#fff;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.big #back:hover{background:#10254a}
 .big #panel{padding:14px max(20px,calc((100vw - 1100px)/2)) max(12px,env(safe-area-inset-bottom));background:#10254a;color:#fff;--soft:#b9d3e8;--btn:#2b4b7a;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,1fr);column-gap:32px;align-items:center}
-.big #now{margin:0;padding:0;border:0;min-height:0;height:124px;overflow:auto;grid-row:1/3}.big #ctl{margin:0}
+.big #now{margin:0;padding:0;border:0;min-height:0;height:clamp(124px,24svh,210px);overflow:auto;grid-row:1/3}.big #ctl{margin:0}
 @media(max-width:820px){
  #lesson{grid-template-columns:minmax(0,1fr);gap:10px}
  #stage{height:min(92vw,calc(100svh - 356px));min-height:270px;margin-inline:-16px;border-radius:0}
  #now{order:-4;margin-top:0;padding-top:0;border:0;min-height:128px}#ctl{order:-3;margin-top:2px}#bar{order:-2}#opts{order:-1}
  #say{font-size:21px}#hint{font-size:16px}#panel h2{font-size:32px;margin-top:18px}#ctl button{min-height:52px;font-size:16px}
- .big #panel{display:flex;padding:12px 16px max(12px,env(safe-area-inset-bottom))}.big #now{min-height:0;height:132px}.big #stage{margin:0;height:auto;min-height:0}
+ .big #panel{display:flex;align-items:stretch;padding:12px 16px max(28px,env(safe-area-inset-bottom))}.big #now{min-height:0;height:clamp(132px,25svh,220px)}.big #stage{margin:0;height:auto;min-height:0}
 }
 @media(max-height:520px) and (min-width:560px){
  #lesson.big{grid-template:minmax(0,1fr)/minmax(0,1fr) clamp(270px,38vw,360px)}
@@ -186,20 +187,20 @@ select option{color:#10254a;background:#fff}
 </main>
 </div>
 
-<script>window.FOLD_V={"data/planes.json":"e1a5bbf1","data/plans.json":"d9f190a8","data/sheets.json":"a5c5362d","data/techniques.json":"d64971c8","img/board.webp":"87b84f72","img/cut-planes-0.webp":"6a0ebcaa","img/cut-planes-1.webp":"559e9789","img/cut-planes-2.webp":"b9e59c46","img/cut-planes-3.webp":"db3cdeec","img/cut-planes-4.webp":"29d5feb1","img/cut-planes-5.webp":"7d362d5f","img/cut-planes-6.webp":"6e83821c","img/cut-planes-7.webp":"9ed6d561","img/cut-planes-8.webp":"0d199c6c","img/cut-planes-9.webp":"f8134ab6","img/cut-plans-0.webp":"42659519","img/cut-plans-1.webp":"9e871605","img/cut-plans-2.webp":"2b7bc919","img/cut-plans-27.webp":"e09cb4fa","img/cut-plans-28.webp":"845948a3","img/cut-plans-29.webp":"b23f78c7","img/cut-plans-3.webp":"37370493","img/cut-plans-32.webp":"20529db2","img/cut-plans-34.webp":"b0d35467","img/cut-plans-36.webp":"bd8fa8e7","img/cut-plans-37.webp":"15db0e4d","img/cut-plans-38.webp":"9a4bdaba","img/cut-plans-39.webp":"b663078b","img/cut-plans-4.webp":"dfef01dc","img/cut-plans-40.webp":"85bb636d","img/cut-plans-41.webp":"358fa659","img/cut-plans-42.webp":"846c8945","img/cut-plans-43.webp":"157e0545","img/cut-plans-44.webp":"004346aa","img/cut-plans-5.webp":"cb590d98","img/cut-plans-6.webp":"52a75d0d","img/cut-plans-7.webp":"6c83ed2f","img/cut-plans-8.webp":"3dac48e1","img/cut-plans-9.webp":"dc465ba7","img/cut-sheets-0.webp":"5d7dfc33","img/cut-sheets-1.webp":"b52d4de6","img/cut-sheets-2.webp":"b9e752c8","img/cut-sheets-3.webp":"f22b586b","img/cut-sheets-4.webp":"432b66b6","img/cut-sheets-5.webp":"a5891355","img/cut-sheets-6.webp":"fb7abfa7","img/cut-start-0.webp":"ef968c92","img/cut-techs-0.webp":"172ce00a","img/cut-techs-1.webp":"e3fb65b9","img/oak.webp":"f745c79c","img/shelf.webp":"61c9ad74","img/techs-0.jpg":"73fde4db","img/techs-1.jpg":"1dd40ef7"}</script>
+<script>window.FOLD_V={"data/planes.json":"e1a5bbf1","data/plans.json":"d9f190a8","data/sheets.json":"a5c5362d","data/techniques.json":"d64971c8","img/board.webp":"87b84f72","img/cut-planes-0.webp":"6a0ebcaa","img/cut-planes-1.webp":"559e9789","img/cut-planes-2.webp":"b9e59c46","img/cut-planes-3.webp":"db3cdeec","img/cut-planes-4.webp":"29d5feb1","img/cut-planes-5.webp":"7d362d5f","img/cut-planes-6.webp":"6e83821c","img/cut-planes-7.webp":"9ed6d561","img/cut-planes-8.webp":"0d199c6c","img/cut-planes-9.webp":"f8134ab6","img/cut-plans-0.webp":"42659519","img/cut-plans-1.webp":"9e871605","img/cut-plans-2.webp":"2b7bc919","img/cut-plans-27.webp":"e09cb4fa","img/cut-plans-28.webp":"845948a3","img/cut-plans-29.webp":"b23f78c7","img/cut-plans-3.webp":"37370493","img/cut-plans-32.webp":"20529db2","img/cut-plans-34.webp":"b0d35467","img/cut-plans-36.webp":"bd8fa8e7","img/cut-plans-37.webp":"15db0e4d","img/cut-plans-38.webp":"9a4bdaba","img/cut-plans-39.webp":"b663078b","img/cut-plans-4.webp":"dfef01dc","img/cut-plans-40.webp":"85bb636d","img/cut-plans-41.webp":"358fa659","img/cut-plans-42.webp":"846c8945","img/cut-plans-43.webp":"157e0545","img/cut-plans-44.webp":"004346aa","img/cut-plans-5.webp":"cb590d98","img/cut-plans-6.webp":"52a75d0d","img/cut-plans-7.webp":"6c83ed2f","img/cut-plans-8.webp":"3dac48e1","img/cut-plans-9.webp":"dc465ba7","img/cut-sheets-0.webp":"5d7dfc33","img/cut-sheets-1.webp":"b52d4de6","img/cut-sheets-2.webp":"b9e752c8","img/cut-sheets-3.webp":"f22b586b","img/cut-sheets-4.webp":"432b66b6","img/cut-sheets-5.webp":"a5891355","img/cut-sheets-6.webp":"fb7abfa7","img/cut-start-0.webp":"ef968c92","img/cut-techs-0.webp":"172ce00a","img/cut-techs-1.webp":"79b2aa4d","img/oak.webp":"f745c79c","img/shelf.webp":"61c9ad74","img/techs-0.jpg":"73fde4db","img/techs-1.jpg":"1dd40ef7"}</script>
 <script src="fold.js?c5dbf7dd"></script>
 <script src="models.js?8a877d5d"></script>
 <script src="planes.js?762946fa"></script>
 <script src="dsl.js?45dfd1a6"></script>
-<script src="techs.js?06838a1f"></script>
+<script src="techs.js?048c3f32"></script>
 <script src="origami.js?0f74d2ec"></script>
 <script src="prints.js?31458e18"></script>
 <script src="sheets.js?2ba834e2"></script>
-<script src="library.js?bdf17776"></script>
-<script src="paper.js?b394b5c3"></script>
-<script src="stage.js?ea6ec3e0"></script>
+<script src="library.js?ddbca49f"></script>
+<script src="paper.js?44756eb3"></script>
+<script src="stage.js?815c1e15"></script>
 <script src="sims.js?6b0707d0"></script>
 <script src="cuts.js?38c9140d"></script>
-<script src="app.js?188c2176"></script>
+<script src="app.js?413a5a38"></script>
 </body>
 </html>

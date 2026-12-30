@@ -7,10 +7,10 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)');
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('fold-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('fold-' + k, JSON.stringify(v)); } catch { } } };
 /* on the web pages every file carries a mark of its contents (tools/stamp.py), so that a browser never mixes an old file with a new one */
 const fresh = f => { const v = window.FOLD_V && window.FOLD_V[f]; return v ? f + '?' + v : f; };
-const byId = new Map(MODELS.map(m => [m.id, m])), find = id => byId.get(id) || null; let LIB = { start: MODELS, plans: [], sheets: [], planes: [], techs: [] };
+const byId = new Map(MODELS.map(m => [m.id, m])), find = id => byId.get(id) || null; let LIB = { start: MODELS, plans: [], sheets: [], planes: [], techs: [], kids: [], best: [] };
 
 const ICON = { play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z"/></svg>', pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h4v14H3zM9 1h4v14H9z"/></svg>' };
-const done = new Set(store.get('done', [])), opt = { wait1: false, loop: false, lines: true, ...store.get('opt', {}) }; opt.loop = false;
+const saved = store.get('done', []), done = new Set(Array.isArray(saved) ? saved : []), opt = { wait1: false, loop: false, lines: true, ...store.get('opt', {}) }; opt.loop = false;
 let stage = null, small = null, item = null, G = null, sheet = null, steps = [], at = 0, playing = false, target = null, paper = '', shown = '', marksKey = '', dirty = true, thumbs = [], last = 0, turn = { yaw: 0, pitch: 0, zoom: 1 }, cam = null, slow = 0, cameFrom = null;
 
 /* ---------- time: how long each move takes, in seconds at normal speed ---------- */
@@ -37,7 +37,8 @@ function frame(s, p) {
 }
 function wanted(pos) {
   const s = pos.s, last = s.parts[s.parts.length - 1], f = frame(s, pos.end || (pos.q === last && pos.k >= 1) ? null : pos.q.p), as = stage.cw / stage.ch, half = Math.tan(15 * Math.PI / 180), si = Math.sin(f.pitch * Math.PI / 180); let e = 1; if (f.dist && pos.i) e = smooth(pos.t / s.long * 1.5);
-  const fit = q => { const by = q.h * Math.sin(q.pitch * Math.PI / 180) / 2 / half, bx = q.w / 2 / (half * Math.min(as, as >= 1 ? 9 : 1) * (as >= 1 ? 1 : 1)); return q.dist ? q.dist * (as < 1 ? 1.05 : 1) : Math.max(by, bx) * 1.2 + .28; }, g = f.dist && pos.i ? frame(steps[pos.i - 1]) : f;
+  /* on a tall screen Stage.camera keeps the width in view and shows more above and below */
+  const fit = q => { const by = q.h * Math.sin(q.pitch * Math.PI / 180) / 2 / half * Math.min(1, as), bx = q.w / 2 / (half * Math.max(1, as)); return q.dist ? q.dist * (as < 1 ? 1.05 : 1) : Math.max(by, bx) * 1.2 + .28; }, g = f.dist && pos.i ? frame(steps[pos.i - 1]) : f;
   /* paper that swings up comes closer: step back a little while it does */
   const m = pos.q.p, up = f.dist ? 0 : m.kind === 'turn' ? f.w * .8 : m.kind === 'fold' && !m.pose ? Math.min(m.reach || 0, 2) : m.kind === 'slide' ? m.over || 0 : 0, far = 1 + .42 * Math.min(1.1, up / Math.max(f.w, f.h)) * Math.sin(Math.PI * pos.k) * 2;
   return { x: mix(g.x, f.x, e), y: mix(g.y, f.y, e), z: mix(g.z, f.z, e), pitch: mix(g.pitch, f.pitch, e), yaw: mix(g.yaw, f.yaw, e), dist: mix(fit(g), fit(f), e) * far };
@@ -161,8 +162,9 @@ function big(on) { $('lesson').classList.toggle('big', on); $('full').textConten
 $('full').onclick = () => { const on = !$('lesson').classList.contains('big'); big(on); try { const p = on ? $('lesson').requestFullscreen?.() : document.fullscreenElement && document.exitFullscreen(); p?.catch?.(() => { }); } catch { } };
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) big(false); else size(); });
 addEventListener('keydown', e => {
-  if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
-  if (e.key === 'ArrowRight') { e.preventDefault(); $('next').click(); } else if (e.key === 'ArrowLeft') { e.preventDefault(); $('prev').click(); } else if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); $('play').click(); } else if (e.key === 'Escape' && $('lesson').classList.contains('big')) big(false);
+  /* only at the table: on the shelves these keys scroll the page as usual */
+  if ($('build').hidden || !item || e.metaKey || e.ctrlKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); $('next').click(); } else if (e.key === 'ArrowLeft') { e.preventDefault(); $('prev').click(); } else if (e.key === ' ' && !/BUTTON|SUMMARY/.test(e.target.tagName)) { e.preventDefault(); $('play').click(); } else if (e.key === 'Escape' && $('lesson').classList.contains('big')) big(false);
 });
 /* drag to look around, pinch or Ctrl and scroll to come closer */
 {
@@ -182,12 +184,12 @@ const spot = m => { const k = m.kind, i = k === 'plans' || k === 'sheets' ? m.pl
 const picture = m => { const [n, f, cut] = spot(m); return `${cut ? '' : 'class="photo" '}data-s="${cut ? `cut-${f}.webp` : f + '.jpg'}" style="background-position:${n % 10 / 9 * 100}% ${Math.floor(n / 10) / 4 * 100}%"`; };
 const place1 = m => `<button class="m${done.has(m.id) ? ' done' : ''}" data-id="${m.id}" title="${esc(m.name)}${m.kind === 'techs' ? '' : `. ${m.level}, ${m.n} steps`}"><i ${picture(m)}></i><b>${esc(m.name)}</b></button>`;
 const near = 'IntersectionObserver' in window ? new IntersectionObserver(E => { for (const e of E) if (e.isIntersecting) { e.target.style.backgroundImage = `url(${fresh('img/' + e.target.dataset.s)})`; near.unobserve(e.target); } }, { rootMargin: '900px 0px' }) : null;
-function hits() { const w = $('q').value.toLowerCase().trim().split(/\s+/).filter(Boolean), l = $('lev').value, L = ofKind(kind).filter(m => (!l || m.level === l) && w.every(q => m.hay.includes(q))); if (w.length) { const s = m => w.every(q => m.name.toLowerCase().includes(q)) ? 0 : 1; L.sort((a, b) => s(a) - s(b)); } return L; }
+function hits() { const w = Library.asked($('q').value), l = $('lev').value, L = ofKind(kind).filter(m => (!l || m.level === l) && w.every(q => q.some(v => m.hay.includes(v)))); if (w.length) { /* the name itself first, then names with that word, names with those letters, and the rest */ const s = m => { const n = m.find.split(' '); return n.length === w.length && w.every((q, i) => q.includes(n[i])) ? 0 : w.every(q => q.some(v => n.includes(v))) ? 1 : w.every(q => q.some(v => m.find.includes(v) || m.tags.includes(v))) ? 2 : 3; }; L.sort((a, b) => s(a) - s(b)); } return L; }
 function fill() {
   const H = hits(), found = $('q').value.trim(), G = new Map(); /* the favourites stand on top, and on their own shelves too */ if (kind === 'all' && !found && !$('lev').value && LIB.best.length) G.set('Fun for kids', LIB.best.slice()); for (const m of H) { const k = found ? 'Found' : shelfOf(m); G.has(k) ? G.get(k).push(m) : G.set(k, [m]); } const row = k => kind === 'kids' && k.startsWith('Toys') ? -1 : Library.rank(k), R = [...G].sort((a, b) => row(a[0]) - row(b[0])); G.clear(); for (const [k, L] of R) G.set(k, L); for (const [k, L] of G) if (!found && k !== 'Fun for kids' && k !== 'Start here' && k !== 'Folding techniques') L.sort((a, b) => Library.LEVEL.indexOf(a.level) - Library.LEVEL.indexOf(b.level) || a.n - b.n);
   near?.disconnect(); $('shelves').innerHTML = [...G].map(([k, L], i) => `<section aria-label="${esc(k)}"><div class="sign band" id="shelf-${i}"><h2>${esc(k)}</h2>${k === 'Fun for kids' ? `<button class="pill" data-kids>See all ${LIB.kids.length}</button>` : `<span>${L.length}</span>`}</div><div class="case">${L.map(place1).join('')}</div></section>`).join(''); for (const e of $('shelves').querySelectorAll('.m i')) near ? near.observe(e) : e.style.backgroundImage = `url(${fresh('img/' + e.dataset.s)})`;
   signs = [...$('shelves').querySelectorAll('.sign')]; $('go').innerHTML = [...G].map(([k, L], i) => `<option value="${i}">${esc(k)} (${L.length})</option>`).join(''); $('go').disabled = signs.length < 2; $('none').hidden = H.length > 0;
-  const n = H.filter(m => done.has(m.id)).length, all = kind === 'all' && !found && !$('lev').value; const T = H.filter(m => m.kind === 'techs').length, M = H.length - T, num = (v, w) => v ? `${v.toLocaleString('en-US')} ${w}${v === 1 ? '' : 's'}` : ''; $('sum').textContent = H.length ? `${[num(M, all ? 'finished model' : kind === 'planes' ? 'airplane' : 'model'), num(T, 'technique')].filter(Boolean).join(' and ')}. Tap one to fold it yourself.${n ? ` You have folded ${n}.` : ''}` : 'Nothing found';
+  const n = H.filter(m => done.has(m.id)).length, all = kind === 'all' && !found && !$('lev').value; const T = H.filter(m => m.kind === 'techs').length, M = H.length - T, num = (v, w) => v ? `${v.toLocaleString('en-US')} ${w}${v === 1 ? '' : 's'}` : ''; $('sum').textContent = H.length ? `${[num(M, all ? 'finished model' : kind === 'planes' ? 'airplane' : 'model'), num(T, 'technique')].filter(Boolean).join(' and ')}. Tap one to fold it yourself.${n ? ` You have folded ${n}.` : ''}` : 'Nothing found'; if (lost.length) $('sum').textContent += ' Some models could not be loaded. Check the connection and open the page again.';
 }
 function setKind(k) { kind = KINDS[k] && (k === 'all' || LIB[k].length) ? k : 'all'; store.set('kind2', kind); $('kinds').innerHTML = Object.keys(KINDS).filter(q => q === 'all' || LIB[q].length).map(q => `<button class="pill" data-k="${q}" aria-pressed="${q === kind}">${KINDS[q]}</button>`).join(''); const L = ofKind(kind), v = $('lev').value; $('lev').innerHTML = '<option value="">Any difficulty</option>' + Library.LEVEL.slice(1).filter(l => L.some(m => m.level === l)).map(l => `<option${l === v ? ' selected' : ''}>${l}</option>`).join(''); fill(); }
 const across = () => { const w = $('shelves').clientWidth; if (!w || w === wide) return; wide = w; $('shelves').style.setProperty('--n', Math.max(2, Math.round(w / 182))); }; new ResizeObserver(across).observe($('shelves'));
@@ -198,11 +200,11 @@ $('shelves').onclick = e => { if (e.target.closest('[data-kids]')) { setKind('ki
 function ticks() { for (const b of document.querySelectorAll(`#shelves [data-id="${item.id}"]`)) b.classList.add('done'); }
 
 /* ---------- going between the shelves and the table ---------- */
-let shelfY = 0;
+let shelfY = 0; const lost = [];
 function show(id, run) {
-  const b = !!id; if (b && $('build').hidden) shelfY = scrollY; $('home').hidden = b; $('build').hidden = !b; if (b) { cameFrom = null; const l = load(id, 0, false); table().then(() => l).then(() => { if (stage && run && item.id === id && !$('build').hidden) { playing = true; label(); } }); document.title = find(id).name + ', step by step'; jump(0); } else { if ($('lesson').classList.contains('big')) big(false); stop(); document.title = 'Learn to fold'; across(); jump(shelfY); }
+  const b = !!id; if (b && $('build').hidden) shelfY = scrollY; $('home').hidden = b; $('build').hidden = !b; if (b) { cameFrom = null; const l = load(id, 0, false); table().then(() => l).then(() => { if (stage && run && item.id === id && !$('build').hidden) { playing = true; label(); } }); document.title = find(id).name + ', step by step'; jump(0); } else { if ($('lesson').classList.contains('big')) big(false); try { if (document.fullscreenElement) document.exitFullscreen()?.catch?.(() => { }); } catch { } stop(); document.title = 'Learn to fold'; across(); jump(shelfY); }
 }
-const idOf = () => { const h = decodeURIComponent(location.hash.slice(1)); return byId.has(h) ? h : ''; };
+const idOf = () => { let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch { /* a damaged link opens the shelves */ } return byId.has(h) ? h : ''; };
 function open(id) { try { history.pushState({ home: true }, '', '#' + id); } catch { } show(id, !calm.matches); }
 $('home2').onclick = () => { if (history.state && history.state.home) history.back(); else { try { history.pushState(null, '', location.pathname + location.search); } catch { } show(''); } };
 addEventListener('popstate', () => { const id = idOf(); if (id && item && id === item.id && !$('build').hidden) return; show(id, !calm.matches); });
@@ -217,7 +219,8 @@ window.shotOf = (id, when, w, h, passes, light) => {
 
 /* ---------- start ---------- */
 async function start(d) {
-  try { const [a, b, c, e] = await Promise.all(['plans', 'planes', 'techniques', 'sheets'].map(n => fetch(fresh(`data/${n}.json`)).then(r => { if (!r.ok) throw Error(n); return r.json(); }))); LIB = Library.build({ plans: a, planes: b, techs: c, sheets: e }); if (!location.search.includes('tools')) LIB.sheets = LIB.sheets.filter(m => spot(m)[2]); for (const k in LIB) for (const m of LIB[k]) byId.set(m.id, m); } catch (e) { console.warn('library not loaded', e.message); }
+  /* a list that does not arrive leaves its own shelves empty, not all of them */
+  try { const [a, b, c, e] = await Promise.all(['plans', 'planes', 'techniques', 'sheets'].map(n => fetch(fresh(`data/${n}.json`)).then(r => { if (!r.ok) throw Error(n); return r.json(); }).catch(() => { lost.push(n); return []; }))); LIB = Library.build({ plans: a, planes: b, techs: c, sheets: e }); if (!location.search.includes('tools')) LIB.sheets = LIB.sheets.filter(m => spot(m)[2]); for (const k in LIB) for (const m of LIB[k]) byId.set(m.id, m); } catch (e) { console.warn('library not loaded', e.message); }
   for (const q of ['wait1', 'loop', 'lines']) $(q).setAttribute('aria-pressed', opt[q]); const sp = store.get('speed', ''), sh = store.get('sharp', ''); if (sp) $('speed').value = sp; if (!$('speed').value) $('speed').value = '.55'; if (sh) $('sharp').value = sh; if (!$('sharp').value) $('sharp').value = 'auto';
   across(); setKind(store.get('kind2', 'all')); if (location.search.includes('tools')) { show(MODELS[0].id); await table(); return; }
   const id = d && byId.has(d.id) ? d.id : idOf(); if (id) { show(id, !d?.id && !calm.matches); if (d?.id) opened.then(() => go(d.at || 0)); } else if (d?.y) jump(d.y);
