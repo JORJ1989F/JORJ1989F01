@@ -25,6 +25,15 @@ There are 53 test pictures there now, in 16 kinds of file. 47 are this app's own
 
 That is all. **Do not add script tags to `index.html`, and do not add counts anywhere.** The new file gets its own tile in the gallery by itself. To give it a nicer name, a place in the order or another cover picture, add a line to `TILES` and `ORDER` at the top of `build.js`.
 
+## Several chats adding drawings at once
+
+Any chat may add its own set, 2,000 drawings or any other number, while others are adding theirs. Nobody has to wait.
+
+1. Pick a name for your set that nobody has (`making` in `review.json` lists the ones being made), add it there and push that.
+2. Put your drawings in files of your own, and start every `id` with your set's name, so that no two chats use the same id. Do not write in another chat's files.
+3. To put them in: get the newest version from GitHub first, add your files to it, run `node build.js` on it, and push at once. If the push is refused because somebody was faster, do this step again. Never merge the files in `built` by hand, and never push a `built` folder that was made before the newest version: `build.js` makes it from everybody's files.
+4. Take your name out of `making` when your set is in.
+
 ## Checking drawings
 
 `review.json` lists the files of drawings that have been sent for review, who took them and when. Get the newest version first, leave alone what somebody else has already sent, then mark the ones you take and push that before you look at a single picture.
