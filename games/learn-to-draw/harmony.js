@@ -119,7 +119,7 @@ function show(animate = false, then) {
   $('count').textContent = end ? last() === 2 ? `${word} done` : `All ${last() - 1} ${word.toLowerCase()}s done` : `${word} ${step} of ${last() - 1}`;
   $('say').textContent = end ? 'Finished' : s.say; $('say').className = !end && s.say.length > 30 ? 'long' : '';
   $('hint').textContent = end ? item.k === 'animal' ? 'Check it now, or try another version.' : 'Now look at it the way a teacher would.' : (teach.L?.hints[step - 1] ?? s.hint); $('aim').textContent = end ? '' : teach.L?.where[step - 1] || ''; teach.mark(end ? -1 : step - 1); }
-  $('bar').value = step; $('bar').setAttribute('aria-valuetext', end ? 'Finished' : `${word} ${step}: ${s.say}`); scrub(); $('prev').disabled = teach.first(); $('next').hidden = !on || end; $('redo').hidden = !(on ? end : teach.shows()); playLabel(); frame(); fit();
+  $('bar').value = step; $('bar').setAttribute('aria-valuetext', end ? 'Finished' : `${word} ${step}: ${s.say}`); scrub(); $('prev').disabled = teach.first(); $('redo').hidden = !(on ? end : teach.shows()); $('redo').textContent = teach.part === 'look' && !end ? 'Show it finished' : 'Show me again'; playLabel(); frame(); fit();
   if (end && on) { teach.finished(); const key = keyOf(item, view); if (!done.has(key)) { for (const k of [].concat(store.get('done', []))) if (typeof k === 'string') done.add(mend(k)); /* finished in another tab meanwhile */ done.add(key); store.set('done', [...done]); ticks(); } } if (end && animate && !was) party();
   if (animate && !end) trail(G[step - 1], s, then);
 }
@@ -162,17 +162,23 @@ function trail(g, s, then) {
 /* the finish */
 function party() { chord(); }   /* the desk takes the color of the drawing (that is in the style sheet), and the chord sounds */
 const pace = () => PACE[+$('speed').value - 1];
-function playLabel() { const plain = teach.drawing() && !(draw && step === last()); $('play').innerHTML = !plain ? teach.label() : playing ? ICON.pause + 'Pause' : ICON.play + 'Play'; }
+/* the pencil draws one line and waits. Continue draws the next one, and so does a tap on the paper. Play all goes on by itself */
+let all = false; const lines_ = () => !!draw && teach.lines();
+function playLabel() { const run = playing && all; $('play').innerHTML = !lines_() ? teach.label() : run ? ICON.pause + 'Pause' : 'Continue'; $('next').hidden = !lines_() || run; $('paper').classList.toggle('tap', lines_() && !opt.trace); }
 function stop() { playing = false; clearTimeout(timer); cancelAnimationFrame(raf); if (draw) playLabel(); }
 /* a page nobody can see does not draw or play notes. It carries on when it is looked at again */
-let away = false; document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing) { stop(); away = true; } if (music.c?.state === 'running') music.c.suspend().catch(() => { }); } else if (away) { away = false; if (draw) play(); } });
-function play() { if (document.hidden) { away = true; return; } away = false; if (step === last()) step = 1; playing = true; music.i = -1; const run = () => { const me = step; show(true, () => { if (playing && step === me) timer = setTimeout(() => { step++; run(); }, Math.min(1600, 260 / pace())); }); if (step === last()) stop(); }; run(); }
+let away = false; document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing) { stop(); away = true; } if (music.c?.state === 'running') music.c.suspend().catch(() => { }); } else if (away) { away = false; if (draw) play(all); } });
+function play(on = false, on2 = false) {
+  all = on; if (document.hidden) { away = true; return; } away = false; if (step === last() && !on2) step = 1; playing = true; if (step === 1) music.i = -1;
+  const run = () => { const me = step; show(true, () => { if (!playing || step !== me) return; if (all) timer = setTimeout(() => { step++; run(); }, Math.min(1600, 260 / pace())); else stop(); }); if (step === last()) stop(); }; run();
+}
+const more = on => { if (step >= last()) return; if (on && playing && !all) { all = true; return playLabel(); } /* the line that is being drawn goes on */ stop(); step++; play(on, true); };
 function go(n, animate = true) { if (!draw) return; teach.draw(); const fwd = n > step; stop(); away = false; step = Math.max(1, Math.min(last(), n)); show(animate && fwd); }
 
 /* the seven parts of a lesson: lesson-page.js */
 const teach = TEACH({
-  $, store, esc, calm, tool, opt, ready: () => !!draw, step: () => step, last: () => last(), steps: () => draw.steps, stop, go, play, show, label: playLabel, trail, canvas: b => canvas(b), open: (f, v) => open(f, v), surprise: () => surprise(),
-  mine: v => { if (v) { mine = v; drawMine(); } return mine; }, still() { step = last(); show(); }, rerun() { step = 1; play(); },
+  $, store, esc, calm, tool, opt, ready: () => !!draw, step: () => step, last: () => last(), steps: () => draw.steps, stop, go, play, show, label: playLabel, trail, canvas: b => canvas(b), open: (f, v) => open(f, v), surprise: () => surprise(), word: () => unit(item),
+  mine: v => { if (v) { mine = v; drawMine(); } return mine; }, more: on => more(on), at(n) { stop(); step = Math.max(1, Math.min(last(), n)); show(); }, still() { stop(); step = last(); show(); }, rerun() { step = 1; play(); },
   hand: D => HAND.draw({ W: draw.W, H: draw.H, steps: [{ lines: D.map(d => ({ d, w: 1.7, l: 1 })) }], fills: [], grads: [], clips: [] }, 'warm-up').steps[0],
   thumb: (f, v) => tie(crew.ask({ job: 'thumb', r: refOf(f, v), w: 240, h: 300 }, () => -1e7)),
   /* three lessons to go on with: one more like this, a harder one, and something else */
@@ -183,7 +189,8 @@ const teach = TEACH({
   }
 });
 $('redo').onclick = () => teach.redo();
-$('prev').onclick = () => teach.prev(); $('next').onclick = () => teach.next(); $('play').onclick = () => { if (!draw || teach.press()) return; if (playing) { stop(); show(); } else play(); }; $('bar').oninput = e => go(+e.target.value, false);
+$('prev').onclick = () => teach.prev(); $('next').onclick = () => more(true); $('play').onclick = () => { if (!draw || teach.press()) return; if (playing && all) { stop(); show(); } else more(); };
+{ let down = 0; $('paper').addEventListener('pointerdown', () => down = performance.now()); $('paper').addEventListener('click', e => { if (opt.trace || !lines_() || performance.now() - down > 260 || e.target.closest('button')) return; $('play').click(); }); } $('bar').oninput = e => go(+e.target.value, false);
 for (const k of ['colour', 'guides', 'trace', 'only']) $(k).onclick = () => { opt[k] = !opt[k]; $(k).setAttribute('aria-pressed', opt[k]); if (k === 'trace') { $('traceOpts').hidden = !opt.trace; if (opt.trace) { stop(); tool.away(); } } if (!draw) return; if (!playing) show(); else $('fills').classList.toggle('on', opt.colour); };
 const inView = () => place.now === 'view';   /* in the gallery the space bar scrolls, as on any page */
 addEventListener('keydown', e => {
@@ -527,9 +534,9 @@ const shelves = SHELVES({ $, crew, refOf, canvas: b => canvas(b), free, esc, SHE
 /* ---------- start, or pick up where a page update left off ---------- */
 const start = async d => {
   const saved = d && d.key, want = saved || location.hash.slice(1), ref = store.get('lastref', null), known = r => r && [r.p, r.id, r.n].every(x => x && typeof x === 'string') && r.k in ONE && typeof (r.s ?? '') === 'string', ver = r => r.k === 'animal' && r.v >= 0 && r.v < 5 ? Math.floor(r.v) : 0;
-  const begin = async (f, v) => { if (saved) { await load(f, v, d.step || 1, false, true); mine = d.mine || []; Object.assign(opt, d.opt || {}); for (const k in opt) $(k)?.setAttribute('aria-pressed', opt[k]); $('traceOpts').hidden = !opt.trace; drawMine(); show(); return; } const my = turn + 1, ok = await load(f, v, calm.matches ? 1e9 : .5, !calm.matches);
+  const begin = async (f, v) => { if (saved) { await load(f, v, d.step || 1, false, true); mine = d.mine || []; Object.assign(opt, d.opt || {}); for (const k in opt) $(k)?.setAttribute('aria-pressed', opt[k]); $('traceOpts').hidden = !opt.trace; drawMine(); show(); return; } const my = turn + 1, ok = await load(f, v, calm.matches ? 1e9 : 1, !calm.matches);
     /* the drawing from last time may be gone since an update */
-    if (ok === false && my === turn && f.id !== FIRST.id) { await listed; const now = f.mix ? null : byId.get(f.id); /* or it may have moved to another file */ if (my === turn) { if (now && now.p !== f.p) load(now, now.k === 'animal' ? v : 0, .5, !calm.matches); else if (!now) load(FIRST, FIRST.v || 0, .5, !calm.matches); } } };
+    if (ok === false && my === turn && f.id !== FIRST.id) { await listed; const now = f.mix ? null : byId.get(f.id); /* or it may have moved to another file */ if (my === turn) { if (now && now.p !== f.p) load(now, now.k === 'animal' ? v : 0, 1, !calm.matches); else if (!now) load(FIRST, FIRST.v || 0, 1, !calm.matches); } } };
   if (ref?.mix) mixer().catch(() => { }); if (ref) delete ref.made; if (known(ref) && (!want || want === keyOf(ref, ver(ref)))) return begin(ref, ver(ref));
   if (!want && !store.get('last', '')) return begin(FIRST, FIRST.v || 0);
   if (/^mix-/.test(want)) await mixer().catch(() => { }); const key = want || store.get('last', ''); if (/^(mine|pic)-/.test(key)) await mineKept; await listed; if (/^pic-/.test(key) && !find(key)) await mineReady; const r = find(want) || find(store.get('last', '')); r ? begin(...r) : begin(FIRST, FIRST.v || 0);

@@ -66,14 +66,16 @@ const TEACH = api => {
   /* ---------- moving through it ---------- */
   const end = () => api.step() === api.last();
   const watch = () => { api.go(1); api.play(); };   /* without a lesson it is still a drawing that shows how it is made */
-  function next() { if (part === 'draw' && !end()) return api.go(api.step() + 1); if (!L) return part === 'draw' || lost ? watch() : void (eager = true); if (part === 'draw') return to('check'); if (at < pages(part) - 1) return to(part, at + 1); if (part === 'turn') return tick('turn'), api.surprise(); const n = PARTS[no(part) + 1][0]; n === 'draw' ? (tick('plan'), api.go(1), api.play()) : to(n); }
-  function prev() { if (part === 'draw' && api.step() > 1) return api.go(api.step() - 1); if (part !== 'draw' && at > 0) return to(part, at - 1); if (part === 'look') return; const n = PARTS[no(part) - 1][0]; if (n === 'draw') return api.go(1e9, false); L ? to(n, pages(n) - 1) : to('look'); }
+  function next() { if (part === 'draw' && !end()) return api.go(api.step() + 1); if (part === 'look' && !end()) return api.more(); if (!L) return part === 'draw' || lost ? watch() : void (eager = true); if (part === 'draw') return to('check'); if (at < pages(part) - 1) return to(part, at + 1); if (part === 'turn') return tick('turn'), api.surprise(); const n = PARTS[no(part) + 1][0]; n === 'draw' ? (tick('plan'), api.go(1), api.play()) : to(n); }
+  function prev() { if (part === 'draw' && api.step() > 1) return api.go(api.step() - 1); if (part !== 'draw' && at > 0) return to(part, at - 1); if (part === 'look') { if (!first()) api.at(api.step() - 1); return; } const n = PARTS[no(part) - 1][0]; if (n === 'draw') return api.go(1e9, false); L ? to(n, pages(n) - 1) : to('look'); }
   /* the yellow button: always the next thing to do */
-  function press() { if (part === 'draw' && !end()) return false; next(); return true; }
+  const lines = () => (part === 'draw' || part === 'look') && !end(), first = () => part === 'look' && (end() || api.step() === 1);
+  function press() { if (lines()) return false; next(); return true; }
   const label = () => part === 'draw' ? (L ? 'Check your drawing' : 'Watch again') : part === 'look' ? (lost ? 'Draw it' : 'Start the lesson') : at < pages(part) - 1 ? { warm: 'Next warm-up', plan: at ? 'Next shape' : 'The big shapes', check: 'Next check', color: 'Next color', turn: ['I have drawn it', 'What comes next?'][at] }[part] : { warm: 'Make a plan', plan: 'Draw it', check: 'Color it', color: 'Try it alone', turn: 'Surprise me' }[part];
   function words() {
     const n = pages(part), of = n > 1 ? ` ${at + 1} of ${n}` : ''; let c = '', s = '', h = '';
-    if (part === 'look') { c = L ? `Lesson, about ${L.minutes} minutes` : 'Lesson'; s = 'Look first'; h = L ? L.idea : ''; }
+    if (part === 'look' && !end()) { const i = api.step() - 1, q = api.steps()[i]; c = `${api.word()} ${i + 1} of ${api.last() - 1}`; s = q.say; h = L?.hints[i] ?? q.hint; }
+    else if (part === 'look') { c = L ? `Lesson, about ${L.minutes} minutes` : 'Lesson'; s = 'Look first'; h = L ? L.idea : ''; }
     else { const q = { warm: 'warm', plan: 'plan', check: 'checks', color: 'color', turn: 'alone' }[part], w = L[q][at]; c = `${{ warm: 'Warm-up', plan: 'Plan', check: 'Check', color: 'Color', turn: 'Your turn' }[part]}${of}`; s = w.say; h = w.hint; if (part === 'turn' && at === 2 && (bits() | 64) === 127) c = 'Lesson finished'; }
     $('count').textContent = c; $('say').textContent = s; $('say').className = s.length > 26 ? 'long' : ''; $('hint').textContent = h; $('aim').textContent = part === 'warm' ? 'Go over the pale lines here, or copy them on paper.' : '';
   }
@@ -88,6 +90,6 @@ const TEACH = api => {
   const renew = (k, lesson) => lesson.then(v => { if (key !== k) return; L = v; if (part === 'look') { more.replaceChildren(); words(); look(); tabs(); api.label(); } }, () => { });
   /* the pencil was showing something and is interrupted: finish its lines */
   const settle = () => { const g = layer.querySelector('.show'); if (g?.live) { g.live = 0; for (const p of g.children) { if (p.full) p.setAttribute('d', p.full); p.style.visibility = ''; } } tool.away(); };
-  const redo = () => { if (part === 'warm') { settle(); again(); } else if (part === 'look') api.rerun(); else { api.go(1); api.play(); } };
-  return { open, renew, settle, redo, shows: () => part === 'warm' || (part === 'look' && end()), to, next, prev, press, label, words, mark, again, get part() { return part; }, get L() { return L; }, drawing: () => part === 'draw', flood: () => (part === 'look' && end()) || (part === 'turn' && at > 0) || (part === 'color' && at === pages('color') - 1), fills: () => (part === 'look' && end()) || part === 'color' || part === 'turn', draw() { if (part === 'draw') return; if (part === 'plan') tick('plan'); part = 'draw'; at = 0; clean(); swap(); hand(false); $('panel').dataset.part = 'draw'; tabs(); }, finished: () => tick('draw'), first: () => part === 'look' };
+  const redo = () => { if (part === 'warm') { settle(); again(); } else if (part === 'look') end() ? api.rerun() : api.still(); else { api.go(1); api.play(); } };
+  return { open, renew, settle, redo, shows: () => part === 'warm' || part === 'look', lines, to, next, prev, press, label, words, mark, again, get part() { return part; }, get L() { return L; }, drawing: () => part === 'draw', flood: () => (part === 'look' && end()) || (part === 'turn' && at > 0) || (part === 'color' && at === pages('color') - 1), fills: () => (part === 'look' && end()) || part === 'color' || part === 'turn', draw() { if (part === 'draw') return; if (part === 'plan') tick('plan'); part = 'draw'; at = 0; clean(); swap(); hand(false); $('panel').dataset.part = 'draw'; tabs(); }, finished: () => tick('draw'), first };
 };
