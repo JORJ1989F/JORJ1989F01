@@ -264,6 +264,9 @@ for (const [n, src] of packs) {
 put('cache.json', JSON.stringify(cache));
 
 /* ---------- 3. tiles and catalogue ---------- */
+/* letters that look alike share one drawing. The list of them stands in symbols2.js. A drawing says which others it stands for, so that a search for one of those finds it */
+const ALSO = JSON.parse((/LOOKALIKE = (\{[^}]*\})/.exec(files.includes('symbols2') ? read('symbols2.js') : '') || [, '{}'])[1]);
+for (const q of groups) if (q.kind === 'symbol') for (const r of q.rows) { const more = [...(ALSO[parseInt(r[5].slice(4), 16)] || '')].filter(c => c.trim() && !at['sym-' + c.codePointAt(0).toString(16).padStart(4, '0')]).join(''); if (more) r[1] += `  also ${more}`; }
 const tiles = TILES.map(([name, cover, test]) => ({ name, cover, groups: groups.filter(q => test(q.g, q.kind)) })).filter(t => t.groups.length), placed = new Set(tiles.flatMap(t => t.groups));
 for (const q of groups) if (!placed.has(q)) { const file = q.rows[0][6], name = cap(file.replace(/[-_]/g, ' ').replace(/ drawings$/, '')); let t = tiles.find(t => t.name === name); if (!t) tiles.push(t = { name, cover: file, groups: [] }); t.groups.push(q); }
 const COVER = JSON.parse(fs.existsSync(path.join(HERE, 'covers.json')) ? read('covers.json') : '{}');

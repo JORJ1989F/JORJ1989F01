@@ -193,7 +193,7 @@ function kinds(P, r, c, i) {
   fish(P, F, c, r, { ...o, col: col ? col[0] : c[1], fin: col ? col[1] : c[2], cheek: v === 3 });
   if (v === 1 || v === 3) { weed(P, c, d > 0 ? 345 : 55, 452, 80 + i % 40, i); bubbles(P, r, 4); }
   if (v === 2) { sand(P, c, 408, i * 30); weed(P, c, d > 0 ? 62 : 338, 420, 90, i); }
-  return '!' + name[0].toUpperCase() + name.slice(1) + ['', ' among the weeds', ' over the sand', ' in blue water'][v];
+  return '!' + name[0].toUpperCase() + name.slice(1) + ['', ' among the weeds', ' over the sand', ' in blue water', ' in open water'][v];
 }
 /* 4. special shapes */
 function special(P, r, c, i) {

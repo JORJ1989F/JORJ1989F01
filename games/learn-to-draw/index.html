@@ -3,7 +3,7 @@
      To add drawings: put your file in this folder, then run "node build.js". It gets its own tile by itself. Do not add script tags here. README.md has the details. -->
 <html lang="en">
 <head>
-<meta charset="utf-8"><script src="kit/gamekit.js" data-game="learn-to-draw" data-kind="app" data-levels="open" data-esc="1"></script><script src="../shared/stamp.js" data-updated="2026-12-28 12:43 ET" defer></script>
+<meta charset="utf-8"><script src="kit/gamekit.js" data-game="learn-to-draw" data-kind="app" data-levels="open" data-esc="1"></script><script src="../shared/stamp.js" data-updated="2026-12-29 21:19 ET" defer></script>
 <script src="kit/hubpad.js" data-app="learn-to-draw"></script>
 <!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Produced by Jack Orville Rose Jr"><meta name="theme-color" content="#ffffff">
@@ -107,7 +107,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 var(--s4);margin-top:var(--s2)}nav a.btn{c
 #wall .cv{flex:none;width:100%;display:grid;place-items:center;min-height:0;margin-bottom:var(--s2)}#wall canvas{width:100%;height:100%;display:block}
 /* a drawing that is still on its way: the two middle lines you would start with */
 #wall .cv:empty{background:linear-gradient(var(--blue),var(--blue)) center/1px 62% no-repeat,linear-gradient(var(--blue),var(--blue)) center/62% 1px no-repeat;opacity:.55}
-#wall b{line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-decoration:underline 2px transparent;text-underline-offset:4px}#wall small{font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wall b{line-height:1.2;padding-bottom:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-decoration:underline 2px transparent;text-underline-offset:4px}#wall small{font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #wall button:hover b{text-decoration-color:currentColor}#wall .open b{text-decoration:underline 4px var(--pop)}
 #wall .ok::after,#vlist .ok::after{content:"";position:absolute;right:2px;top:2px;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 13l5.5 6.5L20 4' fill='none' stroke='%23fdfdfb' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M4 13l5.5 6.5L20 4' fill='none' stroke='%232b2e31' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 #none{padding-top:var(--s5);max-width:46ch}#none .btn{display:flex;margin-top:var(--s2)}
@@ -149,7 +149,7 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:14px}
       <h2 id="flipName">The flipbook</h2>
       <p id="flipSay"></p>
       <div id="flipPick">
-        <select class="btn" id="flipCat" aria-label="Category in the flipbook"><option value="">Every category</option></select>
+        <select class="btn" id="flipCat" autocomplete="off" aria-label="Category in the flipbook"><option value="">Every category</option></select>
         <select class="btn" id="flipSub" aria-label="Sub-category in the flipbook" hidden></select>
       </div>
       <div id="flipBtns"><button class="btn" id="flipGo">Flip through every one</button></div>
@@ -201,8 +201,8 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:14px}
         <button class="btn" id="colour" aria-pressed="false">Color</button>
         <button class="btn" id="guides" aria-pressed="true">Guide lines</button>
         <button class="btn" id="sound" aria-pressed="true">Notes on</button>
-        <select class="btn" id="speed" aria-label="Speed"><option value=".5" selected>Slow</option><option value="1">Normal speed</option><option value="2.4">Fast</option></select>
-        <select class="btn" id="tool" aria-label="Draw with"><option value="pencil">Pencil</option><option value="pen">Pen</option><option value="none">No pencil</option></select>
+        <select class="btn" id="speed" autocomplete="off" aria-label="Speed"><option value=".5" selected>Slow</option><option value="1">Normal speed</option><option value="2.4">Fast</option></select>
+        <select class="btn" id="tool" autocomplete="off" aria-label="Draw with"><option value="pencil">Pencil</option><option value="pen">Pen</option><option value="none">No pencil</option></select>
       </div>
       <div id="traceOpts" hidden>
         <span>Trace with a finger, pen or mouse.</span>
@@ -217,7 +217,7 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:14px}
   <div id="where"><h2 id="pick" tabindex="-1">All the drawings</h2><p id="prog"></p><button class="btn" id="back" hidden>Back to all categories</button></div>
   <div id="find">
     <input id="q" type="search" placeholder="Search, like lion or tulip" aria-label="Search the drawings" autocomplete="off">
-    <select class="btn" id="level" aria-label="Difficulty"><option value="">Any difficulty</option><option value="0">Very easy</option><option value="1">Easy</option><option value="2">Medium</option><option value="3">Detailed</option></select>
+    <select class="btn" id="level" autocomplete="off" aria-label="Difficulty"><option value="">Any difficulty</option><option value="0">Very easy</option><option value="1">Easy</option><option value="2">Medium</option><option value="3">Detailed</option></select>
   </div>
   <div id="groups"></div>
   <div id="tiles"></div>
