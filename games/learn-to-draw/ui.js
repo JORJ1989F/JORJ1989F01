@@ -34,7 +34,7 @@ const UI = (() => {
 
   /* at the top: on a phone everything but the search goes into one menu */
   if ($('menu')) {
-    fold($('makesBtn'), $('makes')); fold($('menuBtn'), $('menu')); const small = matchMedia('(max-width:760px),(max-height:520px) and (min-width:560px)'), put = () => { $('askQ').placeholder = small.matches ? 'Find a drawing' : 'What do you want to draw?'; [...open].forEach(o => shut(o)); if (small.matches) $('menu').append(...$('browse').children, ...$('ways').children); else if ($('menu').children.length) { const M = [...$('menu').children]; $('browse').append(...M.filter(e => e.dataset.at === 'browse')); $('ways').append(...M.filter(e => e.dataset.at === 'ways')); } }; put(); small.addEventListener('change', put);
+    fold($('makesBtn'), $('makes')); fold($('menuBtn'), $('menu')); const small = matchMedia('(max-width:760px),(max-height:520px) and (min-width:560px)'), put = () => { $('askQ').placeholder = small.matches || innerWidth < 1181 ? 'Find a drawing' : 'What do you want to draw?'; [...open].forEach(o => shut(o)); if (small.matches) $('menu').append(...$('browse').children, ...$('ways').children); else if ($('menu').children.length) { const M = [...$('menu').children]; $('browse').append(...M.filter(e => e.dataset.at === 'browse')); $('ways').append(...M.filter(e => e.dataset.at === 'ways')); } }; put(); small.addEventListener('change', put); matchMedia('(max-width:1180px)').addEventListener('change', put);
   }
   return { choice, scale, stub };
 })();
