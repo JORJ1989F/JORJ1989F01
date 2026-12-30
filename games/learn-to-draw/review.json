@@ -6,7 +6,7 @@
 "five-strokes": {"status":"being made; other chats may add sets of their own too","by":"harmony-qa-7f3k","sent":"2026-12-29 21:33 ET","drawings":2000,"about":"2,000 new drawings of exactly 5 strokes each, asked for by the owner on 2026-12-29 at 21:33 ET"},
 "about": "New sets of 15-stroke drawings. The owner asked for 2,000 and wants EVERY chat to be free to add its own 2,000 as well (2026-12-29 21:44 ET). Add a line here for yours and push it before you start. So that nothing clashes, give your set its own file name, its own id prefix and its own category name in TILES in build.js, and pick subjects that are not on somebody else's line.",
 "fifteen-strokes": {"status":"being made","by":"claude-harmony-1229","sent":"2026-12-29 21:35 ET","drawings":2000,"id prefix":"fs-","category":"Fifteen strokes"},
-"ten-strokes": {"status":"being made, do not start another one","by":"harmony-qa-c41d","sent":"2026-12-29 21:35 ET","drawings":2000,"about":"2,000 new drawings of exactly 10 strokes each, asked for by the owner on 2026-12-29 at 21:33 ET"},
+"ten-strokes": {"status": "being made", "by": "harmony-qa-c41d", "sent": "2026-12-29 21:35 ET", "drawings": 2000, "about": "2,000 new drawings of exactly 10 strokes each, asked for by the owner on 2026-12-29 at 21:33 ET", "file": "ten-strokes.js", "id prefix": "ten-", "category": "Ten strokes"},
 "twenty-strokes": {"status":"being made; other chats may add sets of their own","by":"Claude, Harmony look review (chat of Dec 29, 2026)","sent":"2026-12-29 21:37 ET","drawings":2000,"about":"2,000 new drawings of exactly 20 strokes each, asked for by the owner on 2026-12-29 at 21:33 ET"}
 },
 "files": {
