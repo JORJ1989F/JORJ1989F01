@@ -12,9 +12,11 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "animals": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "penguins had an empty patch of colour: mended"
   },
   "art-styles": {
    "status": "sent for review",
@@ -28,9 +30,11 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "at-home": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "biology-drawings": {
    "status": "reviewed",
@@ -44,9 +48,11 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "buildings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "burnishing": {
    "status": "sent for review",
@@ -148,9 +154,11 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "cats": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "chemistry-drawings": {
    "status": "reviewed",
@@ -170,9 +178,11 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "christmas": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "circulism-drawings": {
    "status": "sent for review",
@@ -180,14 +190,18 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "cityscapes": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "clothes": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "construction-drawing": {
    "status": "sent for review",
@@ -251,19 +265,25 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "dinosaurs": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "dogs": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "dragons": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "educational-diagrams-1": {
    "status": "reviewed",
@@ -288,9 +308,11 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "everyone": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "face-guide": {
    "status": "reviewed",
@@ -299,9 +321,11 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "fairy-tale": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "fall-drawings": {
    "status": "reviewed",
@@ -315,9 +339,11 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "fish": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "five-line-drawings": {
    "status": "sent for review",
@@ -325,14 +351,18 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "flowers": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "food": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "foreshortening": {
    "status": "sent for review",
@@ -351,9 +381,11 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "fruit-and-veg": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "fun-drawings-a": {
    "status": "reviewed",
@@ -406,9 +438,11 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "goofy-sea": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "gradation": {
    "status": "sent for review",
@@ -445,9 +479,11 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "halloween": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "hatching": {
    "status": "sent for review",
@@ -461,9 +497,11 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "hearts": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "heightening-with-white": {
    "status": "sent for review",
@@ -477,9 +515,11 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "holidays": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "implied-line": {
    "status": "sent for review",
@@ -497,19 +537,25 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "instruments": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "jewelry": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "landscapes": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "layering": {
    "status": "sent for review",
@@ -517,9 +563,11 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "leaves": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "thin twigs and palm leaves had lines so thick that the green was gone: mended"
   },
   "lifting-out": {
    "status": "sent for review",
@@ -719,14 +767,18 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "monsters": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "more-birds": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "black birds hid the eye and the feathers: now slate"
   },
   "more-cat-line-drawings": {
    "status": "reviewed",
@@ -735,9 +787,11 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "more-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "more-forest-drawings": {
    "status": "reviewed",
@@ -746,9 +800,11 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "more-houses": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "nature-lines": {
    "status": "reviewed",
@@ -781,9 +837,11 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "naturescapes": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "negative-space-drawing": {
    "status": "sent for review",
@@ -829,29 +887,39 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "pirates": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "plush-fruit-and-veg": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "plush-toys": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "plush": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "portraits": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "powder-shading": {
    "status": "sent for review",
@@ -893,9 +961,11 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "robots": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "scribble-shading": {
    "status": "sent for review",
@@ -962,29 +1032,39 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "showpiece-3d-shapes": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "showpiece-animals": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "showpiece-flowers": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "showpiece-food": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "showpiece-household-objects": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "side-shading": {
    "status": "sent for review",
@@ -1002,9 +1082,11 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "simple": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "smudging": {
    "status": "sent for review",
@@ -1012,14 +1094,18 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "space": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "sports-gear": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "spring-drawings": {
    "status": "reviewed",
@@ -1040,9 +1126,11 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "stars": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "stick-house": {
    "status": "sent for review",
@@ -1086,9 +1174,11 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "sun-moon": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "yellow suns were called Mint, Ocean, Berry and Lavender: renamed"
   },
   "sunrise-drawings": {
    "status": "reviewed",
@@ -1199,9 +1289,11 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "sweets": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "symbols-arrows": {
    "status": "reviewed",
@@ -1408,19 +1500,25 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "tools": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "toys": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "trees": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "tribal-symbols": {
    "status": "sent for review",
@@ -1466,9 +1564,11 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "vehicles": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "visual-tools": {
    "status": "reviewed",
@@ -1477,9 +1577,11 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "weather": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "the rocket cloud was redrawn"
   },
   "where-is-it-1": {
    "status": "reviewed",
@@ -1506,9 +1608,11 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "wildflowers": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "Claude, Harmony look review (chat of Dec 29, 2026)",
-   "sent": "2026-12-29 21:31 ET"
+   "sent": "2026-12-29 21:31 ET",
+   "done": "2026-12-29 21:54 ET",
+   "note": "nothing to mend"
   },
   "winter-drawings": {
    "status": "reviewed",
