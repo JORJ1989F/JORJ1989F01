@@ -77,6 +77,7 @@
   });
 
   add(54, 'Circles in perspective', 'Fit ellipses inside foreshortened squares.', 'Draw wheels on a box from three views.', s => {
+    s.cover = 16;
     const P = cam({ at: [3.4, 2, -6], look: [0, 0, 0], f: 520, cx: 250, cy: 205 });
     s('A circle fits in a square', 'It touches all four sides, exactly in their middles. Four points, remember them.', n(R(60, 60, 130, 130)), f(L(125, 60, 125, 190), L(60, 125, 190, 125)), n(E(125, 125, 65)), rdot(125, 60), rdot(190, 125), rdot(125, 190), rdot(60, 125));
     const Q = [[290, 60], [440, 90], [440, 170], [290, 210]], mid = X(Q[0], Q[2], Q[1], Q[3]);
@@ -97,6 +98,7 @@
     s('Hub and spokes', 'The spokes meet in the middle of the circle, and that lies a bit off the middle of the ellipse.', ...[-.95, .95].flatMap(x => [...n(ring(P, [x, -.45, -.78], .1, [1, 0, 0], [0, 1, 0]), ring(P, [x, -.45, -.78], .4, [1, 0, 0], [0, 1, 0]), { w: 1.7 }), ...k(...[0, 45, 90, 135, 180, 225, 270, 315].map(a => { const c = Math.cos(a * .01745), z = Math.sin(a * .01745); return P2(P([x + .1 * c, -.45 + .1 * z, -.78]), P([x + .4 * c, -.45 + .4 * z, -.78])); }))]));
     s('The far wheels', 'Only a piece of them looks out under the box.', n(...[-.95, .95].map(x => ring(P, [x, -.45, .78], .5, [1, 0, 0], [0, 1, 0], 214, 326)), { w: 1.7 }));
     s('Tone for the box', 'Now you see how the wheels stand out.', sh(PG(B.V[1], B.V[5], B.V[6], B.V[2]), .55, { a: 84 }), sh(PG(P([-.45, -.4, -.7]), P([.45, -.4, -.7]), P([.45, -.2, -.7]), P([-.45, -.2, -.7])), .4, { a: 6 }));
+    s('A pole and a shadow', 'Something to pull the cart with, and a dark strip on the ground under every wheel. They touch the road.', n(P2(P([-1.5, -.1, .1]), P([-2.5, -.75, .1])), P2(P([-1.5, -.1, -.1]), P([-2.5, -.75, -.1])), P2(P([-2.5, -.75, .22]), P([-2.5, -.75, -.22])), { w: 2 }), sh(PG(P([-1.4, -.95, -.9]), P([1.5, -.95, -.9]), P([1.7, -.95, .8]), P([1.3, -.95, .9])), .4, { a: 4 }));
     s('View two: from the front', 'New sheet. The wheels are nearly straight lines, very thin ellipses.', wipe(), n(PG([60, 90], [180, 90], [180, 170], [60, 170]), PG([60, 90], [76, 76], [164, 76], [180, 90])), n(E(70, 180, 7, 32), E(170, 180, 7, 32)), n(E(62, 180, 6, 32), E(178, 180, 6, 32)), k(L(76, 180, 164, 180)), t(120, 240, 'from the front', { z: 15 }));
     s('View three: from the side', 'Now they are plain circles.', n(R(250, 90, 190, 70)), n(E(290, 176, 34), E(400, 176, 34)), k(E(290, 176, 26), E(400, 176, 26), E(290, 176, 6), E(400, 176, 6)), t(345, 240, 'from the side', { z: 15 }));
     s('And between the two', 'Circle, wide ellipse, narrow ellipse, line. The more the box turns, the narrower.', ...[34, 28, 20, 11, 4].flatMap((q, i) => n(E(80 + i * 85, 320, q, 34))), ar(L(80, 376, 420, 376)));
