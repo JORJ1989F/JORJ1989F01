@@ -40,12 +40,12 @@ const ENGINE = (() => {
   }
   const GRAPHITE = '#33363a', teeth = {}, tooth = kind => teeth[kind] || (teeth[kind] = HAND.paper(kind, sheet));
   /* one layer of the picture, with the paper showing through it */
-  const layer = (w, h, at, kind, paint) => { const s = sheet(w, h), c = s.getContext('2d'); at(c); paint(c); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'destination-out'; const p = c.createPattern(tooth(kind), 'repeat'); c.fillStyle = p; if (kind === 'fill') { const k = Math.max(.75, Math.min(w, h) / 420); c.scale(k, k); } c.fillRect(0, 0, w * 2, h * 2); return s; };
+  const layer = (w, h, at, kind, paint) => { const s = sheet(w, h), c = s.getContext('2d'); at(c); paint(c); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'destination-out'; const p = c.createPattern(tooth(kind), 'repeat'); c.fillStyle = p; if (kind !== 'line') { const k = Math.max(.75, Math.min(w, h) / 420) * (kind === 'wash' ? 1.5 : 1); c.scale(k, k); } c.fillRect(0, 0, w * 2, h * 2); return s; };
   const pen = (c, L, w) => { for (const l of L) { c.lineWidth = w * l.w; c.stroke(new Path2D(l.d)); } };
   const ink = c => { c.lineCap = c.lineJoin = 'round'; c.strokeStyle = c.fillStyle = GRAPHITE; };
   const pencil = (c, d, fat) => { ink(c); c.lineWidth = fat; for (const t of d.steps) if (!t.guide) for (const l of t.lines) { const p = new Path2D(l.o); c.fill(p); if (fat) c.stroke(p); } };
   /* the whole finished picture on a sheet of its own */
-  const picture = (d, w, h, at, fat) => { const s = sheet(w, h), c = s.getContext('2d'), crop = c => { at(c); c.beginPath(); c.rect(0, 0, d.W, d.H); c.clip(); }; if (d.fills.length) c.drawImage(layer(w, h, crop, 'fill', c => colours(c, d)), 0, 0); c.drawImage(layer(w, h, crop, 'line', c => pencil(c, d, fat)), 0, 0); return s; };
+  const picture = (d, w, h, at, fat) => { const s = sheet(w, h), c = s.getContext('2d'), crop = c => { at(c); c.beginPath(); c.rect(0, 0, d.W, d.H); c.clip(); }; if (d.fills.length) c.drawImage(layer(w, h, crop, d.paper || 'fill', c => colours(c, d)), 0, 0); c.drawImage(layer(w, h, crop, 'line', c => pencil(c, d, fat)), 0, 0); return s; };
 
   /* one finished picture */
   async function thumb({ r, w, h }) { const d = await drawing(r), k = Math.min(w / d.W, h / d.H); return picture(d, w, h, c => fit(c, d, 0, 0, w, h), k > 1 ? 0 : Math.min(1.1, .55 / k)); }

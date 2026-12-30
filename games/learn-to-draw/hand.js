@@ -10,6 +10,16 @@ const HAND = (() => {
   /* drawings made with a ruler and compasses, and maps: a steadier hand */
   const STEADY = /^(technical-drawings|perspective-drawings|3d-shapes|showpiece-3d-shapes|shapes-2d|us-states|country-|where-is|geography|pipes-|puzzles|visual-tools|educational|symbols)/;
 
+  /* what the colour is put on with. Everything not named here is coloured pencil */
+  const WASH = /^(ink-wash|line-and-wash|notan-study|stippling|technical-drawings)$/, BRUSH = /^(ancient-art|empire-art|renaissance-art|nineteenth-century|modern-art)-?styles$|^tribal-symbols$/;
+  const mediumOf = pack => WASH.test(pack) ? 'wash' : BRUSH.test(pack) ? 'brush' : 'fill';
+  /* studies of one object on an empty page. One that runs off the paper is made a little smaller instead of being cut off */
+  const STUDY = /^((cross-|tick-|woven-)?hatching|stippling|dashing|scribble-shading|scumbling|feathering|side-shading|gradation|layering|burnishing|smudging|stump-blending|powder-shading|lifting-out|mass-drawing|line-weight|(cross|modified|tilted|blind)-contour|gesture|calligraphic-line|implied-line|indented-line|underdrawing|envelope-method|grid-method|sighting|lost-and-found-edges|value-blocking|construction-drawing|foreshortening|frottage|negative-space-drawing|notan-study|pen-flicking|line-and-wash|perspective-drawings)$/;
+  function fitted(d) {
+    let a = 1e9, b = 1e9, c = -1e9, e = -1e9; for (const s of d.steps) for (const l of s.lines) for (const P of flat(l.d)) for (const p of P) { if (p[0] < a) a = p[0]; if (p[0] > c) c = p[0]; if (p[1] < b) b = p[1]; if (p[1] > e) e = p[1]; }
+    const W = d.W, H = d.H; if (!(c > a) || Math.max(-a, -b, c - W, e - H) < 3) return null; const k = Math.min(1, (W - 24) / (c - a), (H - 24) / (e - b)), hw = (c - a) / 2 * k, hh = (e - b) / 2 * k, X = Math.max(12 + hw, Math.min(W - 12 - hw, (a + c) / 2)), Y = Math.max(12 + hh, Math.min(H - 12 - hh, (b + e) / 2)); return p => [X + (p[0] - (a + c) / 2) * k, Y + (p[1] - (b + e) / 2) * k];
+  }
+
   /* ---------- a path as lists of points ---------- */
   function flat(d) {
     const out = []; let P = null, x = 0, y = 0, sx = 0, sy = 0, m; const re = /([A-Za-z])([^A-Za-z]*)/g, to = (a, b) => { x = a; y = b; P.push([x, y]); };
@@ -56,7 +66,8 @@ const HAND = (() => {
     const amp = 2.1 * calm, bend = p => [p[0] + amp * (Math.sin(p[1] * .031 + f[0]) + .55 * Math.sin(p[0] * .043 + p[1] * .021 + f[1])), p[1] + amp * (Math.sin(p[0] * .029 + f[2]) + .55 * Math.sin(p[1] * .047 - p[0] * .018 + f[3]))];
     /* the colour goes on after the lines, and not exactly inside them */
     const slip = calm < 1 ? 1 : 1.7, sx = (R() - .5) * slip * 1.4, sy = (R() - .5) * slip * 1.4, colour = p => { const q = bend(p); return [q[0] + sx + slip * Math.sin(p[1] * .057 + p[0] * .012 + f[4]), q[1] + sy + slip * Math.sin(p[0] * .061 + f[5])]; };
-    const area = (s, how) => flat(s).map(P => { const Q = walk(P, 7).map(how); return 'M' + Q.map(p => r1(p[0]) + ' ' + r1(p[1])).join('L') + 'Z'; }).join('');
+    const move = STUDY.test(pack) ? fitted(d) : null, pull = L => { if (move) for (const P of L) for (let i = 0; i < P.length; i++) P[i] = move(P[i]); return L; };
+    const area = (s, how) => pull(flat(s)).map(P => { const Q = walk(P, 7).map(how); return 'M' + Q.map(p => r1(p[0]) + ' ' + r1(p[1])).join('L') + 'Z'; }).join('');
     const page = [[-6, -6], [W + 6, -6], [W + 6, H + 6], [-6, H + 6]];
     const sheet = s => /^M0 0H\d+V\d+H0Z$/.test(s) ? 'M' + page.map(p => p.join(' ')).join('L') + 'Z' : null;
     const stroke = (P0, l, guide) => {
@@ -80,12 +91,12 @@ const HAND = (() => {
       return out;
     };
     const steps = d.steps.map(s => ({ ...s, lines: Array.from(s.lines).flatMap(l => {
-      const L = flat(l.d).flatMap(P => trim(P, W, H)); if (!L.length) return [];
+      const L = pull(flat(l.d)).filter(P => l.dot || s.lines.length < 2 || long(P) > .05).flatMap(P => trim(P, W, H)); if (!L.length) return [];
       const q = L.flatMap((P, i) => { const S = stroke(P, l, s.guide); if (L.length > 1) S.forEach(x => { x.from = (i + (x.from || 0)) / L.length; x.to = (i + (x.to || 1)) / L.length; }); return S; }), main = q[0];
       const c = []; for (let i = 0; i < main.length; i += 3) c.push(r1(main[i]) + ' ' + r1(main[i + 1]));
       return [{ d: 'M' + c.join('L'), l: l.l, w: Math.max(.16, l.w > 0 ? l.w : .3), dot: l.dot, o: outline(q), q: q.map(x => ({ p: Array.from(x), from: x.from || 0, to: x.to || 1, ...(x.again ? { again: 1 } : {}) })) }];
     }) })).filter(s => s.lines.length);
-    return { ...d, steps, fills: d.fills.map(q => ({ ...q, d: sheet(q.d) || area(q.d, colour) })), clips: d.clips.map(c => sheet(c) || area(c, colour)), hand: 1 };
+    return { ...d, steps, fills: d.fills.map(q => ({ ...q, d: sheet(q.d) || area(q.d, colour) })), clips: d.clips.map(c => sheet(c) || area(c, colour)), ...(move ? { grads: d.grads.map(g => { const p = move([g.x, g.y]); return { ...g, x: p[0], y: p[1] }; }) } : {}), paper: mediumOf(pack), hand: 1 };
   }
   const part = (q, k, fat) => outline(q.map(s => Object.assign(s.p.slice(), { from: s.from, to: s.to })), k, fat);
 
@@ -96,9 +107,11 @@ const HAND = (() => {
   const N = 256, smooth = t => t * t * (3 - 2 * t);
   const noise = (seed, step) => { const R = dice(seed), g = Math.round(N / step), L = Float32Array.from({ length: g * g }, R); return (x, y) => { x = ((x / step) % g + g) % g; y = ((y / step) % g + g) % g; const i = Math.floor(x), j = Math.floor(y), u = smooth(x - i), v = smooth(y - j), i2 = (i + 1) % g, j2 = (j + 1) % g; return (L[j * g + i] * (1 - u) + L[j * g + i2] * u) * (1 - v) + (L[j2 * g + i] * (1 - u) + L[j2 * g + i2] * u) * v; }; };
   let tooth = null;
-  /* kind 'line': fine grain for graphite. kind 'fill': the slanting strokes of a coloured pencil. Gives see-through values 0 to 255 */
+  /* kind 'line': fine grain for graphite. 'fill': the slanting strokes of a coloured pencil. 'wash': pale pools where the water stood, with a rim where it dried. 'brush': long marks of a paint brush. Gives see-through values 0 to 255 */
   const grain = kind => { tooth = tooth || {}; if (tooth[kind]) return tooth[kind]; const o = new Uint8ClampedArray(N * N), a = noise(11, 2), b = noise(12, 4), c = noise(13, 32), e = noise(14, 64), R = dice(5);
     if (kind === 'line') for (let i = 0; i < N * N; i++) { const x = i % N, y = i / N | 0, v = a(x, y) * .55 + b(x, y) * .3 + R() * .35; o[i] = v > .7 ? Math.min(120, (v - .7) * 520) : 0; }
+    else if (kind === 'wash') { const f = noise(31, 16), g = noise(32, 8); for (let i = 0; i < N * N; i++) { const x = i % N, y = i / N | 0, X = x + 12 * (c(x, y) - .5), Y = y + 12 * (f(x, y) - .5), v = .46 * e(X, Y) + .28 * c(X, Y) + .16 * f(x, y) + .1 * g(x, y), rim = Math.max(0, 1 - Math.abs(v - .5) / .012) * 26; o[i] = Math.max(0, Math.min(105, (v - .47) * 420) + rim + (a(x, y) - .5) * 16 + (R() - .5) * 6); } }
+    else if (kind === 'brush') { const rows = 128, tone = Array.from({ length: rows }, () => R()), at0 = Array.from({ length: rows }, () => R() * 6.283); for (let i = 0; i < N * N; i++) { const x = i % N, y = i / N | 0, k = (((y + 5 * (e(x, y) - .5) * 2 + 1.5 * Math.sin(x / N * 6.283)) / 2) % rows + rows) % rows, r = Math.floor(k), u = smooth(k - r), n2 = (r + 1) % rows, q = r => tone[r] * (.55 + .45 * Math.sin(x / N * 6.283 * (1 + r % 3) + at0[r])), v = q(r) * (1 - u) + q(n2) * u; o[i] = Math.max(0, Math.min(92, (v - .42) * 170 + (e(x, y) - .5) * 40 + (b(x, y) - .5) * 26 + (R() - .5) * 8)); } }
     else { /* strokes run up to the right. The sums are whole numbers of turns across the picture, so that it repeats without a seam */
       const rows = 64, tone = Array.from({ length: rows }, () => R()), dr = Array.from({ length: rows }, () => R() * 6.283); for (let i = 0; i < N * N; i++) { const x = i % N, y = i / N | 0, t = (x + y * 1) / N * 1, across = ((x * 1 + y * 2) / N * 32 + 1.1 * (c(x, y) - .5) * 2) % rows, k = ((across % rows) + rows) % rows, r = Math.floor(k), u = k - r, edge = Math.min(u, 1 - u) * 2, w = .5 + .5 * Math.sin(t * 6.283 * 2 + dr[r]); const v = (1 - smooth(Math.min(1, edge * 1.6))) * (.35 + .65 * w) * (.4 + .6 * tone[r]) + (a(x, y) * .6 + R() * .4 - .62) * 1.1 + (e(x, y) - .45) * .5; o[i] = Math.max(0, Math.min(150, v * 190)); } }
     return tooth[kind] = o; };
