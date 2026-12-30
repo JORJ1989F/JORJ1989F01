@@ -39,9 +39,9 @@ const ENGINE = (() => {
     const G = d.grads.map(g => { const q = c.createRadialGradient(g.x, g.y, 0, g.x, g.y, g.r); g.c.forEach((k, i) => q.addColorStop(i / (g.c.length - 1), k)); return q; }), K = d.clips.map(p => new Path2D(p));
     for (const f of d.fills) { c.fillStyle = f.c[0] === '@' ? G[+f.c.slice(1)] : f.c; const p = new Path2D(f.d), rule = f.e ? 'evenodd' : 'nonzero'; if (f.k >= 0) { c.save(); c.clip(K[f.k]); c.fill(p, rule); c.restore(); } else c.fill(p, rule); }
   }
-  const GRAPHITE = '#33363a', teeth = {}, tooth = kind => teeth[kind] || (teeth[kind] = HAND.paper(kind, sheet));
+  const GRAPHITE = '#33363a', teeth = {}, tooth = (kind, q) => teeth[kind + q] || (teeth[kind + q] = HAND.paper(kind, sheet, q));
   /* one layer of the picture, with the paper showing through it */
-  const layer = (w, h, at, kind, paint) => { const s = sheet(w, h), c = s.getContext('2d'); at(c); paint(c); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'destination-out'; const p = c.createPattern(tooth(kind), 'repeat'); c.fillStyle = p; if (kind !== 'line') { const k = Math.max(.75, Math.min(w, h) / 420) * (kind === 'wash' ? 1.5 : 1); c.scale(k, k); } c.fillRect(0, 0, w * 2, h * 2); return s; };
+  const layer = (w, h, at, kind, paint) => { const s = sheet(w, h), c = s.getContext('2d'); at(c); paint(c); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'destination-out'; /* on a big picture the grain grows with it, as on the page, and is made finer so that it stays crisp */ const k = kind === 'line' ? Math.max(1, Math.min(w, h) / 800) : Math.max(.75, Math.min(w, h) / 420) * (kind === 'wash' ? 1.5 : 1), q = k > 2.6 ? 4 : k > 1.3 ? 2 : 1; c.fillStyle = c.createPattern(tooth(kind, q), 'repeat'); c.scale(k / q, k / q); c.fillRect(0, 0, w * 2 * q, h * 2 * q); return s; };
   const pen = (c, L, w) => { for (const l of L) { c.lineWidth = w * l.w; c.stroke(new Path2D(l.d)); } };
   const ink = c => { c.lineCap = c.lineJoin = 'round'; c.strokeStyle = c.fillStyle = GRAPHITE; };
   const pencil = (c, d, fat) => { ink(c); c.lineWidth = fat; for (const t of d.steps) if (!t.guide) for (const l of t.lines) { const p = new Path2D(l.o); c.fill(p); if (fat) c.stroke(p); } };

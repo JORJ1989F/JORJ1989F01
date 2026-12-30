@@ -81,7 +81,7 @@ const ICON = { play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v
 const paint = c => c[0] === '@' ? `url(#s${c.slice(1)})` : c, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /* the paper is a little rough, so pencil and colour do not cover it completely. Two rectangles in the colour of the pad, see-through except for its tooth, lie over the colours and over the lines */
-const papers = {}, tooth = kind => { const make = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }), get = k => papers[k] || (papers[k] = HAND.paper(k, make).toDataURL()); if (!papers.line) $('paperL').setAttribute('href', get('line')); if (tooth.now === kind) return; tooth.now = kind; const size = kind === 'wash' ? 384 : 256; for (const id of ['patF', 'paperF']) { $(id).setAttribute('width', size); $(id).setAttribute('height', size); } $('paperF').setAttribute('href', get(kind)); };   /* coloured pencil, wash or brush: hand.js says which */
+const papers = {}, tooth = kind => { const make = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }), dense = ($('pad').clientWidth || 400) * BIG.dots() / 400, q = dense > 5 ? 4 : dense > 2.2 ? 2 : 1, get = k => papers[k + q] || (papers[k + q] = HAND.paper(k, make, q).toDataURL()); if (tooth.now === kind + q) return; tooth.now = kind + q; $('paperL').setAttribute('href', get('line')); const size = kind === 'wash' ? 384 : 256; for (const id of ['patF', 'paperF']) { $(id).setAttribute('width', size); $(id).setAttribute('height', size); } $('paperF').setAttribute('href', get(kind)); };   /* coloured pencil, wash or brush: hand.js says which */
 /* a word on the paper while a drawing is on its way, or when it did not arrive */
 const waiting = (s, again) => { const w = $('wait'); w.hidden = !s; w.textContent = s; $('stage').style.opacity = s ? .15 : ''; $('ctl').inert = !!s; if (again) { const b = document.createElement('button'); b.className = 'btn'; b.textContent = 'Try again'; b.onclick = again; w.append(document.createElement('br'), b); } };
 let tied = [];   /* work asked for by the drawing on the page. The next drawing cancels what has not started */
@@ -178,7 +178,7 @@ const teach = TEACH({
   $, store, esc, calm, tool, opt, ready: () => !!draw, step: () => step, last: () => last(), steps: () => draw.steps, stop, go, play, show, label: playLabel, trail, canvas: b => canvas(b), open: (f, v) => open(f, v), surprise: () => surprise(), word: () => unit(item),
   mine: v => { if (v) { mine = v; drawMine(); } return mine; }, more: on => more(on), at(n) { stop(); step = Math.max(1, Math.min(last(), n)); show(); }, still() { stop(); step = last(); show(); }, rerun() { step = 1; play(); },
   hand: D => HAND.draw({ W: draw.W, H: draw.H, steps: [{ lines: D.map(d => ({ d, w: 1.7, l: 1 })) }], fills: [], grads: [], clips: [] }, 'warm-up').steps[0],
-  thumb: (f, v) => tie(crew.ask({ job: 'thumb', r: refOf(f, v), w: 240, h: 300 }, () => -1e7)),
+  thumb: (f, v) => tie(crew.ask({ job: 'thumb', r: refOf(f, v), w: Math.round(160 * BIG.small()), h: Math.round(200 * BIG.small()) }, () => -1e7)),
   /* three lessons to go on with: one more like this, a harder one, and something else */
   async others() {
     await listed; const me = byId.get(item.id) || item, lv = f => +f.d[0], free = f => f.id !== me.id && !f.own && !keysOf(f).some(k => done.has(k)), any = L => L[Math.floor(Math.random() * L.length)], near = ITEMS.filter(f => f.g === me.g && !f.own), i = near.indexOf(me), like = [...near.slice(i + 1), ...near.slice(0, Math.max(0, i))].find(free), up = ITEMS.filter(f => f.t === me.t && f !== like && free(f) && lv(f) > lv(me)), low = Math.min(...up.map(lv)), T = SHELF.map((_, t) => t).filter(t => t !== me.t && t !== MINE && t !== FAV), t = any(T), else1 = any(ITEMS.filter(f => f.t === t && free(f)));
@@ -199,7 +199,7 @@ addEventListener('keydown', e => {
 /* every stage as a small picture, painted as one long sheet */
 const GAP = 9;
 async function reel(my) {
-  const wide = draw.W > draw.H, w = wide ? 116 : 88, h = wide ? 93 : 110, n = last(), R = $('reel'), k = Math.min(2, devicePixelRatio || 1, 15500 / ((w + GAP) * n)), W = Math.round(w * k), H = Math.round(h * k), G = Math.round(GAP * k);
+  const wide = draw.W > draw.H, w = wide ? 116 : 88, h = wide ? 93 : 110, n = last(), R = $('reel'), k = Math.min(BIG.small(), 15500 / ((w + GAP) * n)), W = Math.round(w * k), H = Math.round(h * k), G = Math.round(GAP * k);
   R.style.cssText = `width:${(w + GAP) * n - GAP}px;--fw:${w}px;--fh:${h}px`; R.innerHTML = draw.steps.map((s, i) => `<button data-n="${i + 1}" style="left:${i * (w + GAP)}px" aria-label="${unit(item)} ${i + 1}: ${esc(s.say)}">${i + 1}</button>`).join('') + `<button data-n="${n}" style="left:${(n - 1) * (w + GAP)}px" aria-label="Finished"></button>`; frame(true);
   let b; try { b = await tie(crew.ask(R.job = { job: 'strip', r: refOf(item, view), w: W, h: H, top: Math.round(11 * k), gap: G, now: getComputedStyle($('held').querySelector('.body')).fill || '#ef3e6d' }, () => -1e8, true)); } catch { return; } if (my !== turn) return free(b);
   const c = canvas(b); c.style.width = `${(w + GAP) * n}px`; /* the same pitch as the numbers, whatever the screen's zoom */ R.prepend(c);
@@ -214,7 +214,7 @@ let views = [];
 function versions(fresh) {
   if (fresh) views.splice(0).forEach(p => p.drop());
   $('versions').hidden = !draw.views; if (!draw.views) return;
-  if (fresh) { $('vlist').innerHTML = draw.views.map((w, v) => `<button data-v="${v}"><canvas width="10" height="8"></canvas>${esc(w)}</button>`).join(''); [...$('vlist').children].forEach((b, v) => { const p = crew.ask({ job: 'thumb', r: refOf(item, v), w: 220, h: 176 }, () => -1e7); views.push(p); p.then(im => b.isConnected ? b.firstChild.replaceWith(canvas(im)) : free(im), () => { }); }); }
+  if (fresh) { $('vlist').innerHTML = draw.views.map((w, v) => `<button data-v="${v}"><canvas width="10" height="8"></canvas>${esc(w)}</button>`).join(''); [...$('vlist').children].forEach((b, v) => { const p = crew.ask({ job: 'thumb', r: refOf(item, v), w: Math.round(110 * BIG.small()), h: Math.round(88 * BIG.small()) }, () => -1e7); views.push(p); p.then(im => b.isConnected ? b.firstChild.replaceWith(canvas(im)) : free(im), () => { }); }); }
   ticks();
 }
 $('vlist').onclick = e => { const b = e.target.closest('button'); if (b) open(item, +b.dataset.v, false); };
@@ -266,7 +266,7 @@ addEventListener('scroll', look, { passive: true }); addEventListener('resize', 
 function cards() {
   if ($('wall').hidden) return;   /* the Quick Gallery is showing instead */
   const { L, cols, w, h, gap, th } = wall, el = $('wall'); if (!w || !L.length) { wall.live.forEach(b => { b.job?.drop(); b.remove(); }); wall.live.clear(); el.style.height = 0; return; }
-  const H = h + gap; el.style.height = `${Math.ceil(L.length / cols) * H - gap}px`; const top = -el.getBoundingClientRect().top, V = innerHeight, a = Math.max(0, Math.floor((top - V * .7) / H)) * cols, z = Math.min(L.length, Math.ceil((top + V * 1.8) / H) * cols), want = new Set(); wall.mid = (top + V / 2) / H;
+  const H = h + gap; el.style.height = `${Math.ceil(L.length / cols) * H - gap}px`; const top = -BIG.len(el.getBoundingClientRect().top), V = BIG.h, a = Math.max(0, Math.floor((top - V * .7) / H)) * cols, z = Math.min(L.length, Math.ceil((top + V * 1.8) / H) * cols), want = new Set(); wall.mid = (top + V / 2) / H;
   for (let i = a; i < z; i++) want.add(L[i].id); wall.live.forEach((b, id) => { if (!want.has(id) && b !== document.activeElement) { b.job?.drop(); b.remove(); wall.live.delete(id); } });
   const add = document.createDocumentFragment(); for (let i = a; i < z; i++) { const f = L[i]; let b = wall.live.get(f.id); if (!b) { b = card(f); wall.live.set(f.id, b); add.append(b); } b.row = Math.floor(i / cols); b.style.cssText = `width:${w}px;height:${h}px;transform:translate(${(i % cols) * (w + gap)}px,${b.row * H}px);`; b.firstChild.style.height = `${th}px`; } el.append(add);
 }
@@ -278,7 +278,7 @@ function slowly(f, ask, rank) {
 function card(f) {
   const b = document.createElement('button'), n = f.s.split(','); b.f = f; b.innerHTML = `<span class="cv"></span><b>${esc(f.n)}</b><small>${f.own ? f.url ? 'From the folder' : 'Imported by you' : f.k === 'animal' ? (m => m === 5 ? 'Five versions' : `${m} of its five versions`)(suits(f, $('level').value).length) : f.made ? 'Made by you' : `${n[0]} ${unit(f).toLowerCase()}${n[0] === '1' ? '' : 's'}, ${LEVEL[f.d[0]].toLowerCase()}`}</small><span class="heart" title="Favorite (F)"></span>`; b.className = (favs.has(f.id) ? 'fav ' : '') + (chosen.has(f.id) ? 'pick ' : '') + (keysOf(f).every(k => done.has(k)) ? 'ok ' : '') + (item && item.id === f.id ? 'open' : '');
   const had = wall.kept.get(f.id); if (had) { wall.kept.delete(f.id); wall.kept.set(f.id, had); b.firstChild.append(had); return b; }
-  const k = Math.min(2, devicePixelRatio || 1), ask = async () => { if (f.mix?.placed) await whole(f); return small(); }, small = () => crew.ask({ job: 'thumb', r: refOf(f), w: Math.round(wall.w * k), h: Math.round(wall.th * k) }, () => Math.abs((b.row ?? 0) - wall.mid + .5)), job = b.job = f.own ? slowly(f, small, () => Math.abs((b.row ?? 0) - wall.mid + .5)) : f.mix?.placed ? Object.assign(ask(), { drop() { } }) : small();
+  const k = BIG.small(), ask = async () => { if (f.mix?.placed) await whole(f); return small(); }, small = () => crew.ask({ job: 'thumb', r: refOf(f), w: Math.round(wall.w * k), h: Math.round(wall.th * k) }, () => Math.abs((b.row ?? 0) - wall.mid + .5)), job = b.job = f.own ? slowly(f, small, () => Math.abs((b.row ?? 0) - wall.mid + .5)) : f.mix?.placed ? Object.assign(ask(), { drop() { } }) : small();
   const was = lead; job.then(p => { b.job = null; if (was !== lead) return free(p); const c = canvas(p); b.firstChild.append(c); wall.kept.set(f.id, c); if (wall.kept.size > (Math.min(screen.width, screen.height) < 700 ? 60 : 140)) wall.kept.delete(wall.kept.keys().next().value); }, () => { b.job = null; }); return b;
 }
 /* capitals, accents and curly quotes make no difference */
@@ -392,13 +392,13 @@ $('q').addEventListener('focus', tagsNow);
 /* ---------- the flipbook at the top. The moving picture shows a page of every kind; this flips through every single drawing, live ---------- */
 const FLIPSAY = `Every one of the ${TOTAL.toLocaleString()} drawings, or just one category.`; $('flipSay').textContent = FLIPSAY;
 const flip = (() => {
-  let over = false, P = [], at = 0, on = false, held = false, desk = null, X = null, born = 0, raf = 0, air = [], shown = null, blank = false, opening = false, dirty = true, seen = true, bin = []; const pics = new Map();
+  let over = false, P = [], at = 0, on = false, held = false, desk = null, X = null, born = 0, raf = 0, air = [], shown = null, blank = false, opening = false, dirty = true, seen = true, bin = [], S = 0; const sharp = () => Math.min(4, Math.max(1.5, ($('book').clientWidth || 640) * BIG.small() / FLIP.W)), pics = new Map();
   /* old pages give their memory back as soon as they are neither on the book nor in the air */
   const sweep = () => { bin = bin.filter(im => { if (im === shown || air.some(a => a.im === im)) return true; free(im); return false; }); }, toss = q => { q.gone = true; if (q.im === null) q.job.drop?.(); else if (q.im) bin.push(q.im); }, tossAll = () => { pics.forEach(toss); pics.clear(); };
   const label = i => { const [f, v] = P[i]; return f.n; };
-  const get = i => { let q = pics.get(i); if (q) return q; const [f, v] = P[i], wide = f.k === 'animal' || f.k === 'scene'; q = { im: null }; q.job = crew.ask({ job: 'thumb', r: refOf(f, v), w: wide ? 500 : 400, h: wide ? 400 : 500, lead: lead && !over }, () => -5e6 + Math.max(0, i - at)); q.job.then(im => { if (q.gone) free(im); else q.im = im; }, () => q.im = false); pics.set(i, q); return q; };
+  const get = i => { let q = pics.get(i); if (q) return q; const [f, v] = P[i], wide = f.k === 'animal' || f.k === 'scene'; q = { im: null }; const px = Math.round(Math.min(2.5, Math.max(1, S / 1.5)) * 100); q.job = crew.ask({ job: 'thumb', r: refOf(f, v), w: px * (wide ? 5 : 4), h: px * (wide ? 4 : 5), lead: lead && !over }, () => -5e6 + Math.max(0, i - at)); q.job.then(im => { if (q.gone) free(im); else q.im = im; }, () => q.im = false); pics.set(i, q); return q; };
   const ahead = () => { for (let i = at; i < Math.min(P.length, at + 14); i++) get(i); for (const [i, q] of pics) if (i < at - 4 || i > at + 16) { toss(q); pics.delete(i); } sweep(); };
-  const paintBook = now => { X.setTransform(1.5, 0, 0, 1.5, 0, 0); X.drawImage(desk, 0, 0, FLIP.W, FLIP.H); FLIP.book(X, shown, air.map(a => [a.im, Math.min(1, (now - a.t) / a.d)]), at / Math.max(1, P.length - 1)); };
+  const paintBook = now => { X.setTransform(S, 0, 0, S, 0, 0); X.drawImage(desk, 0, 0, FLIP.W, FLIP.H); FLIP.book(X, shown, air.map(a => [a.im, Math.min(1, (now - a.t) / a.d)]), at / Math.max(1, P.length - 1)); };
   const tell = () => { $('flipName').textContent = label(at); $('flipSay').textContent = `Page ${(at + 1).toLocaleString()} of ${P.length.toLocaleString()}${$('flipCat').value === '' ? '' : `, ${SHELF[+$('flipCat').value].name}`}`; $('flipAt').value = at; $('flipAt').setAttribute('aria-valuetext', label(at)); };
   /* the book is painted only when something on it moves, and never while it is off the screen. When nothing can change the loop stops */
   const run = () => { if (on && seen && !raf) raf = requestAnimationFrame(tick); }, stir = () => { dirty = true; run(); };
@@ -418,8 +418,9 @@ const flip = (() => {
       if (on || opening) return; opening = true; const b = $('flipGo'); b.disabled = true; try { await Promise.all([listed, extra('flipbook.js')]); } catch (e) { console.warn(e); told(OFFLINE); return; } finally { b.disabled = false; opening = false; }
       /* in the order of the gallery, every version of every drawing */
       fill();
-      if (!desk) { desk = document.createElement('canvas'); desk.width = FLIP.W * 1.5; desk.height = FLIP.H * 1.5; const d = desk.getContext('2d'); d.scale(1.5, 1.5); FLIP.desk(d); const c = $('flipLive'); c.width = desk.width; c.height = desk.height; X = c.getContext('2d'); }
-      $('flipGif').parentElement.hidden = true; $('flipLive').hidden = false; $('flipBtns').hidden = true; $('flipCtl').hidden = false; on = true; held = calm.matches; $('flipPause').textContent = held ? 'Play' : 'Pause'; shown = null; blank = false; paintBook(0); seen = true; $('flipPause').focus({ preventScroll: true }); stir(); jump(at);
+      $('flipGif').parentElement.hidden = true; $('flipLive').hidden = false;   /* first the size it has on the page, then as many dots as that needs */
+      if (!desk || Math.abs(sharp() - S) > .2) { S = sharp(); desk = document.createElement('canvas'); desk.width = Math.round(FLIP.W * S); desk.height = Math.round(FLIP.H * S); const d = desk.getContext('2d'); d.scale(S, S); FLIP.desk(d); const c = $('flipLive'); c.width = desk.width; c.height = desk.height; X = c.getContext('2d'); }
+      $('flipBtns').hidden = true; $('flipCtl').hidden = false; on = true; held = calm.matches; $('flipPause').textContent = held ? 'Play' : 'Pause'; shown = null; blank = false; paintBook(0); seen = true; $('flipPause').focus({ preventScroll: true }); stir(); jump(at);
     },
     /* while somebody points at the book its pages are in color */
     hue(v) { if (over === v) return; over = v; if (lead) this.again(); },

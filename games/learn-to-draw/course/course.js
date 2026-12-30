@@ -22,7 +22,7 @@
   /* finished pictures in the list are shaded with graphite unless color is chosen, here or in Harmony Draws Everything. A lesson itself always shows its true colors */
   const tone = { lead: true, key: 'flowers-tone', read() { try { this.lead = JSON.parse(localStorage.getItem(this.key)) !== 'color'; } catch { } }, set(v) { this.lead = v; try { localStorage.setItem(this.key, JSON.stringify(v ? 'graphite' : 'color')); } catch { } } }; tone.read();
   function small(c, l, upto = 99, hot = -1, hue = false) {
-    const w = c.clientWidth || 160, k = Math.min(3, devicePixelRatio || 1); c.width = Math.round(w * k); c.height = Math.round(w * .8 * k); const x = c.getContext('2d'), z = c.width / 500, S = stepsOf(l), pop = getComputedStyle(document.documentElement).getPropertyValue('--pop'); x.scale(z, z); x.lineCap = x.lineJoin = 'round';
+    const w = c.clientWidth || 160, k = BIG.dots(4); c.width = Math.round(w * k); c.height = Math.round(w * .8 * k); const x = c.getContext('2d'), z = c.width / 500, S = stepsOf(l), pop = getComputedStyle(document.documentElement).getPropertyValue('--pop'); x.scale(z, z); x.lineCap = x.lineJoin = 'round';
     const tint = c => upto === 99 && tone.lead && !hue ? HAND.lead(c) : c, path = P => { x.beginPath(); P.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); };
     for (const s of S.slice(0, upto + 1)) if (s.F) for (const f of s.F) { path(f.P); x.fillStyle = tint(f.c); x.fill(); }
     S.slice(0, upto + 1).forEach((s, i) => { for (const o of s.L) { path(o.P); if (o.c) { x.fillStyle = o.c === '#ffffff' ? PAPER : tint(o.c); x.fill(); } x.strokeStyle = i === hot ? pop : o.r ? '#cf4338' : o.g ? '#6fb1dc' : '#33363a'; x.lineWidth = Math.max(1.15 / z * k * (o.w < .7 ? .6 : 1), 2.7 * o.w * (o.g ? .7 : 1)); x.stroke(); } });
@@ -40,7 +40,7 @@
   }
 
   /* ---------- the paper and the pencil ---------- */
-  let teeth = null; const tooth = kind => { teeth = teeth || {}; return teeth[kind] || (teeth[kind] = HAND.paper(kind, (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h })).toDataURL()); };
+  let teeth = null; const tooth = kind => { teeth = teeth || {}; return teeth[kind] || (teeth[kind] = HAND.paper(kind, (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }), BIG.dots() > 1.4 ? 2 : 1).toDataURL()); };
   let papers = 0;
   class Paper {
     constructor(root) {
@@ -156,7 +156,7 @@
     const go = ev => { for (const v of ev.getCoalescedEvents ? ev.getCoalescedEvents() : [ev]) { const p = at(v), q = P[P.length - 1]; if (Math.hypot(p[0] - q[0], p[1] - q[1]) > 2) P.push(p); } put(); }, end = () => { removeEventListener('pointermove', go); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); looks(); }; addEventListener('pointermove', go); addEventListener('pointerup', end); addEventListener('pointercancel', end);
   }
   function saveMine() {
-    const c = el('canvas'); c.width = 1500; c.height = 1200; const x = c.getContext('2d'); x.fillStyle = PAPER; x.fillRect(0, 0, 1500, 1200); x.scale(3, 3); x.lineCap = x.lineJoin = 'round'; x.strokeStyle = '#27508f'; for (const p of stage.mine.children) { x.lineWidth = parseFloat(p.style.strokeWidth) || 3.2; x.stroke(new Path2D(p.getAttribute('d'))); }
+    const c = el('canvas'); /* 4K */ c.width = 3840; c.height = 3072; const x = c.getContext('2d'); x.fillStyle = PAPER; x.fillRect(0, 0, 3840, 3072); x.scale(7.68, 7.68); x.lineCap = x.lineJoin = 'round'; x.strokeStyle = '#27508f'; for (const p of stage.mine.children) { x.lineWidth = parseFloat(p.style.strokeWidth) || 3.2; x.stroke(new Path2D(p.getAttribute('d'))); }
     c.toBlob(b => { const a = el('a', { href: URL.createObjectURL(b), download: 'my drawing - ' + S.l.n.replace(/[^\w -]/g, '') + '.png' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
   }
   function paperOut() { const l = S.l; $('print').replaceChildren(el('h1', { text: `${l.i + 1}. ${l.n}` }), el('p', { text: l.goal }), el('ol', {}, ...stepsOf(l).map((s, k) => { const c = el('canvas'); Object.defineProperty(c, 'clientWidth', { value: 340 }); small(c, l, k, k); return el('li', {}, c, el('b', { text: `${k + 1}. ${s.k === 'oops' ? s.fix : s.say}` }), s.how || '', ''); })), el('p', { text: l.look || '' })); print(); }

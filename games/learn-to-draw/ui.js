@@ -49,7 +49,7 @@ const UI = (() => {
   if ($('menu')) {
     fold($('makesBtn'), $('makes')); fold($('menuBtn'), $('menu'));
     const small = matchMedia('(max-width:760px),(max-height:520px) and (min-width:560px)'), mid = matchMedia('(max-width:1319px)'), up = matchMedia('(max-width:760px),(max-width:900px) and (min-height:900px),(max-height:520px) and (min-width:560px)'), ALL = [...$('browse').children, ...$('ways').children];
-    const put = () => { $('askQ').placeholder = innerWidth < 1181 ? 'Find a drawing' : 'What do you want to draw?'; [...open].forEach(o => shut(o)); for (const e of ALL) (small.matches || (mid.matches && !e.hasAttribute('data-keep')) ? $('menu') : $(e.dataset.at)).append(e); if (up.matches) $('optBtn').before($('fav')); else $('who').append($('fav')); };
+    const put = () => { $('askQ').placeholder = BIG.w < 1181 ? 'Find a drawing' : 'What do you want to draw?'; [...open].forEach(o => shut(o)); for (const e of ALL) (small.matches || (mid.matches && !e.hasAttribute('data-keep')) ? $('menu') : $(e.dataset.at)).append(e); if (up.matches) $('optBtn').before($('fav')); else $('who').append($('fav')); };
     put(); for (const m of [small, mid, up, matchMedia('(max-width:1180px)')]) m.addEventListener('change', put);
   }
   return { choice, scale, stub, ten, fold, wire };

@@ -120,12 +120,12 @@ function start(kit) {
   const order = () => topics().flatMap(([, L]) => L);
 
   /* ---- pictures: only for the rows on the screen and just around it ---- */
-  const see = new IntersectionObserver(E => E.forEach(e => { const r = e.target; r.y = e.boundingClientRect.top + scrollY; e.isIntersecting ? fill(r) : drain(r); }), { rootMargin: '500px 0px' });
-  const rank = r => () => Math.abs(r.y - scrollY - innerHeight / 2) / 100;
+  const see = new IntersectionObserver(E => E.forEach(e => { const r = e.target; r.y = BIG.len(e.boundingClientRect.top + scrollY); e.isIntersecting ? fill(r) : drain(r); }), { rootMargin: '500px 0px' });
+  const rank = r => () => Math.abs(r.y - BIG.len(scrollY) - BIG.h / 2) / 100;
   const keep = (id, c) => { kept.delete(id); kept.set(id, c); if (kept.size > (few ? 150 : 420)) kept.delete(kept.keys().next().value); };
   function fill(r) {
     r.on = true; r.querySelectorAll('[data-i]').forEach(b => { if (b.job || b.querySelector('canvas')) return; const f = b.f = r.L[b.dataset.i], had = kept.get(f.id); if (had && !had.isConnected) { keep(f.id, had); b.append(had); return; }
-      const was = kit.tone(), w = Math.max(60, Math.round((b.clientWidth || 100) * Math.min(2, devicePixelRatio || 1))), job = b.job = kit.thumb(f, w, w, rank(r)); job.then(p => { b.job = null; if (was !== kit.tone()) return; const c = kit.canvas(p); if (!f.own) keep(f.id, c); if (r.on && b.isConnected) b.append(c); }, () => { b.job = null; }); });
+      const was = kit.tone(), w = Math.max(60, Math.round((b.clientWidth || 100) * BIG.small())), job = b.job = kit.thumb(f, w, w, rank(r)); job.then(p => { b.job = null; if (was !== kit.tone()) return; const c = kit.canvas(p); if (!f.own) keep(f.id, c); if (r.on && b.isConnected) b.append(c); }, () => { b.job = null; }); });
   }
   const drain = r => { r.on = false; r.querySelectorAll('[data-i]').forEach(b => { b.job?.drop?.(); b.job = null; b.querySelectorAll('canvas').forEach(c => c.remove()); }); };
   const wipe = () => { rows.forEach(r => { see.unobserve(r); drain(r); }); rows = []; };
@@ -175,7 +175,7 @@ function start(kit) {
     if (d.c) return kit.enter(+d.c); if (d.own) return box.own[d.own]?.click();
     if (d.j) { const h = box.querySelector(`[data-at="${d.j}"]`); h.scrollIntoView(); h.focus({ preventScroll: true }); return; }
     if (b.classList.contains('qmore')) { const at = r.querySelectorAll('.qc').length; r.wide = false; r.out = (r.out || 0) + 60; drain(r); deal(r); fill(r); r.querySelectorAll('.qc')[at]?.focus({ preventScroll: true }); return; }
-    if (b.classList.contains('qless')) { r.wide = !now.q && now.pack >= 0; r.out = 0; drain(r); deal(r); fill(r); if (r.getBoundingClientRect().top < 80) r.scrollIntoView(); r.querySelector('.qmore')?.focus({ preventScroll: true }); return; }
+    if (b.classList.contains('qless')) { r.wide = !now.q && now.pack >= 0; r.out = 0; drain(r); deal(r); fill(r); if (BIG.len(r.getBoundingClientRect().top) < 80) r.scrollIntoView(); r.querySelector('.qmore')?.focus({ preventScroll: true }); return; }
     if (d.i && kit.choosing?.()) { kit.take(r.L[d.i]); marks(); return; }
     if (d.i) { spot = r; box.querySelector('.here')?.classList.remove('here'); b.classList.add('here'); kit.take(r.L[d.i]); }
   };

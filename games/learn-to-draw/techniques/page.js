@@ -60,9 +60,9 @@
 
   /* ---------- the sheet ---------- */
   const ctx = id => $(id).getContext('2d'), base = [ctx('cG'), ctx('cH')], live = [ctx('cGl'), ctx('cHl')]; let K = 1;
-  { const make = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }); $('tooth').style.background = `url(${HAND.paper('line', make).toDataURL()})`; }
+  { const make = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }); const q = BIG.dots() > 1.4 ? 2 : 1; $('tooth').style.background = `url(${HAND.paper('line', make, q).toDataURL()}) 0 0/${HAND.N}px`; }
   const clear = x => { x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, x.canvas.width, x.canvas.height); x.restore(); };
-  function size() { const w = $('paper').clientWidth; if (!w) return; const k = w * Math.min(2.5, devicePixelRatio || 1) / W; if (Math.abs(k - K) > .002 || $('cG').width < 10) { K = k; for (const x of [...base, ...live, my]) { x.canvas.width = Math.round(W * k); x.canvas.height = Math.round(H * k); x.setTransform(k, 0, 0, k, 0, 0); } if (q) { const at = task ? step - 1 : Math.min(step, q.steps.length); paint(at); if (task) { stop(); paint(Math.min(step, q.steps.length)); } } drawMine(); } }
+  function size() { const w = $('paper').clientWidth; if (!w) return; const k = w * BIG.dots(4) / W; if (Math.abs(k - K) > .002 || $('cG').width < 10) { K = k; for (const x of [...base, ...live, my]) { x.canvas.width = Math.round(W * k); x.canvas.height = Math.round(H * k); x.setTransform(k, 0, 0, k, 0, 0); } if (q) { const at = task ? step - 1 : Math.min(step, q.steps.length); paint(at); if (task) { stop(); paint(Math.min(step, q.steps.length)); } } drawMine(); } }
   const PAGE = { 1: '' }, sheetColor = c => { $('paper').style.setProperty('--sheet-now', c || 'transparent'); $('tooth').style.opacity = c && c !== '#ffffff' ? .16 : ''; };
   function paint(upto) { for (const x of base) clear(x); for (const x of live) clear(x); if (upto < 1) return sheetColor(''); const S = KIT.state(q, upto - 1); sheetColor(S.page); for (const { m, a } of S.live) KIT.whole(base, m, a); }
 

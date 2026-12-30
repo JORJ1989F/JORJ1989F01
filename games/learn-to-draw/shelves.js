@@ -31,7 +31,7 @@ const SHELVES = api => {
   }
   function cell(f) {
     const b = document.createElement('button'); b.f = f; b.innerHTML = `<span class="cv"></span><b>${esc(f.n)}</b>`; b.title = f.n; const had = kept.get(f.id); if (had && had.width >= w) { b.firstChild.append(had); return b; }
-    const k = Math.min(2, devicePixelRatio || 1), px = Math.round(w * k), rank = () => -2e6 + Math.abs((b.row ?? 0) - mid), one = () => crew.ask({ job: 'thumb', r: refOf(f), w: px, h: px }, rank), job = b.job = f.own ? slowly(f, one, rank) : f.mix?.placed ? Object.assign(whole(f).then(one), { drop() { } }) : one();
+    const k = BIG.small(), px = Math.round(w * k), rank = () => -2e6 + Math.abs((b.row ?? 0) - mid), one = () => crew.ask({ job: 'thumb', r: refOf(f), w: px, h: px }, rank), job = b.job = f.own ? slowly(f, one, rank) : f.mix?.placed ? Object.assign(whole(f).then(one), { drop() { } }) : one();
     job.then(im => { if (!b.isConnected) return free(im); const c = canvas(im); kept.set(f.id, c); if (kept.size > 400) kept.delete(kept.keys().next().value); b.firstChild.replaceChildren(c); }, () => { }); return b;
   }
   let due = 0; const soon = () => { if (!due) due = requestAnimationFrame(() => { due = 0; draw(); }); }; G.addEventListener('scroll', soon, { passive: true }); new ResizeObserver(() => { if (size()) { wipe(); draw(); } else soon(); }).observe(G);
