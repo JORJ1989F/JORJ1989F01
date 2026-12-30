@@ -59,7 +59,8 @@ const KIT = (() => {
   /* the same for a tube. (nx, ny) points across it */
   const tube = (cx, cy, rr, across = 0, la = 180, o = {}) => { const nx = Math.cos(across * rad), ny = Math.sin(across * rad), lx = Math.cos((la - across) * rad) * .72, lz = .68; return (x, y) => { const u = Math.max(-1, Math.min(1, ((x - cx) * nx + (y - cy) * ny) / rr)), d = u * lx + Math.sqrt(1 - u * u) * lz; return (d > .94 ? .02 : d > .03 ? .08 + .58 * (1 - d) : .72 - Math.min(.26, Math.max(0, -d) * .6)) * (o.k || 1); }; };
 
-  /* ---------- taking away ---------- */
+  /* ---------- taking away ----------
+     drop('tag') takes away the marks with that tag, drop() everything the teacher added */
   const rub = (P, w1 = 14, o = {}) => ({ k: 'X', P: isP(P) ? P : P[0], w: w1, a: o.a ?? 1, S: o.S || null }), lift = (S, a = 1) => ({ k: 'XS', S, a }), drop = (...tags) => ({ k: 'O', drop: tags }), dim = (tag, a = .35) => ({ k: 'O', dim: tag, a }), wipe = () => ({ k: 'O', wipe: true }), paper = c => ({ k: 'O', paper: c });
   const wait = ms => ({ k: 'W', ms });
 
@@ -84,7 +85,7 @@ const KIT = (() => {
   }
   /* what is on the sheet after a step: marks may have been taken away again */
   function state(q, upto) {
-    let live = [], page = null; for (let i = 0; i <= upto; i++) for (const m of q.steps[i].M) { if (m.k === 'O') { if (m.wipe) live = []; if (m.drop) live = live.filter(x => !m.drop.includes(x.m.t)); if (m.dim) live = live.map(x => x.m.t === m.dim ? { m: x.m, a: m.a } : x); if (m.paper !== undefined) page = m.paper; } else if (m.k !== 'A' && m.k !== 'W') live.push({ m, a: 1 }); } return { live, page };
+    let live = [], page = null; for (let i = 0; i <= upto; i++) for (const m of q.steps[i].M) { if (m.k === 'O') { if (m.wipe) live = []; if (m.drop) live = live.filter(x => m.drop.length ? !m.drop.includes(x.m.t) : x.m.L !== 1); if (m.dim) live = live.map(x => x.m.t === m.dim ? { m: x.m, a: m.a } : x); if (m.paper !== undefined) page = m.paper; } else if (m.k !== 'A' && m.k !== 'W') live.push({ m, a: 1 }); } return { live, page };
   }
 
   /* ---------- the painter ---------- */
