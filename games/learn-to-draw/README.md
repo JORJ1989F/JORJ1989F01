@@ -34,6 +34,15 @@ Any chat may add its own set, 2,000 drawings or any other number, while others a
 3. To put them in: get the newest version from GitHub first, add your files to it, run `node build.js` on it, and push at once. If the push is refused because somebody was faster, do this step again. Never merge the files in `built` by hand, and never push a `built` folder that was made before the newest version: `build.js` makes it from everybody's files.
 4. Take your name out of `making` when your set is in.
 
+## More than one chat
+
+Several chats may add sets of drawings at the same time.
+
+1. Give your files names that nobody else uses, for example `five-strokes-1.js`, and start every `id` with letters of your own, for example `st5-`.
+2. Before you push, get the newest version of the repo. Never copy your own `built` folder over it: run `node build.js` again on the newest version, so that everybody's drawings are in the list.
+3. If `built/catalog.js`, `built/shelf.js` or `built/cache.json` clash, take either one and run `node build.js`. They are made again from the drawing files.
+4. Change only your own drawing files. `TILES` in `build.js` and `INDEX` in `harmony.js` are shared: add your line and leave the others.
+
 ## Checking drawings
 
 `review.json` lists the files of drawings that have been sent for review, who took them and when. Get the newest version first, leave alone what somebody else has already sent, then mark the ones you take and push that before you look at a single picture.
