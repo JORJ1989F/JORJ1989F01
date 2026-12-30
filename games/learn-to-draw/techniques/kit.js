@@ -36,7 +36,7 @@ const KIT = (() => {
   const dot = (x, y, o = {}) => ({ k: 'P', x, y, r: o.r || 4.5, c: o.c || KIND.h[0], L: o.L ?? 1, t: o.t }), rdot = (x, y, o = {}) => dot(x, y, { c: KIND.r[0], ...o });
   const t = (x, y, s, o = {}) => ({ k: 'T', x, y, s, c: o.c || '#256a98', z: o.z || 17, an: o.an || 'middle', t: o.t, L: o.L ?? 1, b: o.b ?? 600 }), rt = (x, y, s, o = {}) => t(x, y, s, { c: '#b32a18', ...o });
   /* a word with a thin line to what it is about */
-  const lab = (x, y, s, tx, ty, o = {}) => { const a = o.an || (tx < x ? 'start' : 'end'), wd = s.length * (o.z || 17) * .5 + 5, sx = a === 'start' ? tx < x ? x - 5 : x + wd : a === 'end' ? tx > x ? x + 5 : x - wd : x, sy = a === 'middle' ? (ty > y ? y + 5 : y - 16) : y - 5; return [t(x, y, s, { an: a, ...o }), ...h(P2([sx, sy], [tx, ty]), { w: 1.3, t: o.t })]; };
+  const lab = (x, y, s, tx, ty, o = {}) => { const a = o.an || (tx < x ? 'start' : 'end'), wd = s.length * (o.z || 17) * .55 + 6, sx = a === 'start' ? tx < x ? x - 5 : x + wd : a === 'end' ? tx > x ? x + 5 : x - wd : x, sy = a === 'middle' ? (ty > y ? y + 5 : y - 16) : y - 5; return [t(x, y, s, { an: a, ...o }), ...h(P2([sx, sy], [tx, ty]), { w: 1.3, t: o.t })]; };
   /* an arrow along a shape */
   const tip = P => { const z = P[P.length - 1], y = P[Math.max(0, P.length - 4)], a = Math.atan2(z[1] - y[1], z[0] - y[0]), q = (d, l = 10) => [z[0] - l * Math.cos(a + d), z[1] - l * Math.sin(a + d)]; return P2(q(.5), z, q(-.5)); }, ar = (...a) => { const z = a[a.length - 1], o = z && !Array.isArray(z) ? a.pop() : {}, m = o.r ? r : h, q = o.r ? { ...o, r: 0 } : o; return flatten(a).flatMap(P => [...m(P, q), ...m(tip(P), q)]); }, a2 = P => [...ar(P), ...h(tip(P.slice().reverse()))];
   /* right and wrong */
@@ -80,7 +80,7 @@ const KIT = (() => {
 
   /* ---------- a lesson, worked out ---------- */
   function build(q) {
-    if (q.steps) return q; const steps = [], s = (say, hint, ...m) => { const M = [], go = v => { if (!v) return; if (Array.isArray(v)) v.forEach(go); else M.push(v); }; go(m); steps.push({ say, hint, M }); }; q.make(s); let id = q.n * 1000; for (const p of steps) for (const m of p.M) m.id = ++id; q.steps = steps; return q;
+    if (q.steps) return q; const steps = [], s = (say, hint, ...m) => { const M = [], go = v => { if (!v) return; if (Array.isArray(v)) v.forEach(go); else M.push(v); }; go(m); steps.push({ say, hint, M }); }; q.make(s); q.cover = s.cover; let id = q.n * 1000; for (const p of steps) for (const m of p.M) m.id = ++id; q.steps = steps; return q;
   }
   /* what is on the sheet after a step: marks may have been taken away again */
   function state(q, upto) {
