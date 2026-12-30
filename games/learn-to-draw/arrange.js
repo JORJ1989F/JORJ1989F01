@@ -22,7 +22,7 @@ const ARRANGE = (() => {
 #stMain{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:20px 36px;align-items:start;margin-top:10px}
 #stPaper{position:relative;margin-inline:auto;width:min(100%,calc((100svh - 250px)*var(--ar)));min-width:min(100%,280px);aspect-ratio:var(--ar);background:var(--pad);box-shadow:0 1px 0 rgb(43 46 49/.28),0 18px 24px -18px rgb(43 46 49/.6);touch-action:none;user-select:none;-webkit-user-select:none;cursor:default}
 #stView{position:absolute;inset:0;overflow:hidden}/* the picture of the background has a small margin, and that lies outside */#stView>canvas.bk{position:absolute;left:-4.35%;top:-4.35%;width:108.7%;height:108.7%}
-.st-t{position:absolute;pointer-events:none;will-change:transform}.st-t canvas{display:block;width:100%;height:100%}.st-t svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.st-t{position:absolute;pointer-events:none;will-change:transform}.st-soon{border:2px dashed var(--graphite);opacity:.5}.st-t canvas{display:block;width:100%;height:100%}.st-t svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #stSel{position:absolute;pointer-events:none;outline:2px dashed var(--graphite);outline-offset:3px}#stSel[hidden]{display:none}#stGrip,#stTail{position:absolute;width:30px;height:30px;pointer-events:auto;background:var(--yellow);border:2px solid var(--graphite);cursor:nwse-resize;touch-action:none}#stGrip{right:-17px;bottom:-17px}#stTail{cursor:move;translate:-50% -50%;width:24px;height:24px;background:var(--pad)}
 #stPanel{position:absolute;pointer-events:none;outline:3px solid var(--pop);outline-offset:-1px}#stPanel[hidden]{display:none}
 #stTools,#stDo,#stAdd{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-top:8px}#stTools{min-height:46px}#stWords{flex:1 1 220px;min-height:46px;padding:8px;border:2px solid var(--graphite);border-radius:0;background:var(--pad);font:inherit;resize:vertical}
@@ -105,9 +105,14 @@ const ARRANGE = (() => {
   const sizeOf = (t, q) => q ? (q.ar >= 1 ? [t.z, t.z / q.ar] : [t.z * q.ar, t.z]) : [t.z, t.z];
   let drawing = 0; async function paint(quick) {
     const my = ++drawing, V = $('stView'); draft(); if (quick !== true) tools();
-    const have = new Map([...V.querySelectorAll('.st-t')].map(e => [e.dataset.k, e])), got = await Promise.all(S.things.map(t => t.text !== undefined ? null : sprite(t).catch(() => 0))); if (my !== drawing) return;
-    S.things.forEach((t, i) => { let e; const k = i + ':' + (t.text !== undefined ? 'w' : keyOf(t)), q = got[i]; e = have.get(k); if (e) have.delete(k); else { e = el('div', 'st-t'); e.dataset.k = k; if (q) { const c = document.createElement('canvas'); c.width = q.c.width; c.height = q.c.height; c.getContext('2d').drawImage(q.c, 0, 0); e.append(c); } V.append(e); } e.style.zIndex = i + 1; t.ar = q ? q.ar : 1; if (q) maps.set(keyOf(t), q.a); place(t, e, q); });
-    have.forEach(e => e.remove()); choose(sel);
+    const got = S.things.map(t => t.text !== undefined ? null : undefined), all = Promise.all(S.things.map((t, i) => t.text !== undefined ? 0 : sprite(t).catch(() => 0).then(q => { got[i] = q; })));
+    /* words and bubbles never wait for a drawing. One that is still on its way keeps its place with a dashed frame */
+    const put = () => {
+      const have = new Map([...V.querySelectorAll('.st-t')].map(e => [e.dataset.k, e]));
+      S.things.forEach((t, i) => { let e; const q = got[i], soon = q === undefined, k = i + ':' + (t.text !== undefined ? 'w' : keyOf(t)) + (soon ? '~' : ''); e = have.get(k); if (e) have.delete(k); else { e = el('div', soon ? 'st-t st-soon' : 'st-t'); e.dataset.k = k; if (q) { const c = document.createElement('canvas'); c.width = q.c.width; c.height = q.c.height; c.getContext('2d').drawImage(q.c, 0, 0); e.append(c); } V.append(e); } e.style.zIndex = i + 1; t.ar = q ? q.ar : soon && t.ar || 1; if (q) maps.set(keyOf(t), q.a); place(t, e, q); });
+      have.forEach(e => e.remove()); choose(sel);
+    }, early = setTimeout(() => my === drawing && put(), 150);
+    await all; clearTimeout(early); if (my === drawing) put();
   }
   function place(t, e, q) {
     if (t.text !== undefined) { e.style.cssText = `inset:0;z-index:${e.style.zIndex}`; const L = SCENE.lettering(t), d = (P, z) => 'M' + P.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + (z ? 'Z' : ''), w = Math.max(1.3, Math.min(3, (t.size || 20) / 8)); t.b = L.b; e.innerHTML = `<svg viewBox="0 0 ${S.W} ${S.H}" aria-label="${esc(t.text)}">${L.shape ? [L.shape, ...L.more].map(P => `<path d="${d(P, 1)}" fill="${L.tint}" stroke="#33363a" stroke-width="2.6" stroke-linejoin="round"/>`).join('') : ''}${L.strokes.flatMap(s => s[1]).map(P => `<path d="${d(P)}" fill="none" stroke="#33363a" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</svg>`; e.style.transformOrigin = `${t.x / S.W * 100}% ${t.y / S.H * 100}%`; return; }
