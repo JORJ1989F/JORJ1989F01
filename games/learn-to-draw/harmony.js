@@ -75,7 +75,7 @@ const waiting = (s, again) => { const w = $('wait'); w.hidden = !s; w.textConten
 let tied = [];   /* work asked for by the drawing on the page. The next drawing cancels what has not started */
 const tie = p => { tied.push(p); return p; };
 async function load(f, v = 0, at = 1, go = false) {
-  const my = ++turn; stop(); live = null; tied.splice(0).forEach(p => p.drop()); const slow = setTimeout(() => my === turn && waiting('Getting the drawing…'), 500); let d; try { if (f.own) { if (!f.data) f.now = true; await lines(f); } d = await tie(crew.ask({ job: 'drawing', r: refOf(f, v) }, () => -1e9, true)); } catch (e) { console.error(e); clearTimeout(slow); if (my !== turn) return; if (f.own) { waiting(''); told(SORRY); } else waiting(`“${f.n}” did not load. Check your internet connection.`, () => load(f, v, at, go)); return false; } clearTimeout(slow); if (my !== turn) return; waiting('');
+  const my = ++turn; stop(); live = null; tied.splice(0).forEach(p => p.drop()); const slow = setTimeout(() => my === turn && waiting('Getting the drawing…'), 500); let d; try { if (f.own) { if (!f.data) f.now = true; await lines(f); } d = await tie(crew.ask({ job: 'drawing', r: refOf(f, v) }, () => -1e9, true)); } catch (e) { console.error(e); clearTimeout(slow); if (my !== turn) return; if (f.own) { waiting(''); told(why(e)); } else waiting(`“${f.n}” did not load. Check your internet connection.`, () => load(f, v, at, go)); return false; } clearTimeout(slow); if (my !== turn) return; waiting('');
   const other = !item || item.id !== f.id; item = f; view = v; draw = d; mine = []; music.i = -1; setHue(hueDeg(f.c, f.id));
   const wide = d.W > d.H; $('stage').setAttribute('viewBox', `0 0 ${d.W} ${d.H}`); $('paper').classList.toggle('wide', wide); $('paper').style.aspectRatio = d.W * 4 === d.H * 5 || d.W * 5 === d.H * 4 ? '' : `${d.W}/${d.H}`; $('paper').classList.toggle('scene', f.k === 'scene' || /^(city|nature|mix|sunrise|sunset|ocean|winter|spring|summer|fall|campfire|camping|christian)-/.test(f.id));
   $('defs').innerHTML = d.grads.map((g, i) => `<radialGradient id="s${i}" gradientUnits="userSpaceOnUse" cx="${g.x}" cy="${g.y}" r="${g.r}">${g.c.map((c, k) => `<stop offset="${k / (g.c.length - 1)}" stop-color="${c}"/>`).join('')}</radialGradient>`).join('') + d.clips.map((c, i) => `<clipPath id="sc${i}"><path d="${c}"/></clipPath>`).join('');
@@ -92,11 +92,11 @@ function show(animate = false) {
   for (let i = 0; i < G.length; i++) { const g = G[i], hide = i >= step || (g.classList.contains('guide') && (end || !opt.guides)); g.style.display = hide ? 'none' : ''; g.classList.toggle('now', i === step - 1); if (g.live) { g.live = 0; for (const p of g.children) { p.style.strokeDasharray = p.style.strokeDashoffset = p.style.visibility = ''; } } }
   const was = $('top').classList.contains('done'); $('top').classList.toggle('done', end); $('fills').classList.toggle('on', end || opt.colour); $('stage').classList.toggle('trace', opt.trace); $('stage').classList.toggle('mine', opt.trace && opt.only);
   const s = draw.steps[step - 1], word = unit(item);
-  $('count').textContent = end ? `All ${last() - 1} ${word.toLowerCase()}s done` : `${word} ${step} of ${last() - 1}`;
+  $('count').textContent = end ? last() === 2 ? `${word} done` : `All ${last() - 1} ${word.toLowerCase()}s done` : `${word} ${step} of ${last() - 1}`;
   $('say').textContent = end ? 'Color it in' : s.say; $('say').className = !end && s.say.length > 30 ? 'long' : '';
   $('hint').textContent = end ? item.k === 'animal' ? 'Finished! Now try another version.' : `Your ${ONE[item.k]} is finished! Try it again from memory.` : s.hint;
   $('bar').value = step; $('bar').setAttribute('aria-valuetext', end ? 'Finished' : `${word} ${step}: ${s.say}`); scrub(); $('prev').disabled = step <= 1; $('next').disabled = end; playLabel(); frame();
-  if (end) { const key = keyOf(item, view); if (!done.has(key)) { done.add(key); store.set('done', [...done]); ticks(); } if (animate && !was) party(); }
+  if (end) { const key = keyOf(item, view); if (!done.has(key)) { for (const k of [].concat(store.get('done', []))) if (typeof k === 'string') done.add(mend(k)); /* finished in another tab meanwhile */ done.add(key); store.set('done', [...done]); ticks(); } if (animate && !was) party(); }
   return animate && !end ? trail(G[step - 1], s) : 0;
 }
 /* the pencil or pen. Its tip follows the line; between lines it lifts off the paper and glides over */
@@ -329,7 +329,7 @@ function open(f, v = 0, top = true) { setHash(keyOf(f, v)); if (top) $('lesson')
 addEventListener('hashchange', async () => { if (/^#mix-/.test(location.hash)) { try { await mixer(); } catch { return told(OFFLINE); } } if (/^#(mine|pic)-/.test(location.hash)) await mineReady; await listed; const r = find(location.hash.slice(1)); if (r && item && keyOf(...r) !== keyOf(item, view)) load(...r, 1, true); });
 
 /* ---------- your own pictures: turned into lines on this device, and never sent anywhere ---------- */
-const OFFLINE = 'That part did not load. Check your internet connection and try again.', SORRY = 'That file could not be opened. Try saving it as a JPG or PNG.', myOwn = [], told = s => { $('told').textContent = s; $('told').hidden = !s; clearTimeout(told.t); if (s && !/…$/.test(s)) told.t = setTimeout(() => told(''), 8000); };
+const OFFLINE = 'That part did not load. Check your internet connection and try again.', SORRY = 'That file could not be opened. Try saving it as a JPG or PNG.', NOTHING = 'There is nothing to draw in that picture. Try one with clear shapes or lines.', why = e => /nothing to draw/.test(e?.message) ? NOTHING : SORRY, myOwn = [], told = s => { $('told').textContent = s; $('told').hidden = !s; clearTimeout(told.t); if (s && !/…$/.test(s)) told.t = setTimeout(() => told(''), 8000); };
 const TYPE = /\.(jpe?g|jfif|png|webp|gif|bmp|svg|avif|ico|tiff?|tga|psd|p[pgb]m|qoi|pcx|hei[cf])$/i, title = s => { const t = s.replace(/\.[a-z0-9]+$/i, '').replace(/[-_+.]+/g, ' ').trim(), left = /^[0-9a-f ]{12,}$/i.test(t) ? '' : t.replace(/\b(mvimg|img|dsc[a-z]?|pxl|image|photo|picture|screen ?shot|untitled|whatsapp|received|scan|copy|hdr|at|am|pm|\d+x\d+)(?=\d|\b)/gi, ''); return /^\s*\p{L}|\p{L}{2}|[^\p{ASCII}]/u.test(left) ? (t[0].toUpperCase() + t.slice(1)).slice(0, 60) : 'My picture'; };   /* a camera's number is not a name, but "Photo of my dog" is */
 let soon = 0; const again = () => { clearTimeout(soon); soon = setTimeout(filter, 40); };   /* many pictures arriving together refresh the gallery once */
 const shelve = f => { if (!G.length || byId.has(f.id)) return; f.g = G.findIndex(g => g.t === MINE); f.q = fold(f.n + ' my pictures'); f.b = null; ITEMS.unshift(f); byId.set(f.id, f); if (picked()) again(); };
@@ -352,20 +352,21 @@ async function openPicture(blob, name) {
 const lines = f => f.busy || (f.busy = (my => (async () => {
   if (!f.blob) { const r = await fetch(f.url); if (!r.ok) throw Error(r.status); f.blob = await r.blob(); }
   const c = await openPicture(f.blob, f.file || ''), px = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; if (!f.url && !f.small) { f.small = await new Promise(ok => c.toBlob(ok, 'image/png')); if (f.small) { f.blob = f.small; f.file = 'a.png'; } }
-  f.trace = crew.ask({ job: 'trace', px, w: c.width, h: c.height, detail: f.detail }, () => f.now ? -1e9 : f.rank ? f.rank() + .25 : 1e6, !!f.now, 60000); const d = await f.trace; if (my !== f.run) return d; /* the detail was changed meanwhile */ f.trace = null; f.now = false; if (!d) throw Error('nothing to draw'); f.data = d; f.s = String(d.steps.length); f.c = d.c; return d;
+  f.trace = crew.ask({ job: 'trace', px, w: c.width, h: c.height, detail: f.detail }, () => f.now ? -1e9 : f.rank ? f.rank() + .25 : 1e6, !!f.now, 60000); const d = await f.trace; if (my !== f.run) return f.busy || lines(f); /* the detail was changed meanwhile */ f.trace = null; f.now = false; if (!d) throw Error('nothing to draw'); f.data = d; f.s = String(d.steps.length); f.c = d.c; return d;
 })().catch(e => { if (my === f.run) f.busy = null; throw e; }))(f.run = (f.run || 0) + 1));
 async function bring(files) {
-  const L = [...files].filter(f => /^image\//.test(f.type) || TYPE.test(f.name)); if (!L.length) return told(files.length ? SORRY : ''); told('Working out how to draw it…'); let first = null, bad = 0;
-  for (const file of L.slice(0, 30)) { const f = ownItem({ id: 'mine-' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36), n: title(file.name), file: file.name, blob: file, now: true }); try { await lines(f); } catch (e) { bad++; continue; } myOwn.push(f); await listed; shelve(f); save(f); first = first || f; }
-  told([bad ? bad === 1 && !first ? SORRY : `${bad} of them could not be opened.` : '', L.length > 30 ? 'Only the first 30 were imported. Import the rest in a second go.' : ''].filter(Boolean).join(' ')); if (first) open(first); }
+  const L = [...files].filter(f => /^image\//.test(f.type) || TYPE.test(f.name)); if (!L.length) return told(files.length ? SORRY : ''); told('Working out how to draw it…'); let first = null, bad = 0, say = SORRY;
+  for (const file of L.slice(0, 30)) { const f = ownItem({ id: 'mine-' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36), n: title(file.name), file: file.name, blob: file, now: true }); try { await lines(f); } catch (e) { bad++; say = why(e); continue; } myOwn.push(f); await listed; shelve(f); save(f); first = first || f; }
+  told([bad ? bad === 1 && !first ? say : `${bad} of them could not be opened.` : '', L.length > 30 ? 'Only the first 30 were imported. Import the rest in a second go.' : ''].filter(Boolean).join(' ')); if (first) open(first); }
 $('import').onclick = () => $('file').click(); $('file').onchange = async e => { const L = [...e.target.files]; e.target.value = ''; if (L.length) bring(L); };
 $('detail').onchange = e => { item.detail = +e.target.value; item.busy = item.data = null; wall.kept.delete(item.id); if (!item.url) save(item); load(item, 0, 1, true); wall.live.get(item.id)?.remove(); wall.live.delete(item.id); look(); };
 $('drop').onclick = () => { const f = item; myOwn.splice(myOwn.indexOf(f), 1); ITEMS.splice(ITEMS.indexOf(f), 1); byId.delete(f.id); box('readwrite', s => s.delete(f.id)); if (picked()) filter(); const n = ITEMS.find(x => x.own); n ? open(n) : open(byId.get(FIRST.id) || ITEMS[0], FIRST.v || 0); };
 addEventListener('dragover', e => { if ([...e.dataTransfer.types].includes('Files')) e.preventDefault(); }); addEventListener('drop', e => { if (e.dataTransfer.files.length) { e.preventDefault(); bring(e.dataTransfer.files); } });
 addEventListener('paste', e => { const L = [...(e.clipboardData?.files || [])]; if (L.length) { e.preventDefault(); bring(L); } });
+let mineHere; const mineKept = new Promise(ok => mineHere = ok);   /* the pictures kept in this browser are here long before GitHub answers */
 const mineReady = (async () => {
   const add = f => { if (!myOwn.some(o => o.id === f.id)) { myOwn.push(f); shelve(f); } }, slugOf = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + (/[^\x00-\x7f]/.test(s) ? '-' + [...s].reduce((h, c) => (h * 31 + c.codePointAt(0)) >>> 0, 7).toString(36) : ''),   /* names in other alphabets stay different */ pic = n => add(ownItem({ id: 'pic-' + slugOf(n), n: title(n), file: n, url: 'my-pictures/' + encodeURIComponent(n) }));
-  PICTURES.forEach(pic); const kept = await box('readonly', s => s.getAll()); (kept || []).forEach(o => add(ownItem({ ...o, file: 'a.png', small: o.blob })));
+  PICTURES.forEach(pic); const kept = await box('readonly', s => s.getAll()); (kept || []).forEach(o => add(ownItem({ ...o, file: 'a.png', small: o.blob }))); mineHere();
   /* on GitHub Pages, ask GitHub what is in the folder now, so that a new picture shows up without building anything */
   const m = /^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname); if (m) { const P = location.pathname.split('/').filter(Boolean); if (P.length && /\.html$/.test(P[P.length - 1])) P.pop(); const repo = P.shift() || location.hostname; try { const r = await fetch(`https://api.github.com/repos/${m[1]}/${repo}/contents/${[...P, 'my-pictures'].join('/')}`); if (r.ok) (await r.json()).forEach(q => q.type === 'file' && TYPE.test(q.name) && pic(q.name)); } catch { } }
 })();
@@ -380,6 +381,9 @@ window.CATALOG = groups => {
 /* the list is a separate file. If it does not arrive, ask again a few times before saying so */
 let asked = 0; window.NOCATALOG = () => { if (++asked > 3) return told('The list of drawings did not load. Check your internet connection and reload the page.'); setTimeout(() => { const s = document.createElement('script'); s.src = 'built/catalog.js'; s.onerror = NOCATALOG; document.head.append(s); }, 1500 * asked ** 2); };
 
+/* on a small screen the credit line would lie over the drawing, so there it stands at the very end of the page */
+{ const small = matchMedia('(max-width:760px),(max-height:480px)'), put = () => { const e = $('jorj-made-by'); if (e) e.style.setProperty('position', small.matches ? 'static' : 'fixed', 'important'); }; small.addEventListener?.('change', put); addEventListener('load', put); put(); }
+
 /* ---------- start, or pick up where a page update left off ---------- */
 const start = async d => {
   const saved = d && d.key, want = saved || location.hash.slice(1), ref = store.get('lastref', null), known = r => r && [r.p, r.id, r.n].every(x => x && typeof x === 'string') && r.k in ONE && typeof (r.s ?? '') === 'string', ver = r => r.k === 'animal' && r.v >= 0 && r.v < 5 ? Math.floor(r.v) : 0;
@@ -388,7 +392,7 @@ const start = async d => {
     if (ok === false && my === turn && f.id !== FIRST.id) { await listed; if (my === turn && (f.mix || !byId.has(f.id))) load(FIRST, FIRST.v || 0, .5, !calm.matches); } };
   if (ref?.mix) mixer().catch(() => { }); if (known(ref) && (!want || want === keyOf(ref, ver(ref)))) return begin(ref, ver(ref));
   if (!want && !store.get('last', '')) return begin(FIRST, FIRST.v || 0);
-  if (/^mix-/.test(want)) await mixer().catch(() => { }); if (/^(mine|pic)-/.test(want || store.get('last', ''))) await mineReady; await listed; const r = find(want) || find(store.get('last', '')); r ? begin(...r) : begin(FIRST, FIRST.v || 0);
+  if (/^mix-/.test(want)) await mixer().catch(() => { }); const key = want || store.get('last', ''); if (/^(mine|pic)-/.test(key)) await mineKept; await listed; if (/^pic-/.test(key) && !find(key)) await mineReady; const r = find(want) || find(store.get('last', '')); r ? begin(...r) : begin(FIRST, FIRST.v || 0);
 };
 const hot = window.claude?.hot; hot?.snapshot?.(() => item && { key: keyOf(item, view), step, mine, opt }); if (hot?.ready) hot.ready(start); else start(hot?.data);
 }
