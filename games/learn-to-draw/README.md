@@ -25,6 +25,10 @@ There are 53 test pictures there now, in 16 kinds of file. 47 are this app's own
 
 That is all. **Do not add script tags to `index.html`, and do not add counts anywhere.** The new file gets its own tile in the gallery by itself. To give it a nicer name, a place in the order or another cover picture, add a line to `TILES` and `ORDER` at the top of `build.js`.
 
+## Checking drawings
+
+`review.json` lists the files of drawings that have been sent for review, who took them and when. Get the newest version first, leave alone what somebody else has already sent, then mark the ones you take and push that before you look at a single picture.
+
 ## What is what
 
 - `index.html`, `harmony.js`: the page, the player, the colours, the notes and the gallery
