@@ -3,7 +3,7 @@
      To add drawings: put your file in this folder, then run "node build.js". It gets its own tile by itself. Do not add script tags here. README.md has the details. -->
 <html lang="en">
 <head>
-<meta charset="utf-8"><script src="kit/gamekit.js?v=c4660c1b" data-game="learn-to-draw" data-kind="app" data-levels="open" data-esc="1" data-tab="0"></script><script src="../shared/stamp.js" data-updated="2026-12-30 02:34 ET" defer></script>
+<meta charset="utf-8"><script src="kit/gamekit.js?v=c4660c1b" data-game="learn-to-draw" data-kind="app" data-levels="open" data-esc="1" data-tab="0"></script><script src="../shared/stamp.js" data-updated="2026-12-30 02:52 ET" defer></script>
 <script src="kit/hubpad.js" data-app="learn-to-draw"></script>
 <!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Produced by Jack Orville Rose Jr"><meta name="theme-color" content="#434648">
@@ -71,7 +71,7 @@ select.btn{appearance:none;display:block;max-width:100%;padding-right:22px;text-
 /* ---------- the bar at the top: find something to draw ---------- */
 #top{position:relative;overflow:clip}
 #calm,#flood{position:absolute;inset:0;pointer-events:none}#calm{background:var(--desk)}
-#flood{background:var(--done);opacity:0;transition:opacity .3s}.done #flood{opacity:1;transition:opacity .9s}
+#flood{background:var(--done);opacity:0;transition:opacity .3s,background .9s}.done #flood{opacity:1;transition:opacity .9s,background .9s}.bloom #flood{background:var(--tint)}
 #cover{position:relative;z-index:4;display:grid;grid-template:"name rest" auto "ask ask" auto/auto minmax(0,1fr);gap:0 var(--s4);align-items:center;padding-block:var(--s1) var(--s2);padding-right:max(64px,var(--edge));border-bottom:1px solid var(--rule);font-size:15px}
 #cover h1{font-size:17px;font-weight:700;white-space:nowrap}
 #ways{grid-area:rest;display:flex;justify-content:flex-end;gap:0 20px}
@@ -109,8 +109,12 @@ select.btn{appearance:none;display:block;max-width:100%;padding-right:22px;text-
 #teach path{fill:none;stroke-linecap:round;stroke-linejoin:round}#teach .ghost path{stroke:var(--blue);stroke-width:2.6;opacity:.6}#teach .mark{fill:var(--pop)}#teach .ring{fill:none;stroke:var(--pop);stroke-width:2.2}
 #teach .frame{stroke:#2f7fb4;stroke-width:1.8;stroke-dasharray:9 7}#teach .faint{opacity:.4}#teach .thin{stroke:var(--blue);stroke-width:1.4}#teach .form{stroke:var(--blue);stroke-width:2.4}#teach .here{stroke:#2f7fb4;stroke-width:3;fill:rgb(111 177 220/.16)}
 #teach .rule{stroke:var(--pop);stroke-width:2.2;stroke-dasharray:9 7}#teach .solid{stroke-dasharray:none;stroke-width:2.8}#teach .begin{fill:none;stroke:#2f7fb4;stroke-width:2.2}#teach text{font:600 16px "Libre Franklin",Andika,sans-serif;fill:#256a98}
-#fills path{fill:var(--c);stroke:none;opacity:0;transition:opacity .25s}/* shaded with graphite, everywhere but in the color part of the lesson */.lead #stage:not(.t-color) #fills path{fill:var(--l)}.lead :is(.row,.makers,.qindex,.qend) img,.lead #flipGif{filter:saturate(.12) contrast(.97)}
-#fills.on path{opacity:1;transition:opacity .45s var(--d,0s)}
+#fills path{fill:var(--c);stroke:none;opacity:0;transition:opacity .25s,fill .9s}
+/* shaded with graphite, but not in the color part of the lesson, not while somebody points at it, and not for the first five seconds after it is finished (bloom) */
+.lead #top:not(.bloom) #stage:not(.t-color,.peek:not(.trace)) #fills path{fill:var(--l)}.lead :is(.row,.makers,.qindex,.qend) img,.lead #flipGif{filter:saturate(.12) contrast(.97);transition:filter .22s}.lead :is(.row,.makers,.qindex,.qend) button:focus-visible img{filter:none}@media(hover:hover){.lead :is(.row,.makers,.qindex,.qend) button:hover img,.lead #book:hover #flipGif{filter:none}}
+#fills.on path{opacity:1;transition:opacity .45s var(--d,0s),fill .9s}.bloom #fills.on path{transition:opacity .45s var(--d,0s)}#stage.peek #fills.on path{transition:opacity .45s var(--d,0s),fill .25s}#paper{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+/* the picture in color, laid over the one in graphite */
+.hue{position:absolute;z-index:2;pointer-events:none;opacity:0;transition:opacity .22s}.hue.in{opacity:1}canvas{transition:opacity .22s}canvas.under{opacity:0}
 #stage.trace #lines{opacity:.3}#stage.trace #fills{opacity:.25}#stage.mine #lines,#stage.mine #fills{opacity:0}
 #stage.t-warm :is(#lines,#fills,#toothF),#stage:is(.t-plan,.t-check) #fills{display:none}#stage.t-plan #lines{opacity:.15}#stage.t-turn :is(#lines,#fills){opacity:0}#stage.t-peek #lines{opacity:.32}#stage.t-color #fills path{transition-delay:0s}
 #stage #mine path{stroke:var(--graphite);stroke-width:3.4}#stage.trace{touch-action:none;cursor:crosshair}
@@ -345,8 +349,8 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:13px}
 <script src="built/shelf.js"></script>
 <script src="hand.js?v=7aa7ad83"></script>
 <script src="ui.js?v=ece95c39"></script>
-<script src="lesson-page.js?v=a8934f89"></script>
-<script src="harmony.js?v=674d22aa"></script>
+<script src="lesson-page.js?v=acaa7ee8"></script>
+<script src="harmony.js?v=357622d7"></script>
 <script src="built/catalog.js" async onerror="window.NOCATALOG&&NOCATALOG()"></script>
 </body>
 </html>

@@ -124,10 +124,10 @@ function start(kit) {
   const rank = r => () => Math.abs(r.y - scrollY - innerHeight / 2) / 100;
   const keep = (id, c) => { kept.delete(id); kept.set(id, c); if (kept.size > (few ? 150 : 420)) kept.delete(kept.keys().next().value); };
   function fill(r) {
-    r.on = true; r.querySelectorAll('[data-i]').forEach(b => { if (b.job || b.querySelector('canvas')) return; const f = r.L[b.dataset.i], had = kept.get(f.id); if (had && !had.isConnected) { keep(f.id, had); b.append(had); return; }
+    r.on = true; r.querySelectorAll('[data-i]').forEach(b => { if (b.job || b.querySelector('canvas')) return; const f = b.f = r.L[b.dataset.i], had = kept.get(f.id); if (had && !had.isConnected) { keep(f.id, had); b.append(had); return; }
       const was = kit.tone(), w = Math.max(60, Math.round((b.clientWidth || 100) * Math.min(2, devicePixelRatio || 1))), job = b.job = kit.thumb(f, w, w, rank(r)); job.then(p => { b.job = null; if (was !== kit.tone()) return; const c = kit.canvas(p); if (!f.own) keep(f.id, c); if (r.on && b.isConnected) b.append(c); }, () => { b.job = null; }); });
   }
-  const drain = r => { r.on = false; r.querySelectorAll('[data-i]').forEach(b => { b.job?.drop?.(); b.job = null; b.querySelector('canvas')?.remove(); }); };
+  const drain = r => { r.on = false; r.querySelectorAll('[data-i]').forEach(b => { b.job?.drop?.(); b.job = null; b.querySelectorAll('canvas').forEach(c => c.remove()); }); };
   const wipe = () => { rows.forEach(r => { see.unobserve(r); drain(r); }); rows = []; };
 
   /* ---- one small group: its name, how many there are, and one line of pictures. The rest of a big group folds out ---- */

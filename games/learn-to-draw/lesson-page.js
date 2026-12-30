@@ -57,7 +57,7 @@ const TEACH = api => {
   function turn() {
     if (at === 0) { button('Show the drawing', b => { peek = !peek; b.setAttribute('aria-pressed', peek); stage.classList.toggle('t-peek', peek); }, false); return; }
     if (at === 1) { row('Try one of these', L.alone[1].dare); return; }
-    const d = document.createElement('div'); d.className = 'nextup'; more.append(d); const mine = ++busy; api.others().then(N => { if (mine !== busy || !d.isConnected) return; N.forEach(({ f, v, why }) => { const b = document.createElement('button'); b.innerHTML = `<span></span><small>${why}</small><b>${esc(f.n)}</b>`; b.onclick = () => api.open(f, v); d.append(b); const p = api.thumb(f, v); thumbs.push(p); p.then(im => b.isConnected && b.firstChild.append(api.canvas(im)), () => { }); }); });
+    const d = document.createElement('div'); d.className = 'nextup'; more.append(d); const mine = ++busy; api.others().then(N => { if (mine !== busy || !d.isConnected) return; N.forEach(({ f, v, why }) => { const b = document.createElement('button'); b.innerHTML = `<span></span><small>${why}</small><b>${esc(f.n)}</b>`; b.f = f; b.v = v; b.onclick = () => api.open(f, v); d.append(b); const p = api.thumb(f, v); thumbs.push(p); p.then(im => b.isConnected && b.firstChild.append(api.canvas(im)), () => { }); }); });
   }
 
   /* where to put the pencil, and which way to go */
