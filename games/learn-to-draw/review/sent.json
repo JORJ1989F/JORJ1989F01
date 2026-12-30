@@ -22,9 +22,10 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "astronomy-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "at-home": {
    "status": "sent for review",
@@ -32,9 +33,10 @@
    "sent": "2026-12-29 21:31 ET"
   },
   "biology-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "blind-contour": {
    "status": "sent for review",
@@ -57,64 +59,76 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "campfires": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:20 ET"
+   "sent": "2026-12-29 21:20 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "camping": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:20 ET"
+   "sent": "2026-12-29 21:20 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "card-fronts-1": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "card-fronts-10": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "card-fronts-2": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "card-fronts-3": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "card-fronts-4": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "card-fronts-5": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "card-fronts-6": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "card-fronts-7": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "card-fronts-8": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "card-fronts-9": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "cartoon-skulls": {
    "status": "sent for review",
@@ -122,14 +136,16 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "cat-line-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:20 ET"
+   "sent": "2026-12-29 21:20 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "cat-mandalas": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "cats": {
    "status": "sent for review",
@@ -137,9 +153,10 @@
    "sent": "2026-12-29 21:31 ET"
   },
   "chemistry-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "chiaroscuro": {
    "status": "sent for review",
@@ -147,9 +164,10 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "christian-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:20 ET"
+   "sent": "2026-12-29 21:20 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "christmas": {
    "status": "sent for review",
@@ -182,34 +200,40 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "country-flags-1": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "country-flags-2": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "country-maps-1": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "country-maps-2": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "country-maps-3": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "country-maps-4": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "cross-contour": {
    "status": "sent for review",
@@ -242,14 +266,16 @@
    "sent": "2026-12-29 21:31 ET"
   },
   "educational-diagrams-1": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "educational-diagrams-2": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "empire-art-styles": {
    "status": "sent for review",
@@ -267,9 +293,10 @@
    "sent": "2026-12-29 21:31 ET"
   },
   "face-guide": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:20 ET"
+   "sent": "2026-12-29 21:20 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "fairy-tale": {
    "status": "sent for review",
@@ -277,9 +304,10 @@
    "sent": "2026-12-29 21:31 ET"
   },
   "fall-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:20 ET"
+   "sent": "2026-12-29 21:20 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "feathering": {
    "status": "sent for review",
@@ -312,9 +340,10 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "forest-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "frottage": {
    "status": "sent for review",
@@ -327,24 +356,28 @@
    "sent": "2026-12-29 21:31 ET"
   },
   "fun-drawings-a": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "fun-drawings-b-1": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "fun-drawings-b-2": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "fun-things": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "funnier": {
    "status": "sent for review",
@@ -357,9 +390,10 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "geography-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "gesture": {
    "status": "sent for review",
@@ -382,24 +416,28 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "graffiti-1": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "graffiti-2": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "graffiti-3": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "graffiti-4": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "grid-method": {
    "status": "sent for review",
@@ -417,9 +455,10 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "heart-mandalas": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "hearts": {
    "status": "sent for review",
@@ -432,9 +471,10 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "hippy-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:20 ET"
+   "sent": "2026-12-29 21:20 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "holidays": {
    "status": "sent for review",
@@ -492,134 +532,160 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "line-art-1": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "line-art-10": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "line-art-11": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "line-art-12": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "line-art-13": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "line-art-14": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "line-art-15": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "line-art-16": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "line-art-17": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "line-art-18": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "line-art-19": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "line-art-2": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "line-art-20": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "line-art-21": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "line-art-22": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "line-art-23": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "line-art-24": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "line-art-25": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "line-art-26": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "line-art-3": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "line-art-4": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "line-art-5": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "line-art-6": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "line-art-7": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "line-art-8": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "line-art-9": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "line-weight": {
    "status": "sent for review",
@@ -632,9 +698,10 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "mandalas": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "mass-drawing": {
    "status": "sent for review",
@@ -662,9 +729,10 @@
    "sent": "2026-12-29 21:31 ET"
   },
   "more-cat-line-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:20 ET"
+   "sent": "2026-12-29 21:20 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "more-drawings": {
    "status": "sent for review",
@@ -672,9 +740,10 @@
    "sent": "2026-12-29 21:31 ET"
   },
   "more-forest-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "more-houses": {
    "status": "sent for review",
@@ -682,29 +751,34 @@
    "sent": "2026-12-29 21:31 ET"
   },
   "nature-lines": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:20 ET"
+   "sent": "2026-12-29 21:20 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "nature-scenes-1": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:20 ET"
+   "sent": "2026-12-29 21:20 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "nature-scenes-2": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:20 ET"
+   "sent": "2026-12-29 21:20 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "nature-scenes-3": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:20 ET"
+   "sent": "2026-12-29 21:20 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "nature-scenes-4": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:20 ET"
+   "sent": "2026-12-29 21:20 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "naturescapes": {
    "status": "sent for review",
@@ -727,9 +801,10 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "ocean-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:20 ET"
+   "sent": "2026-12-29 21:20 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "pen-flicking": {
    "status": "sent for review",
@@ -742,14 +817,16 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "physics-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "pipes-valves-fittings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "pirates": {
    "status": "sent for review",
@@ -782,14 +859,16 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "psychedelic": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "puzzles": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:20 ET"
+   "sent": "2026-12-29 21:20 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "reductive-drawing": {
    "status": "sent for review",
@@ -797,9 +876,10 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "relaxing-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:20 ET"
+   "sent": "2026-12-29 21:20 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "renaissance-art-styles": {
    "status": "sent for review",
@@ -807,9 +887,10 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "river-scenes": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:20 ET"
+   "sent": "2026-12-29 21:20 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "robots": {
    "status": "sent for review",
@@ -827,49 +908,58 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "shapes-2d-1": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "shapes-2d-2": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "shapes-2d-3": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "shapes-2d-4": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "shapes-2d-5": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "shapes-2d-6": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "shapes-2d-7": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "shapes-2d-8": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "shapes-2d-9": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "showpiece-3d-shapes": {
    "status": "sent for review",
@@ -932,19 +1022,22 @@
    "sent": "2026-12-29 21:31 ET"
   },
   "spring-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:20 ET"
+   "sent": "2026-12-29 21:20 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "stained-glass": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "star-mandalas": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "stars": {
    "status": "sent for review",
@@ -987,9 +1080,10 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "summer-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:20 ET"
+   "sent": "2026-12-29 21:20 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "sun-moon": {
    "status": "sent for review",
@@ -997,94 +1091,112 @@
    "sent": "2026-12-29 21:31 ET"
   },
   "sunrise-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:20 ET"
+   "sent": "2026-12-29 21:20 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "sunset-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:20 ET"
+   "sent": "2026-12-29 21:20 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "surreal-ink-1": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "surreal-ink-10": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "surreal-ink-11": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "surreal-ink-12": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "surreal-ink-13": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "surreal-ink-14": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "surreal-ink-15": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "surreal-ink-16": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "surreal-ink-2": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "surreal-ink-3": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "surreal-ink-4": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "surreal-ink-5": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "surreal-ink-6": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "surreal-ink-7": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "surreal-ink-8": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "surreal-ink-9": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "sweets": {
    "status": "sent for review",
@@ -1092,149 +1204,178 @@
    "sent": "2026-12-29 21:31 ET"
   },
   "symbols-arrows": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols-cards-chess-and-dice": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols-greek-letters": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols-keyboard-symbols": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols-keys-and-technical": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols-lines-and-boxes": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols-maths": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols-money-and-letterlike": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols-music-weather-and-zodiac": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols-punctuation-and-marks": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols-shapes": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols-signs-and-fun-symbols": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols-stars-flowers-and-sparkles": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols2-accents-and-marks": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols2-arabic": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols2-armenian": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols2-braille": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols2-cyrillic": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols2-faces-and-pictures": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols2-game-pieces-and-cards": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols2-georgian": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols2-greek": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols2-hebrew": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols2-japanese-korean-and-bopomofo": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols2-latin-letters": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols2-maths-letters": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols2-more-symbols": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols2-numbers-and-fractions": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "symbols2-other-alphabets": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "technical-drawings": {
    "status": "sent for review",
@@ -1302,19 +1443,22 @@
    "sent": "2026-12-29 21:26 ET"
   },
   "us-states-1": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "us-states-2": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "us-states-3": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "value-blocking": {
    "status": "sent for review",
@@ -1327,9 +1471,10 @@
    "sent": "2026-12-29 21:31 ET"
   },
   "visual-tools": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "weather": {
    "status": "sent for review",
@@ -1337,24 +1482,28 @@
    "sent": "2026-12-29 21:31 ET"
   },
   "where-is-it-1": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "where-is-it-2": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "where-is-it-3": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "where-is-it-4": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:27 ET"
+   "sent": "2026-12-29 21:27 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "wildflowers": {
    "status": "sent for review",
@@ -1362,9 +1511,10 @@
    "sent": "2026-12-29 21:31 ET"
   },
   "winter-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-7f3k",
-   "sent": "2026-12-29 21:20 ET"
+   "sent": "2026-12-29 21:20 ET",
+   "reviewed": "2026-12-29 21:39 ET"
   },
   "woven-hatching": {
    "status": "sent for review",

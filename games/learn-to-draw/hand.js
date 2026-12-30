@@ -47,6 +47,10 @@ const HAND = (() => {
       const c = P[i + 1]; if (c) { const m = Math.hypot(c[0] - b[0], c[1] - b[1]); if (m > .5 && l > .5 && ((b[0] - a[0]) * (c[0] - b[0]) + (b[1] - a[1]) * (c[1] - b[1])) / l / m < .72) { o.push([b[0], b[1]]); rest = gap; } }
     } const z = P[P.length - 1], q = o[o.length - 1]; if (Math.hypot(z[0] - q[0], z[1] - q[1]) > gap * .35 || o.length < 2) o.push([z[0], z[1]]); else o[o.length - 1] = [z[0], z[1]]; return o;
   }
+  /* a line that only runs along the edge of the sheet is where a shape was cut off, and nobody would draw it. A picture with a whole frame keeps it */
+  const rim = (a, b, W, H) => (a[0] < 2 && b[0] < 2 && 1) || (a[0] > W - 2 && b[0] > W - 2 && 2) || (a[1] < 2 && b[1] < 2 && 3) || (a[1] > H - 2 && b[1] > H - 2 && 4) || 0;
+  function framed(steps, W, H) { const e = [0, 0, 0, 0, 0]; for (const s of steps) if (!s.guide) for (const l of s.lines) for (const P of flat(l.d)) for (let i = 1; i < P.length; i++) e[rim(P[i - 1], P[i], W, H)] += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); return e[1] > H * .8 && e[2] > H * .8 && e[3] > W * .8 && e[4] > W * .8; }
+  function unrim(P, W, H) { if (!P.some((p, i) => i && rim(P[i - 1], p, W, H))) return [P]; const out = []; let c = [P[0]]; for (let i = 1; i < P.length; i++) { if (rim(P[i - 1], P[i], W, H)) { if (c.length > 1) out.push(c); c = [P[i]]; } else c.push(P[i]); } if (c.length > 1) out.push(c); return out.filter(q => long(q) > 5); }
   /* the part of a line that lies on the page */
   function trim(P, W, H) { if (P.every(p => p[0] >= -1 && p[1] >= -1 && p[0] <= W + 1 && p[1] <= H + 1)) return [P]; const out = []; let c = null; for (const p of walk(P, 2)) { if (p[0] < 1 || p[1] < 1 || p[0] > W - 1 || p[1] > H - 1) { c = null; continue; } if (!c) out.push(c = []); c.push(p); } return out.filter(q => q.length > 1); }
 
@@ -77,7 +81,7 @@ const HAND = (() => {
       const a = P0[0], z = P0[P0.length - 1], round = total > 26 && Math.hypot(a[0] - z[0], a[1] - z[1]) < 1.6; let P = walk(P0, total > 30 && !busy ? 3 : total > 12 ? 3.6 : Math.max(1.2, total / 4));
       /* a closed shape runs on a little past where it began, just beside it */
       if (round && !guide) { const more = Math.min(3 + R() * 6, total * .07) * (calm < 1 ? .5 : 1), side = (R() - .35) * 1.9 * calm; let s = 0; const add = []; for (let i = 1; i < P.length && s < more; i++) { s += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); const dx = P[i][0] - P[i - 1][0], dy = P[i][1] - P[i - 1][1], q = Math.hypot(dx, dy) || 1, k = Math.min(1, s / more) * side; add.push([P[i][0] - dy / q * k, P[i][1] + dx / q * k]); } P = [...P, ...add]; }
-      const m = P.length, A = Math.min(1.15, total * .011) * calm * (busy ? .6 : 1), a1 = R() * 6.283, a2 = R() * 6.283, a3 = R() * 6.283, b1 = R() * 6.283, b2 = R() * 6.283, lean = .9 + R() * .24, Q = []; let s = 0; const T = long(P) || 1, off = [(R() - .5) * .7 * calm, (R() - .5) * .7 * calm];
+      const m = P.length, A = Math.min(1.15, total * .011) * calm * (busy ? .6 : 1), a1 = R() * 6.283, a2 = R() * 6.283, a3 = R() * 6.283, b1 = R() * 6.283, b2 = R() * 6.283, lean = .9 + R() * .24, Q = []; let s = 0; const T = long(P) || 1, near = calm * Math.min(1, total / 34), off = [(R() - .5) * .7 * near, (R() - .5) * .7 * near];   /* small writing keeps its shape */
       for (let i = 0; i < m; i++) {
         const p = P[i], u = P[Math.max(0, i - 1)], v = P[Math.min(m - 1, i + 1)]; if (i) s += Math.hypot(p[0] - u[0], p[1] - u[1]); let dx = v[0] - u[0], dy = v[1] - u[1]; const q = Math.hypot(dx, dy) || 1; dx /= q; dy /= q;
         const end = Math.min(1, Math.min(s, T - s) / 22), k = A * end * (Math.sin(s / 21 + a1) + .55 * Math.sin(s / 8.5 + a2)) + (total > 14 ? .16 * calm * Math.sin(s / 1.9 + a3) : 0), c = bend(p);
@@ -90,8 +94,8 @@ const HAND = (() => {
       if (!guide && !busy && calm === 1 && total > 75 && l.w >= .75 && R() < .42) { const i0 = Math.floor(m * R() * .4), i1 = Math.min(m, i0 + Math.max(8, Math.floor(m * (.22 + R() * .3)))), g = (R() < .5 ? -1 : 1) * (1 + R() * .9), S = []; for (let i = i0; i < i1; i++) { const u = Math.max(0, i - 1) * 3, v = Math.min(m - 1, i + 1) * 3, dx = Q[v] - Q[u], dy = Q[v + 1] - Q[u + 1], q = Math.hypot(dx, dy) || 1, e = (i - i0) / (i1 - i0 - 1 || 1), k = g * Math.sin(Math.PI * Math.min(1, .25 + e * .9)); S.push(r2(Q[i * 3] - dy / q * k), r2(Q[i * 3 + 1] + dx / q * k), r2(w0 * .5 * Math.sin(Math.PI * (.12 + e * .76)))); } S.from = i0 / m; S.to = i1 / m; S.again = 1; out.push(S); }
       return out;
     };
-    const steps = d.steps.map(s => ({ ...s, lines: Array.from(s.lines).flatMap(l => {
-      const L = pull(flat(l.d)).filter(P => l.dot || s.lines.length < 2 || long(P) > .05).flatMap(P => trim(P, W, H)); if (!L.length) return [];
+    const whole = framed(d.steps, W, H), steps = d.steps.map(s => ({ ...s, lines: Array.from(s.lines).flatMap(l => {
+      const L = pull(flat(l.d)).filter(P => l.dot || s.lines.length < 2 || long(P) > .05).flatMap(P => whole ? [P] : unrim(P, W, H)).flatMap(P => trim(P, W, H)); if (!L.length) return [];
       const q = L.flatMap((P, i) => { const S = stroke(P, l, s.guide); if (L.length > 1) S.forEach(x => { x.from = (i + (x.from || 0)) / L.length; x.to = (i + (x.to || 1)) / L.length; }); return S; }), main = q[0];
       const c = []; for (let i = 0; i < main.length; i += 3) c.push(r1(main[i]) + ' ' + r1(main[i + 1]));
       return [{ d: 'M' + c.join('L'), l: l.l, w: Math.max(.16, l.w > 0 ? l.w : .3), dot: l.dot, o: outline(q), q: q.map(x => ({ p: Array.from(x), from: x.from || 0, to: x.to || 1, ...(x.again ? { again: 1 } : {}) })) }];
