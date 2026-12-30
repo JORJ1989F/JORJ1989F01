@@ -115,7 +115,7 @@ function draw(S, subject, ground, light, hand) {
         let run = [], level = 0;
         const flush = () => { if (run.length > 1 && level) rows.push(line(run, r1(level * .15 * gap / 3 * 100) / 100)); };
         for (let u = xs[k] + 1; u <= xs[k + 1] - 1; u += 2.5) {
-          const p = [u * c - v * n + rnd(.25), u * n + v * c + rnd(.25)], l = clear(p) ? Math.min(6, Math.floor(shadeAt(p) * 7.2)) : 0;
+          const p = [u * c - v * n + rnd(.25), u * n + v * c + rnd(.25)], l = clear(p) ? Math.max(0, Math.min(6, Math.floor(shadeAt(p) * 7.2))) : 0;
           if (l !== level) { if (run.length) run.push(p); flush(); run = []; level = l; }
           run.push(p);
         }

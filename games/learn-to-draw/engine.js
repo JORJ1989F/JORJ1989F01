@@ -26,7 +26,7 @@ const ENGINE = (() => {
   async function perfect(r) {
     const key = r.id + '/' + (r.v || 0); if (!r.d && made.has(key)) return made.get(key);
     if (r.d) return r.d;   /* somebody's own picture, already turned into lines */
-    if (r.mix) { await file('scene.js'); const d = await SCENE.compose(r.mix, perfect, sheet); keep(key, d); return d; }   /* a scene: several drawings on one page */
+    if (r.mix) { if (typeof SCENE === 'undefined') await file('scene.js'); const d = await SCENE.compose(r.mix, perfect, sheet); keep(key, d); return d; }   /* a scene: several drawings on one page */
     await need(r.p); const f = find(r), wide = r.k === 'animal' || r.k === 'scene', s = new Sketch(f.views ? f.id + (r.v || 0) : f.id);
     (f.views ? f.views[r.v || 0] : f).draw(s); const d = { W: 400, H: 500, clips: [], ...(wide ? s.finish(500, 400) : s.finish()) };
     d.fills = d.fills.filter(f => /\d/.test(f.d));   /* a limb that is wholly inside another leaves a shape with no points */

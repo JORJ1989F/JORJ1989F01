@@ -9,8 +9,8 @@ const FLIP = (() => {
     /* wood: three boards with long wavy grain */
     for (let i = 0; i < 74; i++) { const y = pseudo(i) * H, a = 1 + pseudo(i + 90) * 4, l = 120 + pseudo(i + 40) * 160; c.strokeStyle = pseudo(i + 7) > .5 ? 'rgba(92,56,28,.16)' : 'rgba(236,196,148,.15)'; c.lineWidth = .6 + pseudo(i + 3) * 1.8; c.beginPath(); for (let x = 0; x <= W; x += 16) { const q = y + Math.sin(x / l + i) * a; x ? c.lineTo(x, q) : c.moveTo(x, q); } c.stroke(); }
     c.fillStyle = 'rgba(70,40,18,.42)'; c.fillRect(0, 116, W, 1.6); c.fillRect(0, 236, W, 1.6); c.fillStyle = 'rgba(255,226,184,.22)'; c.fillRect(0, 118, W, 1); c.fillRect(0, 238, W, 1);
-    /* soft shadows under both halves of the book */
-    c.save(); c.filter = 'blur(9px)'; c.fillStyle = 'rgba(48,26,10,.5)'; c.fillRect(X - P + 10, Y + 12, 2 * P + 6, P + 8); c.restore();
+    /* a soft shadow under both halves of the book. Safari has no blur filter on a canvas, so the box is painted out of sight and only its shadow falls on the desk */
+    const k = c.getTransform ? c.getTransform().a : 1; c.save(); c.shadowColor = 'rgba(48,26,10,.5)'; c.shadowBlur = 18 * k; c.shadowOffsetX = 2 * W * k; c.fillStyle = '#000'; c.fillRect(X - P + 10 - 2 * W, Y + 12, 2 * P + 6, P + 8); c.restore();
   }
   /* a pile of paper seen from the front and a little from the side */
   function pile(c, x, dir, thick) {
