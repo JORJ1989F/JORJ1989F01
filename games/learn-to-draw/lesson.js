@@ -39,7 +39,7 @@ const LESSON = (() => {
   }
 
   /* ---------- names ---------- */
-  const VAGUE = /\b(shapes?|lines?|outlines?|details?|parts?|carried|guide|box as big|labels?|more|next|rows?|layers?|edge of|letter|coast|continued|step|again|whole|all over|drawing|accents|shade|shading|colou?r|finish|forms?|wash|picture|pattern|background|behind|squares?|first|second|third|last|little ones|write|words?|numbers?|curves?|ovals?|circles?|strokes?|marks?|dots?|add|with|and|that|draw|both|other|another|one|two|three|four|five|six|seven|eight|nine|ten|kind|side|half|top|bottom|middle|left|right|front|back|inside|outside|everything|rest)\b(?! of)|[\d:;,.()"“”?!]/i;
+  const VAGUE = /\b(shapes?|lines?|outlines?|details?|parts?|carried|guide|box as big|labels?|more|next|rows?|layers?|edge of|letter|coast|continued|step|again|whole|all over|drawing|accents|shade|shading|colou?r|finish|forms?|wash|picture|pattern|background|behind|squares?|first|second|third|last|little ones|write|words?|numbers?|curves?|ovals?|circles?|strokes?|marks?|dots?|add|with|and|that|draw|both|other|another|one|two|three|four|five|six|seven|eight|nine|ten|kind|side|half|top|bottom|middle|left|right|front|back|inside|outside|everything|rest|how|where|what|why|when|is|are|it)\b(?! of)|[\d:;,.()"“”?!]/i;
   const PROPER = /^(Christmas|Easter|Halloween|Santa|Father|Mother|Saturn|Mars|Earth|Jupiter|Venus|Mercury|Neptune|Uranus|Pluto|St|Mr|Mrs|I|T-shirt|T|V|U|S|L|X|Y|O|African?|European?|Asian?|American?|English|French|German|Italian|Japanese|Chinese|Indian|Egyptian|Greek|Roman)\b/;
   /* a step's name as it can stand in a sentence: "Tall bent hat" becomes "the tall bent hat". Steps without a real name are called by their number */
   function naming(steps, word) {
