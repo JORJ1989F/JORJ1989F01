@@ -93,12 +93,14 @@ Object.defineProperty(D, 'isOpen', { get: () => open });
 
 /* ---------- picture quality: automatic mode starts light, goes lower until the picture is smooth, and goes up where there is room ---------- */
 D.quality = store.get('quality', 'auto');
-let ratio = 1, auto = .79, acc = 0, n = 0, settle = 0;
+const LEAD = !!(g.ScreenKit && g.ScreenKit.leads), START = LEAD ? 1 : .79; // screen.js sets the size and keeps the speed up
+let ratio = 1, auto = START, acc = 0, n = 0, settle = 0;
 const cap = () => Math.min(g.devicePixelRatio || 1, 2);
-D.setQuality = function (q) { D.quality = q; store.set('quality', q); auto = .79; settle = 0; apply(); };
-function apply() { ratio = D.quality === 'high' ? cap() : D.quality === 'medium' ? Math.min(cap(), 1) : D.quality === 'low' ? .6 : Math.max(.5, Math.min(cap(), 1.6) * auto); try { O.quality && O.quality(ratio, D.quality === 'auto' ? (auto < .8 ? 'low' : 'medium') : D.quality); } catch (e) { console.warn(e); } }
+D.setQuality = function (q) { D.quality = q; store.set('quality', q); auto = START; settle = 0; apply(); };
+function apply() { ratio = D.quality === 'high' ? cap() : D.quality === 'medium' ? Math.min(cap(), 1) : D.quality === 'low' ? .6 : Math.max(.5, Math.min(cap(), LEAD ? 2 : 1.6) * auto); try { O.quality && O.quality(ratio, D.quality === 'auto' ? (auto < .8 ? 'low' : 'medium') : D.quality); } catch (e) { console.warn(e); } }
+if (LEAD) g.addEventListener('resize', () => { if (D.quality === 'auto' && O.quality && Math.abs(Math.max(.5, cap()) - ratio) > .01) apply(); });
 function measure(dt) {
-  if (D.quality !== 'auto' || !O.quality || open || document.hidden) return;
+  if (LEAD || D.quality !== 'auto' || !O.quality || open || document.hidden) return;
   if (dt > .5) return; settle += dt; if (settle < 2.5) return; acc += dt; n++;
   if (acc < 2) return; const f = n / acc; acc = n = 0;
   if (f < 48 && auto > .4) { auto = Math.max(.4, auto * .8); apply(); settle = 1; } else if (f > 57 && auto < 1 && !D._up) { auto = Math.min(1, auto * 1.12); D._up = 1; apply(); settle = 1; }

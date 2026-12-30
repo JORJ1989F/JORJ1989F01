@@ -5,7 +5,7 @@
    S4 the whole 2D arcade and the store pictures are stored on install
    S6 partial (206) and error responses are never cached */
 const JSON_SONGS = ["music/whisker-parade.mid", "music/warm-windowsill.mid", "music/rooftop-chase.mid", "music/yarn-ball.mid", "music/temple-paws.mid", "music/fish-market.mid", "music/midnight-alley.mid", "music/kibble-maze.mid", "music/snow-paws.mid", "music/nine-lives.mid"];
-const V = 'cqb-0.9-kit5', RT = 'cqb-rt-1', LIB = 'cqb-lib-1';
+const V = 'cqb-0.9-kit6', RT = 'cqb-rt-1', LIB = 'cqb-lib-1';
 const CORE = ['beta.js', 'start.html','living-room.js','scene-kit.js','worlds.js','merge.js','story3d.js','temple3d.js','kittymaze3d.js','kittypong3d.js','kittypac3d.js','toys3d.js','theme3d.js','pets3d.js', './', 'index.html', 'mobile.css', 'fonts/lilita-one.woff2', 'mobile.js', 'game.js', 'store.js', 'improve.js', 'badges.js', 'release.js',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
   'midi.js', 'portrait.js', 'desktop.js', 'music/playlist.json', ...JSON_SONGS, 'crossroad2d.html', 'crossroad2d.css', 'crossroad2d.js', 'polish3d.js', 'polish3d.css', 'owmap.js',
