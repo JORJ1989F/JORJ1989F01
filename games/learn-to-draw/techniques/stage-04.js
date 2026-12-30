@@ -3,7 +3,7 @@
   const { L, G, C, CC, R, A, E, D, mv, sc, ro, fl, pt, part, X, to, P2, PG, n, f, b, k, h, r, w, hd, rd, air, dot, rdot, t, rt, lab, ar, a2, yes, no, hat, sh, lin, ball, tube, rub, lift, drop, dim, wipe, dice, cam, rot3, box, ring } = KIT.tools, add = KIT.add;
   const thin = o => ({ w: 1.3, a: .6, ...o });
   /* a person who stands on flat ground. The eyes are at the horizon hy when the person is as tall as you. y is where the feet are */
-  const man = (x, y, hy, o = {}) => { const u = (y - hy) / 1.62, g = (a, e) => [x + a * u, y - e * u]; return n(PG(...[[-.09, 0], [-.11, .8], [-.17, .9], [-.2, 1.35], [-.1, 1.45], [.1, 1.45], [.2, 1.35], [.17, .9], [.11, .8], [.09, 0], [.02, 0], [0, .72], [-.02, 0]].map(q => g(...q))), E(x, y - 1.62 * u, .1 * u, .13 * u), { w: Math.max(1.2, Math.min(2.3, u * .03)), ...o }); };
+  const man = (x, y, hy, o = {}) => { const u = (y - hy) / 1.62, g = (a, e) => [x + a * u, y - e * u]; const S = PG(...[[-.09, 0], [-.11, .8], [-.17, .9], [-.2, 1.35], [-.1, 1.45], [.1, 1.45], [.2, 1.35], [.17, .9], [.11, .8], [.09, 0], [.02, 0], [0, .72], [-.02, 0]].map(q => g(...q))), Hd = E(x, y - 1.62 * u, .1 * u, .13 * u), { over, ...rest } = o, M = n(S, Hd, { w: Math.max(1.2, Math.min(2.3, u * .03)), ...rest }); return over ? [lift(S), lift(Hd), ...M] : M; };
 
   add(31, 'Horizon line and eye level', 'The horizon sits at the height of your eyes and controls what you see.', 'Find the eye level in five photos.', s => {
     const HY = 180;
@@ -72,10 +72,10 @@
     s('The rest', 'They move together and become a hedge at last.', ...[4, 5, 6].flatMap(i => (x => [x.trunk, x.crown])(tree(Q[i]))));
     s('Equal gaps look wrong', 'If all trees had the same distance on paper, the row would seem to run uphill, or the trees to grow apart.', rt(300, 60, 'gaps must shrink', { z: 15 }));
     s('The road', 'Its edges run to the same point.', drop(), n(P2([160, 398], VP), P2([400, 398], VP)));
-    s('A person on the road', 'Remember: the head is on the horizon.', ...man(300, 330, HY, {}));
-    s('One further away', 'Smaller, feet higher, head on the same line.', ...man(372, 210, HY, {}));
+    s('A person on the road', 'Remember: the head is on the horizon.', ...man(300, 330, HY, { over: 1 }));
+    s('One further away', 'Smaller, feet higher, head on the same line.', ...man(372, 210, HY, { over: 1 }));
     s('Clouds do it too', 'Near clouds are large and high up. Far ones are flat and lie close to the horizon.', n(CC(300, 60, 320, 36, 350, 30, 376, 40, 400, 44, 412, 62, 370, 70, 330, 70), { w: 1.8 }), n(CC(340, 106, 360, 96, 390, 98, 410, 106, 376, 111), { w: 1.4 }), n(CC(420, 132, 440, 127, 462, 132, 440, 135), { w: 1.1 }));
-    s('And stones and grass', 'Large and clear in front, small dots behind.', n(CC(150, 380, 170, 366, 196, 372, 200, 388, 170, 394), CC(250, 384, 262, 378, 276, 384, 262, 390)), k(L(40, 390, 34, 372), L(46, 392, 46, 368), L(52, 391, 60, 374), L(190, 350, 187, 340), L(195, 351, 196, 338), L(200, 350, 206, 341), L(330, 262, 329, 256), L(333, 262, 335, 256)), ...[...Array(14)].map((_, i) => dot(230 + i * 13, 300 - i * 9 + (i % 3) * 5, { r: 1.6 - i * .08, L: 0, c: '#55595c' })));
+    s('And stones and grass', 'Large and clear in front, small dots behind.', n(CC(420, 366, 440, 352, 466, 358, 470, 374, 440, 380), CC(250, 384, 262, 378, 276, 384, 262, 390)), k(L(40, 390, 34, 372), L(46, 392, 46, 368), L(52, 391, 60, 374), L(190, 350, 187, 340), L(195, 351, 196, 338), L(200, 350, 206, 341), L(330, 262, 329, 256), L(333, 262, 335, 256)), ...[...Array(14)].map((_, i) => dot(230 + i * 13, 300 - i * 9 + (i % 3) * 5, { r: 1.6 - i * .08, L: 0, c: '#55595c' })));
     s('Tone: strong in front', 'The first tree gets the darkest shadow.', sh(tree(0).shape, lin(50, 180, 130, 230, .1, .6)));
     s('And weaker every time', 'Each tree is a little paler than the one before. Air lies in between.', ...[1, 2, 3, 4, 5, 6].map(i => sh(tree(Q[i]).shape, lin(tree(Q[i]).a[0] - 20, 0, tree(Q[i]).a[0] + 30, 0, .1, .5 - i * .055), { g: 3.6 })));
     s('Shadows across the road', 'They lie flat on the ground and get shorter and thinner towards the back.', ...[0, 1, 2, 3, 4].map(i => { const x = tree(Q[i]), a = x.a; return sh(CC(...x.g(0, 0), ...x.g(.3, .03), ...x.g(.62, .03), ...x.g(.6, -.02), ...x.g(.3, -.03)), .42 - i * .05, { a: 0, g: 3.4 }); }));
@@ -98,11 +98,11 @@
     s('A door on the right', 'Same height, so the same line on the other side.', n(P2(...d(.34, .6, 1, .72))));
     s('Two more, further back', 'Narrower. The wall gets shorter with every step.', n(P2(...d(.72, .86, 0, .72)), P2(...d(.72, .86, 1, .72)), { w: 1.8 }));
     s('Door frames and handles', 'A second line inside, parallel to the first.', k(P2(...d(.365, .58, 0, .69)), P2(...d(.365, .58, 1, .69))), sh(E(...to(on(3, .57), on(0, .57), .34), 3), .9, { g: 2 }), sh(E(...to(on(2, .57), on(1, .57), .34), 3), .9, { g: 2 }));
-    s('Tiles: the long lines', 'Divide the front edge of the floor evenly. From every mark a line to the point.', k(...[1, 2, 3, 4, 5].map(i => { const p = to(near[3], near[2], i / 6), q = to(far[3], far[2], i / 6); return P2(p, q); })));
+    s('Tiles: the long lines', 'Divide the front edge of the floor evenly. From every mark a line to the point.', drop(), k(...[1, 2, 3, 4, 5].map(i => { const p = to(near[3], near[2], i / 6), q = to(far[3], far[2], i / 6); return P2(p, q); })));
     s('Tiles: the cross lines', 'Level, and closer together towards the back.', k(...[.16, .34, .48, .6, .7, .78, .85, .91, .96].map(q => P2(on(3, q), on(2, q)))));
     s('Lamps on the ceiling', 'The same shape three times, smaller each time.', ...[[.12, .3], [.5, .62], [.76, .83]].map(([a, e]) => n(PG(to(on(0, a), on(1, a), .4), to(on(0, a), on(1, a), .6), to(on(0, e), on(1, e), .6), to(on(0, e), on(1, e), .4)), { w: 1.7 })));
     s('A door at the end', 'It faces you, so it is a plain rectangle.', n(L(232, 232, 232, 168, 268, 168, 268, 232)), k(L(250, 168, 250, 232)));
-    s('A person', 'The head on the horizon. That is how you know how high the hallway is.', drop(), ...man(196, 308, 180));
+    s('A person', 'The head on the horizon. That is how you know how high the hallway is.', drop(), ...man(196, 308, 180, { over: 1 }));
     s('The dark walls', 'The side walls turn away from the lamps. Leave ceiling and floor bright.', sh(PG(near[0], far[0], far[3], near[3]), lin(30, 0, 205, 0, .28, .5), { a: 90 }), sh(PG(near[1], far[1], far[2], near[2]), lin(470, 0, 295, 0, .16, .36), { a: 90 }));
     s('The darkest places', 'Doors, and the far end.', sh(PG(...d(.365, .58, 0, .69)), .4, { a: 80 }), sh(PG(...d(.365, .58, 1, .69)), .4, { a: 100 }), sh(PG([233, 169], [267, 169], [267, 231], [233, 231]), .5, { a: 90 }));
     s('One point holds it all together', 'Tiles, doors, lamps: lay a ruler on any edge that runs away from you, and you will arrive there.', rdot(...V), h(P2(V, on(3, .34)), P2(V, to(on(2, .34), on(1, .34), .72)), P2(V, to(on(0, .12), on(1, .12), .6)), { w: 1.3 }));
@@ -125,8 +125,8 @@
     s('A box on the horizon', 'It reaches above and below your eyes. You see neither top nor bottom.', n(P2(q3.T, q3.U)), f(P2(q3.T, A1), P2(q3.U, A1), P2(q3.T, B1), P2(q3.U, B1)), n(P2(q3.lt, q3.lu), P2(q3.rt1, q3.ru), P2(q3.T, q3.lt), P2(q3.U, q3.lu), P2(q3.T, q3.rt1), P2(q3.U, q3.ru)));
     s('Three tones', 'Light on top, middle on one side, dark on the other. The same for every box.', sh(PG(q1.T, q1.rt1, q1.ru, q1.U), .55, { a: 80 }), sh(PG(q1.T, q1.lt, q1.lu, q1.U), .2, { a: 100 }), sh(PG(q2.T, q2.rt1, q2.ru, q2.U), .55, { a: 80 }), sh(PG(q2.U, q2.lu, q2.bot, q2.ru), .8, { a: 0, g: 3 }), sh(PG(q3.T, q3.rt1, q3.ru, q3.U), .55, { a: 80 }));
     const HZ = 250, L0 = [-160, HZ], R0 = [640, HZ], H0 = [220, 110], H1 = [220, 320], pL = q => [to(H0, L0, q), to(H1, L0, q)], pR = q => [to(H0, R0, q), to(H1, R0, q)], at = (F, q, v) => to(...F(q), v);
-    s('A house', 'New sheet. The points lie outside the paper this time. That looks most natural.', wipe(), hd(L(5, HZ, 495, HZ)), t(60, 244, 'to a point out there', { z: 14, an: 'start' }), n(P2(H0, H1)));
-    s('Two walls', 'All lines aim at the far points. Imagine them, or stick strips of paper to your sheet.', f(P2(H0, L0), P2(H1, L0), P2(H0, R0), P2(H1, R0)), n(P2(...pL(.42)), P2(...pR(.5)), P2(H0, pL(.42)[0]), P2(H1, pL(.42)[1]), P2(H0, pR(.5)[0]), P2(H1, pR(.5)[1])));
+    s('A house', 'New sheet. The points lie outside the paper this time. That looks most natural.', wipe(), hd(L(5, HZ, 495, HZ)), t(60, 244, 'to a point out there', { z: 14, an: 'start', t: 'l' }), n(P2(H0, H1)));
+    s('Two walls', 'All lines aim at the far points. Imagine them, or stick strips of paper to your sheet.', drop('l'), f(P2(H0, L0), P2(H1, L0), P2(H0, R0), P2(H1, R0)), n(P2(...pL(.42)), P2(...pR(.5)), P2(H0, pL(.42)[0]), P2(H1, pL(.42)[1]), P2(H0, pR(.5)[0]), P2(H1, pR(.5)[1])));
     const mL = X(H0, pL(.42)[1], H1, pL(.42)[0]), ap = [mL[0], 44], rg = to(ap, R0, .53);
     s('The gable', 'Find the middle of the left wall with two diagonals. The tip of the roof stands above it.', f(P2(H0, pL(.42)[1]), P2(H1, pL(.42)[0])), hd(P2(mL, ap)), dot(...ap));
     s('The roof', 'Two slanted lines, and the ridge runs to the right point.', n(P2(pL(.42)[0], ap), P2(ap, H0), P2(ap, rg), P2(rg, pR(.5)[0])));
@@ -138,14 +138,14 @@
   });
 
   add(36, 'Drawing boxes freely', 'Rotate boxes in space, with edges that converge consistently.', 'Draw 50 boxes at random angles.', s => {
-    const P = cam({ at: [0, 0, -7], look: [0, 0, 0], f: 520, cx: 0, cy: 0 }), bx = (x, y, q, rx, ry, rz, w1 = 1, h1 = 1, d1 = 1) => { const b0 = box((...a) => { const p = P(...a); return [x + p[0] * q, y + p[1] * q]; }, -w1 / 2, -h1 / 2, -d1 / 2, w1, h1, d1, rot3(rx, ry, rz)); return b0; };
+    const P = cam({ at: [0, 0, -7], look: [0, 0, 0], f: 520, cx: 0, cy: 0 }), bx = (x, y, q, rx, ry, rz, w1 = 1, h1 = 1, d1 = 1) => { const b0 = box((...a) => { const p = P(...a); return [x + p[0] * q, y + p[1] * q]; }, -w1 / 2, -h1 / 2, -d1 / 2, w1, h1, d1, rot3(-rx, ry, rz)); return b0; }, front = q => [...Object.values(q.face).map(F => lift(F)), ...n(...q.vis)];
     s('Without ruler and horizon', 'Nobody constructs a match box with vanishing points. Learn to turn boxes in your head, and you can draw anything.', n(...bx(120, 110, .9, 24, 32, 0).vis), n(...bx(260, 110, .9, -20, -40, 14).vis), n(...bx(400, 110, .9, 34, 20, -24).vis));
-    s('The corner that points at you', 'New sheet. Every box begins with a letter Y: three lines from one point.', wipe(), dot(140, 130), n(...(q => [P2(q.V[1], q.V[0]), P2(q.V[1], q.V[2]), P2(q.V[1], q.V[5])])(bx(140, 130, 1.25, 26, 38, 0))));
+    s('The corner that points at you', 'New sheet. Every box begins with a letter Y: three lines from one point.', wipe(), dot(...bx(140, 130, 1.25, 26, 38, 0).V[2]), n(...(q => [P2(q.V[2], q.V[3]), P2(q.V[2], q.V[1]), P2(q.V[2], q.V[6])])(bx(140, 130, 1.25, 26, 38, 0))));
     const Q = bx(140, 130, 1.25, 26, 38, 0);
     s('The angles', 'If two arms of the Y lie almost on one line, you hardly see that side. Wide open angles show you three sides equally.', t(330, 100, 'the Y decides'), t(330, 124, 'how the box is turned'));
-    s('Three groups of four', 'A box has twelve edges, but only three directions. Every edge belongs to one arm of the Y.', h(P2(Q.V[1], Q.V[2]), { w: 3 }), r(P2(Q.V[1], Q.V[0]), { w: 3 }), h(P2(Q.V[1], Q.V[5]), { w: 3, c: '#4a8a3a' }));
-    s('The first group', 'Three more lines in the direction of the blue one. Two of them you see.', drop(), h(P2(Q.V[0], Q.V[3]), P2(Q.V[5], Q.V[6])), n(P2(Q.V[0], Q.V[3]), P2(Q.V[5], Q.V[6])));
-    s('The other two groups', 'Close the sides. Each new edge copies the direction of its arm.', n(P2(Q.V[2], Q.V[3]), P2(Q.V[2], Q.V[6]), P2(Q.V[3], Q.V[7]), P2(Q.V[6], Q.V[7])));
+    s('Three groups of four', 'A box has twelve edges, but only three directions. Every edge belongs to one arm of the Y.', h(P2(Q.V[2], Q.V[1]), { w: 3 }), r(P2(Q.V[2], Q.V[3]), { w: 3 }), h(P2(Q.V[2], Q.V[6]), { w: 3, c: '#4a8a3a' }));
+    s('The first group', 'Three more lines in the direction of the blue one. Two of them you see.', drop(), h(P2(Q.V[3], Q.V[0]), P2(Q.V[6], Q.V[5])), n(P2(Q.V[3], Q.V[0]), P2(Q.V[6], Q.V[5])));
+    s('The other two groups', 'Close the sides. Each new edge copies the direction of its arm.', n(P2(Q.V[1], Q.V[0]), P2(Q.V[1], Q.V[5]), P2(Q.V[3], Q.V[7]), P2(Q.V[6], Q.V[7])));
     s('Not quite parallel', 'The edges of a group run together a little, away from you. Never the other way.', drop(), hd(P2(Q.V[2], to(Q.V[2], Q.V[3], 2)), P2(Q.V[1], to(Q.V[1], Q.V[0], 2))), ar(L(60, 230, 24, 220)));
     s('The typical mistake', 'The back is larger than the front. Your eye sees at once that something is broken.', r(PG([300, 180], [350, 170], [350, 224], [300, 232]), P2([300, 180], [330, 142], [404, 134], [350, 170]), P2([404, 134], [406, 206], [350, 224]), { w: 1.9 }), no(440, 170));
     s('The invisible edges', 'Draw the three hidden edges too, faintly. If they meet in one point, the box is right.', drop(), f(...Q.hid), rdot(...Q.V[4], { r: 4 }), yes(230, 210));
@@ -157,8 +157,8 @@
     s('A long one', 'Like a plank. The convergence shows more in long edges.', n(...bx(110, 200, .8, 24, 38, -8, 2.2, .5, .7).vis));
     s('A flat one', 'A book.', n(...bx(270, 200, .9, 44, -30, 0, 1.5, .28, 1.1).vis));
     s('A tall one', 'A tower.', n(...bx(400, 210, .85, 16, 40, 10, .7, 1.7, .7).vis));
-    s('Two in each other', 'A small one in front of a large one. The front one hides the other.', n(...bx(90, 320, 1.05, 24, -30, 0).vis), rub(PG([106, 306], [160, 306], [160, 380], [106, 380]), 1), n(...bx(170, 344, .62, 30, 36, 0).vis));
-    s('Flying', 'Throw a few into the air. There is no floor and no top or bottom.', n(...bx(270, 326, .8, 50, 20, 40).vis), n(...bx(360, 334, .62, -36, -24, 60).vis), n(...bx(440, 322, .7, 12, 60, -30).vis));
+    s('Two in each other', 'A small one in front of a large one. The front one hides the other.', n(...bx(90, 320, 1.05, 24, -30, 0).vis), ...front(bx(170, 344, .62, 30, 36, 0)));
+    s('Flying', 'Throw a few into the air. There is no floor and no top or bottom.', n(...bx(270, 326, .8, 50, 20, 40).vis), ...front(bx(360, 334, .62, -36, -24, 60)), ...front(bx(440, 322, .7, 12, 60, -30)));
     s('Tone tells which side is which', 'One side dark, one middle, one white. Do it with every third box.', ...[bx(80, 80, .95, 20, 25, 0), bx(270, 200, .9, 44, -30, 0, 1.5, .28, 1.1), bx(400, 210, .85, 16, 40, 10, .7, 1.7, .7), bx(430, 80, .95, 20, 34, 28)].flatMap(q => Object.entries(q.face).map(([m, F]) => m === 'front' ? sh(F, .3, { a: 80 }) : m === 'left' || m === 'right' ? sh(F, .65, { a: 70 }) : null)));
     s('50 boxes', 'After ten you are bored, after thirty they become easy, and after fifty you see boxes everywhere. That is the aim.', yes(470, 380));
     s('What you can do now', 'A car is a box with rounded corners. A head is a box. Whoever can turn a box can turn anything.', t(240, 390, 'turn a box, turn anything', { z: 15 }));
