@@ -29,6 +29,12 @@ const UI = (() => {
     Object.defineProperty(input, 'value', { configurable: true, get() { return P.get.call(this); }, set(x) { P.set.call(this, x); show(); } }); input.addEventListener('input', show); input.addEventListener('keydown', e => e.stopPropagation()); show(); return box;
   }
 
+  /* the wire of a pad as a timeline: a hole for every step, and a loop of wire through each one that is done */
+  function wire(svg, w, n, step) {
+    if (!w || !n) return; const r = v => Math.round(v * 10) / 10, m = Math.min(n, Math.floor((w - 24) / 13)), at = Math.min(m - 1, Math.floor((step - 1) / Math.max(1, n - 1) * (m - 1) + 1e-6)), gap = (w - 24) / m, k = Math.min(1.35, Math.max(1, gap / 16)); let d = '';
+    for (let i = 0; i < m; i++) { const x = r(12 + gap * (i + .5)); d += `<rect class="hole" x="${r(x - 3 * k)}" y="${27 - 3.5 * k}" width="${6 * k}" height="${7 * k}"/>`; if (i <= at) for (const o of [-1.7 * k, 1.7 * k]) d += `<path class="loop${i === at ? ' here' : ''}" d="M${r(x + o)} 27C${r(x + o - 7 * k)} 18 ${r(x + o - 6 * k)} -9 ${r(x + o + .5)} -9S${r(x + o + 5 * k)} 4 ${r(x + o + 3 * k)} 9"/>`; } svg.innerHTML = d;
+  }
+
   /* a colored pencil, cut with a knife and standing up */
   const stub = c => `<svg viewBox="0 0 14 60" aria-hidden="true"><path d="M7 0 13 20H1Z" fill="#f2dcc0"/><path d="M7 0 13 20H9Z" fill="#d6b388"/><path d="M7 0 9.200 7.400H4.800Z" fill="${c}"/><path d="M1 19 5 15 9 18.500 13 14.500V60H1Z" fill="${c}"/><path d="M1 19 5 15V60H1Z" fill="#fff" opacity=".22"/><path d="M9 18.500 13 14.500V60H9Z" opacity=".18"/></svg>`;
 
@@ -46,5 +52,5 @@ const UI = (() => {
     const put = () => { $('askQ').placeholder = innerWidth < 1181 ? 'Find a drawing' : 'What do you want to draw?'; [...open].forEach(o => shut(o)); for (const e of ALL) (small.matches || (mid.matches && !e.hasAttribute('data-keep')) ? $('menu') : $(e.dataset.at)).append(e); if (up.matches) $('optBtn').before($('fav')); else $('who').append($('fav')); };
     put(); for (const m of [small, mid, up, matchMedia('(max-width:1180px)')]) m.addEventListener('change', put);
   }
-  return { choice, scale, stub, ten, fold };
+  return { choice, scale, stub, ten, fold, wire };
 })();

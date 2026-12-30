@@ -7,7 +7,7 @@ const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('flower
 const LEVEL = ['Very easy', 'Easy', 'Medium', 'Detailed'], ONE = { flower: 'drawing', animal: 'animal', scene: 'landscape', symbol: 'symbol' };
 const isTech = f => /^(tech|contour|circulism|comic|mix|arr|mine|pic)-/.test(f.id), unit = f => f.k === 'animal' || isTech(f) ? 'Step' : 'Line';
 const keyOf = (f, v = 0) => f.k === 'animal' ? `${f.id}-${v + 1}` : f.id, keysOf = f => f.k === 'animal' ? [0, 1, 2, 3, 4].map(v => keyOf(f, v)) : [f.id];
-$('total').textContent = TOTAL.toLocaleString();
+$('total').textContent = $('total2').textContent = TOTAL.toLocaleString();
 for (const id of ['tool', 'detail']) UI.choice($(id)); UI.ten($('speed'), 'Speed'); UI.ten($('flipSpeed'), 'Speed'); const options = UI.fold($('optBtn'), $('extra'), true); UI.scale($('howmuch'), $('level'));
 
 /* ---------- asking the engine ---------- */
@@ -63,9 +63,7 @@ const setHue = (h, plain) => { hue = h; const S = document.documentElement.style
 const r1 = v => Math.round(v * 10) / 10;
 /* the wire of the pad is the timeline: a hole for every step, and a loop of wire through each one that is drawn. Long drawings share a loop between a few steps */
 function scrub() {
-  const s = $('scrub').firstElementChild, w = $('scrub').clientWidth; if (!draw || !w) return; const n = last(), m = Math.min(n, Math.floor((w - 24) / 13)), at = Math.min(m - 1, Math.floor((step - 1) / Math.max(1, n - 1) * (m - 1) + 1e-6)), gap = (w - 24) / m, k = Math.min(1.35, Math.max(1, gap / 16)); let d = '';
-  for (let i = 0; i < m; i++) { const x = r1(12 + gap * (i + .5)); d += `<rect class="hole" x="${r1(x - 3 * k)}" y="${27 - 3.5 * k}" width="${6 * k}" height="${7 * k}"/>`; if (i <= at) for (const o of [-1.7 * k, 1.7 * k]) d += `<path class="loop${i === at ? ' here' : ''}" d="M${r1(x + o)} 27C${r1(x + o - 7 * k)} 18 ${r1(x + o - 6 * k)} -9 ${r1(x + o + .5)} -9S${r1(x + o + 5 * k)} 4 ${r1(x + o + 3 * k)} 9"/>`; }
-  s.innerHTML = d;
+  if (draw) UI.wire($('scrub').firstElementChild, $('scrub').clientWidth, last(), step);
 }
 new ResizeObserver(() => { scrub(); lay(); fit(); }).observe($('top')); new ResizeObserver(() => { scrub(); frame(); fit(); }).observe($('board')); let fits = 0; new MutationObserver(() => { if (!fits) fits = requestAnimationFrame(() => { fits = 0; fit(); }); }).observe($('mid'), { childList: true, subtree: true, characterData: true });
 /* the view of a drawing never scrolls. When the window is small, what matters least gets smaller and then goes, one thing at a time, until everything fits */
@@ -436,15 +434,21 @@ $('flipGo').onclick = $('flipGif').onclick = () => flip.open(); $('flipShut').on
 $('flipDraw').onclick = () => { const [f, v] = flip.here(); flip.hold(true); ctx = null; open(f, v); };
 
 const find = key => { key = mend(key || ''); const mx = /^mix-([a-z]+)-(\d{1,6})$/.exec(key || ''); if (mx && typeof SCENE === 'object') { const f = mixed(mx[1], +mx[2], ''); return f && [f, 0]; } let f = byId.get(key); if (f) return [f, 0]; const m = /^(.+)-([1-5])$/.exec(key || ''); f = m && byId.get(m[1]); return f && f.k === 'animal' ? [f, m[2] - 1] : null; };
-const setHash = key => { try { if (location.hash !== '#' + key) history.replaceState(null, '', key ? '#' + key : location.pathname + location.search); } catch { } };   /* Safari refuses more than 100 changes in 30 seconds */
+const setHash = key => { try { if (location.hash !== '#' + key) history.replaceState(history.state, '', key ? '#' + key : location.pathname + location.search); } catch { } };   /* Safari refuses more than 100 changes in 30 seconds */
 /* ---------- the screens. 'view' is one drawing and never scrolls; 'gallery' is the flipbook and every drawing. The browser's own Back button goes from one to the other ---------- */
 const place = { now: '', at: {}, go(m, hash, push = true) {
-  const was = this.now; if (was === m) { if (hash !== undefined) setHash(hash); return; } if (was) this.at[was] = scrollY; if (push && was) try { history.pushState(null, '', hash ? '#' + hash : location.pathname + location.search); } catch { } else if (hash !== undefined) setHash(hash);
-  this.now = m; document.documentElement.dataset.mode = m; this.credit?.(); if (m !== 'view') { stop(); away = false; tool.away(); } $('resume').hidden = !(m === 'gallery' && item); scrollTo(0, m === 'view' ? 0 : this.at[m] || 0); if (m === 'view') { scrub(); if (draw) frame(); fit(); } else { lay(); look(); }
+  const was = this.now; if (was === m) { if (hash !== undefined) setHash(hash); return; } if (was) this.at[was] = scrollY; if (push && was) try { history.pushState({ m }, '', hash ? '#' + hash : location.pathname + location.search); } catch { } else if (hash !== undefined) setHash(hash);
+  this.now = m; document.documentElement.dataset.mode = m; this.credit?.(); if (m !== 'view') { stop(); away = false; tool.away(); } $('resume').hidden = !(m === 'gallery' && item); scrollTo(0, m === 'view' ? 0 : this.at[m] || 0); if (m === 'home') home(); else if (m === 'view') { scrub(); if (draw) frame(); fit(); } else { lay(); look(); }
 } };
+/* ---------- the opening screen: two sketchbooks ---------- */
+const book = (b, then) => { if (b.classList.contains('open')) return; b.classList.add('open'); setTimeout(() => { then(); setTimeout(() => b.classList.remove('open'), 400); }, calm.matches ? 0 : 400); };
+$('bookD').onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); book(e.currentTarget, () => { place.go('view', item ? keyOf(item, view) : ''); if (!item) start(null, true); }); };
+$('bookL').onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); const to = e.currentTarget.href; book(e.currentTarget, () => location.assign(to)); }; addEventListener('pageshow', () => document.querySelectorAll('.book.open').forEach(b => b.classList.remove('open')));
+const home = () => { for (const s of document.querySelectorAll('.book .wire')) UI.wire(s, s.clientWidth, 15, 15); const q = store.get('tech', {}), n = [].concat(q.done || []).length, d = item?.n || store.get('lastref', null)?.n; if (n) $('saysL').textContent = `You have done ${n}`; if (typeof d === 'string' && d) $('saysD').textContent = `You were drawing “${d}”`; };
+$('homeBtn').onclick = e => { e.preventDefault(); place.go('home', ''); }; addEventListener('resize', () => place.now === 'home' && home());
 const toGallery = (keep = false) => { place.go('gallery', 'gallery'); if (!keep) $('gallery').scrollIntoView(); };
 $('resume').onclick = () => item && place.go('view', keyOf(item, view));
-addEventListener('popstate', () => { const h = location.hash; if (h === '#gallery') place.go('gallery', undefined, false); else if (item && (!h || h === '#' + keyOf(item, view))) place.go('view', undefined, false); });
+addEventListener('popstate', e => { const h = location.hash; if (!h && e.state?.m === 'view' && item) place.go('view', undefined, false); else if (h === '#gallery') place.go('gallery', undefined, false); else if (!h) place.go('home', undefined, false); else if (item && h === '#' + keyOf(item, view)) place.go('view', undefined, false); });
 function open(f, v = 0) { const key = keyOf(f, v); place.go('view', key); setHash(key); load(f, v, 1, true); }
 /* ---------- the drawing before and after this one, in the order of the gallery. A drawing opened from a search, the favorites or a small group goes on through that list; every other one goes on through its category, and then into the next category ---------- */
 let ctx = null; const ORDER = INDEX.flatMap(([, L]) => L.split('|')).map(n => SHELF.findIndex(t => t.name === n)).filter(t => t >= 0); SHELF.forEach((t, i) => { if (!ORDER.includes(i) && i !== FAV) ORDER.push(i); });
@@ -453,7 +457,7 @@ const best = f => { const V = suits(f, ''), v = V.find(v => !done.has(keyOf(f, v
 async function beside(d) { if (!item) return; await listed; let q = listOf(); if (!q) return; const i = q.L.findIndex(f => f.id === item.id); let j = i + d; if (q.t >= 0 && (j < 0 || j >= q.L.length)) { let k = ORDER.indexOf(q.t), L; do { k = (k + d + ORDER.length) % ORDER.length; L = row(ORDER[k]); } while (!L.length); return open(d > 0 ? L[0] : L[L.length - 1], 0); } j = (j + q.L.length) % q.L.length; if (q.L[j]) open(q.L[j], best(q.L[j])); }
 $('prevD').onclick = () => beside(-1); $('nextD').onclick = () => beside(1);
 const whereAmI = () => { if (!item) return; const q = G.length ? listOf() : null, i = q ? q.L.findIndex(f => f.id === item.id) : -1; $('hereName').textContent = item.n; $('hereIn').textContent = q ? `${q.name}, ${(i + 1).toLocaleString()} of ${q.L.length.toLocaleString()}` : ''; for (const k of ['prevD', 'nextD']) $(k).disabled = !!q && q.L.length < 2 && !(q.t >= 0); };
-addEventListener('hashchange', async () => { if (/^#mix-/.test(location.hash)) { try { await mixer(); } catch { return told(OFFLINE); } } if (/^#(mine|pic)-/.test(location.hash)) await mineReady; await listed; for (let i = 0; !item && i < 200; i++) await new Promise(ok => setTimeout(ok, 50)); /* the first drawing is still on its way */ const r = find(location.hash.slice(1)); if (!r || !item) return; if (keyOf(...r) !== keyOf(item, view)) { ctx = null; load(...r, 1, true); } place.go('view', undefined, false); });
+addEventListener('hashchange', async () => { if (!item && !draw && location.hash.length > 1 && !/^#(gallery|quick-gallery)$/.test(location.hash)) { place.go('view', undefined, false); return start(null, true); } if (/^#mix-/.test(location.hash)) { try { await mixer(); } catch { return told(OFFLINE); } } if (/^#(mine|pic)-/.test(location.hash)) await mineReady; await listed; for (let i = 0; !item && i < 200; i++) await new Promise(ok => setTimeout(ok, 50)); /* the first drawing is still on its way */ const r = find(location.hash.slice(1)); if (!r || !item) return; if (keyOf(...r) !== keyOf(item, view)) { ctx = null; load(...r, 1, true); } place.go('view', undefined, false); });
 
 /* ---------- your own pictures: turned into lines on this device, and never sent anywhere ---------- */
 const OFFLINE = 'That part did not load. Check your internet connection and try again.', SORRY = 'That file could not be opened. Try saving it as a JPG or PNG.', NOTHING = 'There is nothing to draw in that picture. Try one with clear shapes or lines.', why = e => /nothing to draw/.test(e?.message) ? NOTHING : SORRY, myOwn = [], told = s => { $('told').textContent = s; $('told').hidden = !s; clearTimeout(told.t); if (s && !/…$/.test(s)) told.t = setTimeout(() => told(''), 8000); };
@@ -527,12 +531,13 @@ window.CATALOG = groups => {
 let asked = 0; window.NOCATALOG = () => { if (++asked > 3) return told('The list of drawings did not load. Check your internet connection and reload the page.'); setTimeout(() => { const s = document.createElement('script'); s.src = 'built/catalog.js'; s.onerror = NOCATALOG; document.head.append(s); }, 1500 * asked ** 2); };
 
 /* on a small screen the credit line would lie over the drawing, so there it stands at the very end of the page */
-{ const small = matchMedia('(max-width:760px),(max-height:480px)'), put = () => { const e = $('jorj-made-by'); if (e) { e.style.setProperty('position', small.matches ? 'static' : 'fixed', 'important'); e.style.setProperty('display', small.matches && place.now === 'view' ? 'none' : 'block', 'important'); } }; place.credit = put; small.addEventListener?.('change', put); addEventListener('load', put); put(); }
+{ const small = matchMedia('(max-width:760px),(max-height:480px)'), put = () => { const e = $('jorj-made-by'); if (e) { e.style.setProperty('position', small.matches && place.now !== 'home' ? 'static' : 'fixed', 'important'); e.style.setProperty('display', small.matches && place.now === 'view' ? 'none' : 'block', 'important'); } }; place.credit = put; small.addEventListener?.('change', put); addEventListener('load', put); put(); }
 
 /* the drop-down with pictures from every category: shelves.js */
 const shelves = SHELVES({ $, crew, refOf, canvas: b => canvas(b), free, esc, SHELF, INDEX, ORDER, MINE, FAV, hueOn, inColor, done, keysOf, listed, tone: () => lead, row, slowly: (f, a, r) => slowly(f, a, r), whole, here: () => item && byId.get(item.id), list: listOf, open: f => { ctx = null; open(f, best(f)); }, keep: f => open(f, best(f)), fav: f => { ctx = { name: 'Favorites', L: from() }; open(f, best(f)); } });
 /* ---------- start, or pick up where a page update left off ---------- */
-const start = async d => {
+const start = async (d, now) => {
+  if (location.hash === '#gallery' || (!now && !location.hash && !d?.key)) return;   /* the sketchbooks, or the gallery: a drawing comes when it is asked for */
   const saved = d && d.key, want = saved || location.hash.slice(1), ref = store.get('lastref', null), known = r => r && [r.p, r.id, r.n].every(x => x && typeof x === 'string') && r.k in ONE && typeof (r.s ?? '') === 'string', ver = r => r.k === 'animal' && r.v >= 0 && r.v < 5 ? Math.floor(r.v) : 0;
   const begin = async (f, v) => { if (saved) { await load(f, v, d.step || 1, false, true); mine = d.mine || []; Object.assign(opt, d.opt || {}); for (const k in opt) $(k)?.setAttribute('aria-pressed', opt[k]); $('traceOpts').hidden = !opt.trace; drawMine(); show(); return; } const my = turn + 1, ok = await load(f, v, calm.matches ? 1e9 : 1, !calm.matches);
     /* the drawing from last time may be gone since an update */
@@ -541,6 +546,6 @@ const start = async d => {
   if (!want && !store.get('last', '')) return begin(FIRST, FIRST.v || 0);
   if (/^mix-/.test(want)) await mixer().catch(() => { }); const key = want || store.get('last', ''); if (/^(mine|pic)-/.test(key)) await mineKept; await listed; if (/^pic-/.test(key) && !find(key)) await mineReady; const r = find(want) || find(store.get('last', '')); r ? begin(...r) : begin(FIRST, FIRST.v || 0);
 };
-if (location.hash === '#gallery') toGallery(); else if (!place.now) place.go('view');
+if (location.hash === '#gallery') toGallery(); else if (/quick-gallery/.test(location.hash)) { } else if (!place.now) place.go(location.hash ? 'view' : 'home', undefined, false);
 const hot = window.claude?.hot; hot?.snapshot?.(() => item && { key: keyOf(item, view), step, mine, opt }); if (hot?.ready) hot.ready(start); else start(hot?.data);
 }

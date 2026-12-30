@@ -294,6 +294,6 @@ console.log(`${ids.size} drawings, ${total} with every version, ${tiles.length} 
 console.log(shelf.map(t => `${t.name} ${t.n} ${t.hue}`).join(' | '));
 
 /* The page asks for its own scripts by a number worked out from what is in them, so nobody gets the new page with an old script the browser kept. */
-for (const page of ['index.html', 'course/index.html']) { const F = require('fs'), D = require('path'), P = D.join(__dirname, page), was = F.readFileSync(P, 'utf8');
-  const now = was.replace(/src="((?:(?:\.\.\/)?kit\/gamekit|(?:\.\.\/)?hand|ui|lesson-page|shelves|harmony|reader|course)\.js)(?:\?v=\w+)?"/g, (m, f) => `src="${f}?v=${require('crypto').createHash('md5').update(F.readFileSync(D.join(D.dirname(P), f))).digest('hex').slice(0, 8)}"`);
+for (const page of ['index.html', 'course/index.html', 'techniques/index.html']) { const F = require('fs'), D = require('path'), P = D.join(__dirname, page), was = F.readFileSync(P, 'utf8');
+  const now = was.replace(/(src|href)="((?:\.\.\/)?(?:kit\/gamekit\.js|hand\.js|ui\.js|lesson-page\.js|shelves\.js|harmony\.js|reader\.js|course\.js|kit\.js|page\.js|studio\.css))(?:\?v=\w+)?"/g, (m, at, f) => `${at}="${f}?v=${require('crypto').createHash('md5').update(F.readFileSync(D.join(D.dirname(P), f))).digest('hex').slice(0, 8)}"`);
   if (now !== was) F.writeFileSync(P, now); }
