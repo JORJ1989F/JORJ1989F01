@@ -205,7 +205,7 @@ const INDEX = [
   ['Food', 'Food|Showpiece food|Sweets|Fruit and veg|Plush fruit and veg'],
   ['Things', 'Around the house|Showpiece household|Toys|Clothes|Jewelry|Instruments|Sports gear|Tools'],
   ['Holidays and hearts', 'Christmas|Halloween|Holidays|Greeting cards|Hearts|Stars'],
-  ['Slow and relaxing', 'Relaxing drawings|Hippy drawings|Psychedelic|Mandalas|Stained glass|Two lines|Three lines|Five lines|Ten strokes|Five strokes|Twenty strokes'],
+  ['Slow and relaxing', 'Relaxing drawings|Hippy drawings|Psychedelic|Mandalas|Stained glass|Two lines|Three lines|Five lines|Ten strokes|Five strokes|Fifteen strokes|Twenty strokes'],
   ['The world', 'Countries and flags|US states|Geography'],
   ['Science and school', 'Biology|Chemistry|Physics|Astronomy|Educational diagrams|Visual tools'],
   ['Art through history', 'Ancient art|Medieval and world art|Renaissance to Rococo|Nineteenth century art|Modern art|Tribal symbols|Art styles'],
