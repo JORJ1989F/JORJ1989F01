@@ -81,7 +81,12 @@ const papers = {}, tooth = kind => { const make = (w, h) => Object.assign(docume
 const waiting = (s, again) => { const w = $('wait'); w.hidden = !s; w.textContent = s; $('stage').style.opacity = s ? .15 : ''; if (again) { const b = document.createElement('button'); b.className = 'btn'; b.textContent = 'Try again'; b.onclick = again; w.append(document.createElement('br'), b); } };
 let tied = [];   /* work asked for by the drawing on the page. The next drawing cancels what has not started */
 const tie = p => { tied.push(p); return p; };
-async function load(f, v = 0, at = 1, go = false) {
+/* the lesson for a drawing is worked out in the background. Before the list of drawings is here its category is not known, so then the teacher's note follows a little later */
+function lessonOf(f, v) {
+  const ask = () => { const q = byId.get(f.id) || f, g = G[q.g]; return tie(crew.ask({ job: 'lesson', r: refOf(f, v), o: { word: unit(f), name: f.n, cat: f.own ? '' : f.mix ? { comic: 'Stick comics', card: 'Greeting cards', flower: 'Garden' }[f.mix.theme] || 'Naturescapes' : g ? SHELF[g.t].name : '', sub: g ? g.s : '' } }, () => -9e8, true)); };
+  if (!G.length && !f.own) { const my = turn; listed.then(() => my === turn && teach.renew(keyOf(f, v), ask())); } return ask();
+}
+async function load(f, v = 0, at = 1, go = false, stay = false) {
   const my = ++turn; stop(); live = null; tied.splice(0).forEach(p => p.drop()); const slow = setTimeout(() => my === turn && waiting('Getting the drawing…'), 500); let d; try { if (f.own) { if (!f.data) f.now = true; await lines(f); } if (f.mix?.placed) await whole(f); d = await tie(crew.ask({ job: 'drawing', r: refOf(f, v) }, () => -1e9, true)); } catch (e) { console.error(e); clearTimeout(slow); if (my !== turn) return; if (f.own) { waiting(''); told(why(e)); } else waiting(`“${f.n}” did not load. Check your internet connection.`, () => load(f, v, at, go)); return false; } clearTimeout(slow); if (my !== turn) return; waiting('');
   const other = !item || item.id !== f.id; item = f; view = v; draw = d; mine = []; music.i = -1; setHue(hueDeg(f.c, f.id));
   const wide = d.W > d.H; $('stage').setAttribute('viewBox', `0 0 ${d.W} ${d.H}`); $('paper').classList.toggle('wide', wide); $('paper').style.aspectRatio = d.W * 4 === d.H * 5 || d.W * 5 === d.H * 4 ? '' : `${d.W}/${d.H}`; $('paper').classList.toggle('scene', f.k === 'scene' || /^(city|nature|mix|arr|sunrise|sunset|ocean|winter|spring|summer|fall|campfire|camping|christian)-/.test(f.id));
@@ -89,22 +94,23 @@ async function load(f, v = 0, at = 1, go = false) {
   $('defs').innerHTML = d.grads.map((g, i) => `<radialGradient id="s${i}" gradientUnits="userSpaceOnUse" cx="${g.x}" cy="${g.y}" r="${g.r}">${g.c.map((c, k) => `<stop offset="${k / (g.c.length - 1)}" stop-color="${c}"/>`).join('')}</radialGradient>`).join('') + d.clips.map((c, i) => `<clipPath id="sc${i}"><path d="${c}"/></clipPath>`).join('');
   $('fills').innerHTML = d.fills.map((q, i) => `<path d="${q.d}"${q.e ? ' fill-rule="evenodd"' : ''}${q.k >= 0 ? ` clip-path="url(#sc${q.k})"` : ''} style="fill:${paint(q.c)};--d:${r1(i / d.fills.length * 1.1)}s"/>`).join('');
   $('lines').innerHTML = d.steps.map(s => `<g class="${s.guide ? 'guide' : ''}">${s.lines.map(l => `<path d="${l.o}"/>`).join('')}</g>`).join('');
-  const N = $('name'); N.textContent = f.n; N.className = f.n.length > 34 ? 'xl' : f.n.length > 17 ? 'long' : ''; $('latin').textContent = (f.l || '').replace(/  also .*/, ''); $('tip').textContent = d.tip; $('guides').hidden = !d.steps.some(s => s.guide); $('mixer').hidden = !f.mix; for (const k of ['again', 'theme']) $(k).hidden = !!f.mix?.placed; for (const k of ['rework', 'alive', 'unmake']) $(k).hidden = !f.mix?.placed; $('put').hidden = !!f.mix; hearts(); hints(f); $('mineOpts').hidden = !f.own; if (f.own) { $('detail').value = f.detail; $('drop').hidden = f.url; } if (f.mix) $('theme').value = f.mix.wish || '';
+  const N = $('name'); N.textContent = f.n; N.className = f.n.length > 34 ? 'xl' : f.n.length > 17 ? 'long' : ''; $('latin').textContent = (f.l || '').replace(/  also .*/, ''); $('tip').textContent = d.tip; $('mixer').hidden = !f.mix; for (const k of ['again', 'theme']) $(k).hidden = !!f.mix?.placed; for (const k of ['rework', 'alive', 'unmake']) $(k).hidden = !f.mix?.placed; $('put').hidden = !!f.mix; hearts(); hints(f); $('mineOpts').hidden = !f.own; if (f.own) { $('detail').value = f.detail; $('drop').hidden = f.url; } if (f.mix) $('theme').value = f.mix.wish || '';
   $('bar').max = last(); $('stage').setAttribute('aria-label', `Line drawing: ${f.n}${d.views ? ', ' + d.views[v] : ''}`);
-  step = Math.max(1, Math.min(at > 0 && at < 1 ? Math.ceil(d.steps.length * at) : at, last())); versions(other); reel(my); drawMine(); show(); store.set('last', keyOf(f, v)); store.set('lastref', f.own ? null : { ...slim(f), v });
-  document.querySelectorAll('#wall .open').forEach(b => b.classList.remove('open')); wall.live.get(f.id)?.classList.add('open'); if (go) play(); return true;
+  step = Math.max(1, Math.min(at > 0 && at < 1 ? Math.ceil(d.steps.length * at) : at, last())); versions(other); reel(my); drawMine(); store.set('last', keyOf(f, v)); store.set('lastref', f.own ? null : { ...slim(f), v });
+  document.querySelectorAll('#wall .open').forEach(b => b.classList.remove('open')); wall.live.get(f.id)?.classList.add('open'); teach.open(keyOf(f, v), lessonOf(f, v), go, stay); if (stay) show(); return true;
 }
 /* paint the page as it should look at the current step */
 function show(animate = false) {
-  cancelAnimationFrame(raf); const end = step === last(); if (!animate || end) tool.away(); const G = $('lines').children;
+  cancelAnimationFrame(raf); const end = step === last(), on = teach.drawing(); if (!animate || end) tool.away(); const G = $('lines').children;
   for (let i = 0; i < G.length; i++) { const g = G[i], hide = i >= step || (g.classList.contains('guide') && (end || !opt.guides)); g.style.display = hide ? 'none' : ''; g.classList.toggle('now', i === step - 1); if (g.live) { g.live = 0; for (const p of g.children) { if (p.full) p.setAttribute('d', p.full); p.style.visibility = ''; } } }
-  const was = $('top').classList.contains('done'); $('top').classList.toggle('done', end); $('fills').classList.toggle('on', end || opt.colour); $('stage').classList.toggle('trace', opt.trace); $('stage').classList.toggle('mine', opt.trace && opt.only);
+  const was = $('top').classList.contains('done'); $('top').classList.toggle('done', on ? end : teach.flood()); $('fills').classList.toggle('on', on ? end || opt.colour : teach.fills()); $('stage').classList.toggle('trace', opt.trace); $('stage').classList.toggle('mine', opt.trace && opt.only);
   const s = draw.steps[step - 1], word = unit(item);
+  if (!on) teach.words(); else {
   $('count').textContent = end ? last() === 2 ? `${word} done` : `All ${last() - 1} ${word.toLowerCase()}s done` : `${word} ${step} of ${last() - 1}`;
-  $('say').textContent = end ? 'Color it in' : s.say; $('say').className = !end && s.say.length > 30 ? 'long' : '';
-  $('hint').textContent = end ? item.k === 'animal' ? 'Finished! Now try another version.' : `Your ${ONE[item.k]} is finished! Try it again from memory.` : s.hint;
-  $('bar').value = step; $('bar').setAttribute('aria-valuetext', end ? 'Finished' : `${word} ${step}: ${s.say}`); scrub(); $('prev').disabled = step <= 1; $('next').disabled = end; playLabel(); frame();
-  if (end) { const key = keyOf(item, view); if (!done.has(key)) { for (const k of [].concat(store.get('done', []))) if (typeof k === 'string') done.add(mend(k)); /* finished in another tab meanwhile */ done.add(key); store.set('done', [...done]); ticks(); } if (animate && !was) party(); }
+  $('say').textContent = end ? 'Finished' : s.say; $('say').className = !end && s.say.length > 30 ? 'long' : '';
+  $('hint').textContent = end ? item.k === 'animal' ? 'Check it now, or try another version.' : 'Now look at it the way a teacher would.' : (teach.L?.hints[step - 1] ?? s.hint); $('where').textContent = end ? '' : teach.L?.where[step - 1] || ''; teach.mark(end ? -1 : step - 1); }
+  $('bar').value = step; $('bar').setAttribute('aria-valuetext', end ? 'Finished' : `${word} ${step}: ${s.say}`); scrub(); $('prev').disabled = teach.first(); $('next').hidden = !on || end; $('redo').hidden = !(on ? end : teach.shows()); playLabel(); frame();
+  if (end && on) { teach.finished(); const key = keyOf(item, view); if (!done.has(key)) { for (const k of [].concat(store.get('done', []))) if (typeof k === 'string') done.add(mend(k)); /* finished in another tab meanwhile */ done.add(key); store.set('done', [...done]); ticks(); } } if (end && animate && !was) party();
   return animate && !end ? trail(G[step - 1], s) : 0;
 }
 /* the pencil or pen. Its tip follows the line; between lines it lifts off the paper and glides over */
@@ -118,7 +124,7 @@ const tool = {
 tool.pick(store.get('tool', 'pencil')); $('tool').onchange = e => { store.set('tool', e.target.value); tool.pick(e.target.value); };
 /* draw the new line stroke by stroke; returns how long it takes */
 function trail(g, s) {
-  const speed = +$('speed').value, L = s.lines.reduce((a, l) => a + l.l, 0) || 1, P = [...g.children], n = P.length, ms = Math.min(isTech(item) ? 8000 : n > 40 ? 5000 : 2400, Math.max(260, L * 2.1)) / speed;
+  const speed = pace(), L = s.lines.reduce((a, l) => a + l.l, 0) || 1, P = [...g.children], n = P.length, ms = Math.min(isTech(item) ? 8000 : n > 40 ? 5000 : 2400, Math.max(260, L * 2.1)) / speed;
   if (g.style.display === 'none') { tool.away(); lineNote(); return calm.matches ? 500 / speed : 0; }
   const len = s.lines.map(l => l.l || .1), spot = (i, q) => HAND.at(s.lines[i], q), guide = !opt.trace, whole = p => { p.setAttribute('d', p.full); p.style.visibility = ''; }; if (!guide) tool.away();
   if (calm.matches) { if (guide) { const e = spot(n - 1, 1); tool.put(e.x, e.y); tool.come(); } lineNote(); return 500 / speed; }
@@ -149,19 +155,34 @@ function party() {
   const tick = now => { if (my !== bang) return; const t = (now - t0) / 1000; x.clearRect(0, 0, c.width, c.height); if (t > 1 || at !== turn) { c.width = c.height = 1; return; } const e = 1 - (1 - t) ** 3; for (const s of S) { const r = R * (s.r + s.go * e), l = R * s.len * Math.sin(Math.PI * Math.min(1, t * 1.02)); x.strokeStyle = `oklch(.68 .19 ${s.h})`; x.lineWidth = s.w; x.lineCap = 'round'; x.beginPath(); x.moveTo(X + Math.cos(s.a) * r, Y + Math.sin(s.a) * r); x.lineTo(X + Math.cos(s.a) * (r + l), Y + Math.sin(s.a) * (r + l)); x.stroke(); } requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
 }
-function playLabel() { $('play').innerHTML = playing ? ICON.pause + 'Pause' : ICON.play + (draw && step === last() ? 'Watch again' : 'Play'); }
+const pace = () => teach.quick || +$('speed').value;   /* the first look at a drawing goes fast */
+function playLabel() { const plain = teach.drawing() && !(draw && step === last()); $('play').innerHTML = !plain ? teach.label() : playing ? ICON.pause + 'Pause' : ICON.play + 'Play'; }
 function stop() { playing = false; clearTimeout(timer); cancelAnimationFrame(raf); if (draw) playLabel(); }
 /* a page nobody can see does not draw or play notes. It carries on when it is looked at again */
 let away = false; document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing) { stop(); away = true; } if (music.c?.state === 'running') music.c.suspend().catch(() => { }); } else if (away) { away = false; if (draw) play(); } });
-function play() { if (document.hidden) { away = true; return; } away = false; if (step === last()) step = 1; playing = true; music.i = -1; const run = () => { const ms = show(true); if (step === last()) return stop(); timer = setTimeout(() => { step++; run(); }, ms + 260 / +$('speed').value); }; run(); }
-function go(n, animate = true) { if (!draw) return; const fwd = n > step; stop(); away = false; step = Math.max(1, Math.min(last(), n)); show(animate && fwd); }
+function play() { if (document.hidden) { away = true; return; } away = false; if (step === last()) step = 1; playing = true; music.i = -1; const run = () => { const ms = show(true); if (step === last()) return stop(); timer = setTimeout(() => { step++; run(); }, ms + 260 / pace()); }; run(); }
+function go(n, animate = true) { if (!draw) return; teach.draw(); const fwd = n > step; stop(); away = false; step = Math.max(1, Math.min(last(), n)); show(animate && fwd); }
 
-$('prev').onclick = () => go(step - 1); $('next').onclick = () => go(step + 1); $('play').onclick = () => { if (!draw) return; if (playing) { stop(); show(); } else play(); }; $('bar').oninput = e => go(+e.target.value, false);
+/* the seven parts of a lesson: lesson-page.js */
+const teach = TEACH({
+  $, store, esc, calm, tool, opt, ready: () => !!draw, step: () => step, last: () => last(), steps: () => draw.steps, stop, go, play, show, label: playLabel, trail, canvas: b => canvas(b), open: (f, v) => open(f, v), surprise: () => surprise(),
+  mine: v => { if (v) { mine = v; drawMine(); } return mine; }, still() { step = last(); show(); }, rerun() { step = 1; play(); },
+  hand: D => HAND.draw({ W: draw.W, H: draw.H, steps: [{ lines: D.map(d => ({ d, w: 1.7, l: 1 })) }], fills: [], grads: [], clips: [] }, 'warm-up').steps[0],
+  thumb: (f, v) => tie(crew.ask({ job: 'thumb', r: refOf(f, v), w: 240, h: 300 }, () => -1e7)),
+  /* three lessons to go on with: one more like this, a harder one, and something else */
+  async others() {
+    await listed; const me = byId.get(item.id) || item, lv = f => +f.d[0], free = f => f.id !== me.id && !f.own && !keysOf(f).some(k => done.has(k)), any = L => L[Math.floor(Math.random() * L.length)], near = ITEMS.filter(f => f.g === me.g && !f.own), i = near.indexOf(me), like = [...near.slice(i + 1), ...near.slice(0, Math.max(0, i))].find(free), up = ITEMS.filter(f => f.t === me.t && f !== like && free(f) && lv(f) > lv(me)), low = Math.min(...up.map(lv)), T = SHELF.map((_, t) => t).filter(t => t !== me.t && t !== MINE && t !== FAV), t = any(T), else1 = any(ITEMS.filter(f => f.t === t && free(f)));
+    const kin = up.length ? null : any(ITEMS.filter(f => f.t === me.t && f.g !== me.g && free(f)));
+    return [[like, 'One more like this'], [any(up.filter(f => lv(f) === low)), 'A little harder'], [kin, 'From the same shelf'], [else1, 'Something else']].filter(q => q[0]).map(([f, why]) => ({ f, v: 0, why }));
+  }
+});
+$('redo').onclick = () => teach.redo();
+$('prev').onclick = () => teach.prev(); $('next').onclick = () => teach.next(); $('play').onclick = () => { if (!draw || teach.press()) return; if (playing) { stop(); show(); } else play(); }; $('bar').oninput = e => go(+e.target.value, false);
 for (const k of ['colour', 'guides', 'trace', 'only']) $(k).onclick = () => { opt[k] = !opt[k]; $(k).setAttribute('aria-pressed', opt[k]); if (k === 'trace') { $('traceOpts').hidden = !opt.trace; if (opt.trace) { stop(); tool.away(); } } if (!draw) return; if (!playing) show(); else $('fills').classList.toggle('on', opt.colour); };
 const inView = () => { const r = $('lesson').getBoundingClientRect(); return r.bottom > 80 && r.top < innerHeight - 80; };   /* down in the gallery the space bar scrolls, as on any page */
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
-  if (e.key === 'ArrowRight') { e.preventDefault(); go(step + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(step - 1); } else if (e.key === 'f') { const c = document.activeElement?.f; if (c) love(c); else if (item && inView()) love(item); } else if (e.key === ' ' && !/^(BUTTON|A)$/.test(e.target.tagName) && inView()) { e.preventDefault(); $('play').click(); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); if (draw) teach.next(); } else if (e.key === 'ArrowLeft') { e.preventDefault(); if (draw) teach.prev(); } else if (e.key === 'f') { const c = document.activeElement?.f; if (c) love(c); else if (item && inView()) love(item); } else if (e.key === ' ' && !/^(BUTTON|A)$/.test(e.target.tagName) && inView()) { e.preventDefault(); $('play').click(); }
 });
 
 /* every stage as a small picture, painted as one long sheet */
@@ -191,7 +212,7 @@ function ticks() { if (item?.k === 'animal') [...$('vlist').children].forEach((b
 const pathOf = P => 'M' + P.map(p => p.join(' ')).join('L') + (P.length === 1 ? 'l.1 .1' : '');
 function drawMine() { live = null; $('mine').innerHTML = mine.map(P => `<path d="${pathOf(P)}"/>`).join(''); }
 const spot = e => { const b = $('stage').getBoundingClientRect(); return [r1((e.clientX - b.left) / b.width * draw.W), r1((e.clientY - b.top) / b.height * draw.H)]; };
-$('stage').addEventListener('pointerdown', e => { if (!opt.trace || e.button || !draw || live) return; e.preventDefault(); const moving = playing || [...$('lines').children].some(g => g.live); stop(); if (moving) show(); /* the line that was being drawn is finished, not left half done */ const P = [spot(e)]; mine.push(P); try { $('stage').setPointerCapture(e.pointerId); } catch { } const p = document.createElementNS(NS, 'path'); p.setAttribute('d', pathOf(P)); $('mine').append(p); live = { P, p, id: e.pointerId, d: 'M' + P[0].join(' '), due: 0 }; });
+$('stage').addEventListener('pointerdown', e => { if (!opt.trace || e.button || !draw || live) return; e.preventDefault(); const moving = playing || [...$('lines').children].some(g => g.live); stop(); teach.settle(); if (moving) show(); /* the line that was being drawn is finished, not left half done */ const P = [spot(e)]; mine.push(P); try { $('stage').setPointerCapture(e.pointerId); } catch { } const p = document.createElementNS(NS, 'path'); p.setAttribute('d', pathOf(P)); $('mine').append(p); live = { P, p, id: e.pointerId, d: 'M' + P[0].join(' '), due: 0 }; });
 $('stage').addEventListener('pointermove', e => { const L = live; if (!L || e.pointerId !== L.id) return; const all = e.getCoalescedEvents?.() || []; for (const q of all.length ? all : [e]) { const a = spot(q), b = L.P[L.P.length - 1]; if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) < .8) continue; L.P.push(a); L.d += 'L' + a.join(' '); } if (!L.due) L.due = requestAnimationFrame(() => { L.due = 0; if (L.P.length > 1) L.p.setAttribute('d', L.d); }); });
 for (const n of ['pointerup', 'pointercancel']) $('stage').addEventListener(n, e => { if (live && e.pointerId === live.id) live = null; });
 $('undo').onclick = () => { mine.pop(); drawMine(); }; $('clear').onclick = () => { mine = []; drawMine(); };
@@ -370,7 +391,7 @@ $('flipDraw').onclick = () => { const [f, v] = flip.here(); flip.hold(true); ope
 const find = key => { key = mend(key || ''); const mx = /^mix-([a-z]+)-(\d{1,6})$/.exec(key || ''); if (mx && typeof SCENE === 'object') { const f = mixed(mx[1], +mx[2], ''); return f && [f, 0]; } let f = byId.get(key); if (f) return [f, 0]; const m = /^(.+)-([1-5])$/.exec(key || ''); f = m && byId.get(m[1]); return f && f.k === 'animal' ? [f, m[2] - 1] : null; };
 const setHash = key => { try { if (location.hash !== '#' + key) history.replaceState(null, '', '#' + key); } catch { } };   /* Safari refuses more than 100 changes in 30 seconds */
 function open(f, v = 0, top = true) { setHash(keyOf(f, v)); if (top) $('lesson').scrollIntoView(); load(f, v, 1, true); }
-addEventListener('hashchange', async () => { if (/^#mix-/.test(location.hash)) { try { await mixer(); } catch { return told(OFFLINE); } } if (/^#(mine|pic)-/.test(location.hash)) await mineReady; await listed; const r = find(location.hash.slice(1)); if (r && item && keyOf(...r) !== keyOf(item, view)) load(...r, 1, true); });
+addEventListener('hashchange', async () => { if (/^#mix-/.test(location.hash)) { try { await mixer(); } catch { return told(OFFLINE); } } if (/^#(mine|pic)-/.test(location.hash)) await mineReady; await listed; for (let i = 0; !item && i < 200; i++) await new Promise(ok => setTimeout(ok, 50)); /* the first drawing is still on its way */ const r = find(location.hash.slice(1)); if (r && item && keyOf(...r) !== keyOf(item, view)) load(...r, 1, true); });
 
 /* ---------- your own pictures: turned into lines on this device, and never sent anywhere ---------- */
 const OFFLINE = 'That part did not load. Check your internet connection and try again.', SORRY = 'That file could not be opened. Try saving it as a JPG or PNG.', NOTHING = 'There is nothing to draw in that picture. Try one with clear shapes or lines.', why = e => /nothing to draw/.test(e?.message) ? NOTHING : SORRY, myOwn = [], told = s => { $('told').textContent = s; $('told').hidden = !s; clearTimeout(told.t); if (s && !/…$/.test(s)) told.t = setTimeout(() => told(''), 8000); };
@@ -448,7 +469,7 @@ let asked = 0; window.NOCATALOG = () => { if (++asked > 3) return told('The list
 /* ---------- start, or pick up where a page update left off ---------- */
 const start = async d => {
   const saved = d && d.key, want = saved || location.hash.slice(1), ref = store.get('lastref', null), known = r => r && [r.p, r.id, r.n].every(x => x && typeof x === 'string') && r.k in ONE && typeof (r.s ?? '') === 'string', ver = r => r.k === 'animal' && r.v >= 0 && r.v < 5 ? Math.floor(r.v) : 0;
-  const begin = async (f, v) => { if (saved) { await load(f, v, d.step || 1); mine = d.mine || []; Object.assign(opt, d.opt || {}); for (const k in opt) $(k)?.setAttribute('aria-pressed', opt[k]); $('traceOpts').hidden = !opt.trace; drawMine(); show(); return; } const my = turn + 1, ok = await load(f, v, calm.matches ? 1e9 : .5, !calm.matches);
+  const begin = async (f, v) => { if (saved) { await load(f, v, d.step || 1, false, true); mine = d.mine || []; Object.assign(opt, d.opt || {}); for (const k in opt) $(k)?.setAttribute('aria-pressed', opt[k]); $('traceOpts').hidden = !opt.trace; drawMine(); show(); return; } const my = turn + 1, ok = await load(f, v, calm.matches ? 1e9 : .5, !calm.matches);
     /* the drawing from last time may be gone since an update */
     if (ok === false && my === turn && f.id !== FIRST.id) { await listed; const now = f.mix ? null : byId.get(f.id); /* or it may have moved to another file */ if (my === turn) { if (now && now.p !== f.p) load(now, now.k === 'animal' ? v : 0, .5, !calm.matches); else if (!now) load(FIRST, FIRST.v || 0, .5, !calm.matches); } } };
   if (ref?.mix) mixer().catch(() => { }); if (ref) delete ref.made; if (known(ref) && (!want || want === keyOf(ref, ver(ref)))) return begin(ref, ver(ref));

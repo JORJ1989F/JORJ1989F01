@@ -5,6 +5,7 @@ Draws a picture one line at a time and shows you how. Press Play and watch the p
 - **Quick Gallery**: the same drawings in small groups that are easy to skim. Its front page is an index of every category, one line for each topic. Inside a category every subject is a small group with its name and one line of pictures, and a big group unfolds with one press. The search and the difficulty work in it too. The link at the top opens it, so does the address `index.html#quick-gallery`, and the switch beside the title goes between it and the big pictures. The groups are worked out from the names of the drawings in `quick-gallery.js`, so a new set or category is sorted by itself; a new category can be given a place in `TOPICS` there, and is listed under "More drawings" until it has one.
 - 106,797 drawings: 2,000 pictures of exactly five strokes (`five-strokes-1.js` to `five-strokes-7.js`: animals, birds, sea life, insects, flowers, trees, faces, people, places, monsters, robots, houses, cars, food and things), 2,000 pictures of exactly fifteen strokes (`fifteen-strokes.js`: 100 subjects, each in 20 settings), 2,000 pictures of exactly ten strokes (`ten-strokes.js`: 200 subjects, each in ten moods or with ten emblems), 326 animals in five versions each, 500 landscapes, 5,953 symbols and letters, 2,500 line drawings in 41 subjects (dogs, horses, hands, castles, waterfalls, animal eyes), 2,500 2D shapes (polygons, stars, spirals, spirographs, block shapes, fractals), and 85,714 plush toys, perspective drawings, art-history studies in 100 styles, stick figure comics, technique studies (hatching, stippling, blending and 47 more), dinosaurs, dragons, unicorns, mermaids, monsters, robots, planets, food, sweets, toys, tools, clothes, jewels, instruments, holidays, pirates, mazes, hearts, stars, cats, dogs, birds, trees, houses, vehicles, household objects, cityscapes, naturescapes, flowers, leaves, plush animals, fish, mandalas, people, buildings, stained glass windows and more
 - **Twenty strokes**: 2,000 drawings of exactly twenty strokes each (`twenty-strokes.js`): hero animals, portraits, animals on rides, small worlds, and worlds inside things. They are put together from parts, and the file counts the strokes itself
+- **Every drawing is a whole lesson** in seven parts: look, warm up, plan, draw, check, color, your turn. See "The lessons" below
 - The page is a spiral pad on a sheet of coloured paper. The sheet takes its colour from the drawing: the opposite colour while you draw, then the drawing's own colour when it is finished
 - The wire of the pad is the timeline: one loop for every step. Drag along it to move through the drawing
 - The categories stand under headings, like the index of a book. The headings are the list `INDEX` in `harmony.js`; a new category that is not in it goes under the last one
@@ -49,6 +50,15 @@ Several chats may add sets of drawings at the same time.
 3. If `built/catalog.js`, `built/shelf.js` or `built/cache.json` clash, take either one and run `node build.js`. They are made again from the drawing files.
 4. Change only your own drawing files. `TILES` in `build.js` and `INDEX` in `harmony.js` are shared: add your line and leave the others.
 
+## The lessons
+
+`lesson.js` looks at the lines and colors of a drawing and works the lesson out from them, so **nobody has to write a lesson**: a new drawing has one as soon as it is in.
+
+- What it says about places and sizes is measured: where a line starts, which way it goes, where it stops, how big a part is next to another one. The page is 400 by 500, which is 8 by 10 inches on printer paper
+- Give your steps real names, for example "Long beard" and not "Shape 5". The lesson uses them: "Start at the bottom of the long beard"
+- `lesson-notes.js` has a teacher's advice for each category: the idea, the slip most people make, something to try next. A new category without a line there borrows the advice for the subject it is most like. Add a line if you can say something better
+- `lesson-page.js` shows it on the page. Which parts are done is remembered in this browser
+
 ## Checking drawings
 
 `review.json` lists the files of drawings that have been sent for review, who took them and when. Get the newest version first, leave alone what somebody else has already sent, then mark the ones you take and push that before you look at a single picture.
@@ -56,6 +66,7 @@ Several chats may add sets of drawings at the same time.
 ## What is what
 
 - `index.html`, `harmony.js`: the page, the player, the colours, the notes and the gallery
+- `lesson.js`, `lesson-notes.js`, `lesson-page.js`: the lessons, see above
 - `engine.js`: works out drawings and paints the small pictures, in the background. A file of drawings is fetched only when somebody opens something from it
 - `build.js`: makes the folder `built` from the drawing files. Each file is wrapped on its own, so a helper with the same name in two files cannot break anything
 - `hand.js`: the hand that draws. Every drawing passes through it on its way to the page, so no file of drawings has to do anything for it: pencil lines that press harder and softer, wander a little and do not quite close, and coloured pencil that misses the line here and there. `STEADY` lists the files that are drawn with a ruler. `WASH` and `BRUSH` list the ones coloured with water or a paint brush instead of coloured pencil, and `STUDY` the ones that are made smaller when they would run off the page. Change the look here, once, not in the drawings

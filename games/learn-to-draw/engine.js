@@ -72,7 +72,9 @@ const ENGINE = (() => {
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) for (let c = 0; c < 4; c++) { let t = 0, n = 0; for (let j = y * k; j < Math.min(d.h, y * k + k); j++) for (let i = x * k; i < Math.min(d.w, x * k + k); i++) { t += d.px[(j * d.w + i) * 4 + c]; n++; } px[(y * w + x) * 4 + c] = t / n; }
     return { w, h, px };
   }
-  return { drawing: m => drawing(m.r), trace, decode, thumb, strip, sprite, warm: m => need(m.r.p) };
+  /* a whole lesson for one drawing: lesson.js measures it, lesson-notes.js has the advice for its category */
+  async function lesson({ r, o }) { await file('lesson.js'); await file('lesson-notes.js'); return LESSON.make(r, await drawing(r), { ...o, note: LESSON_NOTES.of(o.cat, o.sub, o.name) }); }
+  return { drawing: m => drawing(m.r), lesson, trace, decode, thumb, strip, sprite, warm: m => need(m.r.p) };
 })();
 if (typeof document === 'undefined') {
   onmessage = async ({ data: m }) => {
