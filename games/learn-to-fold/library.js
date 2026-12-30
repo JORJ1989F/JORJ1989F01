@@ -1,4 +1,4 @@
-/* One list of everything that can be folded: the starter models, the 500 origami plans, the 500 airplanes and the 100 techniques. */
+/* One list of everything that can be folded: the starter models, the 500 origami plans, the 500 airplanes and the 108 techniques. */
 (function (root) {
 'use strict';
 const LEVEL = ['', 'Easy', 'Simple', 'Medium', 'Hard', 'Expert'];
