@@ -49,7 +49,14 @@ const ENGINE = (() => {
   const picture = (d, w, h, at, fat) => { const s = sheet(w, h), c = s.getContext('2d'), crop = c => { at(c); c.beginPath(); c.rect(0, 0, d.W, d.H); c.clip(); }; if (d.fills.length) c.drawImage(layer(w, h, crop, d.paper || 'fill', c => colours(c, d)), 0, 0); c.drawImage(layer(w, h, crop, 'line', c => pencil(c, d, fat)), 0, 0); return s; };
 
   /* one finished picture */
-  async function thumb({ r, w, h }) { const d = await drawing(r), k = Math.min(w / d.W, h / d.H); return picture(d, w, h, c => fit(c, d, 0, 0, w, h), k > 1 ? 0 : Math.min(1.1, .55 / k)); }
+  async function thumb({ r, w, h, only }) { let d = await drawing(r); /* the lines or the colours alone, for files with layers */ if (only) d = only === 'lines' ? { ...d, fills: [] } : { ...d, steps: [] }; const k = Math.min(w / d.W, h / d.H); return picture(d, w, h, c => fit(c, d, 0, 0, w, h), k > 1 ? 0 : Math.min(1.1, .55 / k)); }
+  /* a drawing cut out along its edges, to be placed on a page by hand (arrange.js) */
+  async function sprite({ r, size }) {
+    const d = await drawing(r), L = []; if (typeof SCENE === 'undefined') await file('scene.js'); let b = [1e9, 1e9, -1e9, -1e9]; for (const t of d.steps) if (!t.guide) for (const l of t.lines) for (const P of HAND.flat(l.d)) { L.push(P); for (const p of P) { if (p[0] < b[0]) b[0] = p[0]; if (p[1] < b[1]) b[1] = p[1]; if (p[0] > b[2]) b[2] = p[0]; if (p[1] > b[3]) b[3] = p[1]; } }
+    if (!(b[2] > b[0])) b = [0, 0, d.W, d.H]; const w = Math.max(b[2] - b[0], 4), h = Math.max(b[3] - b[1], 4), k = size / Math.max(w, h), m = 3; const at = c => { c.scale(k, k); c.translate(m - b[0], m - b[1]); }, p = picture(d, Math.round((w + 2 * m) * k), Math.round((h + 2 * m) * k), at, k > 1 ? 0 : Math.min(1.1, .5 / k)); const O = SCENE.silhouette(L, d.fills.map(f => ({ e: f.e, L: HAND.flat(f.d) })), b, sheet);
+    /* the grain of the paper is no window: what lies behind the drawing does not show through it */
+    const s = sheet(p.width, p.height), c = s.getContext('2d'); c.save(); at(c); colours(c, { ...d, grads: [], fills: [...O.map(P => ({ d: 'M' + P.map(p => p.join(' ')).join('L') + 'Z', k: -1 })), ...d.fills].map(f => ({ ...f, c: '#fdfdfb' })) }); c.restore(); c.drawImage(p, 0, 0); return s;
+  }
   /* every stage side by side on one long sheet: earlier lines in pencil, the newest in colour */
   async function strip({ r, w, h, top, gap, now }) {
     const d = await drawing(r), n = d.steps.length, s = sheet((w + gap) * (n + 1), h), c = s.getContext('2d'), base = sheet(w, h), b = base.getContext('2d'); fit(b, d, 0, top, w, h - top, .05); ink(b);
@@ -65,7 +72,7 @@ const ENGINE = (() => {
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) for (let c = 0; c < 4; c++) { let t = 0, n = 0; for (let j = y * k; j < Math.min(d.h, y * k + k); j++) for (let i = x * k; i < Math.min(d.w, x * k + k); i++) { t += d.px[(j * d.w + i) * 4 + c]; n++; } px[(y * w + x) * 4 + c] = t / n; }
     return { w, h, px };
   }
-  return { drawing: m => drawing(m.r), trace, decode, thumb, strip, warm: m => need(m.r.p) };
+  return { drawing: m => drawing(m.r), trace, decode, thumb, strip, sprite, warm: m => need(m.r.p) };
 })();
 if (typeof document === 'undefined') {
   onmessage = async ({ data: m }) => {

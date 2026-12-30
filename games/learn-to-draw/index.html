@@ -3,7 +3,7 @@
      To add drawings: put your file in this folder, then run "node build.js". It gets its own tile by itself. Do not add script tags here. README.md has the details. -->
 <html lang="en">
 <head>
-<meta charset="utf-8"><script src="kit/gamekit.js" data-game="learn-to-draw" data-kind="app" data-levels="open" data-esc="1"></script><script src="../shared/stamp.js" data-updated="2026-12-29 22:17 ET" defer></script>
+<meta charset="utf-8"><script src="kit/gamekit.js" data-game="learn-to-draw" data-kind="app" data-levels="open" data-esc="1"></script><script src="../shared/stamp.js" data-updated="2026-12-29 22:35 ET" defer></script>
 <script src="kit/hubpad.js" data-app="learn-to-draw"></script>
 <!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Produced by Jack Orville Rose Jr"><meta name="theme-color" content="#ffffff">
@@ -81,7 +81,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 var(--s4);margin-top:var(--s2)}nav a.btn{c
 #say{font-size:var(--t-say);line-height:1.1;font-weight:700;text-wrap:balance}#say.long{font-size:clamp(23px,2.2vw,31px)}#hint{margin-top:var(--s2);max-width:44ch}
 #ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--s3);max-width:500px}
 #ctl .btn{min-height:60px;justify-content:center;font-size:20px}#prev{padding-right:var(--s3)}#next{padding-left:var(--s3)}#ctl svg{width:15px;height:15px;fill:currentColor;flex:none}
-#opts,#traceOpts,#mixer,#mineOpts{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s4)}#ctl~div{margin-top:var(--s2)}#traceOpts span{font-size:var(--t-small)}
+#opts,#traceOpts,#mixer,#mineOpts,#take{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s4)}#ctl~div{margin-top:var(--s2)}#traceOpts span{font-size:var(--t-small)}
 #versions{margin-top:var(--s4);max-width:520px}#versions p{font-size:var(--t-small)}
 #vlist{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s2);margin-top:var(--s1)}
 #vlist button{position:relative;display:flex;flex-direction:column;align-items:center;min-height:44px;padding:0 0 6px;border:0;border-bottom:4px solid transparent;background:none;font-size:14px;line-height:1.2}
@@ -112,6 +112,14 @@ nav{display:flex;flex-wrap:wrap;gap:0 var(--s4);margin-top:var(--s2)}nav a.btn{c
 #wall b{line-height:1.2;padding-bottom:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-decoration:underline 2px transparent;text-underline-offset:4px}#wall small{font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #wall button:hover b{text-decoration-color:currentColor}#wall .open b{text-decoration:underline 4px var(--pop)}
 #wall .ok::after,#vlist .ok::after{content:"";position:absolute;right:2px;top:2px;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 13l5.5 6.5L20 4' fill='none' stroke='%23fdfdfb' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M4 13l5.5 6.5L20 4' fill='none' stroke='%232b2e31' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* a heart: the drawing is one of the favorites */
+.heart{position:absolute;left:0;top:0;width:44px;height:44px;opacity:.55}#wall button:hover .heart,#wall .fav .heart,#wall button:focus-visible .heart{opacity:1}
+.heart,#fav::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.5C5 15 2.5 11.8 2.8 8.3 3.1 5.200 6 3.400 8.600 4.100 10.300 4.500 11.400 5.800 12 7.200 12.700 5.700 14 4.300 15.900 4 18.700 3.600 21.200 5.700 21.300 8.700 21.400 12.100 18.500 15.300 12 20.500Z' fill='%23fdfdfb' stroke='%232b2e31' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") left 4px top 4px/26px no-repeat}
+#wall .fav .heart,#fav[aria-pressed=true]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.5C5 15 2.5 11.8 2.8 8.3 3.1 5.200 6 3.400 8.600 4.100 10.300 4.500 11.400 5.800 12 7.200 12.700 5.700 14 4.300 15.900 4 18.700 3.600 21.200 5.700 21.300 8.700 21.400 12.100 18.500 15.300 12 20.500Z' fill='%23ef3e6d' stroke='%232b2e31' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E")}
+#fav::before{border:0;width:26px;height:26px;background-position:center;background-size:26px;background-color:transparent}
+#wall .pick .cv{outline:4px solid var(--yellow);outline-offset:-2px}#wall .pick b{text-decoration:underline 4px var(--yellow)}
+#tray{position:fixed;inset:auto 0 0;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding:8px var(--edge) calc(8px + env(safe-area-inset-bottom));background:var(--sheet);border-top:2px solid var(--graphite)}#many{flex:0 0 auto;min-width:9ch}.choosing #gallery{padding-bottom:170px}.choosing #told{bottom:130px}
+#tags{font-size:var(--t-small);margin-top:var(--s2);max-width:52ch}#tags .btn{min-height:34px;margin-right:10px;font-weight:400}
 #none{padding-top:var(--s5);max-width:46ch}#none .btn{display:flex;margin-top:var(--s2)}
 footer{padding-block:0 var(--s5);color:var(--soft);font-size:14px}
 #told{position:fixed;left:50%;bottom:var(--s4);translate:-50% 0;z-index:9;max-width:calc(100vw - 36px);width:max-content;padding:12px 18px;border-radius:0;background:var(--graphite);color:var(--pad)}
@@ -120,11 +128,11 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:14px}
 @media(max-width:760px){
  :root{--t-body:17px;--t-head:28px;--edge:16px}
  #cover,#cover:has(#flipLive:not([hidden])){grid-template-columns:minmax(0,1fr);gap:var(--s3);padding-block:var(--s3) var(--s4)}
- #cover h1{font-size:27px}#cover header>p{display:none}nav{justify-content:space-between;gap:0;margin-top:0}nav .btn{font-size:16px}nav .browse{display:none}
+ #cover h1{font-size:27px}#cover header>p{display:none}nav{flex-wrap:nowrap;overflow-x:auto;gap:0 20px;margin:0 calc(var(--edge)*-1);padding-inline:var(--edge);scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav .btn{font-size:16px;flex:none}nav .browse{display:none}
  #lesson{display:block;min-height:0;padding-block:var(--s4) 0}
  #pad{margin-inline:auto;width:min(100%,calc((100svh - 372px)*.8));min-width:min(100%,250px)}#pad:has(.wide){width:min(100%,calc((100svh - 372px)*1.25))}
  #panel{display:flex;flex-direction:column;padding-top:var(--s4)}#name{font-size:17px}#name.xl{font-size:15px}#now{margin-top:0;min-height:112px}#say{font-size:27px}#say.long{font-size:21px}#hint{margin-top:var(--s1);line-height:1.35}
- #latin{order:4;margin-top:var(--s3)}#tip{order:5}#versions{order:3;margin-top:var(--s3)}#mixer,#mineOpts,#opts{order:1}#traceOpts{order:2}
+ #latin{order:4;margin-top:var(--s3)}#tip{order:5}#versions{order:3;margin-top:var(--s3)}#take,#mixer,#mineOpts,#opts{order:1}#traceOpts{order:2}#tags{order:6}#tray{gap:0 16px}
  #ctl{max-width:none;gap:var(--s2)}#ctl .btn.main{padding:0 6px;font-size:19px}#prev,#next{padding:0 2px;font-size:18px!important}
  #strip{padding-top:var(--s4)}
  #gallery{padding-block:var(--s5)}#q{font-size:19px}#level{font-size:16px}#find{gap:0 var(--s3)}
@@ -143,7 +151,7 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:14px}
     <header>
       <h1>Harmony Draws Everything</h1>
       <p>Pick a drawing. Copy one line at a time, on paper or on the screen.</p>
-      <nav><button class="btn" id="scene">Make a scene</button><button class="btn" id="import">Import image</button><input type="file" id="file" hidden multiple accept="image/*,.tif,.tiff,.tga,.psd,.ppm,.pgm,.pbm,.qoi,.pcx,.heic,.heif,.avif,.ico,.svg"><button class="btn" id="lucky">Surprise me</button><a class="btn browse" href="#gallery"><span>All <span id="total">103,000</span> drawings</span></a></nav>
+      <nav><button class="btn" id="make">Make a scene</button><button class="btn" id="plant">Flower scene</button><button class="btn" id="strips">Comic strip</button><button class="btn" id="cards">Card maker</button><button class="btn" id="loved">Favorites</button><button class="btn" id="import">Import image</button><input type="file" id="file" hidden multiple accept="image/*,.tif,.tiff,.tga,.psd,.ppm,.pgm,.pbm,.qoi,.pcx,.heic,.heif,.avif,.ico,.svg"><button class="btn" id="lucky">Surprise me</button><a class="btn browse" href="#gallery"><span>All <span id="total">103,000</span> drawings</span></a></nav>
     </header>
     <div id="book">
       <picture><source media="(prefers-reduced-motion:reduce)" srcset="flipbook.jpg"><source media="(max-width:760px)" srcset="flipbook-small.gif"><img id="flipGif" src="flipbook.gif" width="640" height="350" alt="A flipbook on a wooden desk. The pages flick past, each with a different drawing." decoding="async"></picture>
@@ -192,7 +200,9 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:14px}
         <button class="btn main" id="play">Play</button>
         <button class="btn" id="next">Next<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1v14l9-7z"/></svg></button>
       </div>
+      <div id="take"><button class="btn" id="fav" aria-pressed="false">Add to favorites</button><button class="btn" id="put">Put it in a scene</button><button class="btn" id="keep">Print or save</button></div>
       <div id="mixer" hidden>
+        <button class="btn" id="rework" hidden>Change this picture</button><button class="btn" id="alive" hidden>Bring it to life</button><button class="btn" id="unmake" hidden>Remove it</button>
         <button class="btn" id="again">Make another scene</button>
         <select class="btn" id="theme" aria-label="Theme of the scene"><option value="">Any theme</option></select>
       </div>
@@ -212,13 +222,14 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:14px}
         <span>Trace with a finger, pen or mouse.</span>
         <button class="btn" id="undo">Undo</button><button class="btn" id="clear">Rub it all out</button><button class="btn" id="only" aria-pressed="false">Show only mine</button>
       </div>
+      <p id="tags" hidden></p>
       <div id="versions" hidden><p>Five versions to draw</p><div id="vlist"></div></div>
     </div>
   </section>
   <section class="band" id="strip" aria-label="Every step"><div id="reel"></div></section>
 </div>
 <section class="band" id="gallery" aria-label="All drawings">
-  <div id="where"><h2 id="pick" tabindex="-1">All the drawings</h2><p id="prog"></p><button class="btn" id="back" hidden>Back to all categories</button></div>
+  <div id="where"><h2 id="pick" tabindex="-1">All the drawings</h2><p id="prog"></p><button class="btn" id="back" hidden>Back to all categories</button><button class="btn" id="choose" aria-pressed="false" hidden>Choose several</button></div>
   <div id="find">
     <input id="q" type="search" placeholder="Search, like lion" aria-label="Search the drawings" autocomplete="off">
     <select class="btn" id="level" autocomplete="off" aria-label="Difficulty"><option value="">Any difficulty</option><option value="0">Very easy</option><option value="1">Easy</option><option value="2">Medium</option><option value="3">Detailed</option></select>
@@ -229,6 +240,7 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:14px}
   <div id="none" hidden></div>
 </section>
 </main>
+<div id="tray" role="group" aria-label="The drawings you chose" hidden><b id="many"></b><button class="btn main" data-m="any">Make a scene</button><button class="btn" data-m="flower">Flower scene</button><button class="btn" data-m="comic">Comic strip</button><button class="btn" data-m="card">Card</button><button class="btn" id="loveAll">Add to favorites</button><button class="btn" id="unpick">Stop choosing</button></div>
 <p id="told" role="status" hidden></p>
 <footer class="band"><p>Lettering: Andika. Symbol shapes: DejaVu Sans and Noto Sans CJK.</p></footer>
 

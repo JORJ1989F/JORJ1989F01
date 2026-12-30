@@ -3,12 +3,13 @@
      built/pack-*.js    each file of drawings, wrapped so that its helper names cannot clash with another file's
      built/shelf.js     the picture tiles on the front of the gallery
      built/catalog.js   one short line for every drawing: name, botanical name, lines, difficulty, colour
+     built/keywords.js  five more words for every drawing
      built/cover-*.svg  the pictures on the tiles
    A new file of drawings gets its own tile by itself. To name it or choose its cover, add a line to TILES. */
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
 const HERE = __dirname, OUT = path.join(HERE, 'built'), read = f => fs.readFileSync(path.join(HERE, f), 'utf8'), put = (f, s) => fs.writeFileSync(path.join(OUT, f), s);
 
-const SYSTEM = ['sketch', 'engine', 'harmony', 'build', 'app', 'counts', 'pic-kit', 'look-kit', 'scene', 'trace', 'decode', 'flipbook', 'hand'];
+const SYSTEM = ['sketch', 'engine', 'harmony', 'build', 'app', 'counts', 'pic-kit', 'look-kit', 'scene', 'trace', 'decode', 'flipbook', 'hand', 'arrange', 'export', 'keywords'];
 /* files that share helpers stay together, in this order */
 const TOGETHER = { animals: ['rig-quad', 'mammals', 'mammals2', 'primates', 'rig-bird', 'birds', 'reptiles', 'sea', 'bugs', 'critters'], landscapes: ['scene-kit', 'scenes1', 'scenes2'] };
 /* the landscapes borrow a few helpers from the first animal file */
@@ -287,5 +288,7 @@ const PICS = fs.existsSync(path.join(HERE, 'my-pictures')) ? fs.readdirSync(path
 put('shelf.js', `/* made by build.js */\nconst PICTURES = ${JSON.stringify(PICS)};\nconst SHELF = ${JSON.stringify(shelf)}, TOTAL = ${total}, FIRST = ${JSON.stringify({ n: orow[0], l: orow[1], s: orow[2], d: orow[3], c: orow[4], id: oid, p: orow[6], k: orow[7], v: at[OPENER] ? 0 : om[2] - 1 })};\n`);
 const lines = tiles.flatMap((t, i) => t.groups.map(q => { const pre = q.rows[0][5].slice(0, q.rows[0][5].length - slug(q.rows[0][0]).length), many = new Set(q.rows.map(r => r[6])).size > 1; return { t: i, g: q.g, s: short(q.g), k: q.kind, p: q.rows[0][6], pre, r: q.rows.map(r => [r[0], r[1], r[2], r[3], r[4], r[5] === pre + slug(r[0]) ? '' : r[5], many ? r[6] : ''].join('\t').replace(/\t+$/, '')).join('\n') }; }));
 put('catalog.js', `/* made by build.js: one line for every drawing */\nCATALOG(JSON.parse(${JSON.stringify(JSON.stringify(lines))}));\n`);
+/* five more words for every drawing (keywords.js), in the order of the catalogue. Every word is two signs: its place in the list, counted in 91s */
+{ const { five } = require('./keywords.js'), W = [], no = new Map(), sign = v => String.fromCharCode(v < 57 ? 35 + v : 36 + v); let code = ''; tiles.forEach(t => t.groups.forEach(q => q.rows.forEach(r => { const K = five({ n: r[0], l: r[1], s: short(q.g), t: t.name, c: r[4], d: r[3], id: r[5] }); if (new Set(K).size !== 5) throw Error(`${r[5]} needs five keywords: ${K}`); for (const w of K) { if (!no.has(w)) { no.set(w, W.length); W.push(w); } const i = no.get(w); code += sign(Math.floor(i / 91)) + sign(i % 91); } }))); if (W.length > 8281) throw Error('too many different keywords'); put('keywords.js', `/* made by build.js from keywords.js: five more words for every drawing */\nKEYWORDS(${JSON.stringify(W)}, "${code}");\n`); }
 console.log(`${ids.size} drawings, ${total} with every version, ${tiles.length} tiles, ${packs.length} packs (${fresh} new) in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 console.log(shelf.map(t => `${t.name} ${t.n} ${t.hue}`).join(' | '));

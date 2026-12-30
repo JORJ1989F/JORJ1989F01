@@ -51,14 +51,24 @@ const SCENE = (() => {
   /* ---------- backgrounds of its own: rooms, the sea bed, space... ---------- */
   const W = 500, H = 400, r1 = v => Math.round(v * 10) / 10;
   const BACK = {
-    build(name, seed) {
+    build(name, seed, back, PW, PH) {
       const R = dice(seed ^ 77), fills = [], steps = [], pal = L => L[Math.floor(R() * L.length)], poly = P => 'M' + P.map(p => p.map(r1).join(' ')).join('L');
       const o = {
         R, pal, fill: (P, c) => fills.push({ d: poly(P) + 'Z', c, e: false, k: -1 }), step: (say, hint, L) => steps.push({ say, hint, guide: false, P: L }), box: (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]], ring: (x, y, a, b = a, f = 0, t = 360) => { const n = Math.max(8, Math.round((a + b) * Math.abs(t - f) / 360 / 1.6)), P = []; for (let i = 0; i <= n; i++) { const g = (f + (t - f) * i / n) * Math.PI / 180; P.push([x + a * Math.cos(g), y + b * Math.sin(g)]); } return P; },
         wave: (x0, x1, y, a, l, q = 0) => { const P = []; for (let x = x0; x <= x1; x += 5) P.push([x, y + a * Math.sin(x / l + q)]); return P; }
       };
-      BACK[name](o); return { fills, steps, grads: [], clips: [], W, H };
+      if (PAGES[name]) PAGES[name](o, PW, PH, back); else BACK[name](o); return { fills, steps, grads: [], clips: [], W: PW || W, H: PH || H };
     },
+    plain() { },
+    meadow(o) { o.fill(o.box(0, 0, W, H), '#d8eefa'); const far = [...o.wave(0, W, 226, 12, 74, 1), [W, H], [0, H]], g = [...o.wave(0, W, 262, 7, 58, 3), [W, H], [0, H]], sun = o.ring(420, 62, 30); o.fill(sun, '#ffd95a'); o.fill(far, '#b9dd9a'); o.fill(g, '#9ed07f'); const t = []; for (let i = 0; i < 11; i++) { const x = 24 + (i * .7548777 % 1) * 452, y = 286 + (i * .5698403 % 1) * 96; t.push([[x - 6, y], [x - 9, y - 12], [x - 2, y - 2], [x, y - 16], [x + 3, y - 2], [x + 10, y - 11], [x + 7, y]]); } o.step('Sun', 'A circle in the corner of the sky.', [sun]); o.step('Hill far away', 'One long soft wave.', [far.slice(0, -2)]); o.step('Edge of the meadow', 'Another wave, a little lower.', [g.slice(0, -2)]); o.step('Tufts of grass', 'Quick little zigzags.', t); },
+    hills(o) { o.fill(o.box(0, 0, W, H), '#ffe1c2'); const sun = o.ring(250, 196, 54), a = [...o.wave(0, W, 206, 24, 62, .4), [W, H], [0, H]], b = [...o.wave(0, W, 252, 18, 84, 2.2), [W, H], [0, H]], c = [...o.wave(0, W, 316, 10, 70, 4), [W, H], [0, H]]; o.fill(sun, '#ff9f6b'); o.fill(a, '#c9b3da'); o.fill(b, '#a8c99a'); o.fill(c, '#86b878'); o.step('Setting sun', 'Half of it hides behind the hill.', [sun.filter(p => p[1] < 206 + 24 * Math.sin(p[0] / 62 + .4))]); o.step('Hills, one behind the other', 'Start with the one far away.', [a, b, c].map(P => P.slice(0, -2))); },
+    garden(o) { o.fill(o.box(0, 0, W, H), '#dff1fb'); o.fill(o.box(0, 292, W, H - 292), '#a9d48a'); const F = []; for (let i = 0; i < 11; i++) { const x = 6 + i * 45, P = [[x, 296], [x, 196], [x + 17, 176], [x + 34, 196], [x + 34, 296]]; o.fill(P, '#fffaf0'); F.push(P); } const r = [o.box(0, 216, W, 11), o.box(0, 264, W, 11)]; r.forEach(P => o.fill(P, '#f3eadb')); const bed = [...o.wave(0, W, 330, 6, 46, 1), [W, H], [0, H]]; o.fill(bed, '#a97c55'); o.step('Fence posts', 'Tall houses in a row.', F); o.step('Two rails', 'Long boards across.', r.flatMap(P => [[P[0], P[1]], [P[3], P[2]]])); o.step('Flower bed', 'A wavy edge for the soil.', [bed.slice(0, -2)]); },
+    window(o) { o.fill(o.box(0, 0, W, H), '#fbe7d0'); const g = o.box(76, 28, 348, 262); o.fill(g, '#cfeafa'); o.fill([...o.wave(76, 424, 224, 9, 50, 2), [424, 290], [76, 290]], '#b4dba0'); const sill = o.box(44, 290, 412, 22), cl = [[76, 28], [128, 60], [112, 160], [82, 214], [76, 214]], cr = cl.map(p => [W - p[0], p[1]]); o.fill(sill, '#c99664'); o.fill(cl, '#f4a9b4'); o.fill(cr, '#f4a9b4'); o.step('Window frame', 'A big box with a line down the middle.', [g, [[250, 28], [250, 290]]]); o.step('Hills outside', 'One soft wave.', [o.wave(76, 424, 224, 9, 50, 2)]); o.step('Curtains', 'Let them hang open.', [cl, cr]); o.step('Window sill', 'A long flat box.', [sill]); },
+    table(o) { o.fill(o.box(0, 0, W, H), '#f6ead6'); const t = [[0, 300], [W, 300], [W, H], [0, H]], v = [[214, 214], [222, 236], [196, 276], [192, 318], [212, 346], [288, 346], [308, 318], [304, 276], [278, 236], [286, 214], [214, 214]]; o.fill(t, '#c89566'); o.fill(v, '#8fc3dd'); o.step('Vase', 'Narrow neck, round belly.', [v]); o.step('Edge of the table', 'One line, hidden behind the vase.', [[[0, 300], [193, 300]], [[307, 300], [W, 300]]]); },
+    pond(o) { o.fill(o.box(0, 0, W, H), '#bfe2b0'); const p = o.ring(250, 246, 214, 118); o.fill(p, '#8fcde6'); const r = [[120, 214, 34, 9], [330, 300, 44, 10], [372, 196, 26, 7]].map(q => o.ring(...q)), st = [[52, 306, 26, 15], [88, 338, 20, 12], [430, 332, 28, 16], [462, 296, 18, 11]].map(q => o.ring(...q)); st.forEach(P => o.fill(P, '#c9c4bb')); o.step('Edge of the pond', 'A big wide oval.', [p]); o.step('Ripples', 'Flat rings on the water.', r); o.step('Stones', 'A few at the edge.', st); },
+    beach(o) { o.fill(o.box(0, 0, W, H), '#cfeefb'); o.fill(o.box(0, 176, W, 96), '#6fc0dd'); const s = [...o.wave(0, W, 262, 9, 64, 1.4), [W, H], [0, H]], sun = o.ring(86, 70, 32); o.fill(s, '#f6dfae'); o.fill(sun, '#ffd95a'); o.step('Sun', 'Round and warm.', [sun]); o.step('Where sea and sky meet', 'One straight line.', [[[0, 176], [W, 176]]]); o.step('Waves', 'Soft bumps on the water.', [204, 230].map((y, i) => o.wave(40 + i * 60, 420 - i * 30, y, 4, 13, i))); o.step('Edge of the sand', 'A long lazy wave.', [s.slice(0, -2)]); },
+    night(o) { o.fill(o.box(0, 0, W, H), '#2f3a66'); const m = o.ring(408, 76, 34), g = [...o.wave(0, W, 300, 13, 76, .6), [W, H], [0, H]], S = []; o.fill(m, '#fff0b8'); for (let i = 0; i < 22; i++) { const x = (i * .7548777 % 1) * W, y = (i * .5698403 % 1) * 230, r = 3 + i % 3 * 1.6, Q = []; for (let j = 0; j <= 8; j++) { const a = j * Math.PI / 4, q = j % 2 ? r * .4 : r; Q.push([x + q * Math.sin(a), y - q * Math.cos(a)]); } o.fill(Q, '#ffe9a0'); S.push(Q); } o.fill(g, '#4a6a58'); o.step('Moon', 'Round, high up.', [m]); o.step('Stars', 'Tiny ones, anywhere you like.', S); o.step('Dark hill', 'One soft wave.', [g.slice(0, -2)]); },
+    snow(o) { o.fill(o.box(0, 0, W, H), '#cfe0ee'); const a = [...o.wave(0, W, 250, 16, 70, 2), [W, H], [0, H]], b = [...o.wave(0, W, 306, 9, 52, 0), [W, H], [0, H]], S = []; o.fill(a, '#eef5fa'); o.fill(b, '#ffffff'); for (let i = 0; i < 26; i++) { const P = o.ring((i * .7548777 % 1) * W, (i * .5698403 % 1) * 240, 3 + i % 3); o.fill(P, '#ffffff'); S.push(P); } o.step('Snowy hills', 'Two soft waves.', [a.slice(0, -2), b.slice(0, -2)]); o.step('Falling snow', 'Small rounds everywhere.', S); },
     room(o) { const w = o.pal(['#f6e3c8', '#d9e8e2', '#e9dcf0', '#fbe0da', '#dbe7f5']), y = 268; o.fill(o.box(0, 0, W, H), w); o.fill(o.box(0, y, W, H - y), o.pal(['#c99a6b', '#b98a64', '#d8b48a'])); const x = o.pal([60, 330]); o.fill(o.box(x, 50, 110, 120), '#bfe3f5'); o.fill(o.ring(x + 78, 82, 14), '#ffd95a'); const f = x < 200 ? 330 : 90; o.fill(o.box(f, 66, 84, 62), '#fffaf0'); o.fill([[f + 8, 120], [f + 30, 88], [f + 48, 108], [f + 60, 96], [f + 76, 120]], '#8cc08a'); o.fill(o.ring(250, 340, 190, 40), o.pal(['#e58a8a', '#7fb3d5', '#a58bd0', '#e7b75f']));
       o.step('Window', 'A tall box with a cross in it.', [o.box(x, 50, 110, 120), [[x + 55, 50], [x + 55, 170]], [[x, 110], [x + 110, 110]], [[x - 8, 176], [x + 118, 176]], o.ring(x + 78, 82, 14)]); o.step('Picture on the wall', 'A frame with hills inside.', [o.box(f, 66, 84, 62), [[f + 8, 120], [f + 30, 88], [f + 48, 108], [f + 60, 96], [f + 76, 120]]]); o.step('Where the wall meets the floor', 'Two long lines, right across.', [[[0, y], [W, y]], [[0, y - 12], [W, y - 12]]]); o.step('Rug', 'A wide flat oval, with a smaller one inside.', [o.ring(250, 340, 190, 40), o.ring(250, 340, 168, 32)]); },
     kitchen(o) { const w = o.pal(['#e4f0e2', '#fdeecb', '#dfeaf5']), t = o.pal(['#7fb8a8', '#e59a7a', '#7fa6d8']); o.fill(o.box(0, 0, W, H), w); o.fill(o.box(20, 24, 130, 92), t); o.fill(o.box(350, 24, 130, 92), t); o.fill(o.box(190, 30, 120, 110), '#c7e8f7'); o.fill(o.box(0, 296, W, 104), '#d9a873'); o.fill(o.box(0, 296, W, 16), '#f0d3a8'); const L = []; for (let x = 0; x <= W; x += 50) L.push([[x, 168], [x, 250]]); L.push([[0, 168], [W, 168]], [[0, 209], [W, 209]], [[0, 250], [W, 250]]);
@@ -79,9 +89,93 @@ const SCENE = (() => {
       const br = []; for (let r = 0; r < 5; r++) br.push([[fx, 156 + r * 28], [fx + (r < 2 ? 150 : 30), 156 + r * 28]], ...(r < 2 ? [] : [[[fx + 120, 156 + r * 28], [fx + 150, 156 + r * 28]]])); o.step('Fairy lights', 'One wavy string, with a bulb on every bump.', [rope, ...bulbs]); o.step('Fireplace', 'A big box with a shelf on top.', [o.box(fx, 130, 150, 172), o.box(fx - 10, 114, 170, 20), [[fx + 32, 302], [fx + 32, 214], ...o.ring(fx + 75, 214, 43, 30, 180, 360), [fx + 118, 302]]]); o.step('Bricks', 'Short lines across.', br); o.step('Flames', 'Pointed tongues of fire.', [fl]); o.step('Edge of the floor', 'One line right across.', [[[0, 296], [W, 296]]]); }
   };
 
+  /* ---------- words, written with the pencil: every letter is a few strokes on a grid 4 wide and 6 high. ~ is a round stroke ---------- */
+  const ABC = Object.fromEntries(`A4|06 20 46;14 34
+B4|06 00;~00 30 41 32 03;~03 33 45 36 06
+C4|~41 20 02 04 26 45
+D4|06 00;~00 20 42 44 26 06
+E3|30 00 06 36;03 23
+F3|30 00 06;03 23
+G4|~41 20 02 04 26 45;45 43 23
+H4|00 06;40 46;03 43
+I1|00 06
+J3|~30 33 35 16 05
+K4|00 06;40 03 46
+L3|00 06 36
+M4|06 00 23 40 46
+N4|06 00 46 40
+O4|~20 02 04 26 44 42 20
+P4|06 00;~00 30 42 33 03
+Q4|~20 02 04 26 44 42 20;24 46
+R4|06 00;~00 30 42 33 03;23 46
+S4|~41 20 01 12 33 45 26 05
+T4|00 40;20 26
+U4|~00 02 04 26 44 42 40
+V4|00 26 40
+W4|00 16 22 36 40
+X4|00 46;40 06
+Y4|00 23 40;23 26
+Z4|00 40 06 46
+04|~20 02 04 26 44 42 20
+12|01 10 16
+24|~01 20 41 32 06;06 46
+34|~01 20 41 23;~23 45 26 05
+44|36 30 04 44
+54|40 00 02;~02 32 44 36 05
+64|~31 10 03 05 26 45 33 04
+74|00 40 16
+84|~23 01 20 41 23 05 26 45 23
+94|~42 23 01 20 42 43 26 16
+!1|00 04;06 06
+?3|~01 10 31 22 13 14;16 16
+.1|06 06
+,1|05 07
+'1|00 01
+"2|00 01;20 21
+-3|03 33
+:1|02 02;05 05
+;1|02 02;05 07
+&4|~46 11 20 31 04 05 26 44
++4|21 25;03 43
+=4|02 42;04 44
+(2|~20 02 04 26
+)2|~00 22 24 06
+/3|30 06
+*2|11 13;02 22
+#4|10 16;30 36;02 42;04 44
+$4|~41 20 01 12 33 45 26 05;20 26
+%4|40 06;~00 11 01 00;~35 46 36 35
+\u26654|~25 02 01 10 22;~22 30 41 42 25`.split('\n').map(l => { const c = [...l][0], r = l.slice(c.length), [w, d] = [+r[0], r.slice(2)]; return [c, [w, d.split(';').map(t => { const round = t[0] === '~'; return [round, (round ? t.slice(1) : t).split(' ').map(p => [+p[0], +p[1]])]; })]]; }));
+  const plainOf = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, '-').replace(/\u2026/g, '...').replace(/\u2764\ufe0f?/g, '\u2665').toUpperCase();
+  const soft = P => { const o = []; for (let i = 0; i < P.length - 1; i++) { const a = P[i - 1] || P[i], b = P[i], c = P[i + 1], d = P[i + 2] || c; for (let j = 0; j < 6; j++) { const t = j / 6, u = t * t, v = u * t; o.push([0, 1].map(k => .5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * u + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * v))); } } o.push(P[P.length - 1]); return o; };
+  /* c: { text, look, x, y, size, wide, tail: [x, y] from the middle }. Gives the bubble and the letters, in the measures of the page */
+  function lettering(c) {
+    const g = (c.size || 20) / 6, gap = g * 1.35, seen = plainOf(c.text || ''), widthOf = w => [...w].reduce((a, ch) => a + (ch === ' ' ? 2.4 * g : (ABC[ch] ? ABC[ch][0] : 3) * g) + gap, 0) - gap, lines = [], most = Math.max(40, c.wide || 150);
+    for (const part of seen.split('\n')) { let now = ''; for (const w of part.split(/\s+/)) { const t = now ? now + ' ' + w : w; if (now && widthOf(t) > most) { lines.push(now); now = w; } else now = t; } lines.push(now); }
+    const lh = g * 9.2, tw = Math.max(10, ...lines.map(widthOf)), th = lines.length * lh - g * 3.2, R = dice(seen.length * 77 + 5), strokes = [];
+    lines.forEach((l, i) => { let x = c.x - widthOf(l) / 2; const y0 = c.y - th / 2 + i * lh, S = []; for (const ch of l) { if (ch === ' ') { x += 2.4 * g + gap; continue; } const q = ABC[ch] || [3, [[false, [[0, 1], [3, 1], [3, 5], [0, 5], [0, 1]]]]], dy = (R() - .5) * g * .5, tilt = (R() - .5) * .07; for (const [round, P] of q[1]) { const T = (round ? soft(P) : P).map(p => [x + p[0] * g + (3 - p[1]) * g * tilt, y0 + p[1] * g + dy]); S.push(T.length < 3 && Math.hypot(T[0][0] - T[1][0], T[0][1] - T[1][1]) < .1 ? [T[0], [T[0][0] + .8, T[0][1] + .5]] : T); } x += q[0] * g + gap; } if (S.length) strokes.push([l, S]); });
+    const a = tw / 2 + g * 5, b = th / 2 + g * 4.6, look = c.look || 'speech', [tx, ty] = c.tail || [-a * .5, b + 34], ring = (k, f) => Array.from({ length: k + 1 }, (_, i) => { const t = i / k * Math.PI * 2, q = f ? f(i, k) : 1; return [c.x + a * 1.18 * q * Math.sin(t), c.y - b * 1.24 * q * Math.cos(t)]; }); let shape = null, more = [];
+    if (look === 'speech') { const t0 = Math.atan2(tx / (a * 1.18), -ty / (b * 1.24)), P = []; for (let i = 0; i <= 54; i++) { const t = t0 + .17 + (Math.PI * 2 - .34) * i / 54; P.push([c.x + a * 1.18 * Math.sin(t), c.y - b * 1.24 * Math.cos(t)]); } shape = [...P, [c.x + tx, c.y + ty], P[0]]; }
+    else if (look === 'think') { const n = Math.max(8, Math.round((a + b) / 14)); shape = Array.from({ length: n * 9 + 1 }, (_, i) => { const t = i / (n * 9) * Math.PI * 2, q = 1 + .11 * Math.abs(Math.sin(t * n / 2)); return [c.x + a * 1.1 * q * Math.sin(t), c.y - b * 1.16 * q * Math.cos(t)]; }); more = [[.55, 7], [.92, 4]].map(([k, r]) => { const X = c.x + mixn(tx / Math.hypot(tx / a, ty / b) * 1.2, tx, k), Y = c.y + mixn(ty / Math.hypot(tx / a, ty / b) * 1.3, ty, k); return Array.from({ length: 17 }, (_, i) => [X + r * Math.sin(i / 16 * 6.283), Y - r * .8 * Math.cos(i / 16 * 6.283)]); }); }
+    else if (look === 'shout') { const n = 11; shape = Array.from({ length: n * 2 + 1 }, (_, i) => { const t = i / (n * 2) * Math.PI * 2, q = i % 2 ? 1.5 : 1.14; return [c.x + a * q * Math.sin(t), c.y - b * q * 1.06 * Math.cos(t)]; }); }
+    else if (look === 'caption') { shape = [[c.x - a, c.y - b], [c.x + a, c.y - b], [c.x + a, c.y + b], [c.x - a, c.y + b], [c.x - a, c.y - b]]; }
+    const all = [...(shape ? [shape, ...more] : []), ...strokes.flatMap(s => s[1])], X = all.flatMap(P => P.map(p => p[0])), Y = all.flatMap(P => P.map(p => p[1])); return { shape, more, strokes, tint: look === 'caption' ? '#fff3c4' : '#ffffff', b: X.length ? [Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y)] : [c.x, c.y, c.x + 1, c.y + 1] };
+  }
+  const mixn = (a, b, t) => a + (b - a) * t;
+  /* the boxes of a comic strip, in the order they are read */
+  const SIZES = { two: [500, 300], three: [500, 300], stack: [400, 500], six: [400, 500] }, LAYOUTS = { two: ['Two side by side', [[0, 0, .5, 1], [.5, 0, .5, 1]]], three: ['Three in a row', [[0, 0, 1 / 3, 1], [1 / 3, 0, 1 / 3, 1], [2 / 3, 0, 1 / 3, 1]]], four: ['Four boxes', [[0, 0, .5, .5], [.5, 0, .5, .5], [0, .5, .5, .5], [.5, .5, .5, .5]]], top: ['Big one on top', [[0, 0, 1, .56], [0, .56, .5, .44], [.5, .56, .5, .44]]], left: ['Big one on the left', [[0, 0, .58, 1], [.58, 0, .42, .5], [.58, .5, .42, .5]]], stack: ['Three stacked', [[0, 0, 1, 1 / 3], [0, 1 / 3, 1, 1 / 3], [0, 2 / 3, 1, 1 / 3]]], six: ['Six boxes', [0, 1, 2, 3, 4, 5].map(i => [i % 2 * .5, Math.floor(i / 2) / 3, .5, 1 / 3])] };
+  const panels = (k, w, h) => (LAYOUTS[k] || LAYOUTS.three)[1].map(([x, y, a, b]) => [12 + x * (w - 24) + 5, 12 + y * (h - 24) + 5, a * (w - 24) - 10, b * (h - 24) - 10]);
+  const boxOf = ([x, y, w, h]) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]];
+  /* pages of other shapes: comic strips and cards */
+  const EDGES = { hearts: ['Hearts', ['#f0647a', '#ffb0bf'], r => Array.from({ length: 25 }, (_, i) => { const t = i / 24 * Math.PI * 2; return [r * Math.sin(t) ** 3, -r * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 16]; })], stars: ['Stars', ['#ffcf3f', '#8fb8f0'], r => Array.from({ length: 11 }, (_, i) => { const q = i % 2 ? r * .45 : r * 1.1, t = i * Math.PI / 5; return [q * Math.sin(t), -q * Math.cos(t)]; })], flowers: ['Flowers', ['#ff9fc0', '#b79af0', '#ffcf5a'], r => Array.from({ length: 41 }, (_, i) => { const t = i / 40 * Math.PI * 2, q = r * (.72 + .36 * Math.abs(Math.sin(t * 2.5))); return [q * Math.sin(t), -q * Math.cos(t)]; })], balloons: ['Balloons', ['#ff7a7a', '#ffd05a', '#7ab8f0', '#8fd08f'], r => [...Array.from({ length: 21 }, (_, i) => { const t = Math.PI + i / 20 * Math.PI * 2; return [r * .82 * Math.sin(t), -r * Math.cos(t) - r * .1]; }), [2, r * 1.5]]], snow: ['Snowflakes', ['#a9d3ee', '#ffffff'], r => Array.from({ length: 25 }, (_, i) => { const t = i / 24 * Math.PI * 2, q = i % 4 === 0 ? r * 1.1 : i % 2 ? r * .38 : r * .7; return [q * Math.sin(t), -q * Math.cos(t)]; })], leaves: ['Leaves', ['#8fc77a', '#5fa56c', '#e8a05a'], r => [[0, -r * 1.1], [r * .6, -r * .3], [r * .5, r * .5], [0, r], [-r * .5, r * .5], [-r * .6, -r * .3], [0, -r * 1.1]]], confetti: ['Confetti', ['#ff7a7a', '#ffd05a', '#7ab8f0', '#8fd08f', '#c79af0'], r => [[-r * .5, -r * .3], [r * .5, -r * .5], [r * .6, r * .2], [-r * .4, r * .4], [-r * .5, -r * .3]]], none: ['Only a frame', [], null] };
+  const PAGES = {
+    comic(o, W, H, b) { o.fill([[0, 0], [W, 0], [W, H], [0, H]], '#fdfdfb'); const T = b.tint === 'white' ? ['#ffffff'] : { sunny: ['#fff3c9', '#ffe2d0', '#e3f3d2'], sky: ['#d9eefb', '#e6e2fa', '#d6f3ee'], candy: ['#ffe0ea', '#e6e2fa', '#fff3c9'] }[b.tint] || ['#d9eefb', '#fff3c9', '#ffe2d0', '#e3f3d2', '#e6e2fa', '#d6f3ee'], P = panels(b.layout, W, H).map(boxOf); P.forEach((p, i) => o.fill(p, T[i % T.length])); o.step('The boxes of the strip', `${P.length} boxes, a little apart.`, P); },
+    card(o, W, H, b) { o.fill([[0, 0], [W, 0], [W, H], [0, H]], b.tint || '#fff7ea'); const f = [[16, 16], [W - 16, 16], [W - 16, H - 16], [16, H - 16], [16, 16]], E = EDGES[b.edge] || EDGES.hearts; if (!E[2]) { const g = [[26, 26], [W - 26, 26], [W - 26, H - 26], [26, H - 26], [26, 26]]; o.step('The frame', 'One box inside the other.', [f, g]); return; } const L = [], n = [Math.round(W / 46), Math.round(H / 46)]; let k = 0; const at = (x, y) => { const r = 9 + (k * 7 % 4), a = (k * 41 % 30 - 15) * Math.PI / 180, P = E[2](r).map(p => [x + p[0] * Math.cos(a) - p[1] * Math.sin(a), y + p[0] * Math.sin(a) + p[1] * Math.cos(a)]); o.fill(P, E[1][k % E[1].length]); L.push(P); k++; }; for (let i = 0; i < n[0]; i++) at(26 + (W - 52) * i / (n[0] - 1), 26); for (let i = 1; i < n[1]; i++) at(W - 26, 26 + (H - 52) * i / (n[1] - 1)); for (let i = n[0] - 2; i >= 0; i--) at(26 + (W - 52) * i / (n[0] - 1), H - 26); for (let i = n[1] - 2; i > 0; i--) at(26, 26 + (H - 52) * i / (n[1] - 1)); o.step('The border', `${E[0]} all the way round.`, L); }
+  };
+
   /* ---------- putting it on the page ---------- */
   /* a path as lists of points */
-  const flat = d => { const out = []; let P = null, x = 0, y = 0, sx = 0, sy = 0; const re = /([A-Za-z])([^A-Za-z]*)/g; let m; while ((m = re.exec(d))) { const c = m[1], rel = c > 'Z', n = (m[2].match(/-?\d*\.?\d+(?:e-?\d+)?/g) || []).map(Number), X = v => rel ? x + v : v, Y = v => rel ? y + v : v; let i = 0; const to = (a, b) => { x = a; y = b; P.push([x, y]); }; switch (c.toUpperCase()) { case 'M': x = X(n[0]); y = Y(n[1]); sx = x; sy = y; P = [[x, y]]; out.push(P); for (i = 2; i < n.length; i += 2) to(X(n[i]), Y(n[i + 1])); break; case 'L': for (; i < n.length; i += 2) to(X(n[i]), Y(n[i + 1])); break; case 'H': for (; i < n.length; i++) to(X(n[i]), y); break; case 'V': for (; i < n.length; i++) to(x, Y(n[i])); break; case 'Q': for (; i + 3 < n.length; i += 4) { const a = X(n[i]), b = Y(n[i + 1]), e = X(n[i + 2]), f = Y(n[i + 3]), x0 = x, y0 = y; for (const t of [.25, .5, .75, 1]) P.push([(1 - t) ** 2 * x0 + 2 * t * (1 - t) * a + t * t * e, (1 - t) ** 2 * y0 + 2 * t * (1 - t) * b + t * t * f]); x = e; y = f; } break; case 'C': for (; i + 5 < n.length; i += 6) { const a = X(n[i]), b = Y(n[i + 1]), e = X(n[i + 2]), f = Y(n[i + 3]), g = X(n[i + 4]), h = Y(n[i + 5]), x0 = x, y0 = y; for (const t of [.2, .4, .6, .8, 1]) { const q = 1 - t; P.push([q * q * q * x0 + 3 * q * q * t * a + 3 * q * t * t * e + t * t * t * g, q * q * q * y0 + 3 * q * q * t * b + 3 * q * t * t * f + t * t * t * h]); } x = g; y = h; } break; case 'Z': if (P) { P.push([sx, sy]); x = sx; y = sy; } break; default: throw Error('path ' + c); } } return out; };
+  const flat = d => { if (/a/i.test(d) && typeof HAND !== 'undefined') return HAND.flat(d); /* arcs */ const out = []; let P = null, x = 0, y = 0, sx = 0, sy = 0; const re = /([A-Za-z])([^A-Za-z]*)/g; let m; while ((m = re.exec(d))) { const c = m[1], rel = c > 'Z', n = (m[2].match(/-?\d*\.?\d+(?:e-?\d+)?/g) || []).map(Number), X = v => rel ? x + v : v, Y = v => rel ? y + v : v; let i = 0; const to = (a, b) => { x = a; y = b; P.push([x, y]); }; switch (c.toUpperCase()) { case 'M': x = X(n[0]); y = Y(n[1]); sx = x; sy = y; P = [[x, y]]; out.push(P); for (i = 2; i < n.length; i += 2) to(X(n[i]), Y(n[i + 1])); break; case 'L': for (; i < n.length; i += 2) to(X(n[i]), Y(n[i + 1])); break; case 'H': for (; i < n.length; i++) to(X(n[i]), y); break; case 'V': for (; i < n.length; i++) to(x, Y(n[i])); break; case 'Q': for (; i + 3 < n.length; i += 4) { const a = X(n[i]), b = Y(n[i + 1]), e = X(n[i + 2]), f = Y(n[i + 3]), x0 = x, y0 = y; for (const t of [.25, .5, .75, 1]) P.push([(1 - t) ** 2 * x0 + 2 * t * (1 - t) * a + t * t * e, (1 - t) ** 2 * y0 + 2 * t * (1 - t) * b + t * t * f]); x = e; y = f; } break; case 'C': for (; i + 5 < n.length; i += 6) { const a = X(n[i]), b = Y(n[i + 1]), e = X(n[i + 2]), f = Y(n[i + 3]), g = X(n[i + 4]), h = Y(n[i + 5]), x0 = x, y0 = y; for (const t of [.2, .4, .6, .8, 1]) { const q = 1 - t; P.push([q * q * q * x0 + 3 * q * q * t * a + 3 * q * t * t * e + t * t * t * g, q * q * q * y0 + 3 * q * q * t * b + 3 * q * t * t * f + t * t * t * h]); } x = g; y = h; } break; case 'Z': if (P) { P.push([sx, sy]); x = sx; y = sy; } break; default: throw Error('path ' + c); } } return out; };
   const text = (L, shut) => L.map(P => 'M' + P.map(p => r1(p[0]) + ' ' + r1(p[1])).join('L') + (shut ? 'Z' : '')).join('');
   const long = P => { let s = 0; for (let i = 1; i < P.length; i++) s += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); return s; };
   /* leave out points that do not change the shape */
@@ -90,45 +184,68 @@ const SCENE = (() => {
   const LOW = s => s[0].toLowerCase() + s.slice(1);
 
   /* get(ref) gives a drawing; sheet(w, h) gives a canvas */
+  /* the outline of everything a drawing covers, found by pouring paint round it. It hides what lies behind a drawing that has no colours of its own */
+  function silhouette(L, F, b, sheet) {
+    const k = 200 / Math.max(b[2] - b[0], b[3] - b[1], 1), w = Math.ceil((b[2] - b[0]) * k) + 6, h = Math.ceil((b[3] - b[1]) * k) + 6, X = p => (p[0] - b[0]) * k + 3, Y = p => (p[1] - b[1]) * k + 3, c = sheet(w, h).getContext('2d', { willReadFrequently: true }), dark = () => { const d = c.getImageData(0, 0, w, h).data, o = new Uint8Array(w * h); for (let i = 0; i < o.length; i++) o[i] = d[i * 4 + 3] > 90 ? 1 : 0; return o; };
+    if (!(w * h < 1e6)) return []; c.lineWidth = 2.4; c.lineCap = c.lineJoin = 'round'; c.beginPath(); for (const P of L) P.forEach((p, i) => i ? c.lineTo(X(p), Y(p)) : c.moveTo(X(p), Y(p))); c.stroke(); const line = dark(), out = new Uint8Array(w * h), Q = [0]; out[0] = 1; while (Q.length) { const i = Q.pop(), x = i % w; for (const j of [x ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w]) if (j >= 0 && j < out.length && !out[j] && !line[j]) { out[j] = 1; Q.push(j); } }
+    let all = 0, on = 0; if (F.length) { for (const f of F) { c.beginPath(); for (const P of f.L) { P.forEach((p, i) => i ? c.lineTo(X(p), Y(p)) : c.moveTo(X(p), Y(p))); c.closePath(); } c.fill(f.e ? 'evenodd' : 'nonzero'); } const f = dark(); for (let i = 0; i < out.length; i++) if (!out[i]) { all++; on += f[i]; } if (on > all * .92) return []; }
+    /* one dot in from the line, so that no white shows outside it */
+    const inn = (x, y) => x > 0 && y > 0 && x < w - 1 && y < h - 1 && !out[y * w + x] && !out[y * w + x - 1] && !out[y * w + x + 1] && !out[(y - 1) * w + x] && !out[(y + 1) * w + x], E = new Map(), edge = (x, y, u, v) => { const q = y * (w + 1) + x, e = v * (w + 1) + u; E.has(q) ? E.get(q).push(e) : E.set(q, [e]); };
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (inn(x, y)) { if (!inn(x, y - 1)) edge(x, y, x + 1, y); if (!inn(x + 1, y)) edge(x + 1, y, x + 1, y + 1); if (!inn(x, y + 1)) edge(x + 1, y + 1, x, y + 1); if (!inn(x - 1, y)) edge(x, y + 1, x, y); }
+    const R = []; for (const from of E.keys()) while (E.get(from)?.length) { const P = []; let q = from; while (E.get(q)?.length) { P.push([q % (w + 1), Math.floor(q / (w + 1))]); q = E.get(q).pop(); } if (P.length < 14) continue; const n = P.length, T = P.map((p, i) => { let x = 0, y = 0; for (let j = -2; j <= 2; j++) { const q = P[(i + j + n) % n]; x += q[0]; y += q[1]; } return [(x / 5 - 3) / k + b[0], (y / 5 - 3) / k + b[1]]; }).filter((_, i) => i % 3 === 0); R.push(T); } return R;
+  }
   async function compose(m, get, sheet) {
-    const R = dice(m.seed ^ 4242), all = [];
-    for (const c of m.cast) { try { const d = await get(c), F = d.fills.filter(f => !SHADE.test(f.c)).map(f => ({ ...f, L: flat(f.d) })), S = d.steps.filter(s => !s.guide).map(s => ({ ...s, L: s.lines.map(l => ({ ...l, P: flat(l.d) })) })); let b = [1e9, 1e9, -1e9, -1e9]; for (const s of S) for (const l of s.L) for (const P of l.P) for (const p of P) { b[0] = Math.min(b[0], p[0]); b[1] = Math.min(b[1], p[1]); b[2] = Math.max(b[2], p[0]); b[3] = Math.max(b[3], p[1]); } if (!(b[2] > b[0])) continue; const wide = { star: 235, side: 165, small: 80, sky: 120 }[c.role], s = Math.min(c.h / (b[3] - b[1] || 1), wide / (b[2] - b[0])); all.push({ c, d, F, S, b, s, w: (b[2] - b[0]) * s, h: (b[3] - b[1]) * s }); } catch (e) { /* one that cannot be moved is left out */ } }
+    const W = m.W || 500, H = m.H || 400, R = dice(m.seed ^ 4242), all = [], boxes = m.back.own === 'comic' ? panels(m.back.layout, W, H) : null;
+    for (const c of m.cast) { try {
+      if (c.text !== undefined) { const q = lettering(c); if (q.strokes.length) all.push({ c: { ...c, n: 'Words', role: 'text' }, d: { grads: [], clips: [] }, F: q.shape ? [q.shape, ...q.more].map(P => ({ c: q.tint, e: false, k: -1, L: [P] })) : [], S: [...(q.shape ? [{ say: { speech: 'Speech bubble', think: 'Thought cloud', shout: 'Loud bubble', caption: 'A box for the words' }[c.look || 'speech'], hint: 'Leave enough room inside for the words.', L: [q.shape, ...q.more].map(P => ({ P: [P], w: .95 })) }] : []), ...q.strokes.map(([l, S]) => ({ say: `Write \u201c${l[0] + l.slice(1).toLowerCase()}\u201d`, hint: 'One stroke after the other, like a comic artist.', L: S.map(P => ({ P: [P], dot: long(P) < 1.2, w: Math.max(.6, Math.min(1.15, (c.size || 20) / 20)) * (long(P) < 1.2 ? 1.5 : 1) })) }))], b: q.b, s: 1, w: q.b[2] - q.b[0], h: q.b[3] - q.b[1] }); continue; }
+      const d = await get(c), F = d.fills.filter(f => !SHADE.test(f.c)).map(f => ({ ...f, L: flat(f.d) })), S = d.steps.filter(s => !s.guide).map(s => ({ ...s, L: s.lines.map(l => ({ ...l, P: flat(l.d) })) })); let b = [1e9, 1e9, -1e9, -1e9]; for (const s of S) for (const l of s.L) for (const P of l.P) for (const p of P) { b[0] = Math.min(b[0], p[0]); b[1] = Math.min(b[1], p[1]); b[2] = Math.max(b[2], p[0]); b[3] = Math.max(b[3], p[1]); } if (!(b[2] > b[0])) continue; if (m.placed) { const O = silhouette(S.flatMap(s => s.L.flatMap(l => l.P)), F, b, sheet); if (O.length) F.unshift({ c: '#fdfdfb', e: false, k: -1, L: O }); } const wide = { star: 235, side: 165, small: 80, sky: 120 }[c.role], s = Math.min(c.h / (b[3] - b[1] || 1), wide / (b[2] - b[0])); all.push({ c, d, F, S, b, s, w: (b[2] - b[0]) * s, h: (b[3] - b[1]) * s }); } catch (e) { /* one that cannot be moved is left out */ } }
+    let main = [], tiny = [], sky = [], order; if (m.placed) {
+      /* put together by hand: everything stays exactly where it was placed. The first in the list lies at the back */
+      for (const a of all) { const c = a.c; if (c.role === 'text') { a.x = a.b[0]; a.y = a.b[3]; } else { const w = a.b[2] - a.b[0], h = a.b[3] - a.b[1], s = c.z / Math.max(w, h, 1), cx = (a.b[0] + a.b[2]) / 2, cy = (a.b[1] + a.b[3]) / 2, f = c.flip ? -1 : 1, co = Math.cos((c.rot || 0) * Math.PI / 180), si = Math.sin((c.rot || 0) * Math.PI / 180); a.s = s; a.w = w * s; a.h = h * s; a.x = c.x - a.w / 2; a.y = c.y + a.h / 2; a.mv = p => { const X = (p[0] - cx) * s * f, Y = (p[1] - cy) * s; return [c.x + X * co - Y * si, c.y + X * si + Y * co]; }; } if (boxes) { let best = 0, d0 = 1e9; boxes.forEach((b, i) => { const X = Math.max(b[0], Math.min(b[0] + b[2], c.x)), Y = Math.max(b[1], Math.min(b[1] + b[3], c.y)), q = Math.hypot(c.x - X, c.y - Y); if (q < d0) { d0 = q; best = i; } }); a.panel = best; a.win = c.role === 'text' ? null : boxes[best]; } }
+      order = all;
+    } else {
     /* side by side along the ground, in a random order, the big one never at the very edge */
-    const sky = all.filter(a => a.c.role === 'sky'), row = all.filter(a => a.c.role !== 'sky'); for (let i = row.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [row[i], row[j]] = [row[j], row[i]]; }
+    sky = all.filter(a => a.c.role === 'sky'); const row = all.filter(a => a.c.role !== 'sky'); for (let i = row.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [row[i], row[j]] = [row[j], row[i]]; }
     const star = row.findIndex(a => a.c.role === 'star'); if (row.length > 2 && (star === 0 || star === row.length - 1)) { const j = star ? star - 1 : 1; [row[star], row[j]] = [row[j], row[star]]; }
-    const main = m.float ? row : row.filter(a => a.c.role !== 'small'), tiny = m.float ? [] : row.filter(a => a.c.role === 'small');
+    main = m.float ? row : row.filter(a => a.c.role !== 'small'); tiny = m.float ? [] : row.filter(a => a.c.role === 'small');
     let sum = main.reduce((s, a) => s + a.w, 0); const room = W - 24, over = sum > room * 1.14 ? room * 1.14 / sum : 1; if (over < 1) { for (const a of main) { a.s *= over; a.w *= over; a.h *= over; } sum *= over; }
     const gap = (room - sum) / Math.max(1, main.length); let x = 12 + gap / 2;
     main.forEach((a, i) => { a.x = x + (R() - .5) * Math.min(14, Math.max(0, gap)); x += a.w + gap; if (m.float) { const up = i % 2 ? .2 : .72; a.y = a.c.low ? 372 : 36 + a.h + (R() * .3 + up * .7) * Math.max(0, 316 - a.h); } else if (m.table) a.y = a.h > 150 ? 306 : 334 + R() * 16; else a.y = (a.c.role === 'star' ? 356 : 342) + R() * 24; });
     /* the little ones stand in front, in the gaps between the others */
     tiny.forEach((a, i) => { let best = 0, m0 = 1e9; for (let k = 0; k < 24; k++) { const X = 10 + R() * (W - 20 - a.w); let v = 0; for (const o of [...main, ...tiny.slice(0, i)]) v += Math.max(0, Math.min(X + a.w, o.x + o.w) - Math.max(X, o.x)) * (o.c.role === 'small' ? 5 : 1); if (v < m0) { m0 = v; best = X; } } a.x = best; a.y = 384 - R() * 6; });
     sky.forEach(a => { let best = 20, m0 = 1e9; for (let k = 0; k < 24; k++) { const X = 14 + R() * (W - 28 - a.w); let v = 0; for (const o of main) if (o.y - o.h < 40 + a.h) v += Math.max(0, Math.min(X + a.w, o.x + o.w) - Math.max(X, o.x)); if (v < m0) { m0 = v; best = X; } } a.x = best; a.y = 22 + a.h + R() * 22; });
-    for (const a of all) { const s = a.s, dx = a.x - a.b[0] * s, dy = a.y - a.b[3] * s; a.dx = dx; a.dy = dy; const mv = p => [p[0] * s + dx, p[1] * s + dy]; a.mv = mv; for (const f of a.F) f.L = f.L.map(P => P.map(mv)); for (const q of a.S) for (const l of q.L) l.P = l.P.map(P => P.map(mv)); }
-    const order = [...main.slice().sort((a, b) => a.y - b.y), ...tiny]; if (m.float) order.sort((a, b) => a.h - b.h); const stack = [...sky, ...order];   /* from the back to the front */
+    }
+    for (const a of all) { if (!a.mv) { const s = a.s, dx = m.placed ? 0 : a.x - a.b[0] * s, dy = m.placed ? 0 : a.y - a.b[3] * s; a.mv = p => [p[0] * s + dx, p[1] * s + dy]; } const mv = a.mv; for (const f of a.F) f.L = f.L.map(P => P.map(mv)); for (const q of a.S) for (const l of q.L) l.P = l.P.map(P => P.map(mv)); }
+    if (!order) { order = [...main.slice().sort((a, b) => a.y - b.y), ...tiny]; if (m.float) order.sort((a, b) => a.h - b.h); } const stack = [...sky, ...order];   /* from the back to the front */
 
     /* what stands in front hides the lines behind it. A little picture of everything in front says where */
     const cs = sheet(W, H), cx = cs.getContext('2d', { willReadFrequently: true }); cx.fillStyle = '#000'; let mask = new Uint8ClampedArray(W * H * 4);
-    const hidden = p => { const X = Math.round(p[0]), Y = Math.round(p[1]); return X >= 0 && Y >= 0 && X < W && Y < H && mask[(Y * W + X) * 4 + 3] > 120; }, inside = p => p[0] >= 0 && p[1] >= 0 && p[0] <= W && p[1] <= H;
+    const hidden = p => { const X = Math.round(p[0]), Y = Math.round(p[1]); return X >= 0 && Y >= 0 && X < W && Y < H && mask[(Y * W + X) * 4 + 3] > 120; }, inside = p => win ? p[0] >= win[0] && p[1] >= win[1] && p[0] <= win[0] + win[2] && p[1] <= win[1] + win[3] : p[0] >= 0 && p[1] >= 0 && p[0] <= W && p[1] <= H; let win = null;
     const cut = P => { const out = []; let cur = null; const add = p => { if (hidden(p) || !inside(p)) { cur = null; return; } if (!cur) out.push(cur = []); cur.push(p); }; add(P[0]); for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 1.6); for (let j = 1; j < n; j++) add([a[0] + (b[0] - a[0]) * j / n, a[1] + (b[1] - a[1]) * j / n]); add(b); } return out.filter(q => q.length > 1); };
     const line = (P, w, dot) => ({ d: text([slim(P)]), l: Math.max(.5, long(P)), w: r1(w * 100) / 100, dot });
     /* a small thing does not need every one of its steps */
     const pack = (S, max) => { if (S.length <= max) return S; const out = [], k = S.length / max; for (let i = 0; i < max; i++) { const G = S.slice(Math.floor(i * k), Math.floor((i + 1) * k)); if (!G.length) continue; const say = [...new Set(G.map(g => g.say.replace(/, carried on$| \d+ of \d+$/, '')))]; out.push({ ...G[0], say: say.length > 1 ? `${say[0]}, then ${LOW(say[1])}${say.length > 2 ? ' and more' : ''}` : say[0], lines: G.flatMap(g => g.lines) }); } return out; };
-    const parts = [];
+    const parts = [], many = m.placed ? (n => n <= 3 ? 14 : n <= 8 ? 9 : n <= 20 ? 6 : 4)(all.filter(a => a.c.role !== 'text').length) : 0;
     for (const a of stack.slice().reverse()) {
+      win = a.win || null;
       const w = Math.max(.42, Math.min(1, a.s ** .6)), S = a.S.map(s => ({ say: s.say, hint: s.hint, lines: s.L.flatMap(l => l.dot ? l.P.filter(P => !hidden(P[0]) && inside(P[0])).map(P => ({ d: text([[P[0], [P[0][0] + .1, P[0][1] + .1]]]), l: 1, w: l.w * w, dot: l.dot })) : l.P.flatMap(cut).filter(P => long(P) > 2.2).map(P => line(P, l.w * w))) })).filter(s => s.lines.length);
-      if (S.length) parts.push({ a, S: pack(S, { star: 12, side: 8, small: 5, sky: 6 }[a.c.role]) });
-      cx.beginPath(); for (const f of a.F) { cx.beginPath(); for (const P of f.L) { P.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); } cx.fill(f.e ? 'evenodd' : 'nonzero'); } mask = cx.getImageData(0, 0, W, H).data;
+      if (S.length) parts.push({ a, S: pack(S, a.c.role === 'text' ? 99 : many || { star: 12, side: 8, small: 5, sky: 6 }[a.c.role]) });
+      cx.save(); if (win) { cx.beginPath(); cx.rect(...win); cx.clip(); } cx.beginPath(); for (const f of a.F) { cx.beginPath(); for (const P of f.L) { P.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); } cx.fill(f.e ? 'evenodd' : 'nonzero'); } cx.restore(); mask = cx.getImageData(0, 0, W, H).data;
     }
-    const B = m.back.own ? BACK.build(m.back.own, m.seed) : await get(m.back), bs = B.steps.filter(s => !s.guide).map(s => ({ say: s.say, hint: s.hint, lines: s.P ? s.P.flatMap(cut).filter(P => long(P) > 3).map(P => line(P, .8)) : s.lines.flatMap(l => flat(l.d).flatMap(cut).filter(P => long(P) > 3).map(P => line(P, (l.w || 1) * .8))) })).filter(s => s.lines.length);
+    win = null;
+    const B = m.back.own ? BACK.build(m.back.own, m.seed, m.back, W, H) : await get(m.back), bs = B.steps.filter(s => !s.guide).map(s => ({ say: s.say, hint: s.hint, lines: s.P ? s.P.flatMap(cut).filter(P => long(P) > 3).map(P => line(P, .8)) : s.lines.flatMap(l => flat(l.d).flatMap(cut).filter(P => long(P) > 3).map(P => line(P, (l.w || 1) * .8))) })).filter(s => s.lines.length);
     /* strokes of the same thing go in one step */
     const bg = []; for (const s of bs) { const k = s.say.replace(/, carried on$| \d+ of \d+$/, ''), l = bg[bg.length - 1]; if (l && l.k === k) l.lines.push(...s.lines); else bg.push({ ...s, k, say: k, lines: s.lines.slice() }); }
     const steps = [], names = parts.map(p => p.a.c.n);
-    steps.push({ say: 'Mark where everything goes', hint: `One light oval for each: ${m.with.join(', ')}.`, guide: true, lines: stack.slice().reverse().map(a => { const P = []; for (let i = 0; i <= 32; i++) { const g = i / 32 * Math.PI * 2; P.push([Math.max(1, Math.min(W - 1, a.x + a.w / 2 + a.w / 2 * Math.sin(g))), Math.max(1, Math.min(H - 1, a.y - a.h / 2 - a.h / 2 * Math.cos(g)))]); } return line(P, 1); }) });
-    parts.forEach((p, i) => p.S.forEach(s => steps.push({ say: `${p.a.c.n}: ${LOW(s.say)}`, hint: s.hint, guide: false, lines: s.lines, part: i })));
-    pack(bg, 14).forEach(s => steps.push({ say: `Background: ${LOW(s.say)}`, hint: s.hint, guide: false, lines: s.lines, part: parts.length }));
+    const drawn = stack.filter(a => a.c.role !== 'text'); if (drawn.length) steps.push({ say: 'Mark where everything goes', hint: m.placed ? `One light oval for each of the ${drawn.length === 1 ? 'one thing' : drawn.length + ' things'} in the picture.` : `One light oval for each: ${m.with.join(', ')}.`, guide: true, lines: drawn.slice().reverse().map(a => { const P = []; for (let i = 0; i <= 32; i++) { const g = i / 32 * Math.PI * 2; P.push([Math.max(1, Math.min(W - 1, a.x + a.w / 2 + a.w / 2 * Math.sin(g))), Math.max(1, Math.min(H - 1, a.y - a.h / 2 - a.h / 2 * Math.cos(g)))]); } return line(P, 1); }) });
+    const last = () => pack(bg, 14).forEach(s => steps.push({ say: boxes || m.back.own === 'card' ? s.say : `Background: ${LOW(s.say)}`, hint: s.hint, guide: false, lines: s.lines, part: parts.length }));
+    /* a strip starts with its boxes and is read from the first one to the last; a card starts with its border */
+    if (boxes) parts.sort((a, b) => a.a.panel - b.a.panel || (a.a.c.role === 'text') - (b.a.c.role === 'text')); if (boxes || m.back.own === 'card') last();
+    parts.forEach((p, i) => p.S.forEach(s => steps.push({ say: p.a.c.role === 'text' ? s.say : `${p.a.c.n}: ${LOW(s.say)}`, hint: s.hint, guide: false, lines: s.lines, part: i })));
+    if (!boxes && m.back.own !== 'card') last();
     const fills = [], grads = [], clips = [], lay = (F, D, mv, s) => { const g0 = grads.length, c0 = clips.length; D.grads.forEach(g => { const p = mv([g.x, g.y]); grads.push({ x: r1(p[0]), y: r1(p[1]), r: r1(g.r * s), c: g.c }); }); (D.clips || []).forEach(c => clips.push(text(flat(c).map(P => P.map(mv)), true))); for (const f of F) fills.push({ d: f.t, c: f.c[0] === '@' ? '@' + (g0 + +f.c.slice(1)) : f.c, e: f.e, k: f.k >= 0 ? c0 + f.k : -1 }); };
-    lay(B.fills.map(f => ({ ...f, t: f.d })), B, p => p, 1); for (const a of stack) lay(a.F.map(f => ({ ...f, t: text(f.L.map(slim), true) })), a.d, a.mv, a.s);
-    return { W, H, steps, fills, grads, clips, tip: `In this scene: ${m.with.join(', ')}. Draw what is in front first, then the background round it.`, views: null, names };
+    lay(B.fills.map(f => ({ ...f, t: f.d })), B, p => p, 1); for (const a of stack) { const n0 = fills.length; lay(a.F.map(f => ({ ...f, t: text(f.L.map(slim), true) })), a.d, a.mv, a.s); if (a.win) { clips.push(text([boxOf(a.win)], true)); for (let i = n0; i < fills.length; i++) if (fills[i].k < 0) fills[i].k = clips.length - 1; } }
+    return { W, H, steps, fills, grads, clips, tip: m.placed ? m.tip || 'Your own picture. Draw what is in front first, then what is behind it.' : `In this scene: ${m.with.join(', ')}. Draw what is in front first, then the background round it.`, views: null, names };
   }
-  return { themes: T.map(t => ({ id: t.id, name: t.name })), pick, compose, T };
+  return { silhouette, themes: T.map(t => ({ id: t.id, name: t.name })), pick, compose, T, lettering, panels, sizeOf: k => SIZES[k] || [500, 400], layouts: Object.entries(LAYOUTS).map(([id, l]) => [id, l[0], l[1].length]), edges: Object.entries(EDGES).map(([id, e]) => [id, e[0]]) };
 })();

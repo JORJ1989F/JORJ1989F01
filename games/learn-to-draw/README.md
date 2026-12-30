@@ -9,7 +9,11 @@ Draws a picture one line at a time and shows you how. Press Play and watch the p
 - The categories stand under headings, like the index of a book. The headings are the list `INDEX` in `harmony.js`; a new category that is not in it goes under the last one
 - Every line plays a note, and every colour has its own key. "Notes on" turns it off
 - **The flipbook** at the top (`flipbook.gif`, and `flipbook-small.gif` for phones) shows one page from each of the groups. "Flip through every one" turns it into a live book with every drawing as a page (`flipbook.js`), and the two menus choose a category and a sub-category
-- **Make a scene** puts three to seven things that belong together on a background that suits them, a new one every time, and shows how to draw each part. There are 23 themes. To add one, add a row to `T` in `scene.js`
+- **Flower scene, Make a scene, Comic strip and Card maker** are one maker (`arrange.js`): choose drawings, put them where you want, change their size, turn, flip and stack them, add speech bubbles and words, and "Show me how to draw it" turns the picture into a lesson, one line at a time. "Bring it to life" makes fish swim, birds fly and flowers sway; the list `WAY` in `arrange.js` says who moves how. Finished pictures are kept in this browser under **My pictures** and can be changed later
+- **Favorites**: a heart on every drawing and every card, and a gallery of the favorites by category. **Choose several** in the gallery collects drawings for one picture
+- **Print or save** (`export.js`): a coloring page, a step-by-step sheet, the picture in color and a folding card on paper; and 24 kinds of file: PNG, JPG, WebP, GIF, BMP, TIFF, ICO, PSD in layers, TGA, QOI, PCX, PPM, PGM, PBM, a GIF, an APNG and an SVG that draw themselves, and the vector files SVG, PDF, EPS, PostScript, DXF, PLT and G-code
+- **Keywords**: every drawing has five more words, made by `keywords.js` when `build.js` runs. The search uses them, and they stand under the lesson as "More like this". To teach it a new subject, add a line to `ABOUT`
+- **Random scene** puts three to seven things that belong together on a background that suits them, a new one every time, and shows how to draw each part. There are 23 themes. To add one, add a row to `T` in `scene.js`
 - **Import image** turns a picture into a drawing with steps, on the visitor's own device; nothing is uploaded. It opens JPG, PNG, WebP, GIF, BMP, SVG, AVIF, ICO, TIFF, PSD, TGA, QOI, PCX and PPM/PGM/PBM, and HEIC where the browser can (Safari). Dragging a file onto the page and pasting work too. `trace.js` finds the lines, `decode.js` opens the rarer files
 
 ## Your own pictures
@@ -54,6 +58,9 @@ Several chats may add sets of drawings at the same time.
 - `engine.js`: works out drawings and paints the small pictures, in the background. A file of drawings is fetched only when somebody opens something from it
 - `build.js`: makes the folder `built` from the drawing files. Each file is wrapped on its own, so a helper with the same name in two files cannot break anything
 - `hand.js`: the hand that draws. Every drawing passes through it on its way to the page, so no file of drawings has to do anything for it: pencil lines that press harder and softer, wander a little and do not quite close, and coloured pencil that misses the line here and there. `STEADY` lists the files that are drawn with a ruler. `WASH` and `BRUSH` list the ones coloured with water or a paint brush instead of coloured pencil, and `STUDY` the ones that are made smaller when they would run off the page. Change the look here, once, not in the drawings
+- `scene.js`: puts several drawings on one page and works out the steps. It also has the backgrounds, the boxes of the comic strips, the borders of the cards and the pencil letters
+- `arrange.js`, `export.js`: the maker, and printing and saving. The page fetches them when they are first needed
+- `keywords.js`: the word map behind the keywords. Only `build.js` reads it
 - `sketch.js`: the drawing engine. It hides the lines that pass behind something in front
 - Every other `.js` file here holds drawings. The animals are `rig-quad.js` to `critters.js`, and the landscapes are `scene-kit.js`, `scenes1.js` and `scenes2.js`
 - Finished drawings are remembered in this browser
