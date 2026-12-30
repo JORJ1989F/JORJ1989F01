@@ -37,6 +37,7 @@
   });
 
   add(82, 'Figure proportions', 'Head lengths size an adult: about seven to eight heads tall.', 'Chart a standing figure in head units.', s => {
+    s.cover = 14;
     const U = 45, Y0 = 18, y = i => Y0 + i * U, x = 250, J = { hd: [x, y(.5)], sl: [x - 40, y(1.55)], sr: [x + 40, y(1.55)], el: [x - 54, y(2.95)], er: [x + 54, y(2.95)], hl: [x - 58, y(4.05)], hr: [x + 58, y(4.05)], pl: [x - 20, y(3.85)], pr: [x + 20, y(3.85)], kl: [x - 24, y(5.75)], kr: [x + 24, y(5.75)], fl: [x - 26, y(7.7)], fr: [x + 26, y(7.7)] }, q = doll(J, U);
     s('The head is the ruler', 'Not centimetres. One head, two heads, three heads. It works for every person and on every size of paper.', n(E(250, 160, 60, 80)), a2(L(340, 82, 340, 238)), t(356, 166, '1 head', { an: 'start', z: 18 }));
     s('Seven and a half', 'So many heads high is a grown-up. In fashion drawings it is nine, that is why they look so elegant.', wipe(), ...[0, 1, 2, 3, 4, 5, 6, 7].map(i => n(E(60 + i * 52, 180, 17, 24), { w: 1.6 })), t(250, 250, '7 and a half to 8', { z: 18 }));
@@ -61,6 +62,7 @@
   });
 
   add(83, 'Line of action', 'Start a pose with one sweeping curve that carries its movement.', 'Do 20 one-minute poses, line of action first.', s => {
+    s.cover = 12;
     const g = (...a) => n(...a, { w: 2.2 }), act = (...a) => r(...a, { w: 3.4 });
     s('One curve', 'Every pose has a main curve, from the head to the feet. If you find it, the figure is alive before you have drawn it.', act(C(120, 60, 150, 130, 140, 220, 100, 330)), act(C(250, 60, 236, 140, 262, 230, 250, 330)), act(C(420, 330, 400, 240, 340, 150, 300, 110)));
     s('C and S', 'Most of them are a C or a flat S. Straight ones are stiff, like a soldier.', t(120, 370, 'C', { z: 22 }), t(250, 370, 'S', { z: 22 }), t(380, 370, 'C, leaning', { z: 18 }));
@@ -78,8 +80,8 @@
     s('What does it tell?', 'You need no face. The curve alone says how somebody feels.', t(170, 366, 'strong', { z: 16 }), t(326, 366, 'tired', { z: 16 }), t(430, 366, 'proud', { z: 16 }));
     s('Exaggerate', 'Whatever the curve does, do a bit more of it. On paper it always becomes stiffer than in life.', wipe(), act(C(90, 60, 100, 180, 96, 320)), f(C(90, 60, 100, 180, 96, 320), { t: 'z' }), act(C(230, 60, 270, 180, 216, 320)), act(C(370, 60, 460, 170, 340, 320)), t(96, 350, 'seen', { z: 16 }), t(222, 350, 'better', { z: 16 }), t(370, 350, 'best', { z: 16 }));
     s('A dancer on the strongest one', 'See how much energy is in it.', g(E(362, 48, 14, 18, 24), ro(34, 408, 112, E(408, 112, 21, 30)), ro(-4, 420, 178, E(420, 178, 22, 16)), C(392, 96, 360, 90, 330, 60, 300, 58), C(424, 104, 448, 74, 470, 60, 478, 30), C(410, 192, 398, 240, 360, 290, 340, 322), C(432, 188, 470, 210, 480, 250, 486, 292)), g(C(340, 322, 332, 330, 320, 332), C(486, 292, 486, 304, 478, 312)));
-    s('Slow curves, quick curves', 'A long, flat curve is calm. A short, tight one is wild. Choose the one that fits the mood.', act(C(120, 330, 150, 318, 190, 322, 226, 334)), g(E(108, 322, 13, 11), C(122, 338, 160, 346, 200, 344, 232, 340)));
-    s('Animals and trees', 'They have one too. A cat that jumps, a tree in the wind.', act(C(40, 240, 70, 200, 130, 190, 170, 214)), g(E(176, 210, 12, 10), C(166, 218, 176, 240, 196, 252), C(150, 214, 160, 240, 176, 256), C(60, 222, 40, 250, 20, 262), C(76, 214, 62, 250, 46, 272), C(44, 236, 24, 214, 26, 190)));
+    s('Slow curves, quick curves', 'A long, flat curve is calm. A short, tight one is wild. Choose the one that fits the mood.', wipe(), act(C(300, 60, 360, 50, 370, 110, 330, 150, 390, 190)), g(E(288, 58, 13, 11), C(312, 48, 330, 30, 356, 26), C(318, 70, 306, 96, 284, 106), C(352, 132, 384, 126, 404, 146), C(340, 160, 338, 196, 314, 214)), t(360, 230, 'wild', { z: 16 }), t(170, 376, 'calm', { z: 16 }), act(C(120, 330, 150, 318, 190, 322, 226, 334)), g(E(108, 322, 13, 11), C(122, 338, 160, 346, 200, 344, 232, 340)));
+    s('Animals and trees', 'They have one too. A cat that jumps, a tree in the wind.', act(C(40, 240, 70, 200, 130, 190, 170, 214)), g(E(176, 210, 12, 10), C(166, 218, 176, 240, 196, 252), C(150, 214, 160, 240, 176, 256), C(60, 222, 40, 250, 20, 262), C(76, 214, 62, 250, 46, 272), C(44, 236, 24, 214, 26, 190)), act(C(320, 380, 326, 330, 360, 286, 430, 262)), g(C(338, 380, 342, 336, 372, 300, 430, 270), C(352, 296, 380, 270, 420, 236), C(380, 280, 420, 268, 460, 282), C(400, 270, 440, 246, 472, 246)));
     s('One minute', 'Ten seconds for the curve, twenty for ribs, hips and head, thirty for the rest. Then the next pose.', t(250, 24, '10 + 20 + 30 seconds', { z: 17 }));
     s('Twenty a day', 'After a week you see the curve before you see the person.', yes(470, 40));
   });
@@ -109,6 +111,7 @@
   });
 
   add(85, 'Weight and balance', 'Tilt the shoulders against the hips, and keep the weight over the feet.', 'Draw figures standing on one leg.', s => {
+    s.cover = 12;
     const c = { hd: [244, 52], tilt: -5, sl: [206, 112], sr: [288, 100], el: [184, 180], er: [312, 164], hl: [188, 240], hr: [286, 214], pl: [232, 206], pr: [274, 220], kl: [240, 288], kr: [306, 284], fl: [244, 364], fr: [320, 352] }, q = doll(c, 48);
     s('Why do we not fall over?', 'Because our weight is above our feet. If it is not, we fall, or we take a step.', n(all(doll({ hd: [110, 60], sl: [84, 96], sr: [136, 96], el: [76, 146], er: [144, 146], hl: [74, 190], hr: [146, 190], pl: [98, 176], pr: [122, 176], kl: [98, 236], kr: [122, 236], fl: [96, 296], fr: [124, 296] }, 34)), { w: 1.7 }), hd(L(110, 30, 110, 320)), yes(110, 350), n(ro(20, 330, 300, all(doll({ hd: [330, 60], sl: [304, 96], sr: [356, 96], el: [296, 146], er: [364, 146], hl: [294, 190], hr: [366, 190], pl: [318, 176], pr: [342, 176], kl: [318, 236], kr: [342, 236], fl: [316, 296], fr: [344, 296] }, 34))), { w: 1.7 }), hd(L(412, 30, 412, 320)), no(412, 350));
     s('A plumb line', 'Drop it from the pit of the neck. If somebody stands still, it lands between the feet, or on the foot that carries.', rdot(110, 90), rdot(110, 300), rdot(398, 98));
@@ -133,6 +136,7 @@
   });
 
   add(86, 'Simplified anatomy', 'Landmarks and the major muscle groups that change the surface.', 'Overlay muscle shapes on figure sketches.', s => {
+    s.cover = 16;
     const c = { hd: [250, 46], sl: [204, 104], sr: [296, 104], el: [182, 182], er: [318, 182], hl: [170, 250], hr: [330, 250], pl: [228, 214], pr: [272, 214], kl: [220, 298], kr: [280, 298], fl: [214, 374], fr: [286, 374] }, q = doll(c, 50), m = g => [g, fl(250, g)];
     s('You do not need all 600', 'There are more than six hundred muscles. For drawing about ten groups are enough, and a few places where the bone lies under the skin.', t(250, 180, 'ten groups, eight bones', { z: 20 }));
     s('The doll', 'New sheet. We lay everything over the wooden figure.', wipe(), f(...all(q)));
@@ -227,13 +231,15 @@
     s('Now likeness', 'New sheet. Why do we recognise a friend from far away? Not because of his eyelashes. Because of the shape of the head and the distances.', wipe(), n(FC(90, 160, .8, {}).head, FC(250, 160, .8, { hd: CC(0, -104, 40, -96, 52, -40, 50, 30, 34, 82, 0, 104, -34, 82, -50, 30, -52, -40, -40, -96) }).head, FC(410, 160, .8, { hd: CC(0, -86, 60, -76, 80, -30, 84, 30, 60, 70, 0, 80, -60, 70, -84, 30, -80, -30, -60, -76) }).head), t(90, 262, 'oval', { z: 15 }), t(250, 262, 'long', { z: 15 }), t(410, 262, 'wide', { z: 15 }));
     s('The same features, other distances', 'I draw the same eyes, nose and mouth three times. Only the spaces between them are different.', ...[[90, 14, 0, 0], [250, 10, -6, 10], [410, 24, 6, -4]].flatMap(([x, d, u, v]) => [...n(CC(x - d - 20, 144 + u, x - d - 10, 137 + u, x - d, 144 + u, x - d - 10, 150 + u), CC(x + d, 144 + u, x + d + 10, 137 + u, x + d + 20, 144 + u, x + d + 10, 150 + u), C(x - 4, 150 + u, x - 8, 168 + v, x + 6, 174 + v), C(x - 18, 196 + v, x, 199 + v, x + 18, 196 + v), { w: 1.8 }), sh(E(x - d - 10, 144 + u, 5), .95, { g: 2 }), sh(E(x + d + 10, 144 + u, 5), .95, { g: 2 })]));
     s('Three different people', 'Close eyes, far eyes, a long chin, a short nose. That is likeness: distances.', a2(L(82, 124, 98, 124)), a2(L(242, 118, 258, 118)), a2(L(388, 128, 432, 128)));
-    s('What stands out?', 'Ask with every person: what is larger, longer, rounder than usual? Draw that first, and a tiny bit too much.', drop(), n(C(214, 100, 226, 76, 250, 70, 274, 76, 288, 100), C(330, 130, 350, 90, 410, 84, 470, 90, 490, 130), C(32, 130, 40, 90, 90, 72, 140, 90, 148, 130), { w: 2 }), n(E(396 - 10, 150, 19), E(434, 150, 19), L(405, 150, 415, 150), { w: 2 }), n(C(226, 196, 236, 190, 250, 194, 264, 190, 274, 196), { w: 3 }));
+    s('What stands out?', 'Ask with every person: what is larger, longer, rounder than usual? Draw that first, and a tiny bit too much.', drop(), n(C(214, 100, 226, 76, 250, 70, 274, 76, 288, 100), C(330, 130, 350, 90, 410, 84, 470, 90, 490, 130), C(32, 130, 40, 90, 90, 72, 140, 90, 148, 130), { w: 2 }), n(E(376, 148, 20), E(444, 148, 20), C(396, 146, 410, 142, 424, 146), { w: 2 }), n(C(226, 196, 236, 190, 250, 194, 264, 190, 274, 196), { w: 3 }));
     s('Hair and posture', 'They say more than the nose. From behind, in the dark, you recognise your mother by the way she stands.', n(C(66, 230, 60, 280, 30, 300, 24, 350), C(114, 230, 120, 280, 150, 300, 156, 350), C(232, 246, 232, 290, 200, 304, 190, 350), C(268, 246, 268, 290, 300, 304, 310, 350), C(376, 226, 370, 270, 336, 290, 330, 350), C(444, 226, 450, 270, 484, 290, 490, 350), { w: 1.8 }));
+    s('Let the thin one laugh', 'Brows up, slits for eyes, the corners of the mouth out. He is still himself: long face, moustache.', lift(R(224, 190, 52, 22)), lift(R(226, 128, 48, 22)), n(C(224, 194, 236, 208, 250, 212, 264, 208, 276, 194), C(230, 196, 250, 199, 270, 196), { w: 2.4 }), n(C(226, 190, 236, 185, 250, 189, 264, 185, 274, 190), { w: 3 }), n(C(230, 142, 236, 136, 242, 142), C(258, 142, 264, 136, 270, 142), { w: 2.6 }), n(C(228, 126, 236, 121, 244, 126), C(256, 126, 264, 121, 272, 126), { w: 2.4 }));
     s('Expression plus likeness', 'The hard part: when a face laughs, all the distances change. So learn the calm face first.', t(250, 384, 'first who, then how', { z: 16 }));
     s('Draw your family', 'You know these faces better than any others. You will see at once if something is wrong.', yes(480, 40));
   });
 
   add(90, 'Hands and feet', 'Block in the palm or the sole as a wedge before you add the digits.', 'Draw your hand and your foot in ten poses.', s => {
+    s.cover = 11;
     const FN = [[-34, -70, -8, 62, 13], [-11, -78, -2, 72, 14], [12, -74, 4, 66, 13], [33, -62, 11, 50, 11]];
     s('Not five sausages', 'If you begin with the fingers, you get a fork. Begin with the palm.', n(C(70, 220, 60, 150, 66, 110), C(90, 220, 84, 130, 92, 90), C(112, 220, 110, 120, 116, 82), C(134, 220, 136, 130, 142, 94), { w: 9, a: .4 }), no(104, 260), n(PG([330, 130], [420, 120], [410, 220], [340, 226])), yes(376, 260));
     s('The palm', 'New sheet. A flat box, a bit wider at the top. The upper edge is slanted: it falls towards the little finger.', wipe(), n(CC(100, 210, 122, 184, 160, 180, 200, 190, 214, 214, 210, 260, 196, 306, 156, 316, 118, 304, 102, 260)));
