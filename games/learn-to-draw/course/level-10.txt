@@ -1,0 +1,280 @@
+## Pictures of your own | You know the letters now. Write something.
+# Composing a picture | Where to put what, and why.
+= Thirds | Find the four strong places. | Is the important thing on a crossing?
+- A frame. | Leave a border all round. | bP 70 60 430 60 430 340 70 340
+- Two lines up and two across. | They make nine boxes and four crossings. | gL 190 60 190 340 ; gL 310 60 310 340 ; gL 70 153 430 153 ; gL 70 247 430 247
+- The horizon on a line, not in the middle. | Here it is low: this will be a picture about the sky. | S 70 252 160 244 260 254 350 246 430 252
+- The most important thing on a crossing. | A tree with a swing. | S 304 252 308 210 304 180 ; S 318 252 316 210 322 180 ; S 262 170 250 140 280 110 320 100 360 118 374 150 350 178 300 184 262 170 ; L 340 178 340 222 ; L 354 174 354 222 ; bL 334 222 360 222
+- A small answer on the opposite side. | A moon or a bird. | C 176 110 17 ; tS 200 86 208 80 214 86 220 80 228 86
+- Then rub out the lines. | Nobody needs to know. | tS 90 270 160 264 230 272 ; tS 260 290 340 282 420 290 ; S 120 330 128 300 140 292 ; S 132 332 142 306 156 300
+= Big, middle, small | Give everything a different rank. | What does the eye see first, second and third?
+- One very big shape. | It may run off the page. | bP 60 50 440 50 440 350 60 350 ; S 60 120 140 90 230 130 270 220 260 350
+- One middle-sized one. | On the other side. | S 440 200 390 180 340 210 330 270 350 350
+- A few small ones. | They show how big the others are. | S 286 330 292 316 306 316 312 330 ; C 299 308 5 ; S 304 338 318 330 326 340
+- Bright beside dark at the most important spot. | The eye always goes there first. | H60,5 P 62 122 140 92 230 132 270 222 260 348 62 348 ; H-60,8 P 438 202 390 182 342 212 332 270 352 348 438 348 ; ~yC 299 308 5
+- A path between them. | Now you travel through the picture. | tS 299 340 290 300 310 260 296 220 310 180 ; tS 270 140 310 130 360 140
+= Diagonals | Make a quiet picture loud. | Does your head want to tilt?
+- The quiet one. | Everything is flat or upright. | P 50 60 230 60 230 190 50 190 ; L 50 140 230 140 ; L 80 140 80 90 ; C 80 82 16 ; S 130 140 134 128 174 128 180 140
+- The loud one. | The same things, but slanted. | P 270 60 450 60 450 190 270 190 ; L 270 170 450 110 ; L 300 160 284 110 ; C 280 98 16 ; S 350 142 350 128 388 116 398 126
+- A big one with both. | A ship in a storm. | bP 50 220 450 220 450 370 50 370 ; S 50 330 120 290 200 330 280 350 360 290 450 300
+- Diagonals against diagonals. | Mast against wave. | S 170 316 200 336 250 344 284 326 ; L 226 334 262 236 ; S 258 244 300 262 296 300 240 304 ; L 170 316 284 326
+- One calm line. | So that you can feel how loud the others are. | tL 50 262 200 262 ; tL 330 262 450 262 ; tL 80 236 60 256 ; tL 120 236 100 256 ; tL 380 236 360 256
+= Frames inside the frame | Look through something at something. | Do you feel as if you are hiding?
+- The picture's edge. | A frame. | bP 60 50 440 50 440 350 60 350
+- Dark leaves in the corners. | A branch above and a bush below. | S 60 90 130 100 200 80 260 90 ; S 130 98 150 120 154 140 ; S 200 80 220 60 236 54 ; S 60 280 100 260 140 280 170 320 180 350 ; ~kB 150 100 / 170 112 172 132 / 152 122 / 150 100 ; ~kB 210 82 / 232 94 236 112 / 214 104 / 210 82 ; ~kB 90 98 / 108 116 106 136 / 90 120 / 90 98 ; ~kB 250 92 / 272 100 276 116 / 256 110 / 250 92
+- The view. | Light, with thin lines. | tS 170 240 240 200 310 230 380 190 440 210 ; tS 180 290 280 280 440 290
+- Who is that? | Far away, but right in the middle of the light. | S 310 280 302 256 312 240 322 256 318 280 ; C 312 232 6 8 ; S 338 280 340 268 352 264 366 268 368 280 ; C 372 262 5
+- Dark in front, bright behind. | Two different pressures of the hand. | H50,5 P 62 282 100 262 140 282 170 322 178 348 62 348 ; H-50,6 P 62 52 260 52 256 88 200 78 130 98 62 88
+= Pace | Repeat, and then break it. | Did you find the one that does not fit?
+- Seven upright lines. | Trees, at different distances. | S 80 60 84 200 78 330 ; S 100 60 98 200 104 330 ; S 150 60 152 200 148 320 ; S 164 60 162 200 168 320 ; S 200 60 202 200 198 314 ; S 212 60 210 200 214 314 ; S 260 60 262 200 256 324 ; S 280 60 278 200 286 324 ; S 330 60 332 200 328 312 ; S 340 60 338 200 344 312 ; S 380 60 382 200 378 320 ; S 396 60 394 200 400 320 ; S 430 60 432 200 428 312 ; S 438 60 436 200 442 312
+- The gaps are never the same. | Like music: long, short, short, long. | rL 104 40 148 40 ; rL 168 40 198 40 ; rL 214 40 256 40 ; rL 286 40 328 40
+- Something round between them. | It breaks the rhythm. That is why everybody sees it. | S 292 280 288 250 306 236 324 250 320 280 ; C 306 226 9 11 ; S 298 280 296 306 ; S 314 280 316 306
+- Shadows on the ground. | They repeat the rhythm lying down. | H5,4 P 104 330 148 324 40 370 40 350 ; H5,4 P 286 324 306 308 190 366 150 366 ; H5,4 P 400 320 428 314 330 366 290 366
+= Tension | Leave something nearly happening. | What will happen next?
+- A table edge. | And the floor far below. | L 50 180 300 180 ; L 300 180 300 200 ; L 50 200 300 200 ; L 280 200 280 350 ; tL 50 350 450 350
+- A vase on the edge. | More than half of it hangs over. | S 286 178 270 140 290 100 284 70 / 316 66 / 316 96 344 130 334 174 / 286 178 ; S 292 70 280 40 270 30 ; S 302 68 306 36 316 22 ; C 268 24 9 ; C 320 14 9
+- A paw. | You only see the paw, and then the cat. | S 100 178 110 140 150 110 200 116 230 150 270 150 / 282 156 276 170 / 230 176 200 178 ; C 214 98 24 21 ; L 196 86 190 60 210 78 ; L 220 78 234 58 236 86 ; ~kC 208 98 3 ; ~kC 224 98 3 ; S 100 178 70 160 80 120 60 100
+- Leave a gap. | One millimeter is more exciting than a crash. | rC 277 152 14
+- An empty floor. | Everything that could happen, happens there. | H6,5 C 340 352 60 6 ; tS 330 200 340 240 334 280 ; tS 350 210 358 250 352 290
+= One color | Use a single color like a spotlight. | Is it still the first thing you see?
+- A gray street. | Lines and shading, but no color. | S 60 350 60 120 100 80 140 120 140 340 ; S 140 160 220 160 220 330 ; S 280 330 280 140 350 140 350 340 ; S 350 100 440 100 440 350 ; P 160 190 190 190 190 220 160 220 ; P 300 170 330 170 330 200 300 200 ; P 380 140 410 140 410 180 380 180
+- Gray people. | They all go the same way. | C 180 268 8 10 ; S 172 280 166 300 170 340 ; S 188 280 194 300 190 340 ; C 330 268 8 10 ; S 322 280 316 300 320 344 ; S 338 280 344 300 340 344 ; H60,5 P 168 284 192 284 192 336 168 336 ; H60,5 P 318 284 342 284 342 340 318 340
+- One balloon. | In red. | ~rC 252 150 20 25 ; ~rP 248 174 256 174 252 180 ; S 252 180 256 220 250 262
+- And whoever holds it. | He goes the other way. | C 248 296 8 9 ; S 242 306 236 326 240 354 ; S 254 306 260 326 256 354 ; S 252 308 262 290 250 262
+- Shading everywhere else. | Do not touch the red. | H60,7 P 62 122 100 84 138 122 138 340 62 348 ; H60,7 P 352 102 438 102 438 348 352 338 ; H10,5 P 60 352 440 352 440 368 60 368
+= Tell it in three boxes | Make a tiny comic. | Would you understand it without words?
+- Three boxes. | Beginning, middle, end. | P 30 100 170 100 170 300 30 300 ; P 180 100 320 100 320 300 180 300 ; P 330 100 470 100 470 300 330 300
+- Wide: where are we? | A small person with an ice cream, and a big gull. | S 30 240 100 232 170 240 ; C 70 200 9 11 ; S 62 212 58 230 62 260 ; S 78 212 82 230 78 260 ; S 78 216 92 214 96 204 ; P 92 204 100 204 96 216 ; C 96 200 5 ; S 120 130 134 122 142 132 150 122 164 130
+- Close: what is happening? | Only a hand, a beak and a cone. | S 180 260 220 240 240 220 ; S 200 300 240 270 256 240 ; P 236 214 264 214 250 256 ; C 250 200 18 ; ~oP 320 140 268 176 320 172 ; ~oP 320 180 264 184 320 196 ; ~kC 312 126 4
+- And now? | An empty cone and a full gull. | S 330 260 400 252 470 260 ; C 370 200 18 21 ; ~kC 364 198 2.5 ; ~kC 378 198 2.5 ; S 362 214 370 208 378 214 ; S 356 222 350 250 352 300 ; S 384 222 390 250 388 300 ; P 398 224 406 224 402 240 ; S 384 230 396 236 402 232 ; S 420 150 440 140 456 150 452 166 430 168 420 150 ; C 424 146 7 ; ~oP 418 144 408 148 418 150 ; tS 440 128 446 120 ; tS 450 132 458 126
+= Try it nine ways | Never keep the first idea. | Is number nine better than number one?
+- Nine little boxes. | As big as playing cards. | P 60 50 170 50 170 135 60 135 *3 130 0 ; P 60 155 170 155 170 240 60 240 *3 130 0 ; P 60 260 170 260 170 345 60 345 *3 130 0
+- One lighthouse. | Three obvious ways. | P 110 100 120 100 116 66 112 66 ; L 60 110 170 110 ; P 208 110 224 110 218 58 212 58 ; L 190 112 300 112 ; P 408 104 416 104 414 80 410 80 ; S 320 112 370 100 430 106
+- From very low and from very high. | Move your head. | L 90 240 104 165 ; L 140 240 124 165 ; P 102 165 126 165 122 156 106 156 ; C 245 200 26 ; C 245 200 14 ; C 245 200 6 ; S 200 170 220 180 230 170 ; S 264 226 280 220 290 230 ; P 340 240 344 155 400 155 404 240
+- From inside, at night, in a bottle. | Now it gets interesting. | S 60 345 80 300 115 285 150 300 170 345 ; S 80 345 95 316 115 306 135 316 150 345 ; C 115 330 10 ; H60,4 P 190 260 300 260 300 300 252 290 300 320 300 345 190 345 ; P 236 345 254 345 250 292 240 292 ; ~yP 250 292 300 276 300 312 ; S 330 320 336 286 400 286 / 412 292 426 292 / 426 312 412 312 / 400 320 330 320 ; P 366 318 374 318 372 296 368 296
+- A star on the best one. | That is the one you draw big. | rL 430 256 433 264 442 264 435 270 438 279 430 273 422 279 425 270 418 264 427 264 430 256
+@ Tall ship | Where does she stand on your page, and where is she sailing to? Leave room in front of her.
+# Light and mood | Say how it feels.
+= Night | Draw with the dark. | Is the light the only white on the page?
+- A lamp and its cone. | The light comes first. | L 250 40 250 90 ; S 226 110 230 90 270 90 274 110 ; ~yE 250 110 24 8 90 180 ; gL 226 112 120 330 ; gL 274 112 380 330 ; gC 250 330 130 24
+- Somebody in the light. | Only his top is bright. | C 230 220 15 19 ; S 220 240 200 256 206 320 ; S 240 240 258 256 252 320 ; S 206 320 230 326 252 320 ; S 216 226 208 212 222 200 240 202 246 214
+- Darkness. | Three layers outside the cone. | H60,5 P 50 40 246 40 224 112 118 330 50 330 ; H-60,5 P 50 40 246 40 224 112 118 330 50 330 ; H60,5 P 254 40 450 40 450 330 382 330 276 112 ; H-60,5 P 254 40 450 40 450 330 382 330 276 112
+- Shadow on the ground. | Short, and straight below him. | H5,3 C 234 330 40 7 ; H60,5 P 234 256 256 262 250 318 232 322
+- One more pair of eyes. | In the dark. Who is that? | ~yC 398 278 13 9 ; ~yC 430 278 13 9 ; tL 398 271 398 285 ; tL 430 271 430 285
+= Morning | Draw with nearly nothing. | Is everything light and soft?
+- Light layers. | Hills like breath. | tS 60 180 160 150 260 172 360 140 440 160 ; tS 60 230 150 210 280 226 440 204 ; tS 60 290 200 270 320 290 440 270
+- A few trees come out of the mist. | They have tops, but no feet. | S 120 236 110 210 124 180 138 210 130 236 ; S 160 230 152 210 162 190 172 210 168 228 ; tS 330 212 324 196 332 180 340 196 336 210
+- One thing in front. | A gate. The only dark lines. | bL 200 350 200 280 ; bL 300 350 300 280 ; L 200 292 300 292 ; L 200 310 300 310 ; L 200 330 300 330 ; L 200 330 300 292
+- A sun without rays. | A pale circle. | tC 330 90 26
+- Quiet stripes. | Mist is flat. | tL 80 250 220 250 ; tL 260 246 400 246 ; tL 120 262 180 262 ; tL 300 258 430 258
+= Noon | Draw heat. | Would you like some shade?
+- Hard, short shadows. | The sun is right above you. | C 250 60 22 ; tL 250 26 250 14 ; tL 284 60 298 60 ; tL 216 60 202 60 ; tL 274 36 284 26 ; tL 226 36 216 26
+- A white wall with a door. | Nearly no lines in the light. | L 80 120 420 120 ; L 80 120 80 320 ; L 420 120 420 320 ; P 220 320 220 190 280 190 280 320 ; L 60 320 440 320
+- A roof that throws a deep shadow. | Along the top of the wall. | P 60 100 440 100 430 120 70 120 ; H80,3 P 82 122 418 122 418 146 82 146
+- Dark in the doorway. | Black, with a chair that sticks out. | ~kP 222 192 278 192 278 318 222 318 ; L 290 330 290 250 ; L 290 290 320 290 ; L 320 290 320 330 ; H5,3 P 288 332 326 332 330 340 292 340
+- A dog who has found the shade. | Flat as a rug. | S 120 336 126 322 160 318 190 324 206 336 120 336 ; S 120 336 104 334 98 326 112 318 126 322 ; H5,4 P 100 340 210 340 204 348 110 348
+= Storm wind | Make air visible. | Does everything lean the same way?
+- One direction. | Draw it lightly over the whole page. | gL 60 100 440 60 ; gL 60 200 440 160 ; gL 60 300 440 260
+- A tree that gives in. | Trunk and branches lean with it. | S 180 340 200 270 260 220 ; S 210 340 226 284 276 240 ; S 260 220 330 180 400 170 ; S 240 236 320 210 390 210 ; S 276 240 340 230 400 236 ; S 330 180 380 150 430 150
+- A person who does not give in. | He leans the other way. | C 110 226 12 14 ; S 116 240 130 270 136 300 ; S 104 242 108 276 120 304 ; S 136 300 150 330 144 350 ; S 120 304 116 330 100 350 ; S 120 250 92 256 84 244
+- His coat and his hat. | One flies and one is gone. | S 116 242 160 250 190 240 ; S 134 296 170 290 200 296 ; S 190 240 186 266 200 296 ; C 230 130 20 7 -20 ; S 216 128 218 112 240 106 242 120
+- Leaves, grass and lines. | All in the same slant. | S 60 350 80 334 110 332 ; S 230 350 252 334 280 332 ; S 320 350 342 334 370 332 ; tS 60 130 140 120 200 126 ; tS 280 100 360 90 430 96 ; B 300 140 / 310 132 320 136 / 312 144 / 300 140 ; B 350 116 / 360 108 370 112 / 362 120 / 350 116 ; B 410 126 / 420 118 430 122 / 422 130 / 410 126
+= Silence | Draw something you cannot hear. | How much did you leave out?
+- A frame with a lot in it: nothing. | Do not be afraid of white. | tP 60 50 440 50 440 350 60 350
+- A chair. | Alone, and not in the middle. | P 300 250 340 246 352 262 310 266 ; L 300 250 298 190 ; L 340 246 338 188 ; L 298 190 338 188 ; L 298 206 338 204 ; L 310 266 310 310 ; L 352 262 352 304 ; L 300 252 300 292 ; tL 340 262 340 290
+- Its long shadow. | It is the only thing that moves, very slowly. | H8,4 P 300 292 352 304 210 340 160 326
+- A window you cannot see. | Only its light on the wall. | tP 140 110 200 100 200 190 140 200 ; tL 170 105 170 195 ; tL 140 154 200 144
+- Stop. | Now listen. | tL 60 270 292 270 ; tL 356 270 440 270
+= Fear | Use shadows that lie. | Is the shadow bigger than the thing?
+- A small child with a candle. | Low on the page. | C 200 280 12 14 ; S 192 294 182 320 180 350 ; S 208 294 218 320 220 350 ; L 180 350 220 350 ; S 208 300 226 296 234 290 ; L 234 296 234 276 ; ~yB 234 276 / 228 266 234 254 / 240 266 / 234 276
+- His shadow on the wall. | Huge, and bent where the wall begins. | S 60 340 80 250 70 160 100 90 150 70 190 100 196 160 180 220 186 280 ; H60,5 B 60 340 80 250 70 160 100 90 150 70 190 100 196 160 180 220 182 280 180 340
+- It has something that the child does not have. | Ears? Claws? | ~kP 96 96 90 50 124 78 ; ~kP 164 74 196 40 190 98 ; bL 194 170 230 150 ; bL 192 186 232 180 ; bL 188 204 228 210
+- A door that is not quite shut. | A black gap. | P 330 340 330 110 420 110 420 340 ; ~kP 330 340 330 110 346 120 346 334 ; C 356 230 4 ; L 60 350 440 350
+- A small cone of light. | Everything else can get dark. | tE 234 268 70 70 0 360 ; tH60,8 P 240 60 324 60 324 340 320 340 316 240 300 190 260 176 240 170
+= Joy | Draw everything upwards. | Do the lines jump?
+- A frame that is too small. | Joy sticks out of it. | tP 90 90 410 90 410 330 90 330
+- Three who jump. | All with a curve, and all at different heights. | C 160 130 14 17 ; S 154 148 146 190 160 220 ; S 154 156 126 130 110 90 ; S 158 156 186 130 204 96 ; S 160 220 130 240 110 230 ; S 160 220 186 246 170 270 ; C 250 90 14 17 ; S 250 108 256 150 246 180 ; S 250 116 220 90 214 50 ; S 252 116 282 90 292 54 ; S 246 180 216 200 200 230 ; S 246 180 280 196 300 180 ; C 340 140 14 17 ; S 344 158 350 200 338 226 ; S 344 166 316 140 306 104 ; S 346 166 374 140 390 104 ; S 338 226 310 240 316 270 ; S 338 226 368 244 386 230
+- Faces. | Open mouths and closed eyes. | S 152 126 156 122 160 126 ; S 162 126 166 122 170 126 ; C 160 137 4 5 ; S 242 86 246 82 250 86 ; S 252 86 256 82 260 86 ; C 250 97 4 5 ; S 332 136 336 132 340 136 ; S 342 136 346 132 350 136 ; C 340 147 4 5
+- Shadows far below. | They show how high they are. | H4,4 C 160 316 34 5 ; H4,4 C 250 322 30 5 ; H4,4 C 340 314 34 5
+- Confetti. | Everywhere, in every direction. | ~rP 60 60 70 56 74 64 64 68 ; ~yC 110 50 5 ; ~bP 180 40 188 36 192 44 184 48 ; ~gC 330 46 5 ; ~pP 400 60 410 58 412 68 402 70 ; ~yP 440 130 448 126 452 134 444 138 ; ~rC 60 180 5 ; ~bC 440 220 5 ; tS 130 40 136 30 142 40 148 30 ; tS 360 70 366 60 372 70 378 60 ; tS 50 240 56 230 62 240 68 230
+= Warm and cold | Divide a picture into two temperatures. | Which side would you like to be on?
+- A window from outside. | In the snow. | P 160 90 340 90 340 270 160 270 ; L 250 90 250 270 ; L 160 180 340 180 ; P 148 270 352 270 352 284 148 284
+- Inside: yellow. | A lamp, a cat and somebody with a cup. | ~yP 162 92 248 92 248 178 162 178 ; ~yP 252 92 338 92 338 178 252 178 ; ~yP 162 182 248 182 248 268 162 268 ; ~yP 252 182 338 182 338 268 252 268 ; ~kB 176 268 / 176 240 190 226 / 188 214 / 196 220 206 220 / 212 212 / 214 230 222 246 224 268 / 176 268 ; ~nC 296 160 16 19 ; ~nP 270 268 276 200 290 184 304 184 318 200 324 268
+- Outside: blue. | Slow, slanted shading. | H30,6 P 50 40 450 40 450 330 50 330 - P 148 80 352 80 352 288 148 288
+- Snow. | On the sill, on the ground and in the air. | S 148 270 170 258 200 266 240 258 290 266 330 258 352 270 ; S 50 330 160 316 300 330 450 318 ; C 90 90 5 ; C 120 160 4 ; C 80 230 5 ; C 400 80 5 ; C 420 170 4 ; C 386 240 5 ; C 110 290 4 ; C 410 290 4
+- Light on the snow. | The window lies on the ground. | ~yP 170 326 332 326 370 362 130 362
+= The same place twice | Change only the light. | Are they the same trees?
+- Two boxes, one drawing. | A house, a tree and a hill. Copy them exactly. | P 40 90 240 90 240 290 40 290 ; P 260 90 460 90 460 290 260 290 ; S 40 240 100 220 170 230 240 216 ; P 90 224 90 190 130 190 130 226 ; L 84 192 110 166 136 192 ; S 190 228 192 200 190 190 ; C 190 170 20 24 ; S 260 240 320 220 390 230 460 216 ; P 310 224 310 190 350 190 350 226 ; L 304 192 330 166 356 192 ; S 410 228 412 200 410 190 ; C 410 170 20 24
+- Morning on the left. | Sun from the side, long pale shadows. | ~yC 66 130 12 ; H8,5 P 130 226 190 238 230 250 180 250 ; H60,5 C 196 174 18 22 - C 186 168 20 24 ; H90,4 P 118 192 130 192 130 224 118 224
+- Night on the right. | Everything dark except the window. | H60,4 P 262 92 458 92 458 214 390 228 320 218 262 238 - C 330 200 34 38 - C 410 172 22 26 ; H-60,4 P 262 92 458 92 458 214 390 228 320 218 262 238 - C 330 200 34 38 - C 410 172 22 26 ; H60,4 P 312 192 348 192 348 224 312 222 ; ~yP 322 200 336 200 336 214 322 214 ; H60,3 C 410 170 19 23
+- Different ground. | Bright in the morning, black at night. | tS 60 260 90 254 120 260 ; H10,4 P 262 242 320 222 390 232 458 220 458 288 262 288 ; ~yP 316 232 342 232 354 256 304 256
+@ Magic lamp | Light from the inside. What comes out of it is your decision.
+# Your own characters | Make somebody who did not exist this morning.
+= Shape says it all | Start with a circle, a square and a triangle. | Would you know who is who from their shadows?
+- Three shapes. | Soft, strong, sharp. | gC 100 220 62 82 ; gP 190 130 310 130 310 300 190 300 ; gP 340 100 460 100 400 310
+- Heads. | Each one repeats its shape. | C 100 110 34 ; P 224 80 276 80 276 130 224 130 ; P 378 40 422 40 400 98
+- Bodies. | Follow the light shapes. | C 100 220 60 80 ; P 190 134 310 134 300 300 200 300 ; P 342 104 458 104 412 240 400 300 388 240
+- Arms and legs. | Thick for one and thin for the other. | S 44 190 24 220 34 256 ; S 156 190 176 220 166 256 ; L 80 296 78 330 ; L 120 296 122 330 ; S 190 140 160 170 160 250 / 184 250 / 190 190 ; S 310 140 340 170 340 250 / 316 250 / 310 190 ; P 206 300 206 336 240 336 240 300 ; P 260 300 260 336 294 336 294 300 ; L 344 108 326 180 350 230 ; L 456 108 474 180 450 230 ; L 396 290 384 340 ; L 404 290 416 340
+- Faces. | Round eyes, straight eyes, slanted eyes. | ~kC 88 106 4 ; ~kC 112 106 4 ; S 84 118 100 128 116 118 ; L 234 100 244 100 ; L 256 100 266 100 ; L 238 118 262 118 ; L 386 52 398 58 ; L 414 52 402 58 ; S 392 74 400 70 410 72
+= One thing too much | Exaggerate something. | Is it really too much? Good.
+- A person. | Ordinary. | C 90 140 16 20 ; S 82 160 70 200 76 250 ; S 98 160 110 200 104 250 ; L 80 250 78 320 ; L 100 250 102 320
+- Too much leg. | Three quarters of the height. | C 200 70 14 17 ; S 192 88 186 110 190 134 ; S 208 88 214 110 210 134 ; S 192 134 184 230 190 320 ; S 208 134 216 230 210 320 ; S 188 96 170 120 176 150 ; S 212 96 230 120 224 150
+- Too much body. | A mountain with a head. | C 320 130 14 16 ; S 308 142 250 180 246 260 270 310 370 310 394 260 390 180 332 142 ; L 290 312 288 328 ; L 350 312 352 328 ; S 256 180 236 200 240 220 ; S 384 180 404 200 400 220
+- Too much hair, too much hat, too much mustache. | One each. | S 74 140 50 150 40 200 50 260 40 300 ; S 106 140 130 150 140 200 130 260 140 300 ; S 74 134 80 110 100 110 106 134 ; P 176 60 224 60 218 10 182 10 ; L 164 60 236 60 ; S 320 138 290 130 270 146 260 136 ; S 320 138 350 130 370 146 380 136
+- Which one is the funniest? | Make that one even more extreme. | rC 320 220 100 110
+= Who is that? | Give somebody a job, a secret and a wish. | Can you see all three?
+- A simple figure. | Head, body, stance. | gS 250 60 240 150 254 250 240 350 ; C 248 90 24 28 ; S 232 114 208 134 206 200 216 250 ; S 264 114 288 134 290 200 280 250
+- The job. | What does she wear and carry? | S 222 74 216 50 250 38 282 50 274 74 ; S 222 74 250 82 274 74 ; C 250 52 7 ; P 206 180 290 180 288 200 208 200 ; P 214 200 230 200 230 222 214 222
+- The secret. | Something in the pocket, something behind the back. | S 288 140 316 180 306 226 ; S 270 160 296 184 290 220 ; ~rP 300 226 320 220 328 240 308 246 ; tS 324 230 340 226 346 236
+- The wish. | Where is she looking? | ~kC 240 90 3 ; ~kC 256 88 3 ; S 238 104 248 108 258 102 ; tL 262 84 400 50 ; ~yL 410 36 414 46 424 46 416 52 419 62 410 56 401 62 404 52 396 46 406 46 410 36
+- Legs and shoes. | Worn-out shoes tell you a lot. | S 216 250 214 300 220 340 ; S 248 250 244 300 244 340 ; S 252 250 262 300 258 340 ; S 280 250 288 300 284 340 ; S 220 340 200 350 196 360 246 360 244 340 ; S 258 340 256 360 306 360 302 350 284 340 ; L 226 318 238 322 226 328 238 332
+= From every side | Draw a character so often that you know him. | Is it the same one three times?
+- Four light lines. | All the important heights. | gL 50 80 450 80 ; gL 50 150 450 150 ; gL 50 240 450 240 ; gL 50 320 450 320
+- From the front. | A round creature with one horn. | S 120 104 74 130 60 200 80 280 120 300 160 280 180 200 166 130 120 104 ; P 110 106 120 60 130 106 ; C 100 160 14 ; C 140 160 14 ; ~kC 102 162 5 ; ~kC 138 162 5 ; S 92 210 120 226 148 210 ; S 86 290 84 320 106 320 108 298 ; S 132 298 134 320 156 320 154 290
+- From the side. | The horn points forward. The tummy too. | S 250 104 206 130 196 200 210 280 250 300 290 280 300 200 290 130 250 104 ; P 226 112 214 66 244 104 ; C 216 160 8 14 ; ~kC 213 162 3 5 ; S 200 214 216 222 232 212 ; S 234 298 226 320 252 320 256 298 ; S 300 230 326 240 336 220
+- From behind. | A tail and no face. | S 390 104 344 130 330 200 350 280 390 300 430 280 450 200 436 130 390 104 ; P 380 106 390 72 400 106 ; S 390 250 410 262 416 240 402 232 ; S 356 290 354 320 376 320 378 298 ; S 402 298 404 320 426 320 424 290 ; tS 390 120 392 160 390 210
+- Dots and arms. | The dots move with him. | C 80 240 6 ; C 160 236 5 ; C 150 262 6 ; C 270 170 6 ; C 280 230 6 ; C 262 262 5 ; C 360 170 6 ; C 420 180 7 ; C 366 236 5 ; S 64 180 40 200 36 226 ; S 176 180 200 196 ; S 256 190 250 220 262 236 ; S 334 180 316 200 314 220 ; S 446 180 464 200 466 220
+= Give him feelings | Draw the same face six times. | Is he still himself when he is furious?
+- One head, six times. | A bean with ears. | S 50 110 60 60 100 50 140 60 150 110 130 150 100 158 70 150 50 110 *3 150 0 ; S 50 270 60 220 100 210 140 220 150 270 130 310 100 318 70 310 50 270 *3 150 0
+- Ears that talk too. | Up, down, back, stiff. | S 66 62 50 30 82 52 ; S 134 62 150 30 118 52 ; S 212 66 186 80 180 110 200 92 ; S 288 66 314 80 320 110 300 92 ; L 362 64 340 40 376 52 ; L 438 64 460 40 424 52 ; S 66 222 54 176 80 212 ; S 134 222 146 176 120 212 ; S 214 222 190 220 186 240 206 236 ; S 286 222 310 220 314 240 294 236 ; S 364 224 350 192 382 212 ; S 436 224 440 180 418 212
+- Eyes. | Happy, sad, furious. Shocked, sleepy, sly. | S 72 98 82 88 92 98 ; S 108 98 118 88 128 98 ; C 232 100 9 ; C 268 100 9 ; ~kC 232 104 4 ; ~kC 268 104 4 ; L 222 88 240 80 ; L 278 88 260 80 ; ~kC 384 104 4 ; ~kC 418 104 4 ; bL 370 88 394 98 ; bL 432 88 408 98 ; C 82 256 13 ; C 118 256 13 ; ~kC 82 256 3 ; ~kC 118 256 3 ; S 222 262 232 268 242 262 ; S 258 262 268 268 278 262 ; L 372 254 394 258 ; L 408 258 430 254 ; ~kC 386 262 4 ; ~kC 422 262 4 ; S 406 246 420 238 434 242
+- Mouths. | They follow the eyes. | S 78 116 100 138 122 116 / 78 116 ; S 236 134 250 124 264 134 ; P 382 124 420 124 416 138 386 138 ; L 394 124 394 138 ; L 406 124 406 138 ; C 100 288 7 10 ; S 244 288 250 284 256 288 ; S 384 284 404 292 424 278
+- Small extras. | A tear, a vein and some z's. | B 222 112 / 214 124 222 130 230 124 / 222 112 ; rL 434 70 444 76 ; rL 446 64 440 76 ; L 300 200 314 200 300 214 314 214 ; L 320 180 330 180 320 190 330 190
+= A creature out of two animals | Build something that could live. | How does it eat, walk and sleep?
+- Which two? | A frog and a pigeon! A light plan of both. | gC 230 220 90 60 -10 ; gC 150 150 46 40 ; gC 390 230 40 14 -20
+- The body of one. | The pigeon: chest, back, tail. | S 170 180 240 160 310 190 390 210 430 230 / 380 246 310 260 ; S 130 190 150 260 220 284 310 260
+- The head of the other. | The frog: a wide mouth and eyes on top. | S 130 190 96 170 104 134 / 108 106 130 104 136 122 / 152 116 164 122 / 170 100 192 104 192 130 / 200 160 180 184 ; ~yC 122 116 10 ; ~yC 180 116 10 ; bL 122 112 122 120 ; bL 180 112 180 120 ; S 100 160 150 180 198 154
+- Wings and legs. | Feathers here, webbed feet there. | S 214 186 270 186 320 214 / 280 240 230 232 214 186 ; S 230 214 262 214 300 220 ; S 250 280 290 270 300 300 / 260 320 / 236 330 ; L 236 330 196 332 206 342 226 338 236 346 252 336 236 330 ; S 190 276 176 300 190 324 ; L 190 324 150 326 162 336 180 332 188 340 204 330 190 324
+- Skin. | Spots that turn into feathers. | C 150 220 7 5 ; C 172 236 8 6 ; C 164 206 5 ; C 194 216 6 ; C 200 246 7 5 ; S 226 196 234 204 242 196 ; S 256 200 264 208 272 200 ; S 330 210 340 218 350 210 ; S 300 238 310 246 320 238 ; S 350 226 360 234 370 226
+= Things with character | Wake up a kitchen. | Did you change the thing as little as possible?
+- A kettle, a cup and a spoon. | Draw them properly first. | S 90 180 100 130 160 110 220 130 230 180 / 240 260 / 80 260 / 90 180 ; S 230 160 270 140 280 110 / 300 116 / 290 160 238 196 ; S 110 122 110 70 210 70 210 122 ; C 160 104 8 6 ; Y 1 330 220 36 60 .28 ; Y 2 330 220 36 60 .28 ; S 366 234 390 232 388 260 362 262 ; C 440 130 18 26 ; L 436 156 438 290 ; L 444 156 442 290
+- Where are the eyes? | High up is clever, low down is cute. | ~wC 136 178 14 ; ~wC 184 178 14 ; ~kC 140 182 5 ; ~kC 188 182 5 ; ~kC 318 252 4 ; ~kC 342 252 4 ; ~kC 434 126 3 ; ~kC 446 126 3
+- Mouths and brows. | The kettle complains, the cup is happy and the spoon is surprised. | S 134 220 160 206 186 220 ; bL 122 156 146 166 ; bL 198 156 174 166 ; S 322 264 330 270 338 264 ; C 440 140 3 4
+- Arms, only if they need them. | The handle is already an arm. | S 82 230 56 236 70 252 84 246 ; S 294 252 280 262 284 278 ; S 438 200 420 190 414 172 ; S 443 200 460 190 466 172
+- Steam that says something. | It is the kettle's temper. | S 296 104 320 80 300 60 330 36 ; S 310 110 336 92 324 70 350 54 ; S 60 300 200 304 460 298 ; H5,4 C 170 270 90 6 ; H5,4 C 336 290 44 5
+= Two who belong together | Invent a pair. | Why are they friends?
+- A big one and a small one. | Opposites like each other. | gC 180 200 90 130 ; gC 350 290 34 40
+- The big one. | Slow, soft, with tiny eyes. | S 150 80 110 120 90 210 100 310 / 260 310 / 270 210 250 120 210 80 180 70 150 80 ; ~kC 166 120 3 ; ~kC 196 120 3 ; S 160 138 180 146 200 138 ; S 100 180 70 230 80 280 ; S 262 180 290 230 300 262
+- The small one. | Quick and pointed, all eyes. | S 330 270 322 300 336 326 366 326 378 300 370 270 ; P 326 272 320 234 342 256 ; P 374 272 380 234 358 256 ; S 330 270 350 256 370 270 ; ~wC 340 284 9 ; ~wC 360 284 9 ; ~kC 338 284 4 ; ~kC 358 284 4 ; S 340 304 350 310 360 304
+- How do they touch? | A finger and a whole hand. | S 300 262 316 268 324 282 ; S 288 270 304 284 322 290 ; C 326 286 6
+- What do they share? | One scarf for two. | ~rS 110 160 180 176 252 160 / 254 176 180 194 108 178 / 110 160 ; ~rS 252 162 310 200 326 262 / 342 258 326 190 256 148 / 252 162 ; H5,4 C 180 320 100 7 ; H5,4 C 352 334 40 5
+= His world | Build a home for a character. | Would you recognize the owner if he were out?
+- A tiny house in a big thing. | A boot, a teapot or a pumpkin. | S 120 330 116 250 150 210 / 140 120 / 250 110 / 252 200 300 236 380 250 410 290 408 330 / 120 330 ; S 120 330 116 346 412 346 408 330
+- Windows, a door and a chimney. | Where are they on this thing? | S 180 330 180 280 200 264 222 280 222 330 ; C 210 300 3 ; C 200 170 18 ; L 182 170 218 170 ; L 200 152 200 188 ; P 320 276 350 276 350 304 320 304 ; P 220 112 220 70 244 70 244 110 ; S 232 64 240 44 226 30 244 12
+- His things. | Outside, where everybody can see them. | S 60 346 60 300 ; S 46 300 74 300 ; S 46 300 50 280 70 280 74 300 ; P 80 346 84 324 106 324 110 346 ; S 94 324 86 300 96 290 ; S 96 324 108 304 104 290
+- Laces as a ladder. | Every world has its own way to get up. | S 252 130 280 126 ; L 258 130 284 330 ; L 276 128 306 330 ; L 262 160 280 156 ; L 266 190 284 186 ; L 270 220 288 216 ; L 274 250 292 246 ; L 278 280 296 276 ; L 281 306 300 302
+- What grows round it? | Grass as tall as a house. | S 40 370 50 260 90 180 ; S 50 370 64 280 110 210 ; S 440 370 446 260 420 170 ; S 452 370 460 290 450 220 ; ~rS 420 170 400 150 420 130 444 140 440 164 420 170 ; S 30 350 200 356 470 350
+@ Fire-breathing dragon | Who is he? What does he want? Put it into his eyes before you let him breathe.
+# Master class | Hard things, one after another.
+= Straight at you | Shorten an arm that points at the viewer. | Are there overlaps instead of lengths?
+- Circles, one inside the other. | Shoulder, elbow, hand. The hand is the biggest! | gC 330 130 40 ; gC 280 180 50 ; gC 200 240 74
+- The hand. | Huge. One finger points right at you. | S 150 200 170 176 210 170 250 180 264 210 266 260 246 296 200 306 160 290 146 250 150 200 ; C 176 232 24 ; C 176 232 12 14
+- The other fingers rolled up. | They overlap. | S 200 220 226 214 240 226 230 240 202 240 ; S 202 240 230 240 240 252 228 264 200 260 ; S 196 260 226 264 234 276 220 288 192 280 ; S 164 208 180 190 220 184 240 196
+- Sleeve and shoulder behind it. | Each piece hides the start of the next. | S 254 186 270 150 300 136 330 160 336 200 310 230 268 238 ; S 300 136 320 100 356 90 390 116 ; S 336 200 370 190 400 200 420 300
+- The head at the back. | Small, and very serious. | C 380 80 24 30 ; ~kC 370 80 3 ; ~kC 386 80 3 ; L 364 70 374 74 ; L 394 70 384 74 ; L 372 96 386 96 ; bL 100 110 70 80 ; bL 90 160 50 150 ; bL 96 300 60 326 ; bL 160 336 150 370
+= Shiny things | Draw a silver ball. | Are light and dark right next to each other?
+- A circle, and a line across it. | The horizon in the ball. | C 250 200 130 ; S 122 190 180 216 250 224 320 216 378 190
+- The window. | Bent, with four panes. | S 160 130 190 100 230 92 226 140 176 156 160 130 ; S 194 100 200 148 ; S 168 142 228 116
+- The table, and you. | In the middle of the ball there is a tiny person with a pencil. | S 200 226 170 270 200 316 ; S 300 226 330 270 300 316 ; C 250 208 7 9 ; S 243 218 236 236 238 250 262 250 264 236 257 218
+- Darkest right next to lightest. | That is what metal looks like. | H20,4 B 124 200 180 222 250 230 320 222 376 200 360 250 330 256 290 250 210 250 170 256 140 250 ; ~kB 236 86 270 88 320 110 350 150 330 140 290 112 240 106 ; H60,5 B 370 170 376 200 340 290 270 326 320 270
+- A bright rim at the bottom. | Reflected from the table. | tS 170 300 250 326 330 300 ; H5,4 C 270 340 140 10
+= Glass and water | Draw a glass by its edges. | Did you leave most of it white?
+- A glass. | Ovals and two sides. | C 250 90 80 18 ; L 170 90 190 330 ; L 330 90 310 330 ; E 250 330 60 14 90 180 ; E 250 316 56 12 90 180
+- The water. | An oval at the same tilt. | C 250 170 74 16 ; tC 250 174 71 14
+- A straw that breaks. | Under the water it jumps to the side and gets thicker. | L 290 40 262 164 ; L 300 42 272 166 ; L 246 178 222 308 ; L 260 180 236 310 ; C 295 41 5 3
+- Dark at the edges. | Two or three hard dark shapes. The middle stays empty. | ~kB 178 110 186 200 196 306 200 306 192 200 186 112 ; H85,3 P 318 110 326 110 308 320 302 310 ; bE 250 330 58 13 120 100 ; ~kB 206 322 250 332 290 322 250 326
+- Light that falls through. | A bright spot in the middle of the shadow. | H8,4 P 300 326 420 296 450 316 310 344 ; ~wC 370 318 30 7 ; S 206 120 212 180 ; S 214 120 218 150
+= Reflections in a puddle | Turn a world upside down. | Is the puddle lying on the ground?
+- A post and a cat above. | On the edge of the water. | L 150 60 150 190 ; L 166 60 166 192 ; S 290 190 284 150 300 130 / 298 116 / 308 122 320 122 / 330 114 / 332 132 344 152 340 190 ; S 340 184 370 180 366 150
+- The puddle. | A flat shape with bays. | S 80 210 140 190 240 196 340 188 420 210 430 250 380 300 260 320 140 306 80 270 70 230 80 210
+- Straight down from every point. | As deep as it is high. | gL 158 60 158 330 ; gL 315 116 315 280 ; tL 150 194 150 306 ; tL 166 196 166 308 ; tS 290 194 284 236 300 256 / 298 272 / 308 266 320 266 / 330 274 / 332 254 344 234 340 194
+- Shade the reflection. | A bit darker than the real thing, with streaks. | H80,5 P 152 200 164 200 164 304 152 304 ; H80,5 B 290 200 286 236 300 254 330 254 342 234 338 200 ; tL 100 250 220 250 ; tL 240 290 380 290 ; tL 270 232 390 232
+- One drop. | Rings that disturb everything. | C 230 262 30 9 ; C 230 262 16 5 ; tC 230 262 48 15 ; B 230 210 / 224 222 230 228 236 222 / 230 210
+= Speed | Blur something on purpose. | What is sharp and what is not?
+- A long light arrow. | The direction. | gL 60 240 440 200
+- What moves: sharp in front. | A dog. | S 300 190 330 160 360 156 / 392 170 / 396 180 376 188 / 350 196 340 214 ; ~kC 352 170 3 ; S 326 164 300 150 290 160 ; S 340 214 380 240 410 236 ; S 326 220 366 256 396 256
+- Blurred at the back. | The lines run out into streaks. | tS 300 190 220 190 120 204 ; tS 326 220 240 226 130 236 ; tS 260 224 200 250 110 254 ; tS 250 226 180 262 90 272 ; tS 220 196 160 190 70 200 ; tL 60 216 190 210 ; tL 40 244 170 240
+- The background flies the other way. | Only stripes. | tL 50 80 260 76 ; tL 300 76 450 74 ; tL 50 100 180 98 ; tL 220 98 430 94 ; tL 80 120 300 116 ; tL 50 300 200 298 ; tL 240 298 450 294 ; tL 90 320 330 316
+- Dust and one lost ball. | The ball is the reason. | ~rC 440 176 14 ; tS 416 170 404 164 ; tS 416 182 402 180 ; S 60 290 76 276 92 286 104 272 122 284 ; H4,4 C 330 270 80 6
+= Rough and fine | Put four surfaces next to each other. | Could you feel them with your eyes closed?
+- A still life with four things. | A stone, a silk scarf, a loaf of bread and a glass marble. | S 60 260 80 200 130 180 180 200 200 250 170 280 90 284 60 260 ; S 200 250 240 180 300 160 360 190 380 240 ; S 180 280 260 270 320 290 420 280 ; S 380 240 410 210 450 220 450 270 420 280 ; C 300 316 18
+- The stone. | Dots, chips and hard shadows. | D 90 230 104 216 124 206 144 222 110 246 130 250 160 240 170 256 96 262 ; L 140 200 150 214 144 226 ; H50,5 P 150 200 180 204 198 250 170 278 130 280 160 250
+- The scarf. | Long soft S lines, and high contrast. | S 240 180 250 220 240 268 ; S 270 168 286 220 276 272 ; S 300 162 316 220 316 286 ; S 330 172 346 230 350 288 ; H80,4 P 246 190 262 180 276 220 268 266 250 266 256 220 ; H80,4 P 304 180 320 190 332 230 334 284 320 284 322 226
+- The bread. | Cracks and crumbs. | S 390 236 404 246 396 262 ; S 412 222 424 238 416 258 ; S 434 224 442 240 436 262 ; D 370 300 384 306 398 298 410 310 426 300 ; H30,6 P 384 246 446 240 446 268 420 276 386 272
+- The marble. | A dot of light, and a bright spot in its shadow. | ~wC 294 310 4 ; H50,3 C 300 316 17 - C 304 322 13 ; H5,3 C 330 332 26 5 - C 326 332 9 2 ; L 40 340 460 340
+= A crowd in deep space | Put twelve figures into a real place. | Do they all stand on the ground?
+- A square with a point. | Houses left and right. | gL 40 160 460 160 ; L 40 40 160 124 ; L 160 124 160 186 ; L 40 330 160 186 ; L 460 40 340 124 ; L 340 124 340 186 ; L 460 330 340 186 ; L 160 186 340 186
+- Three big ones in front. | From behind, cut off by the edge of the page. | C 90 170 24 30 ; S 80 200 40 226 36 370 ; S 100 200 140 226 146 370 ; C 400 160 26 32 ; S 390 192 346 220 340 370 ; S 412 192 456 220 460 370
+- The middle ones. | Whole people who do something. | C 210 164 11 13 ; S 204 178 192 200 198 250 ; S 216 178 228 200 222 250 ; S 226 190 244 180 250 170 ; C 290 170 10 12 ; S 284 184 274 204 278 250 ; S 296 184 306 204 302 250 ; S 276 194 260 206 256 220
+- The small ones at the back. | Two strokes each. | C 180 160 4 5 ; S 178 166 174 186 176 200 ; S 182 166 186 186 184 200 ; C 240 160 4 5 ; S 238 166 234 184 236 196 ; S 242 166 246 184 244 196 ; C 320 160 4 5 ; S 318 166 314 186 316 200 ; S 322 166 326 186 324 200
+- What are they all looking at? | The brightest place in the picture. | ~yP 236 150 264 150 264 122 236 122 ; L 250 122 250 80 ; ~rP 250 80 276 88 250 96 ; H60,5 P 38 224 78 202 102 202 140 228 144 368 38 368 ; H60,5 P 348 222 388 194 412 194 454 222 458 368 342 368
+= One drawing in one hour | Plan a whole drawing. | Which part of the hour was too short?
+- Ten minutes: thumbnails and the big shapes. | Do not rush this. | tP 50 50 100 50 100 90 50 90 *3 60 0 ; gP 60 120 440 120 440 360 60 360 ; gL 60 240 440 240 ; gC 180 220 70 80 ; gC 330 270 50 40
+- Twenty minutes: the drawing. | Light lines. Check with your pencil. | S 150 160 120 200 120 270 150 300 / 220 300 / 246 270 240 200 214 160 / 150 160 ; C 182 160 32 8 ; S 122 210 90 200 80 240 110 270 124 262 ; C 330 270 48 40 ; S 330 232 334 218 346 210
+- Fifteen minutes: big shadows. | One tone everywhere. | H60,6 B 200 166 240 200 244 270 220 298 180 298 210 240 ; H60,6 C 332 272 46 38 - C 316 260 48 40 ; H5,5 P 220 302 300 306 290 316 160 316
+- Ten minutes: darkest darks. | Only the important places. | H-30,4 B 224 200 240 210 240 270 220 294 210 294 228 250 ; bS 150 302 190 306 222 302 ; bS 300 302 330 312 360 302 ; ~kC 182 160 26 5
+- Five minutes: stop and look. | From far away. Then sign it. | L 60 240 118 240 ; L 246 240 288 240 ; L 380 240 440 240 ; S 390 346 396 334 402 348 408 334 416 346
+= Break the rules | Choose one rule and break it well. | Does it look like a decision, and not like a mistake?
+- Wrong perspective. | A table from above and a jug from the side. | C 170 200 110 80 ; S 130 130 120 170 140 210 180 210 200 170 190 130 / 130 130 ; C 160 130 30 5 ; C 230 230 18 ; C 110 240 16
+- Two sides of one face. | At the same time. | S 380 70 330 90 320 150 / 300 190 / 324 196 330 240 370 270 420 250 440 180 430 100 380 70 ; S 380 70 372 130 / 356 170 / 380 176 376 230 370 270 ; S 334 136 350 126 362 138 350 146 334 136 ; ~kC 348 137 4 ; C 406 140 14 ; ~kC 406 140 5 ; S 344 220 366 226 396 214
+- Colors that do not fit. | A green shadow and a purple nose. | ~gB 382 72 430 102 438 180 420 248 372 268 378 230 / 382 176 / 358 170 / 374 130 ; ~vP 320 150 300 190 324 196 ; C 406 140 14 ; ~kC 406 140 5
+- And one thing completely right. | Otherwise nobody notices that you can draw. | ~rC 230 230 18 ; S 230 214 232 204 240 200 ; H50,4 C 232 232 17 - C 224 224 17 ; H5,3 C 246 252 20 4 ; ~wC 223 222 3
+@ Motorcycle | Ovals, metal, perspective and speed. Everything from this unit in one machine.
+# Masterpieces | Your last ten lessons. Take as long as you like.
+= Your street | Draw the place where you live. | Is there something in it that only you know?
+- The horizon and the point. | Stand at your window or on the corner. | gL 50 210 450 210 ; gC 280 210 4
+- The biggest edges. | Houses, road, sky. | L 60 60 200 150 ; L 200 150 200 250 ; L 60 350 200 250 ; L 450 90 340 164 ; L 340 164 340 246 ; L 450 340 340 246 ; L 200 176 260 200 ; L 260 200 260 220 ; L 340 190 300 202 ; L 300 202 300 220
+- Doors, windows, steps. | Count them. How many are there really? | P 80 110 110 126 110 180 80 176 ; P 130 140 156 154 156 194 130 190 ; P 80 220 110 218 110 316 80 338 ; P 134 216 160 214 160 280 134 298 ; P 370 160 400 142 400 186 370 194 ; P 420 130 440 118 440 176 420 180 ; P 390 220 424 222 424 318 390 290 ; P 356 218 372 218 372 256 356 254
+- What only your street has. | A crooked tree, a cat, a bicycle without a wheel. | S 300 270 306 220 296 180 ; S 316 270 316 220 322 184 ; C 306 160 38 32 ; C 220 290 14 ; L 220 290 244 288 236 268 216 270 ; L 236 268 234 262 ; ~kS 176 262 172 250 180 244 188 250 186 262
+- Light and shadow. | From one side. What time is it? | H60,6 P 342 166 448 94 448 336 342 246 ; H6,4 P 296 274 320 272 220 320 180 318 ; tS 90 60 110 46 136 52 150 40 180 50 ; tL 250 360 270 270
+= Somebody you love | Draw a portrait that takes a week. | Does it look like them when you squint?
+- Monday: look. | Only the slant, the proportions and the big shape. | gB 250 60 330 96 340 190 306 280 250 316 200 286 166 200 176 100 ; gL 240 60 256 316 ; gL 168 186 340 180
+- Tuesday: eyes. | A whole evening for two eyes. | S 186 184 206 168 230 184 208 194 186 184 ; S 270 182 292 166 316 180 294 190 270 182 ; ~hC 208 182 10 ; ~kC 208 182 5 ; ~hC 293 179 10 ; ~kC 293 179 5 ; ~wC 205 178 2 ; ~wC 290 175 2 ; bS 182 158 206 146 236 160 ; bS 264 158 294 144 322 156
+- Wednesday: nose and mouth. | Search for the soft edges. | S 244 180 232 224 242 240 256 244 270 238 276 224 ; bS 212 270 236 264 252 270 268 264 292 266 ; S 212 270 250 256 292 266 ; S 224 280 252 292 280 276
+- Thursday: hair, ears and neck. | Shapes, no strings. | S 172 200 150 160 160 80 220 36 300 40 350 90 358 170 338 210 ; S 176 150 200 110 260 90 310 110 332 160 ; S 206 292 204 340 160 370 ; S 296 288 300 340 350 370 ; S 168 180 154 176 156 210 172 224 ; S 340 176 354 170 354 206 336 220
+- Friday: shadows. | Slowly, in layers. | H60,5 B 310 120 336 170 326 240 290 290 256 314 280 260 292 220 316 190 ; H-40,6 B 162 160 166 84 220 40 300 44 346 92 354 170 336 160 310 108 260 88 200 108 176 146 ; H20,5 B 208 296 250 318 294 292 298 330 250 344 206 330
+- Saturday: leave it alone. Sunday: give it away. | That is the best part. | S 360 350 370 334 378 352 388 334 398 350 ; tL 356 362 420 360
+= A room full of memories | Draw a room from long ago. | Did you remember something new while drawing?
+- The room. | Not as it was, but as you remember it. | P 160 100 340 100 340 230 160 230 ; L 160 100 50 40 ; L 340 100 450 40 ; L 160 230 50 330 ; L 340 230 450 330
+- The biggest thing. | To a child everything was huge. | L 60 320 60 90 ; L 60 90 130 110 ; L 130 110 130 256 ; L 60 170 130 172 ; L 60 250 130 226 ; C 96 140 14 17 ; C 120 200 3
+- The window and what you saw there. | A special light. | P 210 116 290 116 290 180 210 180 ; L 250 116 250 180 ; S 210 160 230 146 260 162 290 150 ; tP 220 240 300 240 330 300 220 300
+- The small things. | A picture, a clock, a pair of slippers and somebody's chair. | P 176 126 196 126 196 150 176 150 ; C 320 130 11 ; S 330 270 326 210 350 190 390 196 410 220 420 300 ; S 330 270 340 290 400 310 420 300 ; S 340 250 370 244 404 256 ; C 270 320 14 6 -10 ; C 300 326 14 6 -10
+- What did it smell of? | You cannot draw that. Try it anyway. | tS 380 180 370 150 390 120 376 90 ; tS 400 184 394 150 414 126 400 100 ; H60,7 P 162 102 208 102 208 228 162 228 ; H6,6 P 60 326 160 232 340 232 440 326
+= A map of a country that does not exist | Invent coasts, mountains and a legend. | Would you like to travel there?
+- A coast. | Let your hand tremble. | S 120 90 170 70 220 84 260 60 320 80 380 70 420 110 400 160 430 210 410 270 360 300 320 340 270 320 220 350 160 320 120 330 80 280 100 220 70 160 100 130 120 90 ; tS 110 84 170 60 222 74 262 50 322 70 384 60 432 108
+- Mountains and forests. | Little signs, and always the same ones. | L 180 150 200 116 220 150 ; L 206 150 230 106 256 150 ; L 240 150 260 122 280 150 ; tL 200 116 206 134 ; tL 230 106 238 130 ; C 320 230 9 ; C 338 224 9 ; C 330 244 9 ; C 350 240 9 ; L 320 239 320 246 ; L 338 233 338 240 ; L 350 249 350 256
+- Rivers and roads. | Rivers run from the mountains to the sea, and never apart. | S 230 150 222 190 190 210 180 250 140 280 116 330 ; S 260 150 270 190 250 210 180 250 ; tS 200 280 260 270 300 280 350 200 380 120
+- Towns and a dragon. | Here be your own monsters. | P 194 276 206 276 206 286 194 286 ; L 192 276 200 266 208 276 ; P 374 112 386 112 386 122 374 122 ; L 372 112 380 102 388 112 ; S 40 200 50 184 60 200 ; S 30 214 44 196 40 180 26 176 ; S 440 330 450 314 460 330 ; S 420 334 430 318 438 332
+- Compass, scale and the edge. | Now it is official. | C 60 60 20 ; L 60 34 60 86 ; L 34 60 86 60 ; ~kP 60 34 66 56 60 60 54 56 ; L 340 366 440 366 ; L 340 360 340 372 ; L 390 360 390 372 ; L 440 360 440 372 ; tP 16 16 484 16 484 386 16 386
+= The biggest animal | Draw something bigger than your paper. | Does the paper feel too small?
+- An eye. | That is where you begin. | C 170 200 20 17 ; ~kC 170 202 10 ; ~wC 165 196 3 ; S 140 186 170 172 204 186 ; S 144 218 170 226 200 216
+- Skin round it. | Fold upon fold. | tS 130 174 170 158 216 174 ; tS 120 160 170 142 230 162 ; tS 134 230 170 242 212 228 ; tS 126 246 170 260 224 240
+- One big line that leaves the page. | The mouth of a whale. | bS 0 260 60 270 130 280 220 280 260 250 ; S 0 90 100 80 240 60 380 70 500 110 ; S 0 370 120 380 260 366 380 330 500 310
+- Grooves and barnacles. | They follow the form. | S 0 290 100 304 200 308 300 290 ; S 0 316 110 330 220 334 340 306 ; S 0 344 120 356 240 352 370 318 ; C 300 110 9 ; C 300 110 4 ; C 322 122 7 ; C 322 122 3 ; C 296 130 6 ; C 60 120 7 ; C 60 120 3
+- A diver. | Smaller than the eye. | ~kC 380 210 4 ; ~kS 384 212 400 216 412 224 ; S 412 224 424 222 ; S 412 224 422 230 ; S 390 214 384 222 ; tC 372 196 2 ; tC 376 186 3 ; tC 370 174 3 ; tC 377 160 4
+= The whole story in one picture | Draw a fairy tale without words. | Do people find a new thing every time they look?
+- Which story? | Choose the moment just before everything changes. | gP 50 40 450 40 450 360 50 360 ; gL 170 40 170 360 ; gL 330 40 330 360
+- The main thing. | A little house in a big wood. | P 280 250 280 190 360 190 360 250 ; S 268 196 300 140 320 126 340 140 372 196 ; ~yP 296 206 316 206 316 226 296 226 ; P 330 250 330 210 348 210 348 250 ; P 338 142 338 116 350 116 350 156 ; S 344 110 350 96 340 84 354 70
+- The wood. | Trees that nearly have faces. | S 70 360 90 240 70 120 60 40 ; S 130 360 120 250 130 140 150 40 ; S 126 160 170 130 190 90 ; S 74 140 50 110 ; C 100 190 9 12 ; S 86 226 100 236 114 226 ; S 420 360 412 240 420 130 410 40 ; S 450 130 420 150 ; S 412 160 380 120 372 80
+- Two children and a trail. | Small, from behind, hand in hand. | C 180 278 8 10 ; S 174 288 168 310 172 334 ; S 186 288 192 310 188 334 ; C 212 286 7 9 ; S 206 296 200 314 204 336 ; S 218 296 224 314 220 336 ; S 190 300 196 306 204 304 ; D 170 350 150 356 230 320 246 300 262 284 276 268
+- Someone at the window. | You only see her when you look for her. | ~kS 300 226 302 214 306 210 310 214 312 226 ; ~kP 300 210 306 200 312 210 ; C 150 100 5 ; C 162 100 5 ; ~kC 150 100 2 ; ~kC 162 100 2
+- The dark between the trees. | It brings out the house. | H80,5 P 132 142 168 132 260 120 268 190 278 200 278 246 200 268 130 260 ; H80,5 P 372 90 408 120 412 240 364 250 372 196 340 136 356 110
+= Your hand at work | Draw the hand that is drawing. | Whose hand is drawing whose?
+- A pencil. | A long slant across the paper. | L 80 330 96 300 ; L 80 330 110 312 ; L 96 300 330 70 ; L 110 312 344 86 ; S 96 300 104 302 110 312 ; L 330 70 344 86 ; tL 104 304 336 78
+- Two fingers and a thumb. | They meet close to the tip. | S 160 234 150 200 180 170 230 160 280 180 ; S 160 234 176 238 190 222 / 220 206 250 220 ; S 168 262 190 280 230 276 270 250 ; S 168 262 158 250 170 238 ; S 176 262 186 252 184 240
+- The rest of the hand. | It lies on the paper. | S 280 180 340 210 390 270 440 300 ; S 230 276 240 310 280 330 340 334 400 360 ; S 206 280 210 306 240 312 ; S 250 312 262 330 280 332
+- Nails, wrinkles, light. | You are an expert now. | S 154 214 164 202 176 206 170 220 ; S 172 256 184 260 188 270 176 272 ; tS 226 164 234 172 238 184 ; tS 262 172 268 182 270 194 ; tS 210 270 216 262 218 252 ; H50,5 B 200 262 240 270 280 250 320 260 360 300 340 326 280 322 240 300 ; H5,4 P 200 312 250 330 340 340 390 362 240 350
+- What is it drawing? | Your very first lesson: one line. | bL 30 350 80 330 ; S 30 350 20 356
+= Ten years from now | Draw yourself in ten years. | Are you laughing in the picture?
+- Where are you standing? | Horizon, ground and sky. | S 50 240 160 220 280 236 450 216 ; S 50 340 200 326 450 344
+- You. | From the front and right in the middle: this is your picture. | C 250 120 26 32 ; S 234 148 206 166 210 240 214 280 ; S 266 148 294 166 290 240 286 280 ; S 214 280 210 320 214 350 ; S 246 284 244 320 244 350 ; S 254 284 256 320 256 350 ; S 286 280 290 320 286 350 ; ~kC 241 118 3 ; ~kC 260 118 3 ; S 238 134 250 142 264 134 ; S 226 110 226 88 252 80 276 90 276 112
+- What are you holding? | A tool, a hand, a book or a dog's lead. | S 206 168 180 200 186 236 ; S 214 186 196 204 200 234 ; C 192 244 8 ; S 294 168 320 200 318 236 ; S 286 186 304 204 304 234 ; C 312 244 8 ; S 312 252 330 280 356 296
+- Who else is there? | They do not have to be people. | S 356 296 370 284 400 284 420 296 / 420 330 ; S 356 296 344 280 330 290 338 306 360 310 ; L 366 310 364 338 ; L 376 312 376 338 ; L 408 310 408 338 ; S 420 296 440 280 446 260 ; ~kC 344 292 2 ; C 130 262 14 17 ; S 122 278 110 300 112 340 ; S 138 278 150 300 148 340 ; S 146 292 170 270 186 250
+- What is behind you? | Everything you have learned. | tP 80 200 80 160 116 160 116 196 ; tL 74 162 98 140 122 162 ; tC 390 160 20 24 ; tL 390 184 390 216 ; tC 420 80 18 ; tS 300 60 310 52 320 60 330 52 340 60 ; tS 140 90 160 76 184 84 196 70 220 80
+= Number five hundred | Do lesson one again. | Put it next to your first sheet. What do you see?
+- One dot. | You did this once before. | D 100 200
+- A second one. | And you knew nothing yet about eyes, horses or the horizon. | D 400 200
+- One line. | Slowly. Shoulder, elbow, breath. | bL 100 200 400 200
+- And now it is a horizon. | Put on it whatever you want. | S 180 200 184 170 180 150 ; C 180 126 26 30 ; P 260 200 260 160 310 160 310 200 ; L 254 162 285 134 316 162 ; E 360 200 26 26 -90 180
+- Write today's date on it. | This is not the end. This is what drawing looks like now. | S 330 330 340 312 350 334 360 312 370 330 ; tL 326 344 430 340
+@ Dragon in flight | The last project. No help, no hurry. Make it yours.

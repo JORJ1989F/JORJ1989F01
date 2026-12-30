@@ -1,0 +1,300 @@
+## Animals | They never sit still, so learn to be quick.
+# Animals from ovals | Two or three ovals make almost every animal.
+= Two ovals and a neck | Learn the plan that fits nearly every animal. | Could you turn it into three different animals?
+- The chest. | An oval that leans forward. | gC 170 190 52 62 20
+- The hips. | A smaller one. | gC 340 195 46 52 -15
+- Join them. | The back dips a little and the tummy hangs. | S 160 130 250 140 340 144 ; S 185 250 260 252 330 246
+- Head and neck. | A small oval on two lines. | gC 80 100 34 22 -30 ; S 95 78 130 100 160 130 ; S 100 122 125 150 135 180
+- Legs like sticks. | A dot for every joint. | L 160 245 165 290 158 350 ; L 195 245 196 292 192 350 ; L 330 245 345 290 332 350 ; L 362 235 380 285 366 350 ; D 165 290 196 292 345 290 380 285
+= A sleeping cat | One bean and one ball. | Could you fall asleep looking at it?
+- A big bean. | The whole body, rolled up. | S 110 260 90 190 150 130 260 120 370 160 410 240 380 300 280 320 170 312 110 260
+- The head. | A ball on the paws. | ~wC 160 250 58 48 -10
+- Ears. | Two soft triangles. | L 118 220 116 180 148 204 ; L 172 204 196 178 208 220
+- The tail. | It comes round and covers the nose. | S 385 295 340 340 230 345 170 320 160 305 ; S 372 278 330 312 240 322 200 304 190 288
+- Closed eyes, nose. | Two smiles and a tiny triangle. | S 128 252 138 260 150 254 ; S 170 250 182 256 194 248 ; ~pP 154 268 168 266 162 276
+- The curve of the back. | One fold and some fur. | S 230 180 300 190 340 240 ; tS 250 140 262 146 272 142 ; tS 320 160 330 168 342 166 ; tS 380 220 382 232 390 240
+= A standing horse | Long legs, deep chest. | Are the legs as long as the body is deep?
+- Two ovals and a dip. | The chest is the bigger one. | gC 190 170 48 56 ; gC 330 165 46 50 ; S 180 116 250 128 330 115 ; S 200 226 260 224 320 212
+- Neck and head. | A thick neck and a long wedge. | S 215 118 170 60 130 40 ; S 145 180 125 130 110 95 ; S 130 40 100 45 70 100 62 118 78 126 100 110 118 90 ; L 128 42 124 22 140 36
+- Front legs. | Knees are halfway. They bend forward. | S 165 215 162 270 156 330 ; S 185 222 178 270 172 330 ; L 154 330 150 346 178 346 173 330 ; S 205 225 208 270 200 325 ; S 222 222 222 270 214 325 ; L 199 325 196 340 220 340 215 325
+- Back legs. | They bend the other way. | S 320 210 335 250 346 278 330 330 ; S 372 185 368 240 362 280 346 330 ; L 328 330 324 346 350 346 347 330 ; S 345 215 362 245 382 272 372 325 ; S 378 190 390 240 398 272 388 325 ; L 371 325 368 340 394 340 389 325
+- Mane and tail. | They fall. | S 140 38 150 60 170 90 165 70 185 105 180 85 205 120 ; S 374 140 410 160 415 220 400 280 ; S 372 150 395 180 398 230 392 270 ; C 96 78 3
+- Shade the far legs. | Now they are on the other side. | H80,5 P 206 226 222 224 222 270 214 324 200 324 208 270 ; H80,5 P 346 216 378 192 390 240 398 272 388 324 372 324 382 272 362 245
+= A cow | A box with a leg at every corner. | Does she look heavy?
+- A long box. | Cows have flat backs. | gP 130 120 370 120 370 250 130 250
+- Round off the box. | The tummy hangs in the middle. | S 130 130 160 116 280 120 370 122 385 160 378 230 ; S 128 130 122 180 140 230 ; S 140 230 220 268 310 262 345 240
+- The head. | A shorter box, held low. | S 130 130 100 116 / 92 100 / 72 108 / 58 180 62 200 90 204 104 190 / 118 160 130 190 ; C 78 196 18 12 ; D 72 194 84 194 ; C 82 138 3 ; S 104 112 128 104 136 118 112 126
+- Legs. | Straight and square. | S 145 235 146 290 142 340 ; S 172 250 170 290 168 340 ; L 140 340 170 340 ; S 340 240 352 290 344 340 ; S 378 225 380 290 372 340 ; L 342 340 374 340 ; tS 185 256 184 290 184 330 ; tS 205 262 204 290 204 330 ; tS 315 258 320 290 316 330
+- Udder and tail. | Between the back legs. | ~pB 290 262 / 296 284 330 284 / 334 250 / 290 262 ; S 382 140 404 170 402 250 ; S 396 250 402 280 412 252
+- Patches. | Like islands on a map. They bend round the body. | ~kB 200 118 260 120 280 160 240 190 210 170 ; ~kB 330 122 384 140 380 190 345 170 ; ~kB 150 200 190 210 200 250 160 240
+= An elephant | Draw something huge and gentle. | Does it look as if the ground would shake?
+- One big ball and one smaller one. | Body and head. | gC 300 180 110 90 ; gC 150 140 58 54
+- The back. | Up over the head, a dip, then a great arch. | S 110 110 140 86 185 92 205 125 260 95 340 95 400 150 410 230
+- The trunk. | It starts between the eyes. It gets thinner, and has a curl at the end. | S 110 110 92 150 88 220 98 290 85 320 60 312 ; S 140 190 128 230 130 290 112 338 70 340 58 326 60 312
+- The ear. | A map of Africa. | S 160 100 205 95 230 130 225 180 200 220 178 190 165 160 160 100
+- Legs like pillars. | Flat feet, and hardly any ankle. | L 195 245 198 345 250 345 252 262 ; S 252 262 300 275 345 260 ; L 345 255 350 345 402 345 408 230 ; tL 262 268 266 335 300 335 302 272
+- Tusk, eye, toes and wrinkles. | Wrinkles go across the trunk. | S 128 196 112 222 92 232 ; S 138 204 126 236 92 232 ; C 126 138 4 ; S 203 345 210 336 218 345 226 336 234 345 242 336 248 345 ; tS 90 200 108 206 126 202 ; tS 90 230 110 238 128 234 ; tS 94 260 112 268 130 262 ; S 404 160 424 210 418 260
+= A bear on all fours | Hump, big head, small ears. | Is the shoulder the highest point?
+- Two ovals. | The front one is higher. | gC 190 190 75 72 ; gC 335 215 68 62
+- The back. | Over the shoulder hump and down. | S 130 130 170 108 220 118 280 150 340 150 400 190 405 240
+- The head. | Low and wide, with a short nose. | S 130 130 100 125 75 150 / 45 178 42 196 62 206 / 95 210 125 220 ; C 48 186 7 5 ; C 84 164 3 ; C 112 122 14 12
+- Legs. | Thick, and the feet turn in. | S 135 230 130 290 112 330 / 165 338 / 178 290 185 262 ; S 205 262 212 300 200 332 / 246 334 / 244 290 250 268 ; S 320 270 322 300 308 334 / 368 336 / 376 300 396 260 405 240
+- The tummy. | Shaggy underneath. | S 185 262 215 272 250 268 280 276 320 270
+- Fur and claws. | Short strokes, thick at the neck. | S 112 332 116 340 ; S 124 334 128 342 ; S 138 336 142 344 ; S 310 335 314 343 ; S 324 336 328 344 ; S 160 130 172 140 178 132 ; S 200 140 214 150 220 142 ; S 160 220 172 230 180 222 ; S 300 180 314 188 322 180 ; S 350 200 362 210 370 202
+= A dog that sits | Build a triangle that wags. | Is the back one long slope?
+- Head, chest, hips. | Three balls going down a slope. | gC 160 95 40 36 ; gC 190 185 50 58 ; gC 270 270 60 55
+- The back. | One curve from the neck to the tail. | S 190 70 235 130 290 190 335 260 330 320
+- The front. | Straight down from the chin to the paws. | S 150 130 145 190 162 250 160 330 ; S 195 240 190 290 192 330 ; L 160 330 140 336 142 346 194 346 192 330
+- The bent back leg. | A big round thigh and a long foot. | S 245 230 225 280 250 325 / 215 334 218 346 / 330 346 / 338 300 335 260
+- Head. | A box for the nose, an ear that flops. | S 190 70 165 55 130 62 118 82 / 80 92 74 112 92 124 / 130 130 150 130 ; ~kC 78 96 9 7 ; C 134 86 4 ; S 168 62 196 80 200 120 180 128 166 100 168 62 ; S 92 114 110 116 124 108
+- Tail and collar. | Movement lines beside the tail. | S 332 315 370 310 395 270 ; S 326 330 380 326 404 274 395 270 ; S 148 134 175 146 212 130 ; tS 410 250 420 262 424 278 ; tS 380 246 388 240 396 238
+= A rabbit | A big egg and a small egg. | Is it ready to run?
+- The body. | A fat egg, pointed at the front. | gC 280 240 105 78 -8
+- The head. | A small egg that looks forward. | gC 145 170 48 38 15
+- One line round both. | Down the forehead, over the back. | S 165 130 200 160 260 155 340 170 388 230 380 300 330 330 ; S 110 150 95 175 108 200 150 212 165 240 170 290
+- Ears. | Long leaves, laid back. | S 150 132 160 80 200 40 222 48 215 95 180 142 ; tS 162 125 175 85 208 56 ; S 180 140 215 100 252 85 262 98 235 135 200 158
+- Legs. | The back foot is as long as the head. | S 300 240 250 260 245 310 275 330 / 330 340 / 220 344 212 332 250 322 ; S 170 290 160 330 / 140 342 / 185 344 192 300
+- Eye, nose, whiskers, tail. | The eye sits high up at the side. | ~kC 135 160 6 ; S 98 172 104 180 98 186 ; tS 108 186 80 184 60 190 ; tS 110 192 84 198 66 208 ; ~wB 380 250 402 238 418 254 412 278 388 284
+= A mouse | Tiny, round and quick. | Are the ears nearly as big as the head?
+- One drop shape. | Head and body in one. | S 90 240 130 200 200 160 300 150 370 200 380 260 330 290 200 290 120 268 90 240
+- Big round ears. | One in front of the other. | ~pC 185 150 32 36 -10 ; C 188 152 20 24 -10 ; E 150 158 26 30 -150 200 -10
+- The tail. | As long as the mouse. | S 376 250 430 240 460 190 440 140 400 130 ; S 380 262 440 250 470 190 446 132 400 130
+- Feet. | Pink, thin, with little toes. | S 160 284 150 306 / 130 312 / 172 312 176 290 ; S 300 290 290 306 / 262 314 / 330 314 336 288
+- Eye, nose, whiskers. | Black and shiny. Leave a dot of white. | ~kC 142 218 8 ; ~wC 140 215 2.5 ; ~pC 90 240 6 5 ; tS 104 246 70 236 44 240 ; tS 106 250 74 252 50 262 ; tS 108 254 84 268 66 284
+- Fur. | A few short strokes along the back. | tS 220 162 230 170 240 166 ; tS 270 158 282 166 292 162 ; tS 320 176 330 186 342 184 ; tS 350 220 356 232 366 236
+@ Clever fox | You know the ovals. Now find them inside this one.
+# Animal faces | Same bones, different noses.
+= The cross on the ball | Place a face on any animal. | Do the eyes sit on the curved line?
+- A ball. | The skull. | gC 250 180 100
+- A muzzle. | A smaller ball or a box, stuck on the lower half. | gC 250 235 50 38
+- A curved cross. | It shows where the animal is looking. | gE 250 180 24 100 0 -180 ; gE 250 180 100 24 90 180
+- Eyes on the line, nose on the muzzle. | Everything has its place now. | ~kC 200 196 9 ; ~kC 285 198 9 ; ~kB 220 222 232 214 248 222 234 234 ; S 234 234 234 248 215 258 ; S 234 248 254 258 270 250
+- Three pairs of ears. | Try a cat, a dog and a bear. Only the ears change. | L 170 120 160 50 220 84 ; L 280 84 340 50 330 120 ; tS 160 130 110 120 105 190 140 210 ; tS 340 130 390 120 395 190 360 210
+= A dog from the front | Fit a long nose onto a flat page. | Does the nose come towards you?
+- Skull and muzzle. | The muzzle covers a third of the skull. | C 250 150 90 82 ; ~wC 250 220 52 44
+- Nose. | A rounded triangle right on top of the muzzle. | ~kB 222 190 250 182 278 190 268 208 250 214 232 208 ; tS 236 190 244 187 252 187
+- Mouth. | A line down and two hooks. | S 250 214 250 236 222 250 200 240 ; S 250 236 278 250 300 240 ; ~pB 236 246 / 234 278 250 288 266 278 / 264 246 / 236 246
+- Eyes. | On each side of the top of the muzzle. | ~kC 212 158 9 ; ~kC 288 158 9 ; S 198 144 210 138 224 144 ; S 276 144 290 138 302 144
+- Ears. | They hang from the corners of the skull. | S 185 95 140 100 118 170 135 225 165 215 170 150 ; S 315 95 360 100 382 170 365 225 335 215 330 150
+- Fur. | Follow the shape: out from the nose, up over the head. | tS 250 90 250 110 248 130 ; tS 230 94 234 112 238 128 ; tS 270 94 266 112 262 128 ; tS 180 190 172 205 175 220 ; tS 320 190 328 205 325 220
+= A cat from the side | Find the straight line in a cat's nose. | Is the chin underneath the nose?
+- A ball and a small box. | The box is short. Cats have flat faces. | gC 270 170 90 82 ; gP 160 170 200 165 205 230 165 228
+- Forehead, nose, chin. | Three soft steps. | S 215 100 190 135 180 160 / 160 178 / 158 192 / 168 205 164 222 182 236 220 246
+- The ear. | One big triangle with a fold at the bottom. | L 235 92 250 30 305 100 ; tS 252 50 262 80 282 100
+- The eye. | From the side it is a wedge. | S 188 160 204 148 218 154 ; S 218 154 212 174 194 178 188 160 ; ~kB 196 156 202 164 198 174 193 164
+- Neck and cheek. | The cheek is a curve of fur. | S 305 100 350 150 370 230 380 320 ; S 220 246 250 270 252 330 ; S 235 200 250 220 240 242
+- Whiskers and stripes. | Whiskers start on the pad beside the nose. | tS 178 204 140 200 100 210 ; tS 180 210 145 215 110 232 ; tS 184 216 156 230 130 250 ; S 250 120 270 128 290 122 ; S 270 160 300 166 320 158 ; S 275 200 305 208 330 200
+= A horse's head | Draw a long wedge with big planes. | Is the cheek a big round plate?
+- A ball and a box. | The cheek and the muzzle. | gC 220 130 62 ; gP 90 250 140 282 215 192 165 130
+- The front line. | Long and nearly straight. | S 205 58 180 110 135 190 98 240 90 262
+- Muzzle and chin. | Soft lips and a round nostril. | S 90 262 88 282 106 298 128 292 / 140 300 152 290 156 272 ; C 106 262 8 11 -30 ; S 112 284 128 280 140 284
+- The jaw. | It swings back in a big curve. | S 156 272 190 230 220 200 262 180 282 140
+- Eye and ears. | The eye is high and at the side. The ears are pointed. | ~kC 192 118 9 7 30 ; S 178 108 192 102 208 112 ; S 205 58 200 20 222 8 236 40 232 62 ; S 236 60 244 26 262 20 268 50 258 72
+- Neck and mane. | Strong as a tree. | S 268 66 330 120 380 220 400 340 ; S 262 180 270 240 260 340 ; S 215 40 190 50 180 86 200 76 ; S 270 60 300 110 320 130 ; S 290 86 318 140 335 160 ; S 320 114 345 170 360 190 ; S 346 150 368 210 380 240
+= An eagle | Hook, frown and feathers. | Does it look proud?
+- A ball with a hook. | Beaks are as thick as they are long. | gC 270 160 80 ; S 195 130 150 128 112 160 118 210 ; S 118 210 130 188 160 186 200 196
+- The mouth line. | It goes back under the eye. | S 128 184 170 172 215 178 ; C 160 146 5 3
+- The eye. | A round eye under a heavy ledge. | ~yC 232 146 13 ; ~kC 230 146 6 ; bS 200 126 230 124 256 138
+- Head and neck. | Flat on top. | S 195 130 220 92 275 80 335 105 365 170 385 260 ; S 200 196 215 230 205 290
+- Feathers. | Pointed, in rows, longer as they go down. | L 260 110 272 128 280 108 294 128 302 112 ; L 290 150 302 172 312 150 324 174 334 154 ; L 256 190 266 214 278 192 290 216 302 194 316 220 328 198 ; L 240 240 250 266 264 242 276 270 290 246 304 274 318 250 332 278 346 254 ; L 205 290 220 314 236 290 252 318 268 292 286 320 302 294 320 322 338 296 356 322 385 260
+- Dark under the beak and the ledge. | That makes the frown. | H40,4 P 200 128 232 126 256 140 246 142 230 132 204 134 ; H60,4 P 122 206 132 190 160 188 198 198 206 212 160 204
+= A lion | A small face in a big mane. | Is the nose wide?
+- Skull and muzzle. | Longer than a cat's. | gC 250 165 72 ; gC 250 222 42 36
+- The long nose. | Two lines that spread out into a wide tip. | S 228 150 232 185 220 208 ; S 272 150 268 185 280 208 ; ~nB 220 208 250 202 280 208 268 222 250 230 232 222
+- Eyes. | Small and serious, close to the nose. | S 192 158 206 148 222 160 208 166 192 158 ; S 278 160 294 148 308 158 292 166 278 160 ; ~kC 208 158 5 ; ~kC 292 158 5
+- Mouth and beard. | Heavy lips. | S 250 230 250 244 225 256 206 244 ; S 250 244 275 256 294 244 ; S 220 262 235 290 250 298 265 290 280 262
+- Ears. | Round, and half lost in the mane. | S 186 112 168 90 185 74 206 96 ; S 314 112 332 90 315 74 294 96
+- The mane. | Locks that all start at the face and fall outwards. | S 200 90 170 40 210 30 ; S 230 78 225 30 260 22 ; S 270 78 290 30 325 45 ; S 305 95 350 60 370 100 ; S 325 130 390 120 395 170 ; S 326 170 395 190 385 240 ; S 316 210 380 260 350 300 ; S 295 255 340 320 300 345 ; S 262 296 270 350 240 360 ; S 225 290 200 345 175 320 ; S 200 250 140 300 130 250 ; S 182 205 110 230 110 180 ; S 176 165 105 150 118 105 ; S 182 125 130 80 165 60
+= A pig, a cow, a sheep | Change one plan into three faces. | Can you still tell them apart without the ears?
+- Three balls. | All alike. | gC 100 180 52 ; gC 250 180 52 ; gC 400 180 52
+- A pig: a disc in the middle. | The nose is a plug. | ~pC 100 200 24 18 ; D 93 200 107 200 ; C 80 172 3 ; C 120 172 3 ; S 64 142 50 118 78 128 ; S 136 142 150 118 122 128
+- A cow: a wide box below. | The nose is as wide as the face. | C 250 226 36 24 ; D 238 224 262 224 ; C 226 176 4 ; C 274 176 4 ; S 204 154 172 150 176 172 202 176 ; S 296 154 328 150 324 172 298 176 ; S 226 132 220 108 232 100 ; S 274 132 280 108 268 100
+- A sheep: a narrow egg. | The wool does the rest. | C 400 200 26 44 ; S 392 224 400 230 408 224 ; S 400 230 400 238 ; C 388 192 3 ; C 412 192 3 ; S 374 188 350 192 352 206 376 200 ; S 426 188 450 192 448 206 424 200 ; S 372 172 360 150 378 142 380 124 402 128 416 118 428 138 442 146 430 170
+- Compare them. | Three noses. That is the whole trick. | S 60 180 52 200 60 220 100 236 140 220 148 200 140 180 ; S 205 160 200 200 216 236 ; S 295 160 300 200 284 236
+= An owl | Two discs and a hook. | Is it looking right at you?
+- A wide, flat head. | Hardly any neck. | S 130 330 120 210 140 120 200 80 300 80 360 120 380 210 370 330
+- Two big discs. | They touch in the middle. | C 200 170 55 58 ; C 300 170 55 58
+- Eyes. | Huge. The lid cuts off the top. | ~yC 208 172 26 ; ~yC 292 172 26 ; ~kC 210 172 14 ; ~kC 290 172 14 ; ~wC 205 166 4 ; ~wC 285 166 4 ; bS 178 158 206 146 236 164 ; bS 322 158 294 146 264 164
+- The beak. | A small hook between the discs. | ~hB 242 178 / 250 172 258 178 / 256 208 250 216 244 208 / 242 178
+- Feathers in the discs. | They fan out from the eyes. | tL 170 160 152 150 ; tL 168 180 148 184 ; tL 176 202 160 216 ; tL 196 212 190 226 ; tL 330 160 348 150 ; tL 332 180 352 184 ; tL 324 202 340 216 ; tL 304 212 310 226 ; tL 190 130 184 116 ; tL 310 130 316 116
+- Tufts and chest. | Small arrows in rows. | L 165 100 150 60 200 80 ; L 335 100 350 60 300 80 ; L 180 260 188 272 196 260 *5 34 0 ; L 197 288 205 300 213 288 *4 34 0 ; L 180 314 188 326 196 314 *5 34 0
+= Teeth | Draw an open mouth. | Do the big teeth fit between each other?
+- The upper jaw. | A long wedge. | S 380 110 300 90 200 100 110 130 / 92 150 100 164 / 180 168 280 180 340 200
+- The lower jaw. | It opens from a point near the ear. | S 340 200 270 230 180 262 130 268 / 120 284 140 300 / 230 300 330 270 385 230
+- Four big teeth. | The lower ones sit in front of the upper ones. | ~wB 128 164 / 134 206 / 150 166 / 128 164 ; ~wB 140 268 / 154 226 / 164 264 / 140 268
+- A row of small ones. | Bigger towards the back. | L 170 168 178 182 186 168 196 184 206 170 218 188 230 172 244 192 258 176 274 198 290 182 ; L 180 262 188 248 196 258 206 242 216 254 228 238 240 246 254 230 268 238 284 224
+- Tongue, eye and wrinkles. | Skin folds up over the nose when it snarls. | ~pB 330 214 / 270 222 200 236 / 230 240 290 232 / 330 214 ; ~yC 280 120 11 8 -10 ; ~kC 280 120 4 ; bS 258 108 282 104 304 116 ; S 180 112 190 126 184 140 ; S 200 106 212 122 206 138 ; S 222 102 234 118 230 134 ; ~kC 108 144 12 9
+@ Lion with a wild mane | You drew the bones of this face. Now give it all the hair it wants.
+# Birds | An egg, a head and a direction.
+= The egg on two sticks | Draw any small bird. | Is it balanced over its feet?
+- A tilted egg. | The slant is the mood: upright is alert. | gC 240 190 105 66 -32
+- A ball for the head. | It sits deep in the shoulders. | gC 150 115 40
+- One outline. | Forehead, back, tail. Then throat and tummy. | S 112 108 130 78 165 76 200 105 270 150 330 215 / 420 290 / 405 302 / 310 262 250 270 180 240 140 180 122 140 112 108
+- Beak and eye. | The beak points to the middle of the eye. | P 114 106 84 116 116 124 ; ~kC 146 108 5
+- Wing. | A long leaf along the side. | S 185 140 250 160 320 225 340 256 / 270 240 210 210 185 140 ; S 215 170 260 200 320 240 ; S 205 188 245 218 290 236
+- Legs. | From the middle of the egg. Three toes forward, one back. | L 225 262 215 325 ; L 250 266 246 325 ; L 215 325 190 334 ; L 215 325 200 340 ; L 215 325 232 334 ; L 246 325 222 336 ; L 246 325 236 342 ; L 246 325 266 332
+= Wings that open | Understand a wing. | Can you find the arm inside it?
+- Three bones. | Shoulder, elbow, wrist. It is an arm. | bL 100 250 170 170 250 210 380 90 ; D 170 170 250 210
+- The front edge. | A curve over the bones. | S 100 250 150 160 200 170 260 180 320 120 400 70
+- Long feathers from the hand. | They fan out. | S 380 88 430 130 450 190 ; S 360 104 410 160 425 230 ; S 335 126 382 190 392 260 ; S 310 150 350 215 356 285 ; S 285 175 318 240 318 300
+- Shorter ones from the arm. | They lie side by side. | S 250 208 282 262 280 306 ; S 225 200 250 262 244 306 ; S 200 188 218 256 210 302 ; S 172 176 186 250 176 296 ; S 140 206 154 256 146 284
+- Round off the ends. | One bump for each feather. | S 400 70 446 120 450 190 440 196 425 200 / 425 230 414 240 396 236 / 392 260 380 272 360 264 / 356 285 340 298 320 286 / 318 300 300 312 282 296 / 280 306 262 316 246 298 / 244 306 228 314 212 296 / 210 302 194 308 178 288 / 176 296 160 298 146 284 100 250
+- A row of small feathers on top. | They hide the roots of the long ones. | S 130 214 142 226 156 214 170 224 184 212 200 224 216 214 232 228 250 222 268 232 280 212 296 214 304 194 320 192 330 172 346 168 354 148 370 142
+= A bird in flight | Two wings and one line. | Does it go up or down?
+- The line of the body. | From the beak to the tail. | gS 90 230 200 200 330 180 420 190
+- A slim egg on the line. | And a small head. | S 100 226 130 205 200 180 290 172 400 180 / 425 170 / 418 192 / 428 210 / 390 200 300 215 200 232 130 238 100 226 ; L 100 226 78 230 104 234 ; ~kC 122 220 3
+- The near wing. | Up and back. | S 190 182 215 120 270 60 340 30 / 330 60 / 345 70 / 325 90 / 336 104 / 310 118 / 316 134 290 168
+- The far wing. | Thinner, because it is behind. | S 205 180 190 120 150 70 90 50 / 110 82 / 104 96 / 130 120 160 176
+- Feathers. | A few lines that follow the edges. | tS 215 150 262 90 325 50 ; tS 235 160 280 108 322 84 ; tS 255 165 292 128 320 110 ; tS 190 150 165 110 120 74
+- Air. | Two little lines under the wings. | tS 180 290 220 282 260 288 ; tS 250 310 290 302 330 308
+= A duck | A boat with a head. | Would it float?
+- A boat shape. | Turned up at the tail. | S 130 230 150 290 220 320 320 310 380 260 / 420 200 / 370 215 290 200 200 210 150 215
+- Neck and head. | An S, and then a ball. | S 130 230 128 180 140 140 130 110 150 78 190 76 210 105 200 140 190 170 210 208
+- The beak. | A flat shovel. | ~oB 132 108 / 100 118 80 132 / 100 140 134 130 / 132 108 ; S 88 131 110 128 132 122
+- Eye, ring and wing. | The ring goes round the neck. | ~kC 166 104 5 ; S 134 160 165 170 196 156 ; S 134 170 165 180 194 166 ; S 210 230 290 215 370 240 / 330 280 260 284 210 230 ; S 260 262 310 262 350 252
+- Water. | Rings, and a broken reflection. | S 80 312 130 306 160 312 ; S 380 306 420 300 460 306 ; S 130 336 220 344 330 338 ; tS 170 356 250 362 340 354
+= A rooster | Comb, chest and fountain. | Does the tail go higher than the head?
+- A heart on its side. | Chest to the left, tail to the right. | gS 150 200 140 260 200 310 280 290 330 220 270 210 210 220 150 200
+- Neck and head. | The neck feathers hang over the back. | S 165 110 150 150 140 200 145 250 190 300 250 310 ; S 205 110 220 160 250 200 280 215 ; S 165 110 170 85 195 80 206 95 205 110
+- Comb, beak and beard. | Soft fingers. | ~rB 172 88 / 160 62 176 70 / 178 46 192 62 / 202 42 208 66 / 226 60 / 206 92 / 172 88 ; P 166 100 140 108 166 114 ; ~rB 170 118 160 136 172 144 180 128 ; ~kC 184 98 4
+- The tail. | Long curves that rise and fall over. | S 280 215 300 130 360 80 430 110 440 170 ; S 285 220 330 150 390 130 430 170 430 220 ; S 290 230 340 190 390 190 410 230 400 270 ; S 280 250 330 235 370 250 370 290 ; S 278 210 280 130 320 60 380 40
+- Feathers on neck and wing. | Pointed on the neck, round on the wing. | S 170 140 172 170 168 190 ; S 185 140 192 175 190 200 ; S 200 140 212 180 214 206 ; S 195 240 240 235 280 260 250 285 210 276 195 240 ; S 215 252 240 252 258 264
+- Legs with spurs. | Strong, with long toes. | L 220 308 214 350 ; L 250 305 250 350 ; L 214 350 190 358 ; L 214 350 200 364 ; L 214 350 232 360 ; L 250 350 228 362 ; L 250 350 244 366 ; L 250 350 270 360 ; L 215 338 226 334
+= A parrot on a branch | Draw a bird that hangs on. | Can the claws really hold?
+- The branch first. | He needs something to hold. | S 60 290 180 270 300 280 440 250 ; S 60 306 180 288 300 298 440 270
+- A long egg, upright. | And a big head. | S 200 70 180 110 185 180 210 250 250 285 ; S 270 75 300 130 305 200 280 260 270 282
+- The beak. | Two hooks, the lower one small. | S 200 70 222 45 260 50 270 75 ; ~hB 200 78 / 170 82 160 112 / 178 104 194 112 / 200 78 ; S 180 106 184 122 196 118
+- Eye and cheek. | A bare patch with fine lines. | C 218 82 13 ; ~kC 218 82 5 ; tS 196 98 212 104 228 98 ; tS 198 106 214 112 230 106
+- Wing and tail. | The tail hangs far below the branch. | S 285 120 310 190 290 260 250 262 / 235 190 260 130 285 120 ; S 252 170 270 180 292 172 ; S 246 205 268 214 298 204 ; S 255 296 250 340 240 376 ; S 285 296 282 340 262 380 ; S 240 376 252 370 262 380 ; tS 270 298 266 340 252 370
+- Claws. | Two toes in front, two behind. | S 225 268 218 282 222 298 ; S 240 278 234 288 238 300 ; S 262 280 258 290 262 300 ; S 278 276 274 288 278 300
+= A pigeon that struts | Catch a walk. | Does one foot carry all the weight?
+- A tilted egg and a proud chest. | The chest leads. | S 150 130 130 180 150 240 210 280 280 270 ; S 200 130 240 160 320 210 400 260 / 415 276 / 390 285 280 270
+- A small head on a thick neck. | It is a bit ahead of the feet. | S 150 130 145 90 165 65 192 68 200 95 200 130 ; P 148 88 126 96 150 102 ; C 170 86 5 ; D 170 86
+- The wing with two bars. | They follow the curve. | S 205 160 270 190 350 246 / 270 256 215 226 205 160 ; bS 270 196 262 222 244 238 ; bS 300 212 294 236 276 250
+- Walking feet. | One flat, one lifting off. | L 230 280 222 335 ; L 222 335 198 346 ; L 222 335 212 352 ; L 222 335 244 344 ; L 265 275 292 312 ; L 292 312 280 336 ; L 292 312 296 340 ; L 292 312 312 326
+- A shimmer on the neck. | Lines that go round it. | tS 146 140 172 152 200 142 ; tS 142 152 172 166 206 154 ; tS 138 166 172 182 214 168 ; tS 136 182 172 200 210 190
+- Crumbs. | He has a reason to be here. | D 100 345 118 352 90 356 130 346 340 350 360 356
+= A flamingo | Balance a big thing on a thin one. | Is the foot under the body?
+- The S of the neck. | First of all, because everybody looks at it. | S 180 90 150 60 130 80 150 120 190 150 180 200 220 220
+- Give it a thickness. | Even all the way. | S 170 100 152 78 144 88 162 114 204 146 200 188 230 206
+- The body. | A leaf on its side, higher at the back. | ~pB 212 214 / 270 170 350 170 / 420 210 / 350 245 270 250 / 212 214 ; S 270 200 320 195 370 212 ; S 280 222 330 220 390 214
+- The bent beak. | It looks as if it were broken in the middle. | S 180 90 192 104 190 120 176 136 ; S 170 100 172 112 166 124 176 136 ; ~kB 190 116 186 130 176 136 170 128 ; C 168 84 3
+- One leg down, one folded up. | The backward bend is his ankle and not his knee. | L 300 248 304 300 302 358 ; L 290 360 302 358 318 362 ; C 304 300 4 ; L 320 246 350 290 312 292 ; C 350 290 4
+- Water. | Two rings round the leg. | C 302 352 34 6 ; tC 302 354 60 11
+= An ostrich | Draw a joke that is true. | Is the neck long enough?
+- A pompom. | Loose, round scribbles. | S 170 200 180 150 230 130 280 128 330 145 360 185 350 230 310 255 250 260 195 245 170 200
+- A neck like a hose. | It starts low and goes high. | S 185 170 160 130 165 80 150 50 ; S 205 150 184 120 186 80 176 52
+- A small flat head. | Big eyes, a wide beak and a bad haircut. | S 150 50 140 34 160 22 184 30 176 52 ; P 144 34 112 38 116 46 146 46 ; ~kC 160 36 5 ; tL 162 24 158 10 ; tL 168 24 168 8 ; tL 174 26 180 12
+- Legs that run. | The thighs are thick and the shins are thin. | S 220 255 200 290 / 165 310 / 150 350 / 130 352 ; S 246 260 222 298 / 180 316 / 166 354 / 150 350 ; S 290 256 320 290 / 380 290 / 400 320 ; S 266 258 306 304 / 372 302 / 390 326 / 400 320
+- Feathers. | Curls all over the pompom. | S 210 170 224 160 234 172 ; S 250 160 264 150 274 162 ; S 290 170 304 160 314 172 ; S 220 210 234 200 244 212 ; S 262 205 276 195 286 207 ; S 304 212 318 202 328 214 ; S 350 180 384 160 392 182 370 196 ; S 356 205 390 200 392 220 366 224
+- Dust. | He has just left. | S 420 350 430 338 444 346 ; S 440 352 452 342 464 352 ; S 60 356 200 360 330 356
+@ Soaring eagle | A whole wing with all its fingers. You know which bones are inside.
+# Water animals and small ones | Fins, feelers and shells.
+= A fish that turns | Bend a fish in three ways. | Do they swim, or lie on a plate?
+- Three lines. | Straight, a C and an S. Every fish starts like this. | gS 60 90 120 90 200 90 ; gS 280 120 330 70 420 90 ; gS 90 280 180 240 270 290 380 240
+- A leaf round each. | Fat at the front third. | S 60 90 100 66 150 70 200 90 150 110 100 114 60 90 ; S 280 120 300 74 350 56 420 90 360 92 310 108 280 120 ; S 90 280 150 214 230 226 290 270 380 240 300 306 210 300 150 296 90 280
+- Tails. | They flick the other way at the end. | S 200 90 226 70 236 74 ; S 200 90 226 112 236 106 ; S 236 74 226 90 236 106 ; S 420 90 440 70 456 78 ; S 420 90 432 118 448 118 ; S 380 240 410 208 432 214 ; S 380 240 406 262 430 252 ; S 432 214 414 234 430 252
+- Fins and eyes. | The fins bend with the body. | S 110 66 130 48 156 70 ; S 116 112 126 126 140 112 ; S 310 72 326 46 350 56 ; S 180 214 210 186 246 228 ; S 190 298 206 322 232 304 ; C 80 86 4 ; C 296 100 4 ; C 124 262 6
+- Scales on the big one. | Rows of curves, small near the tail. | tS 180 240 190 250 182 262 *4 24 4 ; tS 192 262 202 272 194 284 *4 24 2
+= A shark | Straight lines make it dangerous. | Does it look fast?
+- One long arrow. | Pointed at the nose. | S 60 210 140 160 260 150 400 180 ; S 60 210 130 236 260 240 400 196
+- Fins like blades. | Leaning back. | S 215 151 250 80 / 268 76 262 110 284 154 ; S 190 238 210 300 / 226 300 230 270 236 240 ; S 340 164 352 144 / 360 146 362 170
+- The tail. | The upper half is bigger. | S 400 180 430 110 / 442 112 430 160 424 190 / 440 240 / 428 240 / 400 196
+- Eye, gills and mouth. | The mouth is underneath. | ~kC 118 186 4 ; S 175 176 168 196 176 216 ; S 188 174 181 196 189 218 ; S 201 172 194 196 202 220 ; S 92 222 120 214 144 224 ; L 100 220 104 226 110 217 114 224 120 215 126 222 132 218
+- The light belly. | One line along the side, dark above it. | tS 70 212 150 204 280 206 400 190 ; H10,5 P 90 196 150 166 260 154 398 182 396 188 280 202 150 200
+= An octopus | Draw eight lines that never repeat. | Are there eight?
+- A bag for the head. | Leaning, because it is soft. | S 190 170 160 110 190 55 250 40 310 60 330 120 300 172
+- Four arms in front. | Each begins thick and ends in a curl. | S 190 170 150 220 90 230 60 270 90 300 110 280 ; S 215 180 180 250 110 262 88 280 ; S 230 184 220 270 180 330 220 360 240 335 ; S 256 186 250 280 212 330 222 345 ; S 275 184 290 270 340 320 310 360 290 340 ; S 300 172 320 260 368 318 330 372 ; S 300 172 360 210 420 200 440 240 410 262 ; S 290 180 350 236 410 224 424 240
+- Arms behind. | Only pieces of them. | S 160 206 120 180 80 190 70 170 ; S 178 188 130 160 92 172 ; S 330 188 380 160 420 170 430 145 ; S 316 174 370 140 408 150
+- Eyes. | High up, with a flat pupil. | C 215 130 14 11 ; C 288 132 14 11 ; bL 206 130 224 130 ; bL 279 132 297 132
+- Suckers. | Two rows of rings, small towards the tip. | C 196 262 6 4 ; C 210 282 6 4 ; C 208 302 5 4 ; C 200 320 4 3 ; C 296 276 6 4 ; C 310 296 6 4 ; C 326 314 5 4 ; C 140 238 6 4 ; C 118 244 5 4 ; C 358 214 6 4 ; C 382 214 5 4
+= A sea turtle | A shield with wings. | Do the lines on the shell curve?
+- A shield. | Pointed at the back. | S 130 190 180 110 270 95 350 140 385 210 / 330 250 240 262 160 240 130 190
+- Plates down the middle. | A row of six-sided tiles. | L 170 180 195 150 235 148 258 180 230 206 190 206 170 180 ; L 258 180 282 150 318 162 332 190 306 210 280 208 258 180
+- Plates round them. | Join the corners to the edge. | L 195 150 186 112 ; L 235 148 246 98 ; L 282 150 300 104 ; L 318 162 344 136 ; L 332 190 376 192 ; L 306 210 322 252 ; L 280 208 276 260 ; L 230 206 226 262 ; L 190 206 180 248 ; L 170 180 134 176
+- Head and front wing. | The wing is longer than you think. | S 136 172 100 150 66 160 60 186 84 202 132 204 ; ~kC 80 172 4 ; S 62 188 74 190 86 186 ; S 160 238 130 280 80 320 50 324 ; S 210 260 180 310 120 342 50 324
+- Back flippers and tail. | Short paddles. | S 330 250 360 290 396 300 / 390 270 364 228 ; S 385 210 400 214 408 222 / 394 222 378 214
+- Spots. | Like stones in a path. | C 74 176 3 ; C 110 170 5 4 ; C 112 186 5 4 ; C 150 276 7 5 -40 ; C 130 298 7 5 -40 ; C 108 312 6 4 -30 ; C 160 296 6 5 ; C 138 318 6 4 ; C 368 270 5 4 ; C 380 284 5 4
+= A crab | A wide smile with ten legs. | Is one claw bigger than the other?
+- A shell like a fan. | Wide on top. | ~oB 150 180 / 180 130 250 118 320 130 / 350 180 / 310 230 250 244 190 230 / 150 180
+- Two arms. | Out and up, with one elbow each. | S 160 160 110 160 90 130 ; S 158 180 100 182 74 138 ; S 340 160 390 160 410 130 ; S 342 180 400 182 426 138
+- Two claws. | One big, one small. | ~oB 82 140 50 110 52 60 / 84 88 / 96 50 120 90 104 132 82 140 ; ~oB 416 140 440 120 444 88 / 424 100 / 416 76 398 100 402 132 416 140
+- Four legs on each side. | Three bends each, and they point down. | L 170 210 118 210 90 246 ; L 180 222 130 238 112 280 ; L 194 232 152 262 142 306 ; L 212 238 182 278 180 322 ; L 330 210 382 210 410 246 ; L 320 222 370 238 388 280 ; L 306 232 348 262 358 306 ; L 288 238 318 278 320 322
+- Eyes on stalks, and a mouth. | He sees everything. | L 225 122 220 92 ; L 275 122 280 92 ; ~kC 219 84 8 ; ~kC 281 84 8 ; S 220 200 250 212 280 200 ; tS 190 160 220 150 250 154 280 150 310 160
+= A butterfly | Mirror two pairs of wings. | Do the wings match without being copies?
+- Body. | Three parts: head, chest, tail. | C 250 120 9 ; C 250 152 9 22 ; C 250 218 8 44
+- Upper wings. | Like big ears. | S 244 142 200 70 120 40 70 60 80 130 140 175 242 168 ; S 256 142 300 70 380 40 430 60 420 130 360 175 258 168
+- Lower wings. | Rounder, with a little tail. | S 242 172 170 185 130 230 150 285 / 170 320 / 190 285 225 240 244 200 ; S 258 172 330 185 370 230 350 285 / 330 320 / 310 285 275 240 256 200
+- Feelers. | Thin, with knobs. | S 247 112 230 80 205 66 ; S 253 112 270 80 295 66 ; D 204 65 296 65
+- Pattern. | First left, then right. Compare each time. | C 130 95 20 16 20 ; C 370 95 20 16 -20 ; S 200 90 170 120 180 158 ; S 300 90 330 120 320 158 ; C 175 235 16 ; C 325 235 16 ; C 175 235 7 ; C 325 235 7 ; tS 88 74 100 90 96 110 ; tS 412 74 400 90 404 110
+= A beetle | Draw armor. | Does it shine?
+- Three plates. | Head, collar, back. | S 220 100 250 80 280 100 285 122 215 122 220 100 ; S 215 122 200 150 206 170 294 170 300 150 285 122 ; S 206 170 180 230 195 300 250 340 305 300 320 230 294 170
+- Split the back. | One line right down the middle, for the wings. | bL 250 170 250 338 ; S 206 170 250 180 294 170
+- Six legs. | All of them start at the chest and not at the back. | L 206 155 160 130 140 90 ; L 200 190 145 190 110 220 ; L 192 240 140 270 125 330 ; L 294 155 340 130 360 90 ; L 300 190 355 190 390 220 ; L 308 240 360 270 375 330
+- Horns or feelers. | Whatever he likes. | S 228 92 205 60 215 30 ; S 272 92 295 60 285 30
+- Shine. | A white window on each wing, dark beside it. | H60,5 B 210 180 246 184 246 330 200 296 188 232 - B 214 200 230 200 228 260 212 266 200 240 ; H-60,5 B 290 180 254 184 254 330 300 296 312 232 - B 268 200 284 200 296 240 284 266 270 260
+= A bee on a flower | Tell a small story. | Who is bigger, the bee or the flower?
+- The flower. | A plate seen from the side. | C 250 290 60 20 ; S 195 298 130 310 110 290 150 272 196 280 ; S 305 298 370 310 390 290 350 272 304 280 ; S 215 305 190 345 230 352 240 310 ; S 260 310 272 352 310 342 285 305
+- The bee. | Three furry balls in a row. | C 180 215 26 24 ; C 230 200 34 32 ; S 262 190 310 180 350 210 340 245 290 250 258 226
+- Stripes. | Bent round the tail. | ~kB 282 184 300 182 / 304 212 298 250 / 280 246 286 212 / 282 184 ; ~kB 318 186 332 194 / 334 220 326 248 / 312 250 318 216 / 318 186
+- Wings. | Clear, with a few veins. | S 235 172 220 110 260 70 290 90 280 140 250 172 ; S 255 176 290 120 340 100 352 126 310 164 268 180 ; tS 240 166 246 120 266 86 ; tS 266 172 300 140 336 116
+- Legs, feelers and an eye. | Legs dusted with yellow. | L 215 228 205 262 214 276 ; L 238 230 238 262 246 274 ; L 262 224 272 254 266 272 ; S 164 198 144 180 130 186 ; S 172 192 160 168 146 168 ; ~kC 168 212 9 12 ; ~yC 212 270 7 ; ~yC 268 266 7
+= A gecko on the wall | Draw something that sticks. | Does it look as if you see it from above?
+- An S for the spine. | Nose to tail. | gS 120 80 170 130 240 170 260 240 330 300 420 290
+- The body round the line. | Thin at the neck, fat in the middle, thin at the tail. | S 100 90 104 64 134 58 154 80 / 180 116 230 140 268 180 280 236 340 286 424 288 ; S 100 90 124 102 142 100 / 160 136 204 178 236 206 252 262 320 312 424 288
+- Four legs. | Out to the side, with a bend. | L 176 122 210 90 200 58 ; L 188 130 224 98 214 60 ; L 164 144 120 160 110 196 ; L 172 156 134 172 124 200 ; L 268 192 316 182 340 150 ; L 274 206 326 194 350 158 ; L 238 218 196 240 196 280 ; L 244 232 210 250 210 282
+- Round toes. | Five little spoons on every foot. | C 190 48 5 ; C 200 42 5 ; C 212 42 5 ; C 222 50 5 ; C 226 60 5 ; C 98 200 5 ; C 102 210 5 ; C 113 214 5 ; C 124 212 5 ; C 130 204 5 ; C 336 140 5 ; C 346 136 5 ; C 356 142 5 ; C 360 152 5 ; C 356 162 5 ; C 186 286 5 ; C 190 296 5 ; C 202 300 5 ; C 213 296 5 ; C 218 286 5
+- Eyes and spots. | The eyes bulge out at the sides. | ~yC 112 68 8 ; ~yC 140 68 8 ; ~kC 112 68 3 ; ~kC 140 68 3 ; C 200 146 6 ; C 224 168 7 ; C 246 192 7 ; C 256 220 6 ; C 278 256 6 ; C 306 280 5 ; C 336 296 4
+@ Curious octopus | Eight arms, two eyes, one good mood.
+# Animals that move | Draw the movement first and the animal second.
+= One line for the action | Catch a whole animal with one line. | Can a friend guess what each one is doing?
+- Asleep. | A line that lies down. | S 60 130 110 118 170 128 200 140
+- Stretching. | Front down, back up. | S 60 260 110 250 150 200 200 170
+- Running. | Long and flat, like an arrow. | S 260 110 330 90 400 100 450 80
+- Jumping. | A bridge. | S 260 290 310 200 380 190 440 270
+- Put a head and legs on each. | Ten seconds for each one. | C 58 124 12 ; L 110 118 104 138 ; L 176 128 180 146 ; C 60 248 12 ; L 90 256 60 276 ; L 160 192 164 270 ; L 172 184 182 270 ; C 452 74 12 ; L 280 106 256 130 ; L 296 100 276 132 ; L 400 98 430 122 ; L 410 98 446 116 ; C 446 270 12 ; L 420 236 440 250 ; L 268 274 248 268 ; L 276 262 254 250
+= A running dog | Draw the two moments of a gallop. | Which one is off the ground?
+- Stretched out. | Front legs forward, back legs back. | S 60 110 130 90 210 96 ; S 70 136 130 126 206 124 ; S 210 96 240 70 262 74 / 278 84 / 252 96 206 124 ; S 196 118 246 132 276 126 ; S 186 124 236 146 268 142 ; S 66 112 30 134 10 160 ; S 74 132 40 156 24 180 ; S 60 108 40 96 24 100
+- Folded up. | All four legs cross under the tummy. | S 290 250 330 200 400 200 430 230 ; S 310 280 350 246 410 262 ; S 430 230 450 200 472 206 / 484 218 / 460 228 416 262 ; S 408 260 380 300 340 304 ; S 396 256 360 294 326 290 ; S 296 252 330 300 386 310 ; S 310 278 350 316 400 324 ; S 290 248 270 232 262 212
+- Ears and ground. | The ears show the wind. | S 238 74 218 62 204 70 ; S 448 204 430 190 416 196 ; tL 10 200 280 200 ; tL 260 330 490 330
+- A shadow under each. | The gap tells you how high he is. | H4,4 C 140 204 90 5 ; H4,4 C 370 334 80 5
+= A cat that jumps | Draw a spring that lets go. | Is the body longer than when it sits?
+- The path. | An arch, with light dots. | gS 60 330 140 180 270 110 400 180 ; D 400 180
+- Ready. | A ball at the start of the path. | S 40 330 36 290 66 270 100 285 110 330 ; C 112 284 16 ; L 102 272 104 254 114 270 ; L 116 268 124 254 126 274
+- In the air. | One long stretched body along the path. | S 160 190 210 130 290 108 350 130 ; S 176 210 226 160 296 144 344 158 ; C 366 140 20 ; L 354 124 352 104 368 120 ; L 372 120 382 104 386 128 ; S 344 156 390 186 412 190 ; S 330 156 370 194 396 204 ; S 162 192 130 230 110 236 ; S 176 210 148 250 128 262 ; S 166 180 130 160 120 126
+- Where will he land? | On a wall. | P 390 214 470 214 470 340 390 340 ; L 390 246 470 246 ; L 430 214 430 246 ; L 410 246 410 280 ; L 390 280 470 280
+= A horse that trots | Find the diagonal. | Are two legs that stand opposite each other in the air together?
+- Body and neck. | Light and proud. | S 140 150 200 138 280 146 340 150 ; S 160 208 230 220 310 208 ; S 140 150 120 100 90 70 ; S 160 208 130 170 100 130 80 118 ; S 90 70 66 72 40 118 58 128 80 118 ; S 340 150 356 180 344 210 310 208
+- One pair of legs on the ground. | Front left and back right. | S 170 208 172 260 170 330 ; S 190 212 188 260 184 330 ; S 320 206 340 256 326 330 ; S 346 200 362 256 344 330 ; L 168 330 188 330 ; L 324 330 348 330
+- The other pair in the air. | Knee up in front, hoof back behind. | S 156 200 110 230 100 262 / 116 290 / 126 284 / 120 262 130 244 172 216 ; S 300 210 290 256 330 280 / 340 306 / 326 308 / 312 288 270 262 276 212
+- Tail and mane fly. | They are always a little late. | S 344 160 390 150 430 180 ; S 348 170 396 170 426 200 ; S 100 74 130 70 146 86 ; S 116 98 146 98 158 116 ; S 128 124 154 126 164 142 ; ~kC 72 90 3
+= A bird that lands | Brakes on! | Do the wings push against the air?
+- The body, upright. | Leaning back. | S 230 130 220 180 240 230 270 250 ; S 270 130 290 180 285 230 270 250 ; C 250 110 26 ; P 226 106 204 112 228 120 ; ~kC 242 106 3
+- Wings up and spread. | Every feather open. | S 225 150 170 100 100 80 60 100 ; S 226 190 190 210 150 200 / 150 180 / 120 184 / 118 160 / 90 158 / 90 134 / 60 130 / 60 100 ; S 275 150 330 100 400 80 440 100 ; S 284 190 310 210 350 200 / 350 180 / 380 184 / 382 160 / 410 158 / 410 134 / 440 130 / 440 100
+- The tail as a brake. | A fan that points down. | S 256 246 230 310 ; S 284 244 310 310 ; S 230 310 245 320 256 314 270 324 284 314 296 320 310 310 ; tL 266 250 256 312 ; tL 274 250 284 312
+- Feet first. | Stretched forward, toes open. | L 246 232 216 280 ; L 216 280 196 280 ; L 216 280 204 296 ; L 216 280 222 298 ; L 262 246 240 290 ; L 240 290 222 296 ; L 240 290 234 306 ; L 240 290 248 306
+- The post. | Two feathers float away. | P 190 310 260 310 258 372 192 372 ; S 390 260 410 270 420 290 ; S 390 260 402 280 420 290 ; S 110 270 126 284 128 304 ; S 110 270 112 290 128 304
+= A fight | Join two animals in one shape. | Can you feel them push?
+- A triangle. | Two animals, one shape. | gP 60 330 250 80 440 330
+- Two curved backs. | They lean on each other. | S 70 320 90 230 160 160 235 120 ; S 430 320 410 230 340 160 265 120
+- Two heads that meet. | Horns locked. | C 224 134 24 20 40 ; C 276 134 24 20 -40 ; S 218 116 230 84 262 80 ; S 282 116 270 84 238 80
+- Front legs. | They brace. | S 180 190 200 260 190 330 ; S 204 176 224 260 214 330 ; S 320 190 300 260 310 330 ; S 296 176 276 260 286 330
+- Back legs push. | Long and straight. | S 86 260 60 290 40 336 ; S 110 270 90 300 74 340 ; S 414 260 440 290 460 336 ; S 390 270 410 300 426 340 ; S 110 270 150 262 184 240 ; S 390 270 350 262 316 240
+- Dust. | Down where the feet are. | S 180 336 196 322 212 334 226 324 240 338 ; S 262 338 276 324 292 336 306 324 322 338
+= Sixty seconds | Draw against the clock. | Is it alive? Then it is finished.
+- Ten seconds: the line. | Nose, back, tail. | S 90 140 140 110 230 130 330 120 400 160
+- Twenty seconds: the masses. | Chest, hips, head. | gC 180 165 44 50 ; gC 320 160 40 44 ; gC 90 130 28 22
+- Twenty seconds: the legs. | Only the ones that carry. | S 170 210 164 270 170 330 ; S 200 210 206 270 196 330 ; S 310 200 330 260 316 330 ; S 340 196 360 256 350 330
+- Ten seconds: one dark. | Under the tummy, or the eye. Then stop! | H50,5 P 200 206 300 200 306 216 206 222 ; ~kC 80 126 4 ; L 104 110 110 88 118 112
+= At the zoo | Draw animals that will not wait. | Did you start ten and finish one? That is a good day.
+- Start one. | It moves. Leave it. | S 60 150 80 100 140 90 190 120 ; C 56 160 16
+- Start another. | It moves too. | S 260 90 320 70 380 90 400 130 ; C 412 142 15 ; L 290 82 286 130
+- It comes back to the first pose. | They always do. Go on where you stopped. | S 190 120 200 170 190 200 ; L 90 150 86 210 ; L 104 152 104 210 ; S 76 170 120 160 170 170 ; L 160 168 158 210 ; L 178 168 182 210
+- Fill the page with pieces. | An ear, an eye, a foot. They are worth as much as a whole animal. | S 60 290 66 250 90 244 96 280 ; S 72 280 78 262 86 260 ; C 170 280 18 12 ; ~kC 170 280 7 ; S 150 268 170 258 192 268 ; S 250 240 250 290 240 310 / 290 310 / 282 290 280 240 ; L 252 310 254 300 ; L 264 310 266 300 ; L 276 310 278 300 ; S 340 300 380 260 440 270 450 310
+= Two together | Show that animals like each other. | Where do they touch?
+- A big curve and a small one. | The small one fits into the big one. | S 80 320 90 200 160 120 260 100 340 150 370 240 360 320 ; S 180 320 190 250 230 215 280 220 310 260 306 320
+- The big head bends down. | It nearly touches the small one. | S 260 100 250 130 220 160 196 190 / 180 216 196 226 / 226 216 260 190 290 160 ; S 262 104 270 80 288 84 286 112
+- The small head looks up. | Nose to nose. | S 230 215 206 214 / 190 226 / 206 240 226 246 ; S 244 214 244 196 258 200 258 218
+- Eyes and noses. | Closed eyes are happy eyes. | S 224 172 234 178 246 172 ; S 220 226 226 230 232 226 ; ~kC 188 214 6 4 ; ~kC 192 228 4 3
+- One shadow for both. | It makes them one. | H8,5 C 230 328 160 10 ; H50,6 B 330 160 362 240 356 318 312 318 314 260 300 225
+@ Galloping horse | Everything you know about animals, at full speed.

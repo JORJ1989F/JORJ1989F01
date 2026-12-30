@@ -1,0 +1,262 @@
+## First marks | Lines, curves, circles and shapes. Everything you will ever draw is made of these.
+# Straight lines | Ten minutes a day of these and your hand stops shaking.
+= Dot to dot | Draw a line that lands where you meant it to. | Does each line reach its dot without a wobble in the middle?
+- Put down two dots. | Leave a hand's width between them. The dots are your start and your finish. | D 100 110 400 110
+- Look at the second dot, not at your pencil. | Your hand follows your eyes. Go from dot to dot in one push. | L 100 110 400 110
+- Two more dots, lower down. | Same distance. Breathe out while you draw. | D 100 200 400 200 ; L 100 200 400 200
+- And a third time. | Do not fix it if it bends. Draw the next one better instead. | D 100 290 400 290 ; L 100 290 400 290
+! Going over a line to repair it makes it hairy. | L 100 340 180 345 260 338 400 342 ; L 105 344 200 338 300 345 395 339 ; L 110 338 210 343 330 337 400 344 | L 100 370 400 370 | One line, even a bent one, looks sure of itself.
+= Standing lines | Draw lines that stand up straight, evenly spaced. | Do the gaps look the same all the way along?
+- A line along the ground. | Lightly, right across the paper. Everything will stand on it. | gL 60 320 440 320
+- One tall line. | Start at the top and pull down towards your body. Pulling is steadier than pushing. | L 100 90 100 320
+- Its neighbor. | Look at the gap, not at the line. The gap is what you are copying. | L 150 90 150 320
+- Carry on across the page. | Keep the same gap each time. Move your whole arm along between lines. | L 200 90 200 320 *5 50 0
+- A rail along the top. | Now it is a fence, and you can see at once which lines lean. | L 80 90 420 90
+= Slanted rain | Draw slanting lines that all lean the same way. | Do any of the lines cross their neighbor?
+- Find your easy slant. | Move your wrist like a windscreen wiper. That is the slant your hand likes best. | L 120 110 80 190
+- Put a friend next to it. | Same lean, same length. | L 160 110 120 190
+- Finish the row. | Quick and light. Rain does not think about it. | L 200 110 160 190 *6 40 0
+- A second row, in the gaps. | Start each one under the space between two lines above. | L 140 220 100 300 *7 40 0
+- A puddle to catch them. | One flat oval. | C 250 340 150 14
+= Railway tracks | Keep two lines the same distance apart. | Could a train ride on them without falling off?
+- One long line. | This is the rail that everything is measured from. | L 60 150 440 130
+- Its partner. | Let your eye run in the space between the two lines. | L 60 200 440 180
+- Now a curved rail. | Slow down where it bends. | S 60 300 160 270 260 290 360 260 440 280
+- And its partner. | When the first one turns, you turn as well. | S 60 340 160 310 260 330 360 300 440 320
+- Sleepers across the tracks. | Short and quick, all the way along. | L 90 142 90 206 *7 45 -2
+= A net of lines | Cross lines at right angles. | Are the holes in your net all about the same size?
+- Lines going across. | Six of them. Turn the paper if your arm gets tired. | L 100 90 400 90 *6 0 45
+- Lines going down. | Try to cut every line at a square corner. | L 120 70 120 335 *6 52 0
+- Fill every other box. | Quick slanted lines inside one box, then skip one. | H45,7 P 120 90 172 90 172 135 120 135 ; H45,7 P 224 90 276 90 276 135 224 135 ; H45,7 P 328 90 380 90 380 135 328 135
+- Shift one box and do the next row. | It turns into a chess board. | H45,7 P 172 135 224 135 224 180 172 180 ; H45,7 P 276 135 328 135 328 180 276 180
+= Lines from the shoulder | Draw a long line with your whole arm. | Is it one long line, or lots of little ones joined up?
+- Lock your wrist. | Rest only the side of your little finger on the paper. The elbow and the shoulder do the work. | gL 40 80 460 80
+- Swing across the whole page. | Fast enough that you cannot steer. That is what makes it straight. | L 40 80 460 80
+- Now downhill. | Same swing, from the top corner. | L 40 120 460 340
+- And uphill. | Feel the difference. One of them will be easier for you. | L 40 340 460 120
+- Try it at double speed. | Speed takes the wobbles out. | L 40 370 460 370
+! Drawing long lines from the wrist makes them curve like a rainbow. | S 60 230 160 180 260 170 360 185 440 235 | L 60 260 440 260 | Lift your wrist off and move from the shoulder.
+= Ghost it first | Practice a line in the air before you draw it. | Did the line go where the ghost went?
+- Two dots. | As far apart as you dare. | D 90 280 410 110
+- Hover over the paper. | Move from dot to dot three times without touching. You are teaching your arm the way. | gL 90 280 410 110
+- Now let the pencil down. | Same speed as the ghost. Do not slow down to be careful. | L 90 280 410 110
+- Ghost a fan of lines. | One start, many ends. Hover, then draw, every time. | D 90 280 ; L 90 280 430 170 ; L 90 280 440 230 ; L 90 280 440 290 ; L 90 280 350 70
+= Hard and soft | Make one pencil do three different lines. | Can you see three clearly different weights?
+- A whisper. | Hold the pencil far back and hardly touch the paper. | tL 80 100 420 100 *3 0 14
+- A normal voice. | This is your everyday line. | L 80 180 420 180 *3 0 14
+- A shout. | Lean on it, but do not break the point. | bL 80 260 420 260 *3 0 14
+- All three in one line. | Start with a whisper, shout in the middle, and finish with a whisper. | tL 80 340 180 340 ; L 180 340 230 340 ; bL 230 340 300 340 ; L 300 340 350 340 ; tL 350 340 420 340
+= Lines that fade away | Flick the pencil so a line gets thinner and disappears. | Do the ends look sharp, like grass?
+- Press, then flick. | Land hard and lift off while you are still moving. | S 110 320 115 230 130 130
+- Again, leaning the other way. | The flick is in your fingers. | S 130 320 130 220 110 140
+- A whole tuft. | Every blade starts at the bottom and flies off at the top. | S 150 320 160 210 190 120 ; S 170 320 175 240 160 160 ; S 190 320 205 220 240 140 ; S 210 320 215 230 210 150
+- A second tuft. | Mix tall ones and short ones. | S 330 320 330 230 310 150 ; S 345 320 355 220 370 130 ; S 360 320 375 240 405 170 ; S 315 320 305 250 280 180
+- The ground. | One soft line, broken where the grass grows. | tS 50 326 100 322 ; tS 220 324 270 327 310 322 ; tS 380 323 450 327
+@ Covered wagon | Your first project is nearly all straight lines and two wheels. Take the lines one at a time.
+# Curves and waves | Lines that breathe.
+= The letter C | Draw a smooth curve without a corner in it. | Is it round all the way, or is there a flat part?
+- One big C. | Start at the top right and swing round to the left. | E 180 130 60 60 40 -260
+- The other way round. | This one feels strange for right-handers. That is why we practice it. | E 330 130 60 60 -40 260
+- Smaller ones inside. | Keep the gap even, like the rings of an onion. | E 180 130 40 40 40 -260 ; E 330 130 40 40 -40 260
+- Little ones in a row. | Loose fingers now, not the whole arm. | E 90 290 18 18 40 -260 *8 46 0
+= The letter S | Join two curves that bend opposite ways. | Can you find the exact spot where it changes direction?
+- A light line down the middle. | The S will sway from one side of it to the other. | gL 150 70 150 330
+- Swing left, then right. | Relax in the middle, where the curve turns over. | S 200 80 130 90 100 140 150 200 200 260 170 310 100 320
+- A stretched one. | Pull it tall, like a swan's neck. | S 290 70 260 120 280 190 300 260 270 330
+- A lazy one lying down. | The same line on its side is a hill and a valley. | S 330 180 360 140 390 170 420 210 450 180
+= Rolling waves | Draw waves of the same height. | Would a surfer trust them?
+- Two light lines to stay between. | They keep the waves honest. | gL 50 110 450 110 ; gL 50 160 450 160
+- Up and over. | Touch the top line, touch the bottom line. | S 50 160 90 110 130 160 170 110 210 160 250 110 290 160 330 110 370 160 410 110 450 160
+- Longer waves. | Same height, but take your time. | S 50 250 120 210 190 250 260 210 330 250 400 210 450 240
+- Waves with a crest. | Curl over at the top, like a hook, then fall. | S 50 330 100 300 140 280 160 295 145 305 ; S 145 325 200 300 240 280 260 295 245 305 ; S 245 325 300 300 340 280 360 295 345 305 ; S 345 325 400 300 440 280
+= Loops | Keep a pencil going round and round while it travels. | Are the loops the same size from start to end?
+- A line of loops. | Think of handwriting: e e e e e. | S 60 140 90 100 110 90 118 110 100 130 95 140 130 130 160 95 175 92 180 112 162 132 158 142 195 130 225 95 240 92 245 112 227 132 222 142 260 130 290 95 305 92 310 112 292 132 288 142 330 130 360 95 375 92 380 112 362 132 358 142 420 125
+- Bigger ones. | Use your whole arm. | S 60 260 120 200 150 190 160 220 130 250 125 265 190 240 230 195 255 195 262 225 235 252 230 266 300 240 340 195 362 195 368 225 340 252 338 266 420 230
+- Shake out your hand. | Loops come from a loose wrist. Make three big ones in the air first. | gC 90 345 22 ; gC 140 345 22 ; gC 190 345 22
+- Loops underneath. | Now the loops hang down. | S 60 310 110 320 130 350 110 360 105 340 160 312 210 320 232 350 212 360 207 340 260 312 310 320 332 350 312 360 307 340 420 312
+= Spirals | Wind a line round itself without touching. | Is the gap the same all the way out?
+- Start in the middle. | A dot, then slowly round and out. | W 160 200 90 4
+- Now from the outside in. | Harder! Look at the gap, not at the pencil. | W 340 130 60 3 90
+- One that is not round. | Squash it, and it lies down flat like a rug. | S 100 340 104 336 112 340 104 346 92 342 96 330 116 330 128 342 110 354 82 348 80 330 104 320 138 328 144 346 118 364 76 358
+- A small, quick one. | Do not think. | W 340 280 50 5
+! If you rush the beginning, the first turns touch each other. | rW 90 340 26 6 | W 180 340 26 3 | Leave room at the start. You can always go tighter later.
+= Between the dots | Draw one curve through three dots. | Does it pass through the dots without a bump?
+- Three dots, not in a row. | The middle one is higher. | D 80 280 250 100 420 280
+- See the curve before you draw it. | Follow it with your eyes, twice. | gS 80 280 150 150 250 100 350 150 420 280
+- Go through all three. | Never stop at the middle dot. | S 80 280 150 150 250 100 350 150 420 280
+- Turn it upside down. | Same dots, other side. | D 80 120 250 300 420 120 ; S 80 120 150 250 250 300 350 250 420 120
+= Rainbow arches | Stack curves neatly over one another. | Do the bands stay the same width?
+- The biggest arch. | It sets the size of all the others. | E 250 320 190 200 -90 180
+- One inside it. | Keep to one finger's width. | E 250 320 160 170 -90 180
+- Two more. | They get easier as they get smaller. | E 250 320 130 140 -90 180 ; E 250 320 100 110 -90 180
+- Clouds at both ends. | Little bumps, no two the same. | ~wB 40 320 45 300 60 298 70 280 95 282 105 298 125 302 130 322 ; ~wB 370 322 375 300 395 298 405 280 430 284 440 300 460 304 462 322
+= Springs | Make flat loops that pile up like a coil. | Does it look as if it could bounce?
+- Two light lines. | The spring lives between them. | gL 190 60 190 340 ; gL 310 60 310 340
+- The first ring. | A flat oval, open at the back. | E 250 90 60 16 -80 330
+- Wind downwards. | Every turn is the same oval, a little lower. | E 250 125 60 16 -80 330 *6 0 35
+- A plate on top and one below. | Now it has something to push against. | L 180 74 320 74 ; L 180 322 320 322
+= Leaves from two curves | Two curves that meet make a leaf. | Are both ends pointed?
+- One curve. | Lazy and long. | S 90 280 150 170 280 120 400 110
+- Its partner. | Same start, same finish, bending the other way. | S 90 280 220 270 340 210 400 110
+- A line down the middle. | Not straight: it follows the leaf. | S 90 280 190 215 300 160 400 110
+- Side veins. | They all lean towards the tip. | S 160 236 175 200 205 165 ; S 220 200 240 165 275 135 ; S 285 168 305 140 340 122 ; S 160 236 200 245 235 255 ; S 220 200 265 208 305 218 ; S 285 168 325 172 360 175
+@ Sea serpent | A whole animal made of S curves. Let every hump be a different size.
+# Circles and ovals | Nobody draws a perfect circle. The trick is to draw a relaxed one.
+= Round and round | Find a circle by going round it several times. | Can you see the best circle hiding among the lines?
+- Circle in the air first. | Move your arm round and round above the paper. | gC 250 200 100
+- Let the pencil touch down. | Keep going round, lightly, three times. | tC 250 200 100 ; tC 252 198 103 98 10 ; tC 248 202 98 102 20
+- Pick the best line. | Go over only that one, a bit darker. | bC 250 200 100
+- Do it again, smaller. | Air first, three light rounds, then the good line. | tC 420 90 38 ; tC 421 89 37 39 10 ; bC 420 90 38
+= Circle from a square | Use a box to keep a circle round. | Does it touch all four sides, once each?
+- A light square. | All sides the same. | gP 150 100 350 100 350 300 150 300
+- A cross through the middle. | It shows where the circle will touch. | gL 250 100 250 300 ; gL 150 200 350 200
+- Four little curves. | One at each place where the cross meets the box. | S 215 107 250 100 285 107 ; S 343 165 350 200 343 235 ; S 285 293 250 300 215 293 ; S 157 235 150 200 157 165
+- Join them up. | Cut the corners evenly. | C 250 200 100
+! A circle that goes into the corners is really a cushion. | rB 60 60 130 55 135 125 62 130 | C 420 95 38 | It should only kiss the box in four places.
+= Plates in a row | Draw circles of the same size, again and again. | Are they brothers, or cousins?
+- Two light lines. | The circles fit between them exactly. | gL 40 120 460 120 ; gL 40 200 460 200
+- The first plate. | Touch the top and the bottom. | C 90 160 40
+- The rest of the row. | Let each one touch its neighbor. | C 170 160 40 *4 80 0
+- Smaller plates, underneath. | Same game, smaller hand. | C 70 290 22 *9 45 0
+= Ripples | Put circles inside circles with one middle. | Do they all share the same middle?
+- The dot where the stone fell. | Everything grows from here. | D 250 200
+- First ring. | Small and quick. | C 250 200 30
+- Second and third. | Watch the gap on all four sides. | C 250 200 65 ; C 250 200 100
+- The big ones. | Turn the paper while you draw, if that helps. | C 250 200 135 ; tC 250 200 165
+= Squash the circle | Turn a circle into an oval, step by step. | Are both ends equally round?
+- Start with a circle. | A coin seen from above. | C 90 200 50
+- Tip it a little. | Same width, less height. | C 200 200 50 36
+- A little more. | The ends must stay round, never pointed. | C 310 200 50 22
+- Nearly flat. | This is what you see when a coin lies on the table. | C 420 200 50 9
+! Ovals do not have corners. | rP 80 330 130 310 180 330 130 350 | C 370 330 50 18 | Slow down at the ends and go round them.
+= Tilted ovals | Draw ovals that lean. | Does each side of the long line match the other?
+- The long line first. | It decides which way the oval leans. | gL 90 300 210 100
+- A short line across it. | Exactly in the middle, at a square corner. | gL 120 182 180 218
+- Wrap the oval round them. | Touch all four ends. | C 150 200 116 35 -59
+- One that leans the other way. | Long line, short line, wrap. | gL 290 100 410 300 ; gL 320 218 380 182 ; C 350 200 116 35 59
+= Eggs | One end wider than the other. | Which way up would it roll?
+- A light circle for the fat end. | Low down. | gC 250 240 80
+- A smaller one on top. | It pokes out over the first one. | gC 250 160 52
+- Wrap one line round both. | Like pulling a sock over them. | B 250 106 300 140 328 215 318 285 250 320 182 285 172 215 200 140
+- A little shadow to stand on. | Now it is an egg and not a shape. | H20,6 C 270 330 80 12
+= Bubbles | Overlap circles without letting them fight. | Can you tell which bubble is in front?
+- One big bubble. | This one is in front, so it is whole. | C 210 220 90
+- One behind it. | Stop where it meets the first, and start again on the other side. | E 320 160 70 70 -118 276
+- A small one, floating. | Not touching anything. | C 380 290 32
+- A window of light on each. | A little bent square, up on the left. | S 150 180 165 155 190 145 ; S 290 125 305 112 325 108 ; S 364 280 370 270 380 266
+= A bowl of ovals | Use two ovals to build a bowl. | Is the front edge a softer curve than the bottom?
+- A flat oval for the rim. | You are looking down into it a little. | C 250 150 130 34
+- A small flat oval for the foot. | Right underneath. | gC 250 300 55 14
+- Two curved sides. | From the ends of the rim, down to the foot. | S 120 152 140 230 195 300 ; S 380 152 360 230 305 300
+- The front of the foot. | Only the front half can be seen. | E 250 300 55 14 90 180
+- A thin second rim. | It gives the bowl a thickness. | E 250 154 118 28 90 180
+@ Cheerful snowman | Three circles that get bigger. You have just practiced every one of them.
+# Simple shapes | Learn these eight or nine shapes and you can draw a town.
+= Squares | Draw four equal sides and four square corners. | Turn the page a quarter round. Is it still a square?
+- The first side. | Straight across. | L 150 110 350 110
+- Two sides down. | Same length as the first. Measure with your pencil if you are not sure. | L 150 110 150 310 ; L 350 110 350 310
+- Close it. | Go from corner to corner. | L 150 310 350 310
+- Test it. | Lines from corner to corner should cross in the exact middle. | gL 150 110 350 310 ; gL 350 110 150 310
+= Brick wall | Draw rectangles that fit together. | Does every upright line stand over the middle of a brick?
+- Long lines across. | Five of them, evenly spaced. | L 70 100 430 100 *5 0 50
+- Uprights in the first row. | A brick is about twice as long as it is high. | L 70 100 70 150 *5 90 0
+- Shift half a brick. | Each upright stands on the middle of the brick below. | L 115 150 115 200 *4 90 0
+- And back again. | Rows one and three match. Rows two and four match. | L 70 200 70 250 *5 90 0 ; L 115 250 115 300 *4 90 0
+= Triangles | Three sides, three moods. | Which one looks as if it is going to fall over?
+- A calm one. | A flat bottom and the point over the middle. | P 60 300 200 300 130 170
+- A tall one. | Move the point up. | P 220 300 300 300 260 90
+- A leaning one. | Slide the point sideways. The bottom has not moved. | P 330 300 420 300 460 130
+- Drop a line from each point. | It shows how far each one leans. | gL 130 170 130 300 ; gL 260 90 260 300 ; gL 460 130 460 300
+= Diamonds | Build a diamond on a cross. | Do all four sides have the same length?
+- A cross. | The upright part is a bit longer. | gL 250 70 250 330 ; gL 150 200 350 200
+- The top two sides. | From the top of the cross to its arms. | L 150 200 250 70 350 200
+- The bottom two. | Mirror them. | L 150 200 250 330 350 200
+- Cut it like a jewel. | A line across, and three lines down to the point. | L 185 155 315 155 ; L 215 155 250 330 285 155 ; L 185 155 215 115 250 155 285 115 315 155
+= Hearts | Draw both halves so that they match. | Fold the paper in your mind. Do the halves meet?
+- A light line down the middle. | Hearts live or die by this line. | gL 250 90 250 330
+- The left half. | Up, over the hill, and a long slide to the point. | S 250 150 225 105 175 95 135 130 140 190 190 260 250 325
+- The right half. | Watch the shape of the gap between the line and the curve. | S 250 150 275 105 325 95 365 130 360 190 310 260 250 325
+- A small one in one go. | No middle line this time. | S 420 110 410 92 392 96 392 116 420 146 448 116 448 96 430 92 420 110
+= Five-pointed star | Draw a star in five straight lines. | Are the five points about as far apart?
+- Up to the top. | From the bottom left. | L 175 310 250 80
+- Down to the right. | Same length. | L 250 80 325 310
+- Across to the left. | Go up a little, to where the left arm ends. | L 325 310 128 168
+- Straight across. | Level, like the horizon. | L 128 168 372 168
+- And home. | Back to where you started. | L 372 168 175 310
+= The moon | Cut one circle with another. | Are the horns of the moon thin and sharp?
+- A light circle. | The whole moon. | gC 230 200 110
+- Another one, pushed to the side. | It bites a piece out of the first. | gC 285 180 100
+- The outside edge. | Follow the first circle, from horn to horn. | E 230 200 110 110 134.6 230.8
+- The inside edge. | Follow the bite. | E 285 180 100 100 166.5 167
+- Two stars for company. | Small and quick. | L 380 100 380 130 ; L 365 115 395 115 ; L 410 250 410 274 ; L 398 262 422 262
+= Honeycomb | Six sides that fit without gaps. | Do the corners meet in threes?
+- One six-sided shape. | Two upright sides, two roofs and two floors. | P 250 60 300 90 300 145 250 175 200 145 200 90
+- One on each side, below. | They share a side with the first. | P 200 145 250 175 250 230 200 260 150 230 150 175 ; P 300 145 350 175 350 230 300 260 250 230 250 175
+- Look at the corners. | Three sides meet in each one. That is why there are no gaps. | D 200 145 300 145 250 175 250 230
+- The next row. | You only need to draw the sides that are missing. | P 150 230 200 260 200 315 150 345 100 315 100 260 ; P 250 230 300 260 300 315 250 345 200 315 200 260 ; P 350 230 400 260 400 315 350 345 300 315 300 260
+= Shapes on top of shapes | Show that one shape is in front of another. | Is it clear what is nearest?
+- A square in front. | Draw it whole. | P 90 180 220 180 220 310 90 310
+- A circle behind it. | The line stops at the edge of the square. | E 240 170 80 80 -102 230
+- A triangle behind both. | Two lines, and you only see what sticks out. | L 296 113 350 50 440 310 220 310
+- Darken the front one. | The nearest things get the strongest lines. | bP 90 180 220 180 220 310 90 310
+@ Hilltop castle | Rectangles, triangles and a round-topped door. All of it is shapes you know.
+# Your first pictures | Shapes put together until they turn into something.
+= A house | Build a picture out of a square, a triangle and some rectangles. | Does the roof stick out a little on both sides?
+- A box. | Wider than it is tall. | ~cP 140 180 340 180 340 330 140 330
+- A roof. | A triangle that sticks out over the walls. | ~rP 115 180 240 80 365 180
+- A door in the middle. | Taller than you think: people have to fit. | ~nP 215 240 265 240 265 330 215 330
+- Two windows. | At the same height. | ~lP 160 210 195 210 195 250 160 250 ; ~lP 285 210 320 210 320 250 285 250
+- A chimney and smoke. | The smoke is one of your curly lines. | ~hP 300 90 330 90 330 152 300 128 ; S 315 84 325 65 305 50 325 30 345 35
+- The ground. | A house floats without it. | S 60 330 140 332 340 330 450 333
+= A fish | Turn one oval into an animal. | Is the tail joined to the body, not stuck on?
+- An oval. | Lean it up a little if you want it to swim uphill. | ~oC 220 200 120 70
+- The tail. | A wavy triangle. | ~yB 330 195 / 390 140 / 380 200 / 392 262 / 330 210
+- Eye and mouth. | The eye is in the front third, never in the middle. | C 150 180 12 ; D 152 181 ; S 105 215 125 222 140 215
+- The gill. | One curve behind the head. | S 185 145 200 200 185 255
+- Two fins. | One on top, one on the side. | ~yB 200 132 / 240 90 290 110 / 285 140 ; ~yB 230 210 / 280 220 285 245 / 235 235
+- Bubbles. | Small to big. | C 80 170 6 ; C 65 140 9 ; C 82 105 13
+= An ice cream | Stack round things on a pointed thing. | Does the scoop sit in the cone, or float over it?
+- The cone. | A tall triangle standing on its point. | ~uP 185 190 315 190 250 360
+- The bottom scoop. | A cloud shape that hangs over the edge. | ~pB 170 195 175 130 210 100 290 100 325 130 330 195 300 185 280 205 255 188 230 205 205 186
+- The top scoop. | A bit smaller. | ~cB 195 110 200 60 250 35 300 60 305 110 280 104 250 116 220 104
+- A cherry. | A circle and a line. | ~rC 250 28 13 ; S 252 16 258 6 270 4
+- The waffle. | Slanted lines one way, then the other. | L 205 192 268 312 ; L 240 192 285 268 ; L 295 192 232 312 ; L 260 192 215 268
+= An apple | Give a circle some character. | Is there a dip at the top?
+- Not quite a circle. | Two shoulders at the top and two bumps at the bottom. | ~rB 250 130 300 105 355 130 370 200 340 285 285 320 250 308 215 320 160 285 130 200 145 130 200 105
+- The dip. | A short curve where the stalk grows. | S 222 128 250 140 278 128
+- Stalk and leaf. | The leaf is two curves that meet. | bS 250 138 255 100 270 75 ; ~gB 262 95 / 300 60 350 70 / 315 100 / 262 95
+- Shine. | Leave a window of white on the side where the light is. | S 165 170 160 200 168 230
+- Shadow side. | Slanted lines down the other side. | H50,7 C 250 210 110 100 - C 215 190 118 112
+= A sailing boat | Balance triangles on a boat. | Would it float, or tip over?
+- The hull. | A bowl with a flat top. | ~nB 110 260 / 390 260 / 350 320 250 325 150 320 / 110 260
+- The mast. | Straight up from the middle. | bL 245 260 245 60
+- The big sail. | The back edge bends, because of the wind. | ~cB 252 70 / 330 150 360 240 / 252 245 / 252 70
+- The small sail. | Smaller, on the other side. | ~wB 238 90 / 180 170 150 240 / 238 245 / 238 90
+- The sea. | Waves in front of the hull. | S 40 320 80 300 120 320 160 300 200 320 240 300 280 320 320 300 360 320 400 300 450 318
+= A cat's face | Put features on a circle. | Are the eyes on the same level?
+- A wide circle. | Cats have round cheeks. | ~oC 250 220 110 95
+- Two ears. | Triangles that lean outwards. | ~oP 158 165 150 70 222 128 ; ~oP 342 165 350 70 278 128
+- Lines to help with the face. | A cross, halfway down. | gL 250 125 250 315 ; gL 140 215 360 215
+- Two eyes. | Almonds on the line, one eye's width apart. | ~yB 180 215 / 205 195 230 212 / 205 230 / 180 215 ; ~yB 270 212 / 295 195 320 215 / 295 230 / 270 212 ; bL 205 200 205 226 ; bL 295 200 295 226
+- Nose and mouth. | A small triangle and two hooks. | ~pP 240 242 260 242 250 254 ; S 250 254 248 270 228 272 ; S 250 254 252 270 272 272
+- Whiskers. | Flick them out. | S 215 255 160 245 110 248 ; S 215 262 165 268 115 282 ; S 285 255 340 245 390 248 ; S 285 262 335 268 385 282
+= A tree | Draw a crowd of leaves without drawing one leaf. | Can you see a bit of trunk inside the leaves?
+- The trunk. | Wide at the bottom, with two arms. | ~nB 220 340 235 260 / 200 200 / 245 225 255 180 / 265 225 310 190 / 280 260 295 340
+- The crown. | A big bumpy cloud. Every bump is different. | ~gB 130 190 105 140 150 105 170 60 230 55 270 35 320 60 365 80 370 130 400 170 350 205 290 195 250 210 190 205
+- Smaller bumps inside. | They turn one cloud into many branches. | S 180 130 200 115 225 125 ; S 270 100 295 88 315 104 ; S 235 165 260 150 285 165 ; S 150 170 170 160 190 172
+- Grass at the bottom. | Quick flicks hide the join. | S 200 345 205 325 ; S 212 345 210 328 ; S 295 345 300 325 ; S 308 345 312 330
+- The ground. | One easy line. | S 70 342 200 347 310 346 440 342
+= A car | Build a machine out of a box and two circles. | Do both wheels stand on the same line?
+- The road. | Draw it first, so that everything stands on it. | gL 50 310 450 310
+- The body. | A long low box with soft corners. | ~rB 80 285 / 80 235 / 120 215 380 215 / 425 235 / 425 285 / 80 285
+- The roof. | Smaller, and further back. | ~rB 150 217 / 185 150 / 310 150 / 350 217
+- Two wheels. | A circle and a small one inside it. | ~kC 150 285 32 ; ~eC 150 285 14 ; ~kC 350 285 32 ; ~eC 350 285 14
+- Windows. | Follow the slope of the roof. | ~lP 170 212 197 163 243 163 243 212 ; ~lP 255 212 255 163 302 163 330 212
+- Lights, handle and door. | Small things make it real. | ~yC 418 245 7 10 ; L 249 215 249 283 ; L 262 235 280 235
+= A flower | Repeat one shape around a middle. | Do the petals all point to the middle?
+- The middle. | A small circle. | ~yC 250 150 28
+- Four petals, like a compass. | Top, bottom, left, right. | ~pB 235 122 215 70 250 45 285 70 265 122 ; ~pB 235 178 215 230 250 255 285 230 265 178 ; ~pB 222 135 170 115 145 150 170 185 222 165 ; ~pB 278 135 330 115 355 150 330 185 278 165
+- Petals in the gaps. | They peep out from behind. | S 218 100 185 80 170 100 186 122 ; S 282 100 315 80 330 100 314 122 ; S 218 200 185 220 170 200 186 178 ; S 282 200 315 220 330 200 314 178
+- Dots in the middle. | Tap, tap, tap. | D 242 144 252 140 260 150 250 156 240 156 256 162
+- Stalk and leaf. | The stalk bends, because it is alive. | S 250 255 245 300 255 370 ; ~gB 250 320 / 290 280 340 285 / 310 325 / 250 325
+@ Good dog | The first level ends with a real animal. Go slowly and enjoy it.

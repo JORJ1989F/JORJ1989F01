@@ -1,0 +1,289 @@
+## Perspective | How to make flat paper deep.
+# One point | All the lines that go away meet in one place.
+= The horizon | Find the line your eyes live on. | Is everything above the line seen from below?
+- A line across the page. | It is exactly as high as your eyes. Sit down, and it sits down with you. | L 40 180 460 180
+- One point on it. | Look straight ahead. That is where it is. | D 250 180 ; tC 250 180 8
+- A road to that point. | Both edges meet there. | L 100 370 250 180 400 370
+- Lamp posts along it. | Tops and bottoms also run to the point. | gL 70 60 250 180 ; gL 70 340 250 180 ; bL 100 80 100 312 ; L 150 113 150 260 ; L 188 139 188 226 ; tL 214 156 214 204
+= Boxes that go back | Give a square some depth. | Do all three slanted lines aim at the same point?
+- Horizon, point and a square. | The square is flat and faces you. | L 40 160 460 160 ; D 250 160 ; O 1 250 160 80 230 110 90 .4
+- Lines from its corners to the point. | Light ones. Only the corners you can see. | gV 250 160 1 80 230 190 230 190 320
+- Cut the lines. | One flat line and one upright line, wherever you want the box to end. | O 2 250 160 80 230 110 90 .4 ; O 3 250 160 80 230 110 90 .4
+- A box above the horizon. | Now you see it from underneath. | gV 250 160 1 330 40 330 100 430 100 ; O 1 250 160 330 40 100 60 .4 ; O 2 250 160 330 40 100 60 .4 ; O 3 250 160 330 40 100 60 .4
+- One right in the middle. | You see only its front. Everything else hides behind it. | P 225 135 275 135 275 185 225 185
+= A row of boxes | Fill a room with cubes. | Can you tell where the camera stands?
+- Horizon and point. | In the middle of the page. | L 40 190 460 190 ; D 250 190
+- Three below. | Left, middle, right. | O 1 250 190 60 290 80 70 .3 ; O 1 250 190 210 290 80 70 .3 ; O 1 250 190 360 290 80 70 .3
+- Give them depth. | The middle one shows only its lid. | O 2 250 190 60 290 80 70 .3 ; O 3 250 190 60 290 80 70 .3 ; O 3 250 190 210 290 80 70 .3 ; O 2 250 190 360 290 80 70 .3 ; O 3 250 190 360 290 80 70 .3
+- Three above. | The same, looked at from below. | O 1 250 190 60 40 80 60 .3 ; O 2 250 190 60 40 80 60 .3 ; O 3 250 190 60 40 80 60 .3 ; O 1 250 190 210 40 80 60 .3 ; O 3 250 190 210 40 80 60 .3 ; O 1 250 190 360 40 80 60 .3 ; O 2 250 190 360 40 80 60 .3 ; O 3 250 190 360 40 80 60 .3
+- Shade the sides. | All the same gray. | H60,6 O 2 250 190 60 290 80 70 .3 ; H60,6 O 2 250 190 360 290 80 70 .3 ; H60,6 O 2 250 190 60 40 80 60 .3 ; H60,6 O 2 250 190 360 40 80 60 .3
+= Letters with depth | Make your name stand up. | Does every corner have its line?
+- Block letters. | Wide and simple. | P 70 220 100 220 100 270 140 270 140 220 170 220 170 350 140 350 140 300 100 300 100 350 70 350 ; P 210 220 240 220 240 350 210 350
+- A point above them. | High up, in the middle. | D 250 80
+- Lines from the corners. | Only from the ones that would not run through the letter. | gV 250 80 .3 70 220 100 220 140 220 170 220 170 350 210 220 240 220 240 350 100 270 140 300
+- Close them. | Parallel to the front edges. | L 124 178 145 178 100 220 ; L 124 178 70 220 ; L 173 178 194 178 194 269 170 350 ; L 140 220 173 178 ; L 194 178 170 220 ; L 222 178 243 178 243 269 240 350 ; L 210 220 222 178 ; L 240 220 243 178
+- Darken the depth. | The front stays white. | H60,5 P 100 220 145 178 124 178 70 220 ; H60,5 P 140 220 173 178 194 178 170 220 ; H60,5 P 170 220 194 178 194 269 170 350 ; H60,5 P 210 220 222 178 243 178 240 220 ; H60,5 P 240 220 243 178 243 269 240 350
+= Tiles on the floor | Shrink a floor correctly. | Are the rows closer together at the back?
+- Horizon, point and a front edge. | Six equal marks along the edge. | L 40 120 460 120 ; D 250 120 ; L 70 350 430 350 ; D 70 350 142 350 214 350 286 350 358 350 430 350
+- From the marks to the point. | These are the long edges of the tiles. | V 250 120 .72 70 350 142 350 214 350 286 350 358 350 430 350
+- One slanted line across all of them. | It is the trick. It cuts every tile from corner to corner. | gL 70 350 460 172
+- A flat line through every crossing. | The rows get closer all by themselves. | L 96 317 404 317 ; L 115 292 385 292 ; L 131 272 369 272 ; L 143 256 357 256 ; L 153 243 347 243
+- Color every other tile. | Now you can stand on it. | H20,4 P 70 350 142 350 158 317 96 317 ; H20,4 P 214 350 286 350 281 317 219 317 ; H20,4 P 358 350 430 350 404 317 342 317 ; H20,4 P 158 317 219 317 223 292 169 292 ; H20,4 P 281 317 342 317 331 292 277 292 ; H20,4 P 115 292 169 292 179 272 131 272 ; H20,4 P 223 292 277 292 274 272 226 272 ; H20,4 P 331 292 385 292 369 272 321 272
+= Posts at equal distances | Place things one behind another. | Do the gaps shrink like the posts?
+- Two posts and their lines. | Horizon, point, first and second post. | L 40 170 460 170 ; D 430 170 ; gL 80 60 430 170 ; gL 80 330 430 170 ; bL 80 60 80 330 ; bL 170 88 170 289
+- The middle of the first post. | A line from there to the point. | gL 80 195 430 170
+- The trick again. | From the top of post one, through the middle of post two, down to the ground. That is where post three stands. | rL 80 60 235 259 ; bL 235 109 235 259
+- And on it goes. | Post two gives you four, and post three gives you five. | rL 170 88 283 237 ; L 283 124 283 237 ; rL 235 109 319 221 ; L 319 135 319 221 ; tL 346 144 346 208 ; tL 366 150 366 199
+- Rails. | Your fence runs into the distance. | L 80 110 430 170 ; L 80 250 430 170
+= A tunnel | Go through a round hole. | Would you dare to walk in?
+- A big circle and a small one. | The same middle. | C 250 190 160 ; C 250 190 38 ; D 250 190
+- Lines from edge to edge. | They all point to the middle. | V 250 190 .76 250 30 363 77 410 190 363 303 250 350 137 303 90 190 137 77
+- Rings. | Closer together towards the end. | C 250 190 112 ; C 250 190 82 ; tC 250 190 61
+- Rails and sleepers. | They meet in the middle too. | L 180 334 240 212 ; L 320 334 260 212 ; L 160 318 340 318 ; L 190 290 310 290 ; L 208 268 292 268 ; L 220 250 280 250 ; tL 228 236 272 236
+- Dark walls, light at the end. | The deeper, the darker, but not the hole itself. | H40,5 C 250 190 80 - C 250 190 38 ; H40,9 C 250 190 158 - C 250 190 82 ; H-40,6 C 250 190 60 - C 250 190 38
+= A corridor | Build a room round a point. | Do the doors get narrower?
+- A big and a small rectangle. | You stand in the big one. The small one is the end. | P 50 40 450 40 450 360 50 360 ; P 215 155 285 155 285 235 215 235 ; D 250 190
+- Join the corners. | Floor, walls and ceiling. | L 50 40 215 155 ; L 450 40 285 155 ; L 450 360 285 235 ; L 50 360 215 235
+- Doors on the left. | Upright lines. The tops run to the point. | L 90 330 90 98 ; L 90 98 132 126 ; L 132 126 132 299 ; L 160 278 160 145 ; L 160 145 182 157 ; L 182 157 182 262
+- Doors on the right. | Copy the heights across. | L 410 330 410 98 ; L 410 98 368 126 ; L 368 126 368 299 ; L 340 278 340 145 ; L 340 145 318 157 ; L 318 157 318 262
+- Lamps and a carpet. | On the middle line. | L 170 360 236 235 ; L 330 360 264 235 ; P 225 60 275 60 268 80 232 80 ; P 234 105 266 105 262 118 238 118 ; tP 240 132 260 132 258 140 242 140
+- Somebody at the end. | His eyes are on the horizon, if he is as tall as you. | C 250 190 5 6 ; S 240 235 242 205 250 198 258 205 260 235
+= Looking down a street | Use one point for a whole town. | Do the windows shrink with the houses?
+- Horizon low, point in the middle. | You are standing in the road. | gL 40 270 460 270 ; D 250 270
+- The houses on the left. | Front edges upright, tops to the point. | L 50 40 50 350 ; L 50 40 130 129 ; L 130 129 130 319 ; L 130 100 130 129 ; L 130 100 180 171 ; L 180 171 180 299 ; L 180 190 215 218 ; L 215 218 215 284 ; L 180 171 180 190
+- The houses on the right. | Different heights. | L 450 80 450 350 ; L 450 80 370 156 ; L 370 156 370 318 ; L 370 110 370 156 ; L 370 110 320 177 ; L 320 177 320 298 ; L 320 200 284 226 ; L 284 226 284 284
+- The road and the pavement. | Four lines to the point. | L 50 350 250 270 ; L 450 350 250 270 ; L 110 370 250 270 ; L 390 370 250 270 ; tL 250 370 250 340 ; tL 250 325 250 305 ; tL 250 296 250 284
+- Windows. | Rows that run to the point. | P 66 100 86 116 86 160 66 152 ; P 98 126 116 141 116 178 98 169 ; P 66 200 86 206 86 246 66 246 ; P 98 210 116 215 116 252 98 252 ; P 434 130 414 145 414 184 434 176 ; P 402 154 384 167 384 196 402 188 ; P 434 212 414 217 414 252 434 252 ; P 402 220 384 224 384 256 402 256
+@ Red barn | Flat from the front, but the light goes into the depth. Add a road that runs to it.
+# Two points | Turn the box and you need two points.
+= The corner in front | Draw a box with two points. | Are only the upright lines parallel?
+- A horizon with a point at each end. | Far apart! Even off the paper is fine. | L 20 150 480 150 ; D 20 150 480 150
+- One upright line. | The near edge. | bL 250 190 250 330
+- Four lines to the points. | From the top and the bottom, left and right. | gL 250 190 20 150 ; gL 250 330 20 150 ; gL 250 190 480 150 ; gL 250 330 480 150
+- Two more uprights. | They cut off the sides. | T 1 20 480 150 250 190 140 .4 .45 ; T 2 20 480 150 250 190 140 .4 .45
+- Close the lid. | Each back edge goes to the point on the other side. | T 3 20 480 150 250 190 140 .4 .45
+! Points too close together make the box look like a spike. | rL 40 60 160 60 ; rL 100 80 100 140 ; rL 100 80 60 70 60 110 100 140 ; rL 100 80 140 70 140 110 100 140 | T 1 -300 1000 40 400 60 60 .1 .06 ; T 2 -300 1000 40 400 60 60 .1 .06 ; T 3 -300 1000 40 400 60 60 .1 .06 | Move the points apart, right off the page if you have to.
+= High and low | Move the horizon. | Which box belongs to an ant?
+- A bird's box. | The horizon is far above. You see a lot of lid. | gL 40 40 460 40 ; T 1 -60 320 40 130 130 70 .28 .3 ; T 2 -60 320 40 130 130 70 .28 .3 ; T 3 -60 320 40 130 130 70 .28 .3
+- An ant's box. | The horizon is at the foot. It towers over you. | gL 220 330 480 330 ; T 1 180 560 325 370 160 170 .35 .35 ; T 2 180 560 325 370 160 170 .35 .35
+- A flying box. | Horizon below it. You see the underside. | gL 40 350 220 350 ; T 1 -40 300 360 130 230 50 .3 .3 ; T 2 -40 300 360 130 230 50 .3 .3 ; T 3 -40 300 360 130 230 50 .3 .3
+- Shade the right sides. | Three boxes, one sun. | H60,6 T 2 -60 320 40 130 130 70 .28 .3 ; H60,6 T 2 180 560 325 370 160 170 .35 .35 ; H60,6 T 2 -40 300 360 130 230 50 .3 .3
+= A house in two points | Put a roof on correctly. | Is the ridge over the middle?
+- A box. | Two points, far apart. | gL 10 200 490 200 ; T 1 -40 540 200 220 170 130 .45 .42 ; T 2 -40 540 200 220 170 130 .45 .42
+- Find the middle of the end wall. | Cross its corners, and go straight up. | gL 220 170 103 247 ; gL 220 300 103 184 ; gL 154 212 154 80
+- The roof edges at this end. | Both go to the same height. | L 220 170 154 88 103 184
+- The ridge. | It runs to the right-hand point. | L 154 88 326 138 ; L 326 138 354 183
+- Door and windows. | Their tops and bottoms run to the points as well. | P 150 270 150 214 172 212 172 280 ; P 246 196 274 197 274 232 246 234 ; P 300 198 326 198 326 227 300 230 ; L 260 196 260 233 ; L 313 198 313 228
+- Tiles and a chimney. | The rows run with the ridge. | tL 176 115 336 155 ; tL 198 142 345 170 ; P 270 122 270 96 288 98 288 127
+= Steps to the door | Build stairs in depth. | Do all the steps lead to the same two points?
+- Three flat boxes, one on top of the other. | Start with the lowest one. | gL 10 120 490 120 ; T 1 -80 560 120 260 300 30 .5 .5 ; T 2 -80 560 120 260 300 30 .5 .5 ; T 3 -80 560 120 260 300 30 .5 .5
+- The second, further back. | It is smaller, and it stands on the first. | ~wT 1 -80 560 120 252 250 30 .4 .4 ; ~wT 2 -80 560 120 252 250 30 .4 .4 ; ~wT 3 -80 560 120 252 250 30 .4 .4
+- The third. | Further back again. | ~wT 1 -80 560 120 246 204 28 .3 .3 ; ~wT 2 -80 560 120 246 204 28 .3 .3 ; ~wT 3 -80 560 120 246 204 28 .3 .3
+- Darken all the left sides. | Now you can count them. | H70,5 T 1 -80 560 120 260 300 30 .5 .5 ; H70,5 T 1 -80 560 120 252 250 30 .4 .4 ; H70,5 T 1 -80 560 120 246 204 28 .3 .3
+= Furniture | Cut a chair out of a box. | Does it stand on all four feet?
+- A light tall box. | As tall as the back of the chair. | gT 1 -60 560 60 240 110 230 .3 .32 ; gT 2 -60 560 60 240 110 230 .3 .32 ; gT 3 -60 560 60 240 110 230 .3 .32
+- The seat, halfway up. | A flat slab inside the box. | T 1 -60 560 60 240 215 16 .3 .32 ; T 2 -60 560 60 240 215 16 .3 .32 ; T 3 -60 560 60 240 215 16 .3 .32
+- Four legs. | From the corners of the seat straight down to the corners of the box. | bL 240 231 240 340 ; bL 150 180 150 256 ; bL 342 176 342 250 ; tL 252 150 252 206
+- The back. | It stands on the far edge. | L 150 168 150 95 ; L 252 138 252 82 ; L 150 95 252 82 ; L 150 110 252 95 ; L 150 130 252 112
+- Shade under the seat. | And a shadow on the floor. | H70,5 T 1 -60 560 60 240 215 16 .3 .32 ; H8,5 P 240 340 342 250 440 262 350 352
+= A car in a box | Start round things with a square. | Is it still a car without the box?
+- A long low box. | Two points, horizon at eye level. | gL 10 130 490 130 ; gT 1 -200 620 130 180 190 100 .28 .5 ; gT 2 -200 620 130 180 190 100 .28 .5 ; gT 3 -200 620 130 180 190 100 .28 .5
+- A smaller box on top. | The cabin. | gL 200 188 212 142 ; gL 212 142 340 138 ; gL 340 138 366 164 ; gL 150 165 212 142
+- Round the corners. | Hood, windscreen, roof, boot. | S 78 226 74 200 90 176 180 196 / 184 232 180 284 / 76 254 / 78 226 ; S 180 196 214 186 / 236 142 / 330 136 / 362 166 398 164 404 196 396 214 / 180 284
+- Wheels are ovals. | They stand upright and look narrow. | C 226 258 15 25 ; C 226 258 7 13 ; C 350 226 12 21 ; C 350 226 6 11 ; S 206 268 206 238 226 226 246 236 248 256 ; S 334 232 336 208 350 200 366 208 368 222
+- Lights, windows and doors. | Lines that follow the points. | C 98 214 11 8 ; C 156 228 12 9 ; P 228 184 246 150 282 148 282 178 ; P 290 177 290 147 324 145 346 168 ; tL 286 180 288 246 ; L 88 236 172 256
+= Books on a table | Turn boxes in different directions. | Do they all share one horizon?
+- The horizon. | One for the whole table. | L 20 70 480 70
+- The first book. | Its own two points. | T 1 -100 640 70 180 280 34 .25 .3 ; T 2 -100 640 70 180 280 34 .25 .3 ; T 3 -100 640 70 180 280 34 .25 .3
+- The second one, turned. | New points, but on the same horizon. | ~wT 1 -400 420 70 230 232 28 .2 .4 ; ~wT 2 -400 420 70 230 232 28 .2 .4 ; ~wT 3 -400 420 70 230 232 28 .2 .4
+- Pages and spines. | Thin lines on the short side. | tL 183 290 316 226 ; tL 183 298 316 234 ; tL 183 306 316 242 ; tL 232 240 306 173 ; tL 232 248 306 180
+- One that leans. | Things that lean use their own rules, but they still touch the table. | P 340 262 350 200 420 178 412 238 ; L 350 200 358 194 428 172 420 178 ; L 428 172 420 230 412 238
+= A corner of town | Two streets, one corner. | Do the two streets run away to both sides?
+- The corner. | The tallest line of all, right in front of you. | gL 10 260 490 260 ; bL 230 30 230 330
+- The roof edges and the feet of the walls. | Left to one point, right to the other. | L 230 30 60 168 ; L 230 330 60 290 ; L 230 30 400 146 ; L 230 330 400 290 ; L 60 168 60 290 ; L 400 146 400 290
+- Lines for every floor. | They fan out. The one at eye level is flat. | tL 230 105 60 199 ; tL 230 180 60 229 ; tL 230 260 60 260 ; tL 230 105 400 182 ; tL 230 180 400 218 ; tL 230 260 400 260
+- Windows between the lines. | Narrower as they go away. | P 205 86 180 101 180 144 205 133 ; P 160 114 140 125 140 162 160 153 ; P 122 135 106 144 106 176 122 169 ; P 256 76 284 95 284 140 256 126 ; P 306 110 328 125 328 162 306 150 ; P 346 137 364 149 364 180 346 170 ; P 205 158 180 169 180 206 205 200 ; P 256 158 284 171 284 210 256 203 ; P 306 180 328 190 328 220 306 215
+- A shop on the corner. | A door, a blind and a sign. | P 215 330 215 250 245 250 245 330 ; P 140 238 210 226 210 246 140 252 ; P 250 226 330 238 330 252 250 246 ; tL 270 256 270 318 ; tL 325 258 325 306 ; tL 190 254 190 320 ; tL 145 256 145 308
+- People and a kerb. | All the heads are on the horizon. | S 40 312 60 306 230 350 400 304 460 296 ; C 110 262 5 6 ; S 102 318 104 282 110 270 116 282 118 318 ; C 440 262 4 5 ; S 434 304 436 280 440 268 444 280 446 304
+= A tower above you | Add a third point. | Do you feel dizzy?
+- A low horizon and a point high above. | It lies just off the page. Upright lines run there now. | gL 20 340 480 340 ; gL 250 340 250 6
+- The near corner. | It is the only line that stays straight. | bL 250 60 250 350
+- Sides that lean in. | To the point in the sky. | L 110 330 178 100 ; L 390 330 322 100
+- The top and the bottom. | They go down to the points on the horizon. | L 250 60 178 100 ; L 250 60 322 100 ; L 250 350 110 330 ; L 250 350 390 330
+- Floors. | Closer together near the top. | tL 250 300 124 284 ; tL 250 250 138 240 ; tL 250 205 150 200 ; tL 250 165 160 166 ; tL 250 130 167 140 ; tL 250 95 173 118 ; tL 250 300 376 284 ; tL 250 250 362 240 ; tL 250 205 350 200 ; tL 250 165 340 166 ; tL 250 130 333 140 ; tL 250 95 327 118
+- Windows and a bird. | The bird tells you how high it is. | tL 215 82 180 340 ; tL 285 82 320 340 ; tL 196 92 146 335 ; tL 304 92 354 335 ; S 360 60 372 50 380 58 390 48 402 56
+@ Haunted house | Nothing in it is quite upright. Try to give it two points anyway.
+# Round and slanted things | Circles, ramps and roofs in depth.
+= A circle in a square | Put a round thing into perspective. | Does the oval touch all four sides?
+- A square lying on the floor. | One point. | gL 40 100 460 100 ; P 100 330 400 330 325 200 175 200 ; gL 100 330 250 100 ; gL 400 330 250 100
+- Its corners, crossed. | The middle is further back than you think. | gL 100 330 325 200 ; gL 400 330 175 200 ; D 250 250
+- The middle of each side. | Through the crossing. | gL 250 330 250 200 ; gL 152 250 348 250
+- An oval through the four points. | It is a perfect oval, but its fattest part is not at the crossing. | C 250 262 106 66 ; D 250 330 250 200 152 250 348 250
+= Wheels | Turn an oval the right way. | Is the short line of the oval the axle?
+- Two axles. | Lines that go to the point. | gL 40 130 460 130 ; gL 110 270 300 190 ; gL 290 330 420 260
+- An oval across each. | Its short line lies on the axle. | C 160 249 30 58 -8 ; C 340 303 34 62 -8
+- Thickness. | A second curve on one side. | S 168 191 190 194 210 226 202 280 180 304 166 306 ; S 349 241 374 246 392 280 384 336 360 362 346 364
+- Hubs and spokes. | They are squashed like the wheel. | C 160 249 9 17 -8 ; C 340 303 10 19 -8 ; tL 160 232 158 192 ; tL 160 266 163 306 ; tL 152 245 132 238 ; tL 169 253 188 262 ; tL 340 284 337 242 ; tL 341 322 344 364 ; tL 330 298 308 292 ; tL 350 308 372 318
+= Towers of ovals | Stack round things below your eyes. | Do the ovals open as they go down?
+- Horizon and a middle line. | At the horizon a circle is only a line. | L 40 90 460 90 ; gL 250 60 250 360
+- A line, a thin oval, a wide oval. | The further below your eyes, the rounder. | L 180 90 320 90 ; C 250 150 70 9 ; C 250 210 70 18 ; C 250 270 70 27 ; C 250 330 70 36
+- Join two of them. | A can. | L 180 210 180 330 ; L 320 210 320 330
+- Turn it into a tower. | Windows and a pointed roof. The bands bend with the ovals. | L 180 210 250 110 320 210 ; ~wP 236 250 264 250 264 290 236 290 ; tE 250 240 70 23 90 180 ; tE 250 300 70 32 90 180
+- One above your eyes. | A lamp or a balloon. It bends the other way. | C 400 40 36 7 ; E 400 60 36 9 -90 180 ; L 364 40 364 60 ; L 436 40 436 60
+= Arches | Draw a bridge you can look through. | Do the inside curves copy the outside ones?
+- A wall in one-point perspective. | Two lines to the point. | gL 20 170 480 170 ; D 460 170 ; L 40 60 330 134 ; L 40 330 330 221
+- Boxes for the arches. | Each one is crossed to find its middle. | gL 80 315 80 120 ; gL 170 281 170 136 ; gL 80 120 170 136 ; gL 80 315 170 136 ; gL 80 120 170 281 ; gL 200 270 200 142 ; gL 265 246 265 151 ; gL 200 142 265 151
+- The curves. | The highest point is over the crossing, not over the middle of the box. | S 80 315 / 80 180 / 92 134 118 124 / 150 128 168 160 / 170 281 ; S 200 270 / 200 182 / 208 150 228 145 / 254 150 265 176 / 265 246
+- The inside. | Move the curve a little sideways. | S 80 315 98 308 / 98 190 / 106 150 128 132 ; S 200 270 214 265 / 214 188 / 220 162 236 150
+- Stones. | Round the arches they fan out. | L 80 180 66 178 ; L 84 156 70 146 ; L 96 134 86 118 ; L 118 124 118 106 ; L 146 128 154 112 ; L 164 150 178 140 ; L 200 182 190 181 ; L 207 154 197 144 ; L 228 145 230 131 ; L 252 150 260 138
+= A ramp | Draw a road that goes uphill. | Can you feel the climb?
+- Horizon and one point. | For everything that is flat. | L 40 200 460 200 ; D 250 200
+- A flat road. | To the point. | L 60 370 250 200 ; L 440 370 250 200
+- A new point straight above. | The slope goes there. | D 250 90 ; gL 250 200 250 90
+- Now the hill. | Halfway along, the edges turn to the upper point. | bL 155 285 250 90 ; bL 345 285 250 90 ; bL 155 285 345 285
+- Down on the other side. | You only see the top edge, and what comes over it. | ~wP 214 164 286 164 270 130 230 130 ; L 214 164 286 164 ; S 236 164 238 146 250 138 262 146 264 164 ; C 243 158 3 ; C 257 158 3
+- Posts at the side. | They stay upright, even on a slope. | L 120 316 120 270 ; L 155 285 155 246 ; L 190 213 190 184 ; L 210 172 210 152
+= Roofs and slanted lids | Find where a slanted line goes. | Do the two slopes of the roof meet over the middle?
+- A box in one-point perspective. | Seen from above. | gL 40 60 460 60 ; O 1 250 60 120 230 200 100 .4 ; O 3 250 60 120 230 200 100 .4
+- An open lid. | It turns round its back edge. The end draws an arc. | gE 250 162 60 96 -90 180 ; P 172 162 292 162 306 70 158 70
+- Thickness and a lock. | Everything has two edges. | L 158 70 158 62 306 62 306 70 ; P 208 230 232 230 232 254 208 254 ; C 220 242 4
+- Dark inside. | What spills out? | H20,6 P 136 220 304 220 284 172 180 172 ; S 150 216 170 196 200 206 224 190 250 204 280 194 300 214
+= Paper that folds | Follow a strip through space. | Can you name each piece: toward you, away, up?
+- A flat strip. | It goes away from you. | P 90 350 190 350 220 280 144 280
+- It turns up. | Upright edges. | P 144 280 220 280 220 190 144 190
+- It turns away again. | Slanted, like the first piece. | P 144 190 220 190 240 140 178 140
+- And over to the side. | A new direction. | P 178 140 240 140 330 150 280 152 ; P 240 140 178 140 250 90 306 92
+- Shade the pieces that stand. | Lying pieces are light and standing pieces are dark. | H80,5 P 144 280 220 280 220 190 144 190 ; H30,7 P 178 140 240 140 306 92 250 90
+= A winding road | Bend a road through hills. | Does it hide and come back?
+- Horizon and hills. | The road will go over them. | S 40 150 160 120 260 145 360 110 460 140 ; S 40 220 180 190 300 215 460 185
+- The nearest piece. | Wide, and it bends to the right. | S 120 370 200 310 300 280 330 250 ; S 330 370 350 330 400 290 390 250
+- It disappears behind a hill. | The hill cuts it off. | S 40 270 160 250 330 250 390 250 460 262
+- It comes back, thinner. | A bit to the left of where you expect it. | S 250 238 300 222 290 204 ; S 280 240 330 222 312 202
+- And once more, like a thread. | Two lines that nearly touch. | tS 200 172 240 158 230 142 ; tS 212 170 250 158 238 143
+- Trees and poles that shrink. | They measure the distance for you. | L 90 350 90 270 ; C 90 248 28 30 ; L 420 330 420 262 ; L 408 272 432 272 ; L 230 232 230 206 ; C 230 198 9 10 ; tL 350 205 350 188 ; tL 190 172 190 162 ; C 190 159 4
+= A ball in a box | Put any thing into any space. | Does the ball touch the walls?
+- A see-through box in two points. | Draw every edge. | T 1 -80 560 90 240 130 190 .35 .36 ; T 2 -80 560 90 240 130 190 .35 .36 ; T 3 -80 560 90 240 130 190 .35 .36
+- Crosses on three sides. | They find the middles. | gL 240 130 128 239 ; gL 240 320 128 116 ; gL 240 130 355 237 ; gL 240 320 355 116
+- Ovals on those sides. | Where the ball touches. | gC 180 202 38 66 12 ; gC 298 200 40 66 -12 ; gC 246 112 74 11
+- The ball. | A plain circle. A ball always looks round. | C 244 200 76
+- Shade both. | One light for the ball and the box. | H50,6 C 244 200 75 - C 222 176 82 ; H8,5 C 280 300 80 14
+@ Flying saucer | A stack of ovals. The further from your eyes, the rounder they get.
+# Rooms and houses | Live inside your drawing.
+= An empty room | Build a stage. | Would furniture fit in?
+- The back wall. | A rectangle, a bit above the middle. | P 160 110 340 110 340 240 160 240 ; D 250 170
+- Corners to the edges of the page. | Away from the point. | L 160 110 40 30 ; L 340 110 460 30 ; L 340 240 460 330 ; L 160 240 40 330
+- A window on the left. | Its top and bottom run to the point. | P 70 100 130 124 130 196 70 206 ; L 100 112 100 201 ; L 70 152 130 160
+- A door on the right. | Up to the horizon and a bit more. | P 375 266 375 130 425 106 425 304 ; C 385 206 3
+- Floorboards. | From the point, out over the edge. | tV 250 170 -1.6 180 240 200 240 220 240 240 240 260 240 280 240 300 240 320 240
+- Light from the window. | A bright shape on dark boards. | H4,6 P 160 240 340 240 460 330 40 330 - P 150 270 230 270 260 316 150 316
+= A bed | Put a soft box in a hard room. | Does the blanket hang?
+- A flat box. | One point, a bit to the left. | gL 40 100 460 100 ; O 1 180 100 160 260 180 50 .45 ; O 2 180 100 160 260 180 50 .45 ; O 3 180 100 160 260 180 50 .45
+- The head of the bed. | Upright, at the far end. | P 169 188 268 188 268 120 169 120 ; tL 178 130 260 130
+- A pillow. | A squashed box with dents. | B 184 200 / 186 184 220 178 255 184 / 258 202 222 210 / 184 200
+- The blanket. | It falls over the edges in folds. | S 160 260 166 240 230 234 310 238 340 260 ; S 160 260 150 300 158 326 / 180 316 / 200 330 / 230 318 / 260 330 / 290 318 / 320 330 / 344 318 / 350 290 340 260 ; tS 190 262 186 290 192 318 ; tS 250 262 254 290 250 322 ; tS 306 262 312 290 306 320
+- Legs and slippers. | Under the bed it is dark. | L 166 322 166 344 ; L 336 320 336 344 ; H8,4 P 170 328 332 328 332 340 170 340 ; C 100 340 20 8 -10 ; C 120 356 20 8 -10
+= A table and chairs | Repeat a box and take pieces away. | Can you see all the legs?
+- The table top. | A thin slab in two points. | T 1 -60 580 70 250 200 14 .42 .4 ; T 2 -60 580 70 250 200 14 .42 .4 ; T 3 -60 580 70 250 200 14 .42 .4
+- Its legs. | From near the corners. | L 244 214 244 340 ; L 256 214 256 340 ; L 126 158 126 256 ; L 134 160 134 258 ; L 376 158 376 254 ; L 368 160 368 256
+- A chair pushed in. | The table hides half of it. | L 90 210 90 330 ; L 150 236 150 350 ; L 90 210 150 236 ; L 90 210 82 120 ; L 150 236 144 140 ; L 82 120 144 140 ; L 84 145 146 166 ; L 150 236 196 222 ; L 196 222 196 300
+- A chair pulled out. | Somebody has just got up. | L 350 270 420 250 460 275 390 298 350 270 ; L 350 270 350 350 ; L 390 298 390 376 ; L 460 275 460 350 ; L 420 250 432 150 ; L 460 275 470 172 ; L 432 150 470 172 ; tL 430 170 468 192
+- Things on the table. | Ovals, all equally open. | C 250 150 46 11 ; C 250 150 28 7 ; Y 1 310 118 14 24 .25 ; Y 2 310 118 14 24 .25
+= A shelf | Draw order and disorder. | Do some of the books lean?
+- A tall box without a front. | You look into it. | P 130 50 370 50 370 350 130 350 ; P 144 64 356 64 356 340 144 340 ; D 250 190
+- Three boards. | You see the top of the low ones and the underside of the high one. | L 144 130 356 130 ; L 144 138 356 138 ; L 144 205 356 205 ; L 144 211 356 211 ; L 144 272 356 272 ; L 144 280 356 280 ; tL 144 264 168 256 332 256 356 264
+- Books. | Different heights and widths. Some have fallen over. | P 150 130 150 80 164 80 164 130 ; P 164 130 164 90 174 90 174 130 ; P 174 130 174 74 190 74 190 130 ; P 190 130 204 84 216 88 204 130 ; P 230 205 230 150 244 150 244 205 ; P 244 205 244 160 252 160 252 205 ; P 252 205 252 146 268 146 268 205 ; P 268 205 268 156 278 156 278 205 ; P 280 205 300 152 312 156 294 205
+- Other things. | A plant, a clock, a cup and a cat. | C 320 104 20 ; L 320 104 320 92 ; L 320 104 330 108 ; P 160 205 166 180 190 180 196 205 ; S 178 180 170 160 156 156 ; S 178 180 180 154 190 146 ; S 178 180 192 166 204 166 ; S 210 272 206 244 220 226 / 216 212 / 230 220 246 220 / 258 212 / 256 230 290 232 316 250 318 272 ; S 318 268 340 266 344 246
+- Dark at the back. | The things stand in front of the shadow. | H60,5 P 146 66 354 66 354 78 146 78 ; H60,5 P 146 140 226 140 226 150 146 150 ; H60,5 P 320 140 354 140 354 200 320 200 ; H60,5 P 146 284 354 284 354 338 146 338
+= The kitchen counter | Join boxes into one long one. | Do all the doors run to the same point?
+- Two lines to the point. | The counter, below your eyes. | gL 40 120 460 120 ; D 400 120 ; L 40 230 340 153 ; L 40 370 340 197 ; L 40 200 290 136
+- The end of it. | A box that turns the corner. | L 340 153 340 197 ; L 290 136 340 153 ; L 40 242 340 156
+- Doors. | Upright lines, closer and closer. | L 110 212 110 330 ; L 172 196 172 294 ; L 222 184 222 265 ; L 262 173 262 242 ; L 295 165 295 223 ; C 100 256 4 ; C 162 236 3.5 ; C 214 218 3 ; C 256 204 2.5
+- A sink and a tap. | Ovals on the counter. | C 170 182 38 9 -14 ; C 170 183 32 7 -14 ; S 196 168 194 130 180 122 168 132 168 144
+- A window over it. | It uses the same point. | P 90 60 90 160 220 136 220 80 ; L 155 70 155 148 ; L 90 110 220 108
+- Pots and light. | A shiny pot, a cloth and the shadow under the edge. | Y 1 80 186 18 24 .3 ; Y 2 80 186 18 24 .3 ; S 240 170 238 196 246 210 254 194 252 167 ; H-14,4 P 40 244 340 157 340 162 40 256
+= A staircase indoors | Climb from one floor to the next. | Is every step as high as the last?
+- The slope. | Two lines: one for the edges of the steps, one for the rail. | gL 90 340 390 90 ; gL 90 260 390 10
+- Steps from the side. | Up and along, up and along. | L 90 340 90 315 120 315 120 290 150 290 150 265 180 265 180 240 210 240 210 215 240 215 240 190 270 190 270 165 300 165 300 140 330 140 330 115 360 115 360 90 390 90
+- The width. | Each corner goes back a little. | L 90 315 60 300 ; L 120 315 90 300 ; L 60 300 90 300 ; L 120 290 90 275 ; L 90 300 90 275 120 275 ; L 150 265 120 250 ; L 120 275 120 250 150 250 ; L 180 240 150 225 ; L 150 250 150 225 180 225 ; L 210 215 180 200 ; L 180 225 180 200 210 200
+- Rail and posts. | One post on every step. | bL 90 250 390 0 ; L 105 315 105 238 ; L 135 290 135 213 ; L 165 265 165 188 ; L 195 240 195 163 ; L 225 215 225 138 ; L 255 190 255 113 ; L 285 165 285 88 ; L 315 140 315 63 ; L 345 115 345 38
+- What is underneath. | Dark, and a small door. | H60,6 P 124 338 390 118 390 340 ; ~wP 330 340 330 230 370 230 370 340 ; C 340 290 3
+= A house plan that stands up | Turn a map into a building. | Could you live in it?
+- The plan. | Three rooms, seen from straight above. | gP 60 60 180 60 180 150 60 150 ; gL 110 60 110 150 ; gL 110 110 180 110
+- The same plan, lying down. | Slanted, like a diamond. | L 250 330 100 260 260 200 420 262 250 330 ; L 178 296 334 232 ; L 254 264 180 230
+- Pull the walls up. | All the same height. | L 250 330 250 270 ; L 100 260 100 200 ; L 420 262 420 202 ; L 100 200 250 270 420 202 260 140 100 200 ; L 260 140 260 200
+- The inside walls. | Thinner, with doors. | L 178 296 178 236 334 172 334 232 ; L 254 264 254 204 180 170 180 230 ; ~wP 214 282 214 242 232 235 232 275
+- A bed, a table and a stove. | Little boxes in every room. | P 270 236 300 224 330 236 300 250 ; L 270 236 270 246 300 260 330 246 330 236 ; P 130 246 150 238 168 246 148 254 ; L 148 254 148 262 ; C 220 222 13 5
+= A cottage from outside | Mix straight and crooked. | Does it look as if somebody lives there?
+- Two boxes, one in front of the other. | Two points, but let them wobble. | L 220 320 220 200 ; L 220 200 100 212 ; L 100 212 100 306 ; L 100 306 220 320 ; L 220 200 390 214 ; L 390 214 390 304 ; L 390 304 220 320
+- A roof like a hat. | Thick, and rounder than you think. | S 206 206 214 194 / 170 106 158 96 146 104 / 86 218 92 226 / 158 122 206 206 ; S 158 96 260 100 344 112 / 400 206 404 222 / 300 218 206 206
+- Windows in the roof. | Little houses on the big one. | P 270 172 270 146 296 146 296 172 ; S 262 148 283 128 304 148 ; L 283 146 283 172
+- Door, windows, bench. | The path leads to the door. | S 140 310 140 256 158 244 176 256 176 314 ; P 250 238 284 239 284 270 250 272 ; L 267 238 267 271 ; P 320 240 350 240 350 266 320 268 ; L 236 296 236 312 ; L 296 292 296 306 ; L 230 294 302 288 ; S 146 312 120 340 80 370 ; S 178 316 172 344 150 370
+- Smoke, climbing roses, a fence. | They cover the straight lines. | P 330 104 330 74 350 76 350 112 ; S 340 70 330 50 350 40 340 20 ; S 196 318 200 280 190 250 204 220 ; C 192 262 6 ; C 206 244 6 ; C 194 226 6 ; C 204 284 6 ; bL 40 350 40 320 *4 14 1 ; L 30 330 100 334 ; L 380 340 380 312 *5 16 -2 ; L 372 324 456 316
+= Inside and outside | Draw a view from a window. | Is it lighter outside?
+- The window frame. | Big and close to you. | P 100 50 400 50 400 270 100 270 ; P 114 62 243 62 243 258 114 258 ; P 257 62 386 62 386 258 257 258
+- The sill, with a cup and a book. | Below your eyes. | L 70 270 430 270 450 300 50 300 70 270 ; Y 1 150 240 18 34 .25 ; ~wP 300 286 340 272 386 280 348 295 ; L 300 286 300 292 348 301 386 286 386 280
+- Outside, far away. | Thin lines. | tS 114 170 160 150 200 165 243 150 ; tS 257 150 300 140 340 160 386 148 ; tP 180 170 180 140 210 140 210 168 ; tL 174 142 195 122 216 142
+- Outside, near. | A branch right in front of the glass. | S 386 90 340 100 300 90 270 110 ; S 340 100 324 126 ; S 300 90 288 74 ; B 270 110 / 258 120 262 134 / 274 124 / 270 110 ; B 324 126 / 314 138 320 150 / 332 138 / 324 126
+- Dark inside. | The wall and the frame are gray, the view stays light. | H60,6 P 40 20 460 20 460 270 40 270 - P 100 50 400 50 400 270 100 270 ; H80,5 P 100 50 400 50 400 270 100 270 - P 114 62 243 62 243 258 114 258 - P 257 62 386 62 386 258 257 258
+@ Log cabin | Every log follows the same rules as your floorboards.
+# Streets and machines | Big things in deep space.
+= A bridge | Span a river. | Does the road stay level?
+- Two banks and a horizon. | You are standing by the water. | L 40 160 460 160 ; S 40 260 100 250 130 280 90 340 60 370 ; S 460 230 400 236 380 262 430 330 460 360
+- The road across. | Two lines that get closer together. | L 40 180 460 196 ; L 40 206 460 210
+- Three piers. | They get smaller. | L 120 210 116 300 ; L 160 210 160 300 ; S 116 300 138 310 160 300 ; L 250 211 248 278 ; L 280 212 280 278 ; S 248 278 264 286 280 278 ; L 350 211 350 260 ; L 372 211 372 260
+- Arches between them. | Ovals cut in half. | S 160 270 170 230 205 216 240 228 249 260 ; S 280 256 288 226 316 217 342 226 350 248 ; S 40 236 70 222 100 230 118 262
+- Reflections. | Straight down, and wobbly. | tS 118 312 122 330 116 350 ; tS 158 312 156 332 160 350 ; tS 250 290 252 304 248 318 ; tS 280 290 278 304 282 318 ; tL 180 330 230 330 ; tL 290 310 340 310 ; tL 200 356 300 356
+= A train at the station | Make something rush towards you. | Does it come at you?
+- One point, far to the right. | Everything flows there. | gL 40 170 460 170 ; D 410 170
+- The front of the train. | A rounded box, big and close. | S 80 330 74 220 / 78 120 90 84 / 130 70 170 70 / 210 84 220 120 / 226 220 220 330 / 80 330
+- Its sides. | Three lines to the point. | L 214 86 392 162 ; L 224 220 396 176 ; L 220 330 396 186
+- Windows. | Big ones in front, a row that shrinks along the side. | P 96 120 146 118 146 190 94 192 ; P 154 118 204 120 206 192 154 190 ; P 240 128 262 137 262 186 240 188 ; P 272 141 290 149 290 183 272 185 ; P 298 152 312 158 312 180 298 182 ; P 320 161 331 166 331 178 320 179 ; C 104 250 12 ; C 196 250 12
+- Platform and rails. | A roof on posts, and people waiting. | L 236 370 404 184 ; L 60 370 90 332 ; L 130 370 140 332 ; L 440 40 412 166 ; bL 440 370 440 60 ; L 426 260 426 110 ; tL 418 210 418 140 ; C 356 212 6 8 ; S 344 262 346 232 356 222 366 232 368 262
+- Speed. | Streaks that run to the point. | tL 230 60 330 110 ; tL 250 40 350 100 ; tL 240 300 330 236 ; tL 250 316 350 236
+= A truck from below | Use a low horizon to make something huge. | Do you feel small?
+- The horizon almost on the ground. | You are a cat. | gL 20 310 480 310
+- A giant box. | Two points, one of them off the page. | L 210 40 210 330 ; L 210 40 90 110 ; L 210 330 90 322 ; L 90 110 90 322 ; L 210 40 450 170 ; L 210 330 450 318 ; L 450 170 450 318
+- The cab. | Windscreen on the short side, door on the long side. | P 200 80 104 130 104 200 200 180 ; L 152 105 152 190 ; P 222 80 270 104 270 190 222 184 ; L 280 78 280 326
+- Wheels as tall as you. | Ovals that touch the ground. | ~kC 240 318 20 42 ; ~eC 240 318 9 20 ; ~kC 350 316 14 32 ; ~eC 350 316 6 15 ; ~kC 390 314 12 28 ; ~eC 390 314 5 13
+- Grille, lamps and bumper. | Heavy lines at the bottom. | L 104 220 200 206 ; L 104 236 200 226 ; L 104 252 200 246 ; C 112 280 9 12 ; C 190 280 11 14 ; bL 84 300 214 302 ; bL 84 320 214 328
+- A cat for scale. | On the horizon, of course. | ~kS 440 370 436 340 446 326 / 444 314 / 452 320 460 320 / 466 312 / 468 330 470 370 / 440 370 ; S 440 366 420 360 416 340
+= Boats in the harbor | Put boats in the water. | Do all the hulls curve?
+- The horizon and a light box for each boat. | Boats fit into long boxes too. | gL 40 130 460 130 ; gT 1 -100 500 130 150 250 50 .3 .42 ; gT 2 -100 500 130 150 250 50 .3 .42 ; gT 3 -100 500 130 150 250 50 .3 .42
+- The deck. | A leaf inside the lid of the box. | S 88 216 110 252 160 254 240 226 296 200 ; S 88 216 130 206 200 200 296 200
+- The hull. | It gets narrower at the bottom and pointed at the front. | S 88 216 100 270 130 292 170 296 ; S 296 200 280 232 230 268 170 296 ; S 98 244 130 272 180 268 250 240 288 216
+- A cabin and a mast. | Upright, even if the boat rocks. | P 130 226 130 184 176 176 210 186 210 222 176 232 ; L 176 176 176 232 ; L 130 184 164 194 210 186 ; L 164 194 164 234 ; L 220 220 220 90 ; tL 220 92 292 200 ; tL 220 92 100 214
+- More boats behind. | Smaller, and nearly on the horizon. | S 330 170 340 186 380 186 392 170 330 170 ; L 360 170 360 110 ; tL 360 112 390 170 ; S 410 150 416 160 440 160 446 150 410 150 ; L 428 150 428 118
+- Water and ropes. | Flat strokes. Every hull has a dark line below it. | bS 110 288 150 302 190 298 240 268 ; tL 90 320 180 320 ; tL 220 310 300 310 ; tL 330 200 390 200 ; tL 60 350 160 350 ; S 96 236 60 270 40 330
+= From a rooftop | Look down on a town. | Are the roofs bigger than the streets?
+- The horizon high up. | Far away and hazy. | tL 40 60 460 60
+- Big roofs near you. | Seen from above, they are slanted sheets. | P 60 330 130 220 260 240 210 360 ; P 130 220 190 170 310 186 260 240 ; P 290 350 340 250 460 270 460 370 ; P 340 250 380 214 460 226 460 270
+- Smaller ones further away. | Boxes and tents. | P 60 190 90 150 150 156 124 200 ; P 90 150 114 128 170 134 150 156 ; P 200 150 222 118 276 124 256 158 ; P 222 118 238 104 290 108 276 124 ; P 320 180 340 146 392 152 376 188 ; P 340 146 356 130 404 136 392 152
+- Dots of houses. | Only marks. | P 100 100 112 88 128 90 118 104 ; P 160 96 170 86 184 88 176 100 ; P 220 86 228 78 240 80 232 90 ; P 300 100 312 88 328 90 318 104 ; P 380 104 390 94 406 96 396 108 ; tP 140 78 148 72 158 74 150 80 ; tP 270 76 278 70 288 72 280 78
+- Chimneys, and a street full of light. | The street is only the gap between the roofs. | P 150 250 150 226 166 228 166 254 ; C 158 226 8 3 ; P 380 300 380 274 398 276 398 304 ; C 389 274 9 3 ; S 270 360 280 300 300 220 290 170 300 120 ; C 284 320 3 ; C 292 280 3 ; C 296 240 2
+- Tiles and a pigeon. | Only a few rows. | tL 80 300 226 322 ; tL 100 270 238 290 ; tL 116 244 250 262 ; S 210 236 214 224 / 208 214 216 208 224 214 / 240 226 254 238 / 236 238 210 236
+= A plane over the fields | Fly. | Is the horizon tilted?
+- A slanted horizon. | The plane is turning. | L 40 90 460 150
+- Fields. | A patchwork that leans the same way. | tL 60 200 440 260 ; tL 50 300 420 370 ; tL 120 105 60 370 ; tL 220 118 210 370 ; tL 320 132 370 370 ; tL 400 142 460 330
+- The body of the plane. | A long egg along its own middle line. | ~wB 130 250 / 170 210 260 180 350 160 / 380 156 384 168 360 178 / 270 222 190 256 / 140 262 130 250
+- Wings and tail. | One comes at you and one goes away. | ~wP 230 220 270 204 340 300 300 318 ; ~wP 210 200 240 188 190 130 168 138 ; ~wP 340 170 362 162 390 120 374 118 ; ~wP 346 176 366 174 392 200 376 206
+- Propeller and pilot. | The propeller is only a pale oval. | tC 128 254 12 38 -20 ; S 214 208 220 190 240 184 250 192 ; C 230 188 8 9
+- Its shadow on the ground. | Small, and far below. | H10,4 P 90 330 150 310 156 316 100 338 ; H10,4 P 118 320 128 316 140 340 130 344
+= A robot in a street | Put a character into your perspective. | Does he stand on the same ground as the houses?
+- A street in one point. | You have done this before. | gL 40 230 460 230 ; L 40 40 200 192 ; L 40 370 200 262 ; L 460 40 300 192 ; L 460 370 300 262 ; L 200 192 200 262 ; L 300 192 300 262
+- His feet first. | Two boxes in the same perspective. | O 1 250 230 190 340 36 22 .15 ; O 3 250 230 190 340 36 22 .15 ; O 1 250 230 270 330 34 20 .15 ; O 3 250 230 270 330 34 20 .15
+- Legs, body, head. | Boxes. The horizon goes through his tummy, so he is a giant. | L 200 334 206 270 ; L 218 334 222 270 ; L 278 324 272 268 ; L 296 324 290 266 ; P 196 170 304 170 298 270 202 270 ; P 218 100 282 100 282 160 218 160 ; L 240 160 240 170 ; L 260 160 260 170
+- Arms. | One reaches towards you, and its hand is huge. | S 196 180 160 200 150 240 ; S 200 204 180 214 172 244 ; P 120 236 184 240 180 300 116 296 ; L 134 238 130 296 ; L 150 239 146 298 ; L 166 240 163 299 ; S 304 180 336 170 346 130 ; S 302 206 354 196 364 134 ; P 338 104 372 106 370 134 340 132
+- Windows, a face and his shadow. | The shadow falls on the houses. | P 230 114 246 114 246 130 230 130 ; P 256 114 272 114 272 130 256 130 ; L 232 144 270 144 ; P 60 100 90 124 90 180 60 170 ; P 110 140 134 158 134 198 110 190 ; P 440 100 410 124 410 180 440 170 ; H20,4 P 306 344 340 320 440 356 400 372
+= Two people, near and far | Use the horizon as a tape measure. | Are both the same size in real life?
+- The horizon at eye level. | Of somebody standing. | L 40 160 460 160 ; D 330 160
+- One person close to you. | Her eyes are on the line. | C 120 160 26 32 ; S 120 194 90 210 80 280 90 360 ; S 120 194 150 210 162 280 152 360 ; S 84 230 66 280 74 310 ; S 158 230 176 280 168 310
+- Lines from her head and feet to the point. | Everybody who is as tall as she is fits between them. | gL 120 128 330 160 ; gL 120 366 330 160
+- One halfway, one far away. | The eyes stay on the line, but the feet go up. | C 230 160 13 16 ; S 230 177 216 186 212 220 216 258 ; S 230 177 244 186 249 220 245 258 ; C 290 160 5 6 ; S 290 167 284 172 284 198 ; S 290 167 296 172 296 198
+- A child. | His head is below the line. Always. | C 188 214 13 15 ; S 188 230 174 240 172 270 178 298 ; S 188 230 202 240 204 270 198 298
+= The city of tomorrow | Invent a world on a grid. | Would you move there?
+- Horizon, two points and a grid on the ground. | It holds even your wildest ideas together. | gL 20 180 480 180 ; gL 20 180 460 340 ; gL 20 180 380 370 ; gL 20 180 460 270 ; gL 480 180 40 340 ; gL 480 180 120 370 ; gL 480 180 40 270
+- Three towers. | A box, a can and something without a name. | L 250 60 250 300 ; L 250 60 196 84 ; L 196 84 196 276 ; L 250 60 300 80 ; L 300 80 300 278 ; L 196 276 250 300 300 278 ; Y 1 130 90 34 180 .1 ; Y 2 130 90 34 180 .1 ; S 340 270 350 160 370 90 390 70 / 410 90 420 160 410 262
+- Bridges in the air. | They run to the points too. | L 164 150 196 146 ; L 164 160 196 157 ; L 300 130 356 124 ; L 300 142 352 136
+- Flying things. | With their shadows on the ground. | C 60 70 26 7 ; E 60 68 13 12 -90 180 ; C 440 50 20 5 ; E 440 48 10 9 -90 180 ; H8,4 C 80 330 24 5
+- Windows and plants. | Small details make it big. | tL 208 100 208 264 *4 11 5 ; tL 262 80 262 290 *4 10 -5 ; tE 130 130 34 4 90 180 ; tE 130 170 34 5 90 180 ; tE 130 210 34 6 90 180 ; S 372 110 384 104 396 112 ; S 360 160 384 150 410 162 ; S 354 210 382 200 412 212 ; C 230 326 13 8 ; C 280 322 13 8 ; C 330 310 10 6
+@ Pirate ship | Hull, masts and sails, all in deep water. Look for its two points.

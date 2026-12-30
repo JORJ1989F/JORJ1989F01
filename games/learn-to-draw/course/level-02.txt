@@ -1,0 +1,296 @@
+## Solid things | Turn flat shapes into things you could pick up.
+# Boxes | If you can draw a box from any side, you can draw a house, a car and a robot.
+= The box in three steps | Draw a cube that looks solid. | Do the slanted lines all lean the same way?
+- A square. | This is the side that faces you. | P 130 160 290 160 290 320 130 320
+- Three slanted lines. | Same length, same slant, from three of the corners. | L 130 160 190 100 ; L 290 160 350 100 ; L 290 320 350 260
+- Join the ends. | A line along the top and a line down the side. | L 190 100 350 100 350 260
+- Shade one side. | Now your eye believes it. | H60,7 P 290 160 350 100 350 260 290 320
+! If the slanted lines go different ways, the box comes apart. | rP 60 60 110 60 110 110 60 110 ; rL 60 60 75 30 ; rL 110 60 150 45 ; rL 110 110 130 100 ; rL 75 30 150 45 130 100 | P 390 60 440 60 440 110 390 110 ; L 390 60 410 40 460 40 460 90 440 110 ; L 440 60 460 40 | Draw all three before you join anything, and compare them.
+= See-through box | Draw the edges you cannot see. | Can you count twelve edges?
+- The front. | A square, drawn lightly. | P 140 170 300 170 300 330 140 330
+- The back. | The same square, moved up and to the right. | gP 210 100 370 100 370 260 210 260
+- Tie the corners together. | Every corner goes to its twin. | L 140 170 210 100 ; L 300 170 370 100 ; L 300 330 370 260 ; gL 140 330 210 260
+- Go over what you would really see. | Nine edges. The other three stay light. | bL 210 100 370 100 370 260 ; bP 140 170 300 170 300 330 140 330
+= A box on its corner | Turn the box so that an edge points at you. | Are the three upright edges really upright?
+- The near edge. | One upright line. | L 250 170 250 320
+- Two lines going away at the top. | They climb a little, left and right. | L 250 170 130 130 ; L 250 170 370 130
+- Two lines going away at the bottom. | They follow the ones above them. | L 250 320 130 270 ; L 250 320 370 270
+- The far edges. | Upright, and a bit shorter. | L 130 130 130 270 ; L 370 130 370 270
+- Close the lid. | Each line copies the one across from it. | L 130 130 250 95 370 130
+- Darken one side. | Pick the side away from the window. | H70,7 P 250 170 370 130 370 270 250 320
+= Boxes all the way round | Turn a box bit by bit. | Does each box look like the next step of the one before?
+- Nearly from the front. | The side is only a sliver. | K 1 90 120 80 80 80 -12 22 ; K 2 90 120 80 80 80 -12 22 ; K 3 90 120 80 80 80 -12 22
+- Turn it a little. | The front gets narrower, the side gets wider. | K 1 250 120 80 80 80 -32 22 ; K 2 250 120 80 80 80 -32 22 ; K 3 250 120 80 80 80 -32 22
+- And a little more. | Now the side is the wide one. | K 1 410 120 80 80 80 -58 22 ; K 2 410 120 80 80 80 -58 22 ; K 3 410 120 80 80 80 -58 22
+- Go the other way. | Everything happens on the left instead. | K 1 90 290 80 80 80 58 22 ; K 2 90 290 80 80 80 58 22 ; K 3 90 290 80 80 80 58 22 ; K 1 250 290 80 80 80 32 22 ; K 2 250 290 80 80 80 32 22 ; K 3 250 290 80 80 80 32 22 ; K 1 410 290 80 80 80 12 22 ; K 2 410 290 80 80 80 12 22 ; K 3 410 290 80 80 80 12 22
+= Above and below | Show where your eyes are. | Can you say which box is over your head?
+- Your eye level. | A light line across the page. Everything depends on it. | gL 40 200 460 200
+- A box below it. | You look down on it, so you see the top. | K 1 130 300 90 80 80 -35 28 ; K 2 130 300 90 80 80 -35 28 ; K 3 130 300 90 80 80 -35 28
+- A box exactly at eye level. | You see neither the top nor the bottom. | K 1 250 200 90 80 80 -35 0 ; K 2 250 200 90 80 80 -35 0
+- A box above it. | You see underneath, like a lamp on the ceiling. | K 1 370 95 90 80 80 -35 -28 ; K 2 370 95 90 80 80 -35 -28 ; K 3 370 95 90 80 80 -35 -28
+- Shade the same side of each. | One sun for all three. | H60,7 K 2 130 300 90 80 80 -35 28 ; H60,7 K 2 250 200 90 80 80 -35 0 ; H60,7 K 2 370 95 90 80 80 -35 -28
+= Long, tall and flat | Make boxes with different proportions. | Would the flat one make a good book?
+- A tall one. | A fridge, a tower, a robot's leg. | K 1 100 210 60 220 60 -35 22 ; K 2 100 210 60 220 60 -35 22 ; K 3 100 210 60 220 60 -35 22
+- A flat one. | A book or a pizza box. | K 1 260 300 150 24 110 -35 28 ; K 2 260 300 150 24 110 -35 28 ; K 3 260 300 150 24 110 -35 28
+- A long one. | A brick or a bus. | K 1 330 130 200 50 60 -25 22 ; K 2 330 130 200 50 60 -25 22 ; K 3 330 130 200 50 60 -25 22
+- Turn them into things. | A handle, a title and a row of windows. | L 118 150 118 210 ; L 210 292 270 312 ; P 250 115 275 118 275 135 250 132 ; P 288 120 313 123 313 140 288 137
+= An open box | Draw the inside as well as the outside. | Can you look into it?
+- A box from above. | Leave the lid empty. | K 1 250 230 180 64 140 -35 35 ; K 2 250 230 180 64 140 -35 35 ; K 3 250 230 180 64 140 -35 35
+- The corner inside. | From the far corner, straight down. | L 216 141 216 193
+- The floor inside. | Two short lines that lean like the edges of the lid. | L 216 193 179 224 ; L 216 193 321 236
+- Two flaps. | They fold outwards and hang a little. | L 136 207 84 194 ; L 84 194 164 126 216 141 ; ~wP 284 266 364 201 414 224 332 292
+- Dark inside. | The deeper, the darker. | H60,6 P 214 146 214 192 179 222 141 206 ; H20,6 P 218 146 218 191 320 233 358 202
+= Steps | Cut a staircase out of a box. | Are all the treads the same depth?
+- The side of the stairs. | Up, along, up, along. | L 110 330 110 280 170 280 170 230 230 230 230 180 290 180 290 330 110 330
+- Slanted lines from every corner. | They all have the same length and lean. | L 110 280 170 240 ; L 170 280 230 240 ; L 170 230 230 190 ; L 230 230 290 190 ; L 230 180 290 140 ; L 290 180 350 140 ; L 290 330 350 290
+- Join the ends. | Along the back of every step. | L 170 240 230 240 230 190 290 190 290 140 350 140 350 290
+- Shade the front of each step. | Light falls on top, so the upright parts are darker. | H0,6 P 110 330 110 280 170 240 170 280 ; H50,6 P 110 332 110 280 170 280 170 230 230 230 230 180 290 180 290 332
+= A house from two boxes | Put a roof on a box. | Is the point of the roof over the middle of its wall?
+- A box on its corner. | This is the building. | L 220 200 220 330 ; L 220 200 90 170 90 290 220 330 ; L 220 200 400 160 400 280 220 330
+- Find the middle of the end wall. | Cross the corners. The middle is where they meet. | gL 90 170 220 330 ; gL 90 290 220 200 ; gL 155 90 155 260
+- Up to the point. | Two lines to the middle line. | L 90 170 155 100 220 200
+- The ridge. | It runs the same way as the long wall. | L 155 100 335 66 400 160
+- Door and windows. | Their tops lean with the walls. | P 140 306 140 240 172 249 172 316 ; P 260 220 300 211 300 250 260 260 ; P 330 204 370 195 370 233 330 243
+- Tiles. | A few lines that copy the ridge. | tL 172 125 349 90 ; tL 189 150 366 114 ; tL 205 176 383 137
+@ Camper van | A box with soft corners on four wheels. Think of the box while you draw the bread.
+# Cans, cones and balls | Round things are only hard until you see the oval in them.
+= The can | Draw a cylinder. | Is the bottom rounder than the top?
+- An oval. | Round at the ends. No points. | Y 1 250 110 90 180 .3
+- Two straight sides. | From the very ends of the oval. | L 160 110 160 290 ; L 340 110 340 290
+- The front of the bottom. | A bit rounder than the top, because you look down on it more. | E 250 290 90 31 90 180
+- Think of the back. | Lightly: it is there even if you cannot see it. | gY 3 250 110 90 180 .3
+- Shade one side. | Upright strokes, closer together at the edge. | H90,6 P 295 142 340 118 340 292 295 318 ; H90,9 P 262 146 295 142 295 318 262 321
+! A flat bottom makes the can look sawn off. | rC 80 70 40 12 ; rL 40 70 40 150 120 150 120 70 | C 420 70 40 12 ; L 380 70 380 145 ; L 460 70 460 145 ; E 420 145 40 14 90 180 | The bottom curves the same way as the front of the top.
+= Coins and drums | Change how open the oval is. | Which one do you look down on the most?
+- From the side. | The oval is hardly open. | Y 1 100 160 55 90 .08 ; Y 2 100 160 55 90 .08
+- From a bit higher. | It opens up. | Y 1 250 160 55 90 .3 ; Y 2 250 160 55 90 .3
+- From high above. | Nearly a circle, and the sides look short. | Y 1 400 160 55 50 .7 ; Y 2 400 160 55 50 .7
+- A stack of coins. | Every coin shows only its front edge. | Y 1 250 300 70 12 .25 ; Y 2 250 300 70 12 .25 ; E 250 326 70 19 90 180 ; L 180 312 180 326 ; L 320 312 320 326
+= The cone | Draw a cone from an oval and a point. | Is the point over the middle of the oval?
+- An oval on the ground. | This is the foot. | gC 250 300 110 30
+- A line up from the middle. | It keeps the point in the right place. | gL 250 300 250 80
+- Two sides. | They touch the oval at its ends and do not cut through it. | L 142 294 250 80 358 294
+- The front of the oval. | Only this part shows. | E 250 300 110 30 98 164
+- Shade it from the point. | Strokes fan out from the tip. | H64,6 P 250 84 300 326 356 298
+= The ball | Make a circle look round. | Do you want to roll it?
+- A circle. | Light and loose. | C 250 190 110
+- A belt round the middle. | An oval that is flat, because you look at the side of it. | E 250 190 110 30 90 180 ; gE 250 190 110 30 -90 180
+- Another belt, standing up. | Now you can feel the front bulge. | E 250 190 34 110 0 -180
+- Shadow side. | Curved like the ball, away from the light. | H50,7 C 250 190 108 - C 212 158 118
+- A shadow on the ground. | It glues the ball to the table. | H12,5 C 290 312 105 14
+= Pyramid | Four corners and a point. | Is the point over the middle of the floor?
+- The floor. | A diamond that has been stepped on. | gP 110 290 250 340 400 285 260 240
+- Find the middle. | Corner to corner. | gL 110 290 400 285 ; gL 250 340 260 240
+- Up to the point. | Straight up from the middle. | gL 254 288 254 80
+- Three edges down. | To the left, the right and the near corner. | L 254 80 110 290 ; L 254 80 250 340 ; L 254 80 400 285
+- The ground lines. | Only the two near ones. | L 110 290 250 340 400 285
+- One dark side. | Like a pyramid in the evening. | H60,7 P 254 84 400 285 250 340
+= A bent pipe | Bend a tube without squashing it. | Is it equally fat all the way?
+- A line for the middle. | This is the way the pipe goes. | gS 90 300 90 200 130 130 220 110 330 110 420 110
+- Ovals across it. | Like beads on a string. All the same width. | gC 90 300 32 10 ; gC 92 210 32 11 -4 ; gC 125 142 32 12 -45 ; gC 220 110 32 11 -88 ; gC 330 110 32 10 -90
+- The outside of the bend. | Touch the end of every oval. | S 58 300 60 205 100 118 215 78 330 78 420 78
+- The inside of the bend. | Tighter, but still round. | S 122 300 124 215 150 165 225 142 330 142 420 142
+- Open ends. | A whole oval at one end and half of one at the other. | C 420 110 10 32 ; E 90 300 32 10 90 180
+- Rings on the pipe. | They show how it turns. | E 92 210 32 11 90 180 -4 ; E 125 142 32 12 90 180 -45 ; E 220 110 32 11 90 180 -88
+= A ring, or a doughnut | Draw a tube that bites its own tail. | Can you put your finger through the hole?
+- A big oval. | The outside edge. | C 250 200 150 85
+- The far edge of the hole. | A shallow smile, a little above the middle. | E 250 175 65 28 -110 -140
+- The near edge of the hole. | It crosses under the first line at both ends. | E 250 200 72 22 -80 160
+- Icing. | A wobbly line that drips. | S 104 210 130 235 150 225 175 255 200 245 235 272 262 252 300 270 330 240 355 248 380 220 396 210
+- Sprinkles. | Short and in every direction. | L 150 170 162 178 ; L 185 140 197 134 ; L 250 128 262 134 ; L 310 140 316 152 ; L 350 175 362 170 ; L 180 212 192 206 ; L 320 212 330 222 ; L 250 235 262 230
+= Rings round a barrel | Use curved lines to show a bulge. | Do the rings get rounder towards the bottom?
+- Top oval. | Not too open. | C 250 90 75 18
+- Fat sides. | They swell in the middle. | S 175 90 152 190 175 300 ; S 325 90 348 190 325 300
+- Bottom curve. | Rounder than the top. | E 250 300 75 24 90 180
+- Two hoops. | Each one is a front half of an oval, and the lower one is rounder. | E 250 138 90 22 90 180 ; E 250 148 91 22 90 180 ; E 250 246 92 27 90 180 ; E 250 256 91 27 90 180
+- Planks. | They bend with the sides. | tS 205 106 190 190 205 322 ; tS 250 110 250 325 ; tS 295 106 310 190 295 322
+= Eggs with belts | Wrap lines round something that is not a perfect ball. | Does the egg look fat in the middle?
+- An egg lying down. | Fat end to the left. | B 110 210 150 130 250 110 350 150 395 215 350 280 250 305 150 290
+- The line round the long way. | From tip to tip, a bit below the middle. | S 110 215 200 245 300 248 395 215
+- Belts. | Each one bends the same way. The ones at the thin end are smaller. | S 175 122 145 200 172 298 ; S 235 110 212 210 236 306 ; S 295 122 280 210 296 300 ; S 345 147 338 215 346 283
+- Color every other stripe. | Follow the belt, and it gets rounder still. | H100,7 P 175 122 145 200 172 298 236 306 212 210 235 110 ; H100,7 P 295 122 280 210 296 300 346 283 338 215 345 147
+@ Yellow submarine | A can with rounded ends. The windows are circles, and the shadow is up to you.
+# Put solids together | Everything on your table is made of three or four simple solids.
+= A mug | A can with a handle. | Could you put two fingers through the handle?
+- The can. | Oval, sides, bottom. | Y 1 220 120 85 180 .28 ; Y 2 220 120 85 180 .28
+- The rim. | A second oval just inside. It makes the cup thick. | C 220 122 77 19
+- The outside of the handle. | It leaves the cup high and comes back low. | S 304 150 370 140 395 195 370 255 303 270
+- The inside of the handle. | The same shape, one finger smaller. | S 304 174 350 166 368 198 350 235 304 245
+- Coffee. | A flat oval that stops at the walls. | E 220 134 68 13 -100 200 ; S 190 70 200 50 186 32 ; S 230 72 242 50 228 30
+- Shade under the rim and on the side. | It gets darker towards the handle. | H88,7 P 255 145 303 128 303 295 255 318
+= A bottle | Stack a small can on a big one. | Is the neck in the middle?
+- A middle line. | A bottle leans as soon as you forget it. | gL 250 40 250 360
+- Ovals at every change. | Mouth, end of the neck, shoulder and foot. | gC 250 60 22 6 ; gC 250 130 24 7 ; gC 250 190 62 16 ; gC 250 340 62 18
+- Join the ovals. | Straight, round over the shoulder, straight. | S 228 60 227 130 / 210 150 188 190 / 188 340 ; S 272 60 273 130 / 290 150 312 190 / 312 340
+- Mouth and foot. | Whole oval on top, half an oval below. | C 250 60 22 6 ; E 250 340 62 18 90 180
+- A label. | Its edges are curved like the ovals. | E 250 220 62 16 90 180 ; E 250 295 62 17 90 180
+- A strip of light. | Glass has long thin highlights. | S 200 205 199 270 201 335 ; S 210 208 209 335
+= A table lamp | A cone without its tip, on a stick. | Does the shade look open underneath?
+- A middle line. | Everything hangs on it. | gL 250 60 250 350
+- The shade. | A small oval on top and a big one below. | C 250 80 50 11 ; E 250 200 115 26 90 180 ; L 200 80 135 200 ; L 300 80 365 200
+- The far edge of the shade. | You see it because you look a little from below. | gE 250 200 115 26 -90 180
+- The stand. | Round and slim. | S 244 226 238 260 226 280 238 305 242 325 ; S 256 226 262 260 274 280 262 305 258 325
+- The foot. | A flat can. | C 250 328 62 13 ; E 250 340 62 14 90 180 ; L 188 328 188 340 ; L 312 328 312 340
+- Pleats and a switch. | The pleats all point to the same spot high above. | tL 218 90 175 220 ; tL 238 91 222 225 ; tL 262 91 278 225 ; tL 282 90 325 220 ; L 280 226 280 262 ; C 280 267 5
+= A camera | A box with a can stuck on the front. | Does the lens stick out?
+- A flat box. | Rounded corners come last. | P 100 140 380 140 380 310 100 310
+- Its top. | Slanted a little to the right. | L 100 140 125 115 405 115 380 140 ; L 405 115 405 285 380 310
+- The lens, from the back. | A circle, and a second one moved to the left. | C 250 228 66 ; C 238 236 60
+- The glass. | Circles inside circles. | C 238 236 42 ; C 238 236 22 ; E 238 236 32 32 -70 60
+- The bump and the button. | A small box and a small can. | P 205 115 220 88 290 88 305 115 ; C 345 112 16 5 ; L 329 112 329 122 ; L 361 112 361 122
+- A leather belt round the body. | Two lines and a few dots between them. | tL 100 180 172 180 ; tL 308 180 380 180 ; tL 100 285 195 285 ; tL 282 285 380 285
+= A hammer | A stick with a heavy head. | Which end would you hold?
+- A slanted middle line. | The handle. | gL 120 340 300 120
+- The handle. | Thicker where the hand goes. | S 108 330 170 250 288 110 ; S 134 350 190 268 308 126 ; S 108 330 112 350 134 350
+- The head. | A short box across the handle. | P 262 92 296 62 344 118 312 148
+- The face of the hammer. | A short can on one end. | L 312 148 330 168 ; L 344 118 362 136 ; C 346 152 24 13 -42
+- The claw. | Two curves that split at the end. | S 262 92 225 82 190 100 170 128 ; S 296 62 240 45 190 65 170 128 ; S 262 78 220 72 185 98
+- Wood grain. | Long, thin and not too many. | tS 128 332 180 268 285 135 ; tS 118 336 160 282 210 222
+= A teapot | A ball with a spout, a handle and a lid. | Would the tea come out before the lid falls off?
+- A ball, a bit squashed. | The belly. | C 240 220 105 88
+- The lid. | An oval, a dome and a knob. | C 240 140 52 13 ; E 240 138 48 26 -90 180 ; C 240 104 10
+- The spout. | It starts low and wide, and ends as high as the lid. | S 335 250 375 225 385 170 412 140 ; S 340 195 360 180 366 150 385 128 ; C 399 134 16 6 25
+- The handle. | An ear on the other side. | S 145 180 90 165 70 210 90 260 150 268 ; S 142 198 105 188 92 215 105 245 146 250
+- The foot. | A thin oval that only shows in front. | E 240 302 50 12 90 180 ; L 190 296 190 302 ; L 290 296 290 302
+- A band of pattern. | It goes round the belly, so it curves. | E 240 215 105 26 90 180 ; E 240 232 104 27 90 180 ; L 170 238 185 250 200 244 215 257 230 248 245 260 260 248 275 257 290 244 305 250
+= A robot | Build a person out of boxes and cans. | Can you name every solid?
+- A box for the body. | Turned a little. | K 1 250 230 110 100 70 -28 18 ; K 2 250 230 110 100 70 -28 18 ; K 3 250 230 110 100 70 -28 18
+- A box for the head. | Smaller, turned the same way. | K 1 255 115 70 60 55 -28 18 ; K 2 255 115 70 60 55 -28 18 ; K 3 255 115 70 60 55 -28 18
+- A can for the neck. | It sits in the middle of the lid. | L 246 154 246 172 ; L 272 154 272 172 ; E 259 172 13 4 90 180
+- Arms from pipes. | Bend them at the elbow. | S 178 205 140 215 120 250 128 285 ; S 184 230 160 238 148 256 152 282 ; S 322 195 360 195 385 165 380 130 ; S 322 220 372 218 408 180 402 130
+- Legs from cans. | Two short ones and two flat feet. | L 212 290 212 330 ; L 238 300 238 334 ; C 222 338 28 9 ; L 268 298 268 326 ; L 294 288 294 320 ; C 285 330 28 9
+- A face and an antenna. | Whatever mood you like. | C 226 108 8 ; C 256 118 8 ; L 222 132 262 146 ; L 262 72 266 45 ; C 267 38 7
+= A toaster | A box with a rounded back. | Do the slots follow the edges of the box?
+- A long box. | Seen from a bit above. | K 1 250 230 220 120 110 -25 25 ; K 2 250 230 220 120 110 -25 25 ; K 3 250 230 220 120 110 -25 25
+- Round off the top edges. | Cut the corners with small curves. | S 95 190 97 170 112 162 ; S 294 248 298 232 315 226 ; S 388 180 390 164 402 162
+- Two slots. | Long and thin, side by side, and they lean with the lid. | P 160 142 328 190 340 182 172 134 ; P 196 122 364 170 376 162 208 114
+- Two slices of bread. | Only the tops show. | S 190 148 188 112 215 100 262 112 295 122 306 135 304 178 ; S 224 128 224 96 250 84 298 98 328 106 340 120 338 160
+- A lever and a dial. | On the short side. | P 340 230 352 226 352 262 340 266 ; L 334 240 360 232 ; C 372 252 8 10
+= A train engine | A can lying down, a box and three wheels. | Is the boiler round at the front?
+- A long can on its side. | An oval at the front, straight lines to the back. | C 120 190 24 52 ; L 120 138 300 138 ; L 120 242 300 242
+- The cab. | A tall box at the end. | P 300 90 400 90 400 270 300 270 ; L 290 90 300 74 400 74 412 90 290 90 ; P 325 115 375 115 375 165 325 165
+- Chimney and dome. | A cone upside down and half a ball. | L 150 138 144 80 186 80 180 138 ; C 165 80 24 7 ; E 240 138 24 30 -90 180
+- Wheels on one line. | The big ones at the back. | gL 80 330 430 330 ; C 150 298 32 ; C 230 298 32 ; C 340 288 42 ; C 150 298 6 ; C 230 298 6 ; C 340 288 7
+- The rod and the frame. | It ties the wheels together. | bL 150 304 340 304 ; L 100 252 420 252 420 270 100 270 100 252
+- Steam. | Your cloud line, blowing backwards. | S 165 70 150 50 175 35 200 45 215 22 250 28 260 48 300 38 320 55 300 70
+@ Steam train | Now draw a whole one, with everything you have learned about cans and boxes.
+# Cut, stack and squash | Make harder forms by changing easy ones.
+= A slice of cheese | Cut a wedge out of a cylinder. | Is the thin end really thin?
+- A flat triangle. | The top of the wedge. | L 110 190 370 130 350 220 110 190
+- Drop the corners. | Three lines, all the same length. | L 110 190 110 260 ; L 350 220 350 295 ; L 370 130 370 200
+- The bottom. | It copies the top. | L 110 260 350 295 370 200
+- Holes. | Ovals on top, circles on the side. Some are cut off by an edge. | C 270 180 22 8 -8 ; C 200 188 12 5 -8 ; C 170 232 13 ; C 250 250 19 ; E 350 262 14 14 180 180 ; C 310 268 8
+- Shade inside the holes. | On the side the light comes from. | H40,5 C 170 232 12 - C 175 237 11 ; H40,5 C 250 250 18 - C 257 257 17
+= A half apple | Cut a ball and draw what is inside. | Does the cut look flat?
+- A light ball. | The whole apple. | gC 250 210 105 100
+- The cut. | An oval standing on its edge, with a dip at the top. | B 215 120 235 135 255 118 300 135 315 200 295 275 250 305 215 292 190 280 170 200 180 135
+- The round back. | It bulges out behind the cut. | S 255 118 320 105 360 160 362 230 325 290 250 305
+- The core. | A small leaf shape in the middle, with two pips. | S 240 165 222 200 240 245 ; S 240 165 260 200 240 245 ; C 234 205 4 9 10 ; C 247 207 4 9 -10
+- Stalk and shadow. | Shade only the round back, because the cut is in the light. | S 240 130 246 95 262 78 ; H60,6 P 315 200 330 130 355 170 360 235 325 288 296 282
+= A tower of blocks | Stack things so that they stand. | Would it fall if somebody sneezed?
+- A flat block at the bottom. | Wide things go down first. | K 1 250 330 180 40 100 -30 20 ; K 2 250 330 180 40 100 -30 20 ; K 3 250 330 180 40 100 -30 20
+- A cube, a bit to the left. | It hides part of the lid below it. | K 1 225 258 90 80 80 -30 20 ; K 2 225 258 90 80 80 -30 20 ; K 3 225 258 90 80 80 -30 20
+- A can on the cube. | The oval is as open as the other lids. | Y 1 225 138 38 68 .34 ; Y 2 225 138 38 68 .34
+- A pyramid on top. | Point over the middle. | L 225 60 188 134 230 150 262 130 225 60 ; L 225 60 230 150
+- A ball that is about to roll off. | Every tower needs one. | C 325 285 24
+- Same shadow side for all. | Light from the left. | H70,6 K 2 250 330 180 40 100 -30 20 ; H70,6 K 2 225 258 90 80 80 -30 20 ; H90,6 P 243 150 262 142 262 206 243 216 ; H70,6 P 225 64 230 150 262 130
+= A pillow | Squash a box until it is soft. | Does it look as if somebody has slept on it?
+- A light box, flat. | Only to find the corners. | gP 100 210 240 130 410 190 270 290
+- Pull the corners out. | Edges curve inwards between them. | B 95 212 / 160 185 235 122 / 320 172 418 188 / 340 225 272 298 / 200 240 95 212
+- The side seam. | A second line under the front edges. | S 95 212 100 235 180 275 272 325 / 340 280 418 212 418 188
+- Creases from the corners. | Short, and they fan out. | S 110 212 135 210 158 216 ; S 112 216 135 222 150 234 ; S 268 286 266 262 272 242 ; S 280 284 292 262 306 252 ; S 400 190 372 196 352 196
+- The dent. | A soft shadow in the middle. | H20,7 C 255 205 70 26
+= A rolled carpet | A spiral that has a length. | Can you follow the spiral with your finger?
+- A spiral. | Three turns. The outside ends at the bottom. | W 160 230 66 3 180
+- The top edge. | A long line from the top of the spiral, going back. | L 158 164 390 104
+- The floor edge. | Same lean as the top edge. | L 162 296 400 232
+- The far end. | One curve joins them. | S 390 104 418 130 422 190 400 232
+- The loose end. | A flap lying on the floor. | S 162 296 120 306 80 300 ; L 80 300 320 238 ; L 162 296 162 296
+- Pattern and fringe. | The pattern follows the roll. | tS 230 146 262 210 258 268 ; tS 300 127 332 190 330 250 ; L 80 300 70 310 ; L 95 304 84 315 ; L 112 306 102 318 ; L 130 305 122 317
+= An open book | Two boxes that lean on each other. | Do the pages curve down into the middle?
+- The spine. | A short upright line in the middle. | L 250 150 250 290
+- Two lazy curves on top. | They rise from the middle and fall towards the edges. | S 250 150 200 118 130 122 80 140 ; S 250 150 300 118 370 122 420 140
+- The outside edges. | Straight down. | L 80 140 80 285 ; L 420 140 420 285
+- The same curves at the bottom. | Copy the top ones. | S 250 290 200 262 130 266 80 285 ; S 250 290 300 262 370 266 420 285
+- The thickness of the pages. | A few lines close together below. | tS 80 291 130 272 200 268 250 297 ; tS 80 297 130 278 200 274 250 303 ; tS 420 291 370 272 300 268 250 297 ; tS 420 297 370 278 300 274 250 303 ; bL 70 305 250 312 430 305
+- Lines of text. | Follow the curve of the page. | tS 100 160 150 146 225 158 *6 0 18 ; tS 275 158 350 146 400 160 *6 0 18
+= A bell pepper | A box with swollen sides. | Can you count the bumps?
+- A light box, a bit narrower below. | Peppers are square people. | gP 160 130 340 130 315 320 185 320
+- The left bump. | From the dip at the top down to a foot. | S 235 140 200 115 160 130 150 200 175 290 205 325 228 312
+- The right bump. | A mirror, but not exactly. | S 265 140 300 112 345 132 352 205 325 290 295 326 272 312
+- The middle bump. | Two lines that start at the stalk and let the front come forward. | S 235 140 215 200 220 270 228 312 250 322 272 312 282 270 286 200 265 140
+- The stalk. | Six-sided where it sits and round where it was cut. | S 235 140 250 130 265 140 / 258 110 262 80 ; S 240 136 242 105 240 82 ; C 251 80 11 4
+- Shine. | Long windows, one on every bump. | S 180 160 172 200 182 250 ; S 238 175 234 215 240 250 ; S 318 160 326 200 316 240
+= A shoe | Find the wedge, the box and the ball inside a shoe. | Which way is it walking?
+- A light wedge. | High at the heel, low at the toe. | gP 90 180 190 170 420 290 90 290
+- A ball for the toe. | It gives the shoe its round nose. | gC 370 265 48 38
+- The outline. | Up the heel, round the collar, down the tongue, over the toe. | S 95 290 82 235 95 175 / 130 190 185 165 / 215 205 270 235 340 238 / 400 238 425 270 418 296
+- The sole. | A flat band under everything. | S 95 290 200 296 320 296 418 296 / 418 316 / 300 318 180 318 90 312 / 95 290
+- Laces. | They zigzag up the slope. | L 215 208 250 186 ; L 235 222 272 198 ; L 258 233 295 212 ; L 282 240 318 226 ; S 185 165 215 160 252 182 298 212 325 232
+- Stitches and a stripe. | Dashes that follow the edges. | S 330 240 318 265 322 294 ; S 120 288 160 250 210 235 ; S 145 290 180 262 225 248
+= Glasses on a table | Draw two ovals that belong together. | Do both lenses lie on the same table?
+- A light box, very flat. | The glasses fit into it. | gP 90 210 330 260 420 190 190 150
+- The near lens. | A rounded square, leaning with the box. | B 95 215 110 205 185 220 205 235 200 262 185 275 115 260 98 245
+- The far lens. | Same shape. | B 228 242 242 232 315 246 332 262 328 288 312 300 248 288 230 272
+- The bridge. | A small arch between them. | S 204 240 215 228 229 246
+- The arms. | They go back, and get closer together. | S 100 206 150 175 215 150 232 156 ; S 330 256 370 225 412 196 428 204
+- Shadows. | Thin, right under the frame. | H10,5 P 105 270 190 284 188 290 104 276 ; H10,5 P 240 297 318 310 314 317 238 303
+@ Old microphone | Round head, straight stand, flat foot. Three solids and a lot of style.
+# Things from the kitchen | Nobody minds if you practice on the breakfast table.
+= A pear | Two balls, one skin. | Does it look heavy at the bottom?
+- A big light circle. | The belly. | gC 250 250 82
+- A small one above. | A bit to the side is more natural. | gC 260 150 45
+- One line round both. | It dips in at the waist. | B 258 104 300 125 305 175 325 215 335 265 300 325 250 334 195 322 166 265 178 210 208 175 216 130
+- Stalk and a leaf. | The stalk starts in a small dip. | bS 258 110 262 80 280 62 ; B 268 84 / 305 60 350 68 / 315 95 / 268 84
+- Shade the side and underneath. | Curved strokes that follow the skin. | H60,6 B 258 104 300 125 305 175 325 215 335 265 300 325 250 334 195 322 166 265 178 210 208 175 216 130 - C 222 210 92 112 ; H8,5 C 270 338 90 9
+= A banana | One curve and three flat sides. | Can you see the edge that runs along it?
+- The outside curve. | One long lazy smile. | S 90 130 120 230 210 295 320 290 410 220
+- The inside curve. | Flatter. | S 118 122 160 190 230 225 310 215 392 200
+- The edge along the middle. | Bananas are not round: they have corners. | S 104 126 140 215 220 262 315 252 402 212
+- The two ends. | A stalk and a dark tip. | S 90 130 84 100 88 82 / 108 78 / 118 122 ; B 392 200 408 196 418 212 410 220
+- Freckles and shade. | Under the edge it is darker. | H15,6 P 104 126 140 215 220 262 315 252 402 212 410 220 320 290 210 295 120 230 90 130 ; D 180 205 215 222 270 226 330 220
+= A slice of bread | A flat shape with a thickness. | Is it thicker at the crust than a sheet of paper?
+- The front. | A square with a puffy top. | B 130 320 / 130 190 / 105 150 140 105 250 95 350 105 385 150 / 362 190 / 362 320 / 130 320
+- The crust. | A second line inside, close to the edge. | B 143 308 / 143 186 / 120 150 150 118 250 108 342 118 370 150 / 349 186 / 349 308 / 143 308
+- The side. | A thin band along the right. | S 385 150 402 142 / 380 182 / 380 310 / 362 320 ; S 350 105 368 98 402 142
+- Holes. | Little uneven rounds, scattered. | C 200 170 8 5 20 ; C 260 150 5 ; C 300 200 9 6 -20 ; C 220 230 5 4 ; C 280 260 8 5 ; C 180 280 5 ; C 320 160 5 4 ; C 240 285 4 ; C 190 215 4 3
+- Butter. | A soft square that is melting. | ~yB 215 185 275 178 285 220 / 262 226 266 246 / 245 236 225 232
+= A fried egg | Two shapes that could not be more different. | Does the yolk stand up?
+- The white. | A puddle. Every bay is different. | B 110 220 130 160 190 150 220 110 290 115 330 150 390 165 410 225 370 270 330 285 290 325 220 310 180 285 130 280
+- The yolk. | A neat circle, not in the middle. | ~yC 270 210 52 48
+- A thickness for the white. | A second line under the near edge. | S 130 280 180 294 220 320 290 335 335 294 375 278 414 230
+- A window of light. | It shows that the yolk is a dome. | S 238 200 245 180 265 172 ; H40,5 C 272 212 50 46 - C 262 202 50 46
+- Crisp edges. | Tiny bubbles where it is brown. | C 150 262 4 ; C 162 272 3 ; C 350 262 4 ; C 338 272 3 ; C 372 190 3 ; C 200 140 3
+= A wine glass | See the back through the front. | Are all the ovals equally open?
+- A middle line and four ovals. | Rim, widest part, top of the stem, foot. | gL 250 50 250 360 ; gC 250 80 62 13 ; gC 250 150 80 18 ; gC 250 340 70 16
+- The bowl. | In at the top, out in the middle, in again below. | S 188 80 168 150 200 215 243 235 ; S 312 80 332 150 300 215 257 235
+- The stem. | Thin, and wider at both ends. | S 243 235 246 280 244 320 215 334 ; S 257 235 254 280 256 320 285 334
+- Rim and foot. | Draw both ovals completely. It is glass. | C 250 80 62 13 ; C 250 340 70 16
+- The drink. | One more oval, and a soft shade below it. | C 250 152 80 17 ; H80,8 P 172 156 330 156 300 214 250 236 200 214
+= A saucepan | A flat can with a long arm. | Is the handle on the outside of the oval?
+- The rim. | Wide and open. | C 200 160 120 34 ; C 200 162 111 29
+- Sides and bottom. | Lower than it is wide. | L 80 160 84 255 ; L 320 160 316 255 ; E 200 255 116 36 90 180
+- The handle. | Two lines that get a little wider. | S 318 172 390 160 455 145 ; S 316 190 395 178 460 165 ; S 455 145 468 152 460 165 ; C 448 156 5 3
+- Soup and steam. | An oval inside, lower than the rim. | E 200 178 100 24 -105 210 ; S 170 110 185 90 170 70 185 50 ; S 230 108 245 88 230 68 245 48
+- A bright stripe on metal. | Dark right next to light. | H90,5 P 110 192 128 200 128 280 110 272 ; H90,6 P 270 200 314 178 314 258 270 285
+= A lemon and a half | Practice two views of one thing. | Do both lemons have the same skin?
+- A whole one. | An oval with a nose at each end. | B 70 220 / 95 195 140 165 200 170 235 205 / 255 215 / 235 235 200 265 140 268 95 240 / 70 220
+- The cut one. | A circle and a second one just inside. | C 345 225 72 ; C 345 225 62
+- Segments. | Rounded triangles with their points in the middle. | B 345 218 / 325 172 365 172 / 345 218 ; B 352 221 / 378 178 402 210 / 352 221 ; B 352 229 / 402 238 382 272 / 352 229 ; B 345 232 / 365 280 325 280 / 345 232 ; B 338 229 / 312 274 288 240 / 338 229 ; B 338 221 / 288 212 310 178 / 338 221
+- Skin. | Little dots, thicker on the dark side. | D 180 200 200 215 190 235 170 245 210 235 150 250 205 200 185 255 130 240 160 215 ; H45,6 C 165 218 75 46 - C 148 205 78 46
+- Shadows. | They join the lemons to the table. | H8,5 C 170 275 80 8 ; H8,5 C 355 304 74 8
+= A croissant | Stack bands on a bent shape. | Is the middle band the biggest?
+- A light half moon. | Fat in the middle, with thin tips. | gB 90 270 / 130 160 250 110 370 160 / 410 270 / 340 215 250 200 160 215 / 90 270
+- The middle band. | Two curves across. | S 215 120 200 160 205 205 ; S 285 120 300 160 295 205 ; S 215 120 250 104 285 120 ; S 205 205 250 194 295 205
+- Bands to the left. | Each one tucks under the one before it. | S 208 126 170 128 150 150 ; S 150 150 145 180 160 215 ; S 160 215 185 205 204 204 ; S 148 158 115 180 105 208 ; S 105 208 112 232 135 238 ; S 135 238 145 225 158 216
+- Bands to the right. | The same, looking the other way. | S 292 126 330 128 350 150 ; S 350 150 355 180 340 215 ; S 340 215 315 205 296 204 ; S 352 158 385 180 395 208 ; S 395 208 388 232 365 238 ; S 365 238 355 225 342 216
+- The tips. | Pointed, and curled in a little. | S 103 212 82 245 88 275 112 262 132 240 ; S 397 212 418 245 412 275 388 262 368 240
+- Crisp lines. | They follow each band. | tS 225 125 218 160 222 198 ; tS 250 110 250 192 ; tS 275 125 282 160 278 198 ; tS 175 138 168 170 178 206 ; tS 325 138 332 170 322 206
+= A jug of water | A can with a beak. | Would it pour?
+- Ovals and a middle line. | Rim, waist, belly, foot. | gL 240 60 240 350 ; gC 240 90 60 15 ; gC 240 140 50 13 ; gC 240 240 88 24 ; gC 240 330 62 17
+- Two long sides. | In, out, and in again. | S 180 90 190 140 155 230 178 330 ; S 300 90 290 140 325 230 302 330
+- The rim with a beak. | Pull the front of the oval out to the left. | S 300 90 280 105 235 106 195 98 / 160 84 / 200 78 250 74 290 80 300 90
+- The handle. | High on the neck, low on the belly. | S 296 110 360 100 385 160 370 220 322 250 ; S 294 128 345 122 362 165 350 208 323 228
+- Water and ice. | An oval, and two cubes poking out. | C 240 190 72 19 ; P 200 180 225 172 235 192 212 200 ; P 250 176 278 180 272 202 246 196
+- The foot. | Rounder than the rim. | E 240 330 62 17 90 180
+@ Teapot | The last project of this level. You know the ball, the spout, the lid and the oval.

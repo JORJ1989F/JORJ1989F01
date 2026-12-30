@@ -1,0 +1,237 @@
+## Learning to see | Most of drawing is looking. These lessons slow your eyes down.
+# Measuring with your eyes | A pencil is also a ruler.
+= The pencil at arm's length | Measure something without touching it. | Is your drawing as many heads tall as the real thing?
+- Pick one short part to be your ruler. | Here it is the cap of the bottle. Stretch out your arm, close one eye, and mark it on the pencil with your thumb. | P 225 60 275 60 275 95 225 95
+- Count how often it fits. | Seven caps make one bottle. Put seven light marks on the paper. | gL 200 60 300 60 *9 0 35
+- Mark where things happen. | The neck ends after two caps. The shoulder ends after three and a half. | bL 205 130 235 130 ; bL 265 130 295 130 ; bL 175 182 205 182 ; bL 295 182 325 182
+- Now draw between the marks. | You do not have to guess any more. | S 232 95 232 130 / 210 155 190 182 / 190 340 ; S 268 95 268 130 / 290 155 310 182 / 310 340 ; E 250 340 60 12 90 180
+= How wide, how high? | Compare the width of a thing with its height. | Did it really fit the way you thought?
+- Guess first. | Is this cup wider or taller? | Y 1 180 130 80 150 .28 ; Y 2 180 130 80 150 .28 ; S 258 160 310 155 325 200 300 245 252 250
+- Measure the width. | Lay the pencil across it. | rL 100 320 325 320 ; rL 100 312 100 328 ; rL 325 312 325 328
+- Turn the pencil upright. | Same length. Now you can see how much is missing. | rL 380 82 380 307 ; rL 372 82 388 82 ; rL 372 307 388 307
+- Put the answer in a box. | Everything has to fit in there, so now it cannot go wrong. | gP 100 108 325 108 325 305 100 305
+= Clock hands | Copy a slant with your pencil. | Does the slant match when you hold the page up?
+- A light clock. | Imagine it round the corner of whatever you are drawing. | gC 130 200 90 ; gL 130 110 130 125 ; gL 220 200 205 200 ; gL 130 290 130 275 ; gL 40 200 55 200
+- One hand at two o'clock. | The roof leans like that. | bL 130 200 200 158
+- One hand at ten to nine. | And the other side leans like this. | bL 130 200 52 186
+- Use the slants. | Keep the pencil at the same slant while you move it to your paper. | L 320 210 440 138 ; L 320 210 270 200 ; L 320 210 320 320 ; L 440 138 440 260 ; L 270 200 270 300 ; L 270 300 320 320 440 260
+= Plumb lines | Find out what stands under what. | Did you find one thing that lines up and that you had not noticed?
+- A person, very simply. | Leaning on one leg. | C 250 75 30 36 ; S 245 112 230 170 250 220 ; S 250 220 225 280 235 350 ; S 250 220 290 280 300 350 ; S 240 130 190 170 215 215 ; S 246 128 300 150 330 120
+- Drop a line from the chin. | Hold up a pencil, hanging straight down. | rL 250 112 250 370
+- Look where it lands. | On the inside of the standing foot. That is why she does not fall over. | bL 225 352 255 352
+- One more, from the elbow. | It just misses the foot. Now you know where the foot goes. | rL 190 170 190 370
+= Halves and quarters | Fold things in your mind. | Is the middle really in the middle?
+- A tall shape. | A light line at the top and one at the bottom. | gL 120 50 380 50 ; gL 120 350 380 350
+- Halfway. | Guess, then check it with your pencil. People nearly always put it too low. | gL 120 200 380 200
+- Quarters. | Halve the halves. | gL 120 125 380 125 ; gL 120 275 380 275
+- Hang a chair on the lines. | The seat is a bit below the middle. The back fills the top quarters. | P 170 210 300 210 330 235 195 235 ; L 170 210 165 55 ; L 300 210 298 55 ; L 165 55 298 55 ; L 167 110 299 110 ; L 195 235 195 350 ; L 330 235 330 350 ; L 300 235 300 320 ; L 174 214 174 325
+= One thing as the measure | Hold a whole picture together with one unit. | Do the sizes agree with each other?
+- The small apple is your unit. | One apple. | C 110 290 32
+- The jug is five apples tall. | Count them upwards. | gC 250 290 32 ; gC 250 226 32 ; gC 250 162 32 ; gC 250 98 32
+- And three apples wide. | At its belly. | gL 154 260 346 260
+- Draw the jug over your apples. | They hold everything in place. | S 215 70 205 120 160 200 160 270 205 322 ; S 285 70 295 120 340 200 340 270 295 322 ; C 250 70 36 9 ; E 250 322 46 10 90 180
+- And a bowl that is four apples wide. | It never gets too big again. | S 350 270 370 315 410 322 450 315 470 270 ; C 410 268 60 11
+= Which is longer? | Do not trust your eyes: check. | Were you fooled?
+- Two lines. | Which one is longer? Guess! | L 100 130 300 130 ; L 100 230 300 230
+- Add arrows. | Now look again. | L 120 115 100 130 120 145 ; L 280 115 300 130 280 145 ; L 80 215 100 230 80 245 ; L 320 215 300 230 320 245
+- Drop two lines. | They are exactly the same. | rL 100 100 100 270 ; rL 300 100 300 270
+- Two circles, the same size. | One among giants, one among dwarfs. Measure those as well. | C 390 120 16 ; C 390 78 24 ; C 432 120 24 ; C 390 162 24 ; C 348 120 24 ; C 390 290 16 ; C 390 268 5 ; C 412 290 5 ; C 390 312 5 ; C 368 290 5
+= Slowly, slower, slowest | Look for a whole minute before you draw. | Did you see something in the last ten seconds?
+- Take a leaf, a key or a spoon. | Put it in front of you. Do not draw yet. | gB 160 280 / 170 170 260 90 380 80 / 370 200 290 280 / 160 280
+- Name five things about it. | Say them out loud: a chip, a bend, a shine, a line, a hole. | D 200 160 370 90 330 230 210 262 270 170
+- Now draw it in two minutes. | Your eyes already know the way. | B 160 280 / 170 170 260 90 380 80 / 370 200 290 280 / 160 280 ; S 120 330 160 280 250 200 380 80
+- The five things. | Put all of them in. | S 215 228 210 190 225 160 ; S 265 185 262 150 280 125 ; S 235 212 275 215 305 205 ; S 290 162 325 160 350 145 ; C 250 235 7 5 ; C 300 190 5 4
+= A ladder of sizes | Draw one thing at three sizes. | Are they the same thing, or did it change shape?
+- A key, middle size. | Notice how many heads long it is. | C 90 200 28 ; C 90 200 12 ; L 118 194 210 194 210 206 118 206 ; L 190 206 190 222 178 222 178 206
+- The same key, half as big. | Everything shrinks, including the hole. | C 90 310 14 ; C 90 310 6 ; L 104 307 150 307 150 313 104 313 ; L 140 313 140 321 134 321 134 313
+- Count the big one first. | Light circles, as many as the key is heads long. | gC 300 200 56 ; gC 412 200 56
+- The same key, twice as big. | Count in heads again, and do not add anything. | C 300 200 56 ; C 300 200 24 ; L 356 188 470 188 ; L 470 212 356 212 ; L 440 212 440 244 416 244 416 212
+@ Secret key | Three loops the same size, a long shaft and a few teeth. Measure before you draw.
+# Lines that look | Draw what your eye touches.
+= Without looking | Draw your hand and never look at the paper. | It is meant to look strange. Did you look at every wrinkle?
+- Put the pencil down. | Look at the edge of your hand. The paper does not exist. | D 150 330
+- Move your eye and the pencil at the same speed. | Imagine that the pencil is touching your hand. As slow as a snail. | S 150 330 140 270 120 230 90 200 100 185 135 205 160 220 165 170 150 110 165 95 182 130 195 175 205 120 210 70 228 68 230 130 232 172 248 120 262 80 280 88 272 140 262 185 285 150 305 125 318 138 300 180 280 230 270 280 275 330
+- Wander inside. | Wrinkles, nails and lines. Still do not look. | S 160 220 185 235 215 230 250 215 ; S 178 108 172 100 170 112 ; S 224 84 217 78 214 90 ; S 272 100 266 94 262 104
+- Now you may look. | Do not correct anything. This was for your eyes, not for the wall. | tP 70 50 340 50 340 350 70 350
+= Peeking | Look at the paper only for a moment. | Does it look more real than your drawings from memory?
+- One long edge. | Look at the thing nine times out of ten. | S 120 320 150 230 135 150 175 90 250 70
+- Lift, and find the next edge. | Only now you may peek, to find the starting place. | S 250 70 330 95 370 170 350 250 380 320
+- Edges inside. | Where one part goes in front of another. | S 175 90 200 150 260 165 330 95 ; S 135 150 180 200 175 280 150 330
+- Let some lines end in the air. | That is what edges do. | S 260 165 255 230 270 290 ; S 350 250 310 260 290 300
+= One line for everything | Draw a whole thing without lifting the pencil. | Can you follow the line with your finger from one end to the other?
+- Begin anywhere. | Here it is the tip of the ear. | S 170 60 150 110 160 150 140 190 150 230
+- Do not stop: go over the nose. | If you need to go back, go back along the same line. | S 150 230 175 245 200 235 190 215 175 225 200 235 220 250 260 245
+- On through the back to the tail. | A line may cross itself. | S 260 245 300 200 370 190 410 240 420 300 450 280 455 230 435 210
+- And home along the bottom. | Until you meet the beginning. | S 420 300 400 330 330 330 300 300 270 330 200 330 190 290 210 250 220 180 215 120 235 60 200 110 170 60
+= Thick and thin | Let a line get heavier where it matters. | Which end of the thing feels heavy?
+- A light outline. | The whole leaf, the same all round. | tB 110 300 / 110 180 220 90 400 90 / 380 230 270 310 / 110 300
+- Lean on the lower edge. | Weight sinks to the bottom. | bS 110 300 270 310 380 230 400 90
+- Lift where the light hits. | Leave the upper line thin, or let it break. | tS 110 300 110 180 220 90 400 90
+- Accents where lines meet. | A little push at every fork. | S 90 330 110 300 240 200 400 90 ; bS 190 238 196 228 200 218 ; bS 260 184 268 176 274 166 ; S 192 236 200 190 230 150 ; S 262 182 275 145 310 118 ; S 192 236 245 250 300 245 ; S 262 182 310 192 355 180
+= Lost edges | Stop a line and let the viewer finish it. | Does your eye fill in the gaps?
+- A cup, only on the dark side. | Everything on the right gets a line. | S 330 130 325 220 310 300 ; E 240 300 71 18 90 90 ; E 240 130 90 22 60 120
+- A few marks on the light side. | The rim, and a bit of the foot. | S 152 125 175 113 210 109 ; tS 172 298 185 308 200 314
+- The handle, broken once. | Where it shines. | S 328 160 385 150 400 195 ; S 395 215 380 250 318 262
+- Do not close it. | Count to ten before you add a line. Most of the time you will not need it. | tL 345 312 420 318
+= Lines across | Draw how the surface runs. | Could an ant walk along your lines?
+- An arm of a sofa, or a loaf. | Any soft long thing. | S 80 260 90 180 150 150 300 130 390 150 420 210 410 270 ; S 80 260 200 290 410 270
+- Lines that go over it. | Up one side, across the top, down the other. | S 130 275 130 200 160 150 ; S 185 283 183 200 208 143 ; S 240 285 238 195 262 135 ; S 295 283 296 192 315 131 ; S 350 278 355 195 362 140
+- Lines that go along it. | They bend where the surface bends. | S 85 220 150 200 250 185 350 178 418 205 ; S 100 180 170 170 270 155 360 152 402 172
+- A dent. | Every line dips when it crosses the same spot. | S 215 178 240 196 270 176 ; S 225 160 245 176 268 157
+= The edge of the table | Draw things that overlap. | Is it clear who is standing in front?
+- The one in front. | Whole, and a bit darker. | bC 190 250 60 ; S 190 192 194 175 208 165
+- The one behind it. | Its line stops at the first one, and starts again on the other side. | S 235 210 230 150 250 90 265 90 ; S 305 90 320 90 338 150 335 300 ; S 335 300 280 306 235 290 ; C 285 88 20 6
+- One further back. | It shows only a corner. | S 336 200 400 195 440 210 ; S 440 210 435 290 336 296
+- The table goes behind all of them. | It stops at every edge. | L 40 230 133 230 ; L 440 230 470 230
+= Your other hand | Draw with the hand you never use. | Isn't it surprisingly good?
+- Swap hands. | This one does not know any tricks, so it has to look. | gC 250 200 120 140
+- A face, from top to bottom. | Slowly. Let it shake. | S 205 90 160 130 150 210 180 290 250 338 318 292 350 212 338 130 290 84 248 74 205 90
+- Eyes, nose, mouth. | Look for the shapes and forget the names. | S 185 180 208 168 232 182 210 192 185 180 ; S 272 182 296 168 320 178 296 192 272 182 ; S 252 178 240 230 258 238 270 230 ; S 210 275 248 265 292 272 252 288 210 275
+- The hair. | Loops and more loops. | S 160 150 150 90 200 60 260 50 320 70 356 120 342 160 330 110 280 92 230 100 185 112 160 150
+= A room in ten lines | Say a lot with a little. | Which line could you leave out?
+- One, two, three. | A window and the floor. | L 60 60 60 200 180 200 180 60 60 60 ; L 120 60 120 200 ; L 40 290 460 270
+- Four, five, six. | A chair with its back to us. | S 260 330 255 220 262 130 ; S 262 130 310 120 355 132 ; S 355 132 360 220 358 330
+- Seven and eight. | Somebody sits in it. | S 285 122 280 85 308 66 336 86 332 122 ; S 355 200 400 210 415 250
+- Nine and ten. | A lamp, and it is evening. | L 420 60 440 60 456 95 404 95 420 60 ; L 430 95 430 270
+@ Swimming swan | Draw the neck in one slow line and look at it, not at the pencil.
+# The shapes between things | Draw the holes and the thing draws itself.
+= The hole in the handle | Draw the space inside a cup's handle. | Did you draw the cup without drawing the cup?
+- Look only at the hole. | It has a shape of its own. Draw that. | B 300 150 / 345 145 362 185 / 345 235 302 240 / 296 195 300 150
+- The outside of the handle. | Keep an even distance from the hole. | S 298 122 370 118 394 185 372 255 298 268
+- The space to the left of the cup. | Fill it with gray. It is a real shape. | H45,8 P 60 80 130 80 142 320 60 320
+- And under and over it. | When the gray is done, the cup is standing there. | H45,8 P 60 40 440 40 440 80 60 80 ; H45,8 P 60 320 440 320 440 360 60 360 ; S 130 80 134 200 142 320 ; S 300 80 298 122 ; S 298 268 290 320 ; L 130 80 300 80 ; L 142 320 290 320
+= A chair made of holes | Draw a chair by its gaps. | Are the legs the same thickness?
+- The space between the back posts. | A leaning box. | H45,7 P 180 60 300 70 300 130 180 122
+- The one below it. | Leave a white strip between them. | H45,7 P 180 138 300 146 300 196 180 190
+- The spaces between the legs. | One big and one small. | H45,7 P 186 236 280 246 280 340 186 330 ; H45,7 P 296 244 336 226 336 300 296 338
+- The space all round. | Now the chair is white and everything else is gray. | tH45,9 P 60 40 160 44 160 350 60 350 ; tH45,9 P 350 120 440 120 440 350 350 350 ; tH45,9 P 316 40 440 40 440 120 350 120 350 206 316 200
+= Black and white | Draw a picture with no lines and no gray. | Do you see the white shape or the black one?
+- A box, split down the middle. | One side will be black. | P 100 70 400 70 400 330 100 330 ; L 250 70 250 330
+- Half a vase in white on black. | The curve is the only thing you decide. | ~kB 250 70 / 100 70 / 100 330 / 250 330 / 205 320 205 300 235 260 200 200 215 130 225 100 195 90 / 250 70
+- The other half in black on white. | Mirror the curve. | ~kB 250 90 / 305 90 275 100 285 130 300 200 265 260 295 300 295 320 / 250 330 / 250 90
+- Turn the page upside down. | Both halves still work. | bP 100 70 400 70 400 330 100 330
+= Trees and sky | Draw the bits of sky between branches. | Does the sky have shapes of its own?
+- One trunk that forks. | Two arms. | S 235 350 240 260 210 180 150 100 ; S 275 350 270 260 262 215 ; S 262 215 300 150 350 80 ; S 240 215 230 180 170 95 ; S 262 215 250 190 280 120 330 72
+- Smaller forks. | Each one closes in another piece of sky. | S 195 158 150 160 110 130 ; S 192 146 150 148 112 120 ; S 305 128 350 130 395 105 ; S 308 118 350 118 392 95 ; S 228 178 236 120 220 60 ; S 238 178 246 120 232 60
+- Shade the sky between them. | Only the closed pieces. | H60,6 B 196 140 226 165 228 120 216 70 180 90 ; H60,6 B 250 180 284 118 300 85 262 65 244 90 248 140
+- A few leaves at the tips. | Not on every one. | C 110 122 14 10 20 ; C 145 95 14 10 -30 ; C 225 50 15 11 ; C 340 68 15 11 30 ; C 400 98 14 10 -10
+= The space between two people | Draw the gap between two heads. | Do they look as if they know each other?
+- The gap. | It is a vase again, but a crooked one. | S 210 60 225 95 205 120 230 145 215 160 226 172 215 185 205 210 190 235 185 330 ; S 290 70 280 100 300 128 272 150 288 164 278 176 290 190 292 215 310 240 320 335
+- The rest of each head. | Quick and round. | S 210 60 160 40 105 70 95 130 115 190 140 210 135 260 ; S 290 70 340 50 395 80 405 140 385 200 360 220 365 265
+- An eye and an ear each. | They look at each other. | S 178 105 192 98 204 104 ; S 300 112 314 106 328 112 ; S 135 130 122 122 118 142 130 158 ; S 365 140 378 132 382 152 370 168
+- Shoulders. | They nearly touch. | S 135 260 80 280 50 335 ; S 365 265 420 290 450 335
+= Cut it out | Find the outside shape of a thing. | Would you recognize it if it were completely black?
+- A wheelbarrow in a paper bag. | Draw the bag: straight lines from tip to tip. | gP 60 150 300 120 440 190 380 290 150 320 90 290
+- Cut pieces out of it. | Under the handles, and between the wheel and the leg. | L 60 150 200 165 ; L 200 165 230 260 ; L 120 240 170 240 ; S 380 290 330 285 300 260
+- The outline. | Follow the cuts. | S 60 150 200 160 / 180 130 400 140 / 440 185 370 200 / 340 262 230 262 / 200 170 / 60 162 / 60 150 ; C 385 262 34 ; L 240 262 215 325 ; L 226 262 200 325
+- Make it black. | Now the test: is it still a wheelbarrow? | ~kB 180 130 / 400 140 / 340 262 / 230 262 / 180 130 ; ~kC 385 262 34 ; ~wC 385 262 20
+= Look through a frame | Choose a piece of the world. | Does something touch the edge of your frame?
+- A frame. | Cut one out of card, or make one with your fingers. | bP 120 80 380 80 380 300 120 300
+- Too much in it. | Everything small, and nothing important. | tP 40 40 180 40 180 130 40 130 ; tL 40 100 180 100 ; tP 80 80 100 80 100 100 80 100 ; tC 130 88 8 ; tL 130 96 130 102 ; tC 155 60 6
+- Move closer. | Now one thing is large, and it is cut off by the edge. | S 120 240 200 230 380 236 ; S 230 232 235 170 225 120 / 190 80 ; S 285 234 280 170 295 130 / 340 80 ; S 160 80 150 130 200 150 220 120 ; S 300 130 330 150 380 130
+- Let shapes run out of the frame. | The picture feels bigger than the paper. | S 255 150 270 110 260 80 ; S 120 270 220 262 300 272 380 262 ; C 340 262 14 9
+= A crowd is one shape | Join many small things to one big one. | How many people did you really draw?
+- One wavy line for all the heads. | Do not count. Go up and down. | S 50 220 70 180 95 178 108 205 130 170 155 168 170 200 195 160 222 158 236 192 262 172 285 172 298 204 325 166 350 166 366 200 392 178 415 180 430 210 455 215
+- A few shoulders. | Only at the front. | S 50 280 70 250 100 246 125 270 ; S 160 290 190 245 230 244 262 285 ; S 290 280 320 250 360 248 390 280
+- Two or three faces. | The eye fills in the rest. | S 200 185 206 183 212 186 ; S 222 184 228 182 234 186 ; S 210 204 218 208 226 203 ; S 330 190 335 188 340 191 ; S 348 190 353 188 358 191 ; S 336 208 344 212 351 207
+- Gray over the whole crowd. | It turns them into one thing. | H60,8 P 50 225 95 185 130 178 195 168 262 180 325 174 392 186 455 220 455 340 50 340
+= Upside down | Copy a drawing that stands on its head. | Did you forget what you were drawing? Good!
+- Copy this line. | Do not try to find out what it is. | S 150 110 180 90 250 84 320 92 350 115
+- And these two. | Only slants and distances. | S 150 110 140 170 165 230 200 262 ; S 350 115 358 175 335 232 300 262
+- Now these. | Look at the space between them. | S 200 262 210 300 250 318 290 300 300 262 ; S 190 180 205 170 225 180 ; S 275 180 295 170 312 182 ; S 230 140 250 132 272 140
+- Turn your page round. | Now it has a chin on top, a hat below, and it smiles. | S 160 268 200 262 250 270 300 262 340 268 ; S 250 180 244 212 256 214
+@ Swooping bat | Draw the shapes of sky between its fingers and the wings appear.
+# Copy anything | Tools that real artists use.
+= A grid | Copy a picture box by box. | Does every line cross the grid in the right place?
+- A small picture under a grid. | Four boxes by four. | P 40 110 200 110 200 270 40 270 ; tL 80 110 80 270 *3 40 0 ; tL 40 150 200 150 *3 0 40 ; S 60 250 80 180 120 140 160 170 180 250 ; S 60 250 120 262 180 250 ; C 100 190 7 ; C 140 190 7
+- The same grid, twice as big. | On your own paper, very light. | gP 230 40 470 40 470 360 230 360 ; gL 290 40 290 360 *3 60 0 ; gL 230 120 470 120 *3 0 80
+- One box at a time. | Where does the line come in? Where does it go out? | S 260 320 290 180 350 100 410 160 440 320
+- Then the next. | You are not drawing a ghost any more. You are filling boxes. | S 260 320 350 344 440 320 ; C 320 200 13 ; C 380 200 13
+= Tracing with your eyes | Follow a line in the air before you copy it. | Did the second try look better than the first?
+- A line to copy. | Follow it with your finger, three times. | S 60 120 100 70 140 120 120 170 170 180 200 120 ; tL 230 50 230 200
+- First try. | Without stopping. | S 270 120 310 72 348 122 330 168 380 182 412 122
+- What was different? | Mark one place with a circle. Only one. | rC 372 180 22
+- Second try. | Change only that one place. | S 270 290 310 240 350 290 330 340 380 350 410 290
+= Dots and joins | Find the corners first. | Are the dots in the right place when you cover the lines?
+- Where are the corners? | A bird has five: beak, tail, two feet and the top of the head. | D 90 170 420 110 230 330 270 330 150 110
+- Check the slants between them. | Is the tail higher than the beak? | gL 90 170 420 110 ; gL 90 170 230 330 ; gL 150 110 270 330
+- Join them with simple lines. | Straight ones at first. | tL 90 170 150 110 420 110 300 240 200 250 120 210 90 170
+- Then with real ones. | Curves replace straight lines. | S 90 170 115 150 / 125 115 160 105 200 120 280 110 420 105 / 350 170 290 235 210 252 140 225 115 180 / 90 170 ; L 230 250 230 330 ; L 268 242 270 330 ; C 140 140 4 ; S 200 160 260 150 330 150 270 195 220 200 200 160
+= From big to small | Block it in, then carve. | Which stage was the most important?
+- One shape for all of it. | Four or five straight lines. | gP 110 330 130 120 270 50 390 150 380 330
+- Cut it into three. | Head, body, wing. | gL 130 120 300 170 ; gL 270 50 300 170 380 330
+- Cut off the corners. | Straight lines still. | L 110 330 120 220 150 150 210 100 260 60 310 80 330 130 370 200 385 330 ; L 210 100 190 130 210 160 260 165 300 140 ; L 200 330 220 240 280 200 340 240 350 330
+- Now you may use curves. | Last of all, the eye. | S 110 330 115 220 160 140 215 98 / 240 62 285 58 325 90 335 140 372 205 388 330 ; S 215 98 160 118 / 200 135 ; C 265 98 5 ; S 200 330 215 245 280 205 335 245 350 330 ; S 225 280 255 255 290 260 ; S 225 305 260 280 300 285
+= A map of the shadows | Copy a photo by its dark patches. | Did you draw a shape that you cannot name?
+- An oval for a head. | Light. | gC 250 195 95 130
+- The biggest dark patch. | Its edge is a coast, with bays. | ~hB 250 70 320 85 345 160 340 240 310 295 270 318 / 285 280 265 262 290 235 262 220 / 285 180 268 160 / 300 140 262 120 / 250 70
+- The small islands. | Eye, nostril, corner of the mouth. | ~kB 190 165 / 210 156 228 166 / 208 174 / 190 165 ; ~kB 232 222 240 217 246 224 238 228 ; ~kB 200 262 / 225 256 262 262 / 226 270 / 200 262
+- Everything else is paper. | Do not draw round the light side. | ~hB 160 130 180 80 250 66 / 200 95 175 140 / 160 130
+= Tilt and check | Look at your drawing in a mirror. | Which mistake jumped out at you?
+- A face that looks fine. | Until you turn it round. | S 190 90 150 160 165 250 220 320 280 300 325 230 330 140 280 85 190 90 ; S 190 180 210 172 230 182 ; S 268 170 288 162 308 170 ; S 250 180 242 225 262 228 ; S 215 262 245 268 280 256
+- In a mirror. | Now you can see that everything leans. | gL 170 60 340 340
+- One line through the middle. | It should run between the eyes and through the chin. | rL 250 60 250 350
+- Draw it again on that line. | The features sit square on it. | gS 180 100 150 170 175 260 250 325 325 260 350 170 320 100 250 75 180 100 ; S 188 178 208 170 228 180 ; S 272 180 292 170 312 178 ; S 250 180 242 226 260 230 ; S 218 266 250 272 282 266
+= Half and half | Finish half a picture. | Where do the two halves meet?
+- One half of an owl. | And a middle line. | L 250 50 250 350 ; S 250 80 200 78 / 170 50 / 172 110 160 180 165 260 200 330 250 340 ; C 210 130 28 ; C 212 130 10
+- Mirror the big points. | Straight across, the same distance from the line. | D 330 50 340 180 335 260 300 330
+- Join them. | Watch the spaces and not the lines. | S 250 80 300 78 / 330 50 / 328 110 340 180 335 260 300 330 250 340
+- Eye, beak and feathers. | Compare left and right after each stroke. | C 290 130 28 ; C 288 130 10 ; P 240 150 260 150 250 172 ; S 200 210 215 222 230 210 245 222 260 210 275 222 290 210 ; S 212 245 228 257 244 245 260 257 276 245 288 255
+= From memory | Look, turn round, draw. | What did you forget?
+- Look at a bicycle for thirty seconds. | What is joined to what? | gC 140 260 70 ; gC 360 260 70
+- Turn away and draw. | Wheels first. | C 140 260 70 ; C 360 260 70
+- The frame. | Two triangles. This is the part that nobody remembers. | L 140 260 240 260 210 160 140 260 ; L 240 260 325 155 210 160 ; L 325 155 360 260
+- Now look again. | Add what you forgot, in another color. | rL 325 155 318 130 ; rS 300 120 318 128 345 118 ; rL 210 160 204 138 ; rL 188 136 222 138 ; rC 240 260 14 ; rL 240 260 252 285
+= Copy a master | Learn from someone who was better than you. | What does the artist do that you never do?
+- Choose a drawing you love. | Find its big slants first. | gP 90 60 410 60 410 340 90 340 ; gL 90 250 410 180
+- Three waves and a mountain. | Only the masses. | S 90 250 160 180 230 110 300 100 / 280 150 300 200 360 250 410 260 ; S 270 270 310 235 350 270
+- The claws of the wave. | Look at how they repeat, and at how they differ. | S 300 100 325 108 318 122 335 128 322 140 338 150 322 158 330 172 ; S 250 118 268 130 262 145 280 150
+- Stripes that follow the water. | They do all the work. | tS 120 225 180 165 240 130 ; tS 130 245 190 185 250 155 ; tS 150 260 210 210 270 185 ; tS 180 275 230 235 290 220 ; tS 100 300 200 290 300 300 410 290 ; tS 90 320 200 312 300 322 410 312
+@ Viking longship | Find the big curve of the hull first, then hang everything on it.
+# Arranging things | A good pile is half the picture.
+= Three is a good number | Put three things together. | Is there a big one, a middle one and a small one?
+- The big one. | Not in the middle. | S 160 80 165 120 135 190 140 300 / 230 300 / 235 190 205 120 210 80 / 160 80
+- The middle one. | It overlaps the big one. | ~wC 275 255 48 ; S 275 208 280 195 292 188
+- The small one. | A little apart, but not too far. | C 360 285 20
+- The table and the shadows. | They tie the three together. | L 40 230 134 230 ; L 324 230 460 230 ; H8,5 C 210 305 90 8 ; H8,5 C 300 306 60 7 ; H8,5 C 376 306 30 5
+= Kissing edges | Stop things from just touching. | Does anything still kiss?
+- Two things that touch at one point. | It looks like an accident. | C 130 200 60 ; C 250 200 60 ; rC 190 200 16
+- Pull them apart. | Now they are two things. | C 100 330 28 ; C 180 330 28
+- Or push them together. | Now one is in front. | C 370 200 60 ; E 430 180 56 56 -48 226
+- Look for other kisses. | A thing and the edge of the paper, a roof and a cloud. | gP 300 290 460 290 460 370 300 370 ; C 330 330 30 ; rC 300 330 12
+= Tall, wide, square | Choose the shape of your picture first. | Does your subject fill the box you gave it?
+- Three little boxes. | Each a different shape. | P 60 80 150 80 150 300 60 300 ; P 190 120 440 120 440 230 190 230 ; P 250 260 340 260 340 350 250 350
+- A tall thing in the tall box. | A lamp, a tree or a person. | S 105 290 102 200 105 140 ; C 105 125 30 36
+- A wide thing in the wide box. | A view, a cat asleep. | S 190 200 240 170 300 190 370 160 440 195 ; S 190 215 300 205 440 214 ; C 390 145 12
+- A round thing in the square. | One apple. It does not need more. | C 295 306 30 ; S 295 276 298 268 306 264
+= The way in | Lead the eye into the picture. | Where did you look first? And after that?
+- A table edge that starts in the corner. | It is a road for the eye. | L 40 350 240 210 460 260
+- A knife that points inwards. | People follow arrows without noticing. | S 110 330 170 285 200 258 ; S 118 336 178 292 200 258
+- The star. | This is where the road ends. | C 270 180 50 ; S 270 131 276 115 290 108 ; H50,5 C 270 180 49 - C 252 162 52
+- Something that turns the eye round. | A curve on the far side sends it back. | S 380 230 410 170 380 100 320 80 ; S 372 226 398 172 372 110 320 92
+= One light for all | Make a group look as if it stands in the same place. | Do all the shadows agree?
+- Four simple things. | A ball, a box, a can and a cone. | C 110 260 40 ; K 1 210 235 70 80 60 -35 20 ; K 2 210 235 70 80 60 -35 20 ; K 3 210 235 70 80 60 -35 20 ; Y 1 320 170 36 110 .25 ; Y 2 320 170 36 110 .25 ; L 385 290 415 170 445 290 ; E 415 290 30 8 90 180
+- An arrow. | Draw it on the edge of the paper, and look at it often. | bL 50 60 110 110 ; bL 110 110 92 106 ; bL 110 110 104 92
+- All the right-hand sides. | The same gray on each. | H60,5 C 110 260 39 - C 98 248 41 ; H70,5 K 2 210 235 70 80 60 -35 20 ; H90,5 P 330 178 356 172 355 282 330 288 ; H75,5 P 415 174 443 290 425 296
+- All the shadows. | The same slant and the same darkness. | H10,4 C 148 304 40 6 ; H10,4 P 218 290 262 262 300 272 262 298 ; H10,4 C 366 290 34 6 ; H10,4 C 455 304 26 5
+= Pairs | Put two things side by side that have something to say. | Do they look like friends or enemies?
+- An old one. | A crooked candle, burned right down. | C 170 250 34 9 ; L 136 250 134 310 ; L 204 250 208 310 ; E 171 310 37 9 90 180 ; S 140 256 144 280 150 262 ; bS 172 248 178 236 170 228
+- A new one. | Tall, straight and never lit. | C 310 90 20 6 ; L 290 90 290 310 ; L 330 90 330 310 ; E 310 310 20 6 90 180 ; bL 310 88 310 74
+- The space between them. | It is as important as they are. Try it closer, and try it wider. | gL 208 200 290 200
+- One shadow touches the other. | Now it is a story. | H8,4 P 208 306 290 300 290 312 214 318 ; tL 60 316 440 316
+= Echo | Repeat a shape on purpose. | Did you find the shape at least four times?
+- A round table. | The first circle. | C 250 270 170 60
+- A round plate, and a round fruit. | The second and the third. | C 210 260 62 21 ; C 210 262 40 12 ; C 200 238 24 ; C 236 244 19
+- A cup with a round mouth. | The fourth. | C 330 226 28 8 ; S 302 226 306 262 316 270 344 270 354 262 358 226 ; S 357 235 378 232 374 254 355 256
+- A round window behind. | It is not chance any more. It is a rhythm. | C 330 90 50 ; L 280 90 380 90 ; L 330 40 330 140 ; S 80 80 150 60 220 84
+= Quiet places | Leave something empty. | Does the empty part feel empty, or does it feel quiet?
+- A big empty page. | It is not a mistake. | tP 60 50 440 50 440 350 60 350
+- One small thing, low down. | A boat. | S 320 280 332 296 372 296 384 280 320 280 ; L 350 280 350 230 ; S 350 232 374 262 380 276 / 350 276
+- One line. | The end of the sea. | tL 60 262 316 262 ; tL 388 262 440 262
+- Stop. | Sit on your hands. Everything you add takes something away. | tS 300 306 330 312 370 306 ; tS 330 322 352 326 376 322
+= Ten small ones first | Try out a picture before you draw it. | Which one is the least boring?
+- Six little frames. | As big as stamps. | P 50 60 170 60 170 150 50 150 *3 140 0 ; P 50 210 170 210 170 300 50 300 *3 140 0
+- The same tree in the first row. | Left, middle, right. Which one is best? | S 80 140 82 110 80 100 ; C 80 90 18 ; S 250 140 252 110 250 100 ; C 250 90 18 ; S 425 140 427 110 425 100 ; C 425 90 18
+- Close, far and from below. | Same tree, new thoughts. | S 80 300 90 250 80 210 ; S 120 300 112 250 125 210 ; S 98 248 130 235 170 238 ; C 250 262 6 ; L 250 268 250 276 ; S 190 276 250 272 310 278 ; S 360 300 385 250 392 210 ; S 420 300 405 250 408 210 ; S 392 240 360 225 340 228 ; S 406 236 430 220 450 222
+- Put a ring round the winner. | Only now, take a big sheet. | rC 390 255 74 58
+@ Old camera | Photographers have to arrange things too. Circles inside circles inside a box.

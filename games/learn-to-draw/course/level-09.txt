@@ -1,0 +1,298 @@
+## People | Whole bodies, from stick to story.
+# Gesture | What is the body doing? Answer that first.
+= The line of action | Draw a person with one line. | Does the line have a clear bend?
+- One bend. | From the head right down to one foot. This is all of the movement. | bS 90 60 120 160 110 260 70 350
+- Head, chest, hips. | Three ovals hung on the line. | gC 92 62 20 25 -10 ; gC 116 138 32 42 -6 ; gC 114 216 30 24 10
+- Arms and legs. | Simple lines with a dot for every joint. | S 92 112 60 150 40 190 ; S 142 116 170 150 160 200 ; S 100 236 90 290 70 350 ; S 132 230 150 290 170 344 ; D 60 150 170 150 90 290 150 290
+- Two more bends. | A C and an S. Every new line is a new person. | bS 300 60 260 150 270 250 330 350 ; bS 420 60 440 140 400 230 430 350
+- Bring them to life. | Twenty seconds each. | gC 302 60 18 23 20 ; gC 268 138 28 38 14 ; gC 272 214 26 22 -14 ; S 288 112 330 130 360 100 ; S 250 118 230 160 250 200 ; S 262 234 260 290 230 344 ; S 286 230 306 290 330 350 ; gC 422 62 18 23 ; gC 434 138 28 38 -8 ; gC 410 212 26 21 12 ; S 412 114 380 150 396 200 ; S 458 116 480 150 462 196 ; S 398 232 404 290 390 346 ; S 420 226 440 290 432 350
+= The weight | Put a person on one leg. | Is the head above the foot that carries?
+- A line down from the neck. | Light and upright. It ends at the standing foot. | gL 230 90 230 370
+- Shoulders and hips lean against each other. | One side squeezes and the other stretches. | bL 186 122 274 104 ; bL 196 204 268 226
+- The leg that carries. | Under the head, and straight. | S 200 208 214 280 224 360 ; S 238 220 240 290 238 360 ; L 214 366 250 366
+- The free leg. | Bent, and out to the side. | S 240 226 280 280 280 350 ; S 268 222 310 280 300 350 ; L 276 354 320 362
+- Head, sides and arms. | One hand on the high hip. | C 232 66 24 30 6 ; S 186 122 196 160 196 204 ; S 274 104 278 160 268 226 ; S 186 122 140 160 194 200 ; S 192 134 158 162 200 188 ; S 274 104 306 160 300 220 ; S 270 122 290 164 286 220
+= Walking | Fall forward and catch yourself. | Do the arms swing against the legs?
+- The head and a leaning line. | A walker leans a little in the direction he goes. | C 236 60 24 29 ; bS 240 90 250 140 256 200
+- Two legs like a pair of compasses. | The heel lands and the toes push off. | S 256 200 220 270 180 340 ; S 268 206 240 280 200 344 ; S 262 200 306 260 330 330 ; S 250 210 290 270 312 336 ; L 176 340 158 334 ; L 158 334 166 348 200 350 ; L 312 336 330 330 344 350 318 352
+- Arms the other way round. | Right leg forward means left arm forward. | S 246 100 282 150 262 196 ; S 256 104 300 150 280 200 ; S 238 104 200 150 176 170 ; S 242 122 212 164 184 182
+- Body. | From the shoulders to the hips. | S 238 96 226 150 246 206 ; S 254 98 276 150 270 206
+- The ground, and a shadow that runs along. | Now he comes from somewhere. | L 60 356 440 356 ; H5,4 P 200 356 330 356 400 372 260 374
+= Running | Longer, lower, faster. | Do both feet leave the ground?
+- A strong slant. | The whole body leans. | gL 340 40 180 300
+- Head and body. | The head leads and the chest follows. | C 330 66 24 28 24 ; S 306 90 270 130 246 200 ; S 334 100 316 150 278 212
+- The front knee comes up. | Nearly as high as the hips. | S 270 206 330 214 370 200 ; S 262 224 330 240 384 214 ; S 370 200 384 240 376 280 ; S 384 214 402 240 394 284 ; L 376 280 412 292 392 298 372 290
+- The back leg pushes. | Long and stretched. | S 246 200 214 236 166 262 ; S 276 220 240 262 176 292 ; S 166 262 / 130 236 104 196 ; S 176 292 / 116 262 86 208 ; L 104 196 116 172 104 164 82 186 86 208
+- Bent arms. | The elbows make right angles. | S 316 104 350 140 390 120 ; S 306 122 350 160 396 134 ; C 400 122 9 ; S 296 106 250 120 226 160 ; S 284 128 254 140 240 172 ; C 230 172 9
+- Ground, and wind. | He is flying: leave a gap below him. | L 60 340 440 340 ; H4,4 C 240 344 90 5 ; tL 60 120 180 120 ; tL 40 160 160 160 ; tL 80 200 150 200
+= Sitting | Fold the body twice. | Does the chair carry the weight?
+- The chair first. | A light box. | gP 170 220 290 220 290 340 170 340 ; gL 170 220 170 100
+- The back. | From the head to the seat. It touches the chair. | C 226 74 24 29 ; S 206 102 184 150 186 214 ; S 240 104 246 150 236 200
+- Thighs. | They lie flat on the seat. | S 236 196 290 190 340 200 ; S 190 220 260 226 326 230
+- Shins. | Straight down. The knee is the corner. | S 340 200 350 260 340 336 ; S 326 230 326 280 320 336 ; L 316 338 372 344 340 330
+- Arms. | One hand on the knee, one holding a cup. | S 216 114 230 170 300 188 ; S 232 116 252 160 304 176 ; S 236 110 280 140 300 112 ; S 244 126 286 156 312 120 ; P 296 88 318 90 314 112 298 110
+- Now draw the chair clearly. | Only what you can still see of it. | L 170 100 170 340 ; L 170 222 190 220 ; L 290 230 290 340 ; L 262 228 262 300 ; L 170 110 188 126
+= Bending and twisting | Turn the chest against the hips. | Which side has folds?
+- Hips and chest as two boxes. | Tilt them against each other. | gP 200 230 290 210 300 260 208 280 ; gP 190 110 280 130 270 200 180 180
+- Join them. | Short on one side and long on the other. | bS 180 180 178 210 200 230 ; bS 270 200 288 206 290 210 ; tS 178 204 196 210 214 206 ; tS 180 214 198 220 216 216
+- The head turns with the chest. | Or against it. | C 246 86 24 29 18 ; S 236 112 232 122 ; S 254 116 252 126
+- Legs. | Wide apart, so he does not fall. | S 208 280 180 320 150 366 ; S 250 270 220 320 186 368 ; S 256 270 290 320 310 368 ; S 300 260 330 316 348 366
+- Arms. | One goes where the body turns. | S 280 130 340 120 400 80 ; S 276 156 346 146 410 94 ; S 190 112 130 140 90 190 ; S 184 140 146 164 106 202
+= Lying down | Relax every line. | Does the body press into the ground?
+- One long wave. | Head low, hip high. | gS 60 300 120 280 220 230 320 260 440 300
+- Head on the arm. | The arm is folded under it. | C 104 256 28 24 -30 ; S 60 310 80 280 96 290 ; S 60 310 120 316 170 300
+- Shoulder, waist, hip. | Up, down, up. | S 128 244 160 216 200 240 250 200 300 210 ; S 140 300 220 310 300 306
+- Legs. | One on top of the other. | S 300 210 360 250 430 290 ; S 300 306 370 306 430 304 ; S 320 262 380 284 430 296 ; L 430 288 456 284 454 306 430 304
+- The top arm. | It lies on the side. | S 164 220 190 260 240 262 ; S 184 224 206 246 246 250 ; S 240 262 262 266 266 250 246 250
+- A pillow, a blanket and a book. | The ground gives in a little. | S 50 316 120 330 200 320 ; L 40 330 460 330 ; P 80 326 96 306 120 312 106 330 ; H5,4 P 130 314 440 310 450 326 130 326
+= Dancing | Make a whole body sing. | Could you turn the page and still see the dance?
+- One curve from hand to foot. | Everything obeys it. | gS 120 50 200 110 250 190 260 280 210 370
+- Head and body on the curve. | The back bends. | C 222 90 22 27 -20 ; S 206 118 224 170 240 216 ; S 240 112 270 160 276 210
+- Arms that go on with the curve. | Soft, without corners. | S 206 118 170 100 120 48 ; S 214 130 166 120 112 62 ; S 240 112 300 110 350 70 ; S 246 128 304 128 358 80
+- One leg stands and one leg flies. | On tiptoe. | S 240 216 248 290 226 360 ; S 264 226 270 300 238 362 ; L 226 360 230 376 238 362 ; S 276 210 340 230 410 210 ; S 262 234 340 254 414 224 ; L 410 210 436 200 414 224
+- A skirt that swings. | It is always one moment behind. | S 236 200 200 240 170 270 ; S 280 200 330 260 340 300 ; S 170 270 200 262 220 282 250 270 280 292 310 280 340 300 ; tS 240 210 224 244 216 278 ; tS 256 212 256 244 254 270 ; tS 270 210 290 250 306 280
+- Hair. | It flies the other way. | S 212 70 180 60 160 74 ; S 206 82 176 80 160 96 ; S 204 96 180 100 168 114
+= Ten people in ten minutes | Fill a page with gestures. | Which one is the most alive?
+- Somebody who waits. | One minute. Then the next one! | C 70 70 12 15 ; S 70 86 66 120 72 150 ; S 72 150 60 180 62 210 ; S 72 150 84 180 78 210 ; S 66 96 90 110 70 124
+- Somebody who carries. | The weight bends him. | C 160 76 12 15 ; S 156 92 140 120 150 150 ; S 150 150 136 180 144 210 ; S 150 150 172 176 164 210 ; S 156 96 180 112 186 130 ; P 178 130 206 130 206 156 178 156
+- Somebody who throws. | A big bow. | C 270 70 12 15 ; S 266 86 260 120 280 150 ; S 280 150 262 180 240 206 ; S 280 150 310 176 324 208 ; S 266 96 236 80 216 100 ; S 268 96 300 90 330 104
+- Somebody who picks something up. | Folded. | C 390 130 12 14 ; S 400 118 430 100 446 130 ; S 446 130 430 170 440 210 ; S 446 130 460 170 456 210 ; S 408 120 400 160 390 190 ; C 386 200 7
+- And six more. | You do not need more than lines. | C 60 260 11 13 ; S 60 274 64 300 60 324 ; S 60 324 40 340 44 370 ; S 60 324 80 344 78 370 ; S 62 284 40 270 30 250 ; S 62 284 84 270 94 250 ; C 150 300 11 13 ; S 150 314 146 336 160 350 ; S 160 350 190 340 194 370 ; S 150 322 172 330 184 326 ; C 260 262 11 13 ; S 258 276 262 300 250 326 ; S 250 326 230 346 214 350 ; S 250 326 270 346 266 372 ; S 260 284 290 290 300 276 ; C 350 280 11 13 ; C 376 282 11 13 ; S 350 294 346 330 352 370 ; S 376 296 380 330 374 370 ; S 352 304 366 314 376 304 ; C 440 300 11 13 ; S 436 314 430 340 440 372
+@ Boxing kangaroo | Lean, weight, balance. Everything that is true for people is true for him.
+# Measuring people | Heads are the ruler.
+= Eight heads high | Stack a person. | Is the middle at the hips?
+- Eight equal pieces. | A real person is seven and a half. Artists like eight. | gL 150 40 350 40 *9 0 40
+- Head and shoulders. | The head fills the first piece. The shoulders are nearly three heads wide. | C 250 60 16 20 ; S 242 78 240 88 200 98 ; S 258 78 260 88 300 98
+- Chest and hips. | The chest ends at line three, and the legs begin at line four. That is halfway! | S 200 98 212 140 220 164 212 200 ; S 300 98 288 140 280 164 288 200 ; bL 212 200 288 200
+- Legs. | Knees at line six. | S 212 200 212 250 222 280 218 320 228 352 ; S 250 204 246 250 244 280 246 320 240 352 ; S 288 200 288 250 278 280 282 320 272 352 ; S 250 204 254 250 256 280 254 320 260 352 ; L 228 352 214 360 242 360 240 352 ; L 272 352 286 360 258 360 260 352
+- Arms. | The elbows are at the waist. The hands reach the middle of the thighs. | S 200 98 184 130 184 164 176 210 ; S 212 120 200 150 200 166 190 212 ; S 300 98 316 130 316 164 324 210 ; S 288 120 300 150 300 166 310 212 ; C 181 222 8 12 ; C 319 222 8 12
+= From the side | Give a body its S. | Does he stand on his own feet?
+- Eight pieces and an upright line. | From the ear to the ankle. | gL 170 40 330 40 *9 0 40 ; gL 250 40 250 360
+- Head and neck. | The neck leans forward. | S 236 44 230 56 / 222 64 / 230 70 234 80 246 80 ; S 236 44 260 38 272 54 266 72 ; S 246 80 246 90 ; S 264 76 262 90
+- Front. | Chest out, tummy flat. | S 246 90 226 120 228 150 234 180 230 204
+- Back. | In at the waist, out at the seat. | S 262 90 280 120 272 150 262 172 282 200 270 226
+- Legs. | The thigh bulges in front and the calf bulges behind. | S 230 204 228 250 238 280 240 320 242 350 ; S 270 226 262 260 260 280 270 306 258 350 ; L 242 350 218 358 262 360 258 350
+- The arm. | It hangs beside the body, a bit bent. | S 246 104 240 140 244 170 230 214 ; S 266 104 262 140 260 170 244 216 ; C 236 224 8 11
+= Children | Count the heads again. | Is the head big enough?
+- One line for the ground, one for each height. | A baby is four heads high, a six-year-old six and a grown-up eight. | gL 40 360 460 360 ; gL 60 240 140 240 ; gL 180 160 270 160 ; gL 320 50 440 50
+- The baby. | A big head on a little sack. | C 100 256 17 18 ; S 90 272 78 300 86 326 ; S 110 272 122 300 114 326 ; S 86 326 80 344 90 358 ; S 100 330 98 344 96 358 ; S 114 326 120 344 110 358 ; S 86 280 70 296 66 310 ; S 114 280 130 296 134 310
+- The six-year-old. | A thin neck and thin arms. | C 225 178 16 18 ; S 220 196 206 204 212 246 210 262 ; S 230 196 244 204 238 246 240 262 ; S 210 262 210 310 214 354 ; S 224 266 224 310 224 354 ; S 240 262 240 310 236 354 ; S 206 206 194 240 190 268 ; S 244 206 256 240 260 268
+- The grown-up. | The shoulders are wide now. | C 380 70 15 20 ; S 372 88 340 98 350 150 346 200 ; S 388 88 420 98 410 150 414 200 ; S 346 200 350 280 358 354 ; S 380 206 376 280 374 354 ; S 414 200 410 280 402 354 ; S 340 98 326 150 322 212 ; S 420 98 434 150 438 212
+- Faces. | The smaller the person, the lower the face. | ~kC 94 262 2 ; ~kC 106 262 2 ; S 95 268 100 270 105 268 ; ~kC 220 180 2 ; ~kC 231 180 2 ; S 220 188 225 190 231 188 ; ~kC 374 70 2 ; ~kC 386 70 2 ; S 374 81 380 83 387 81
+= Men, women, everybody | Change the shoulders and the hips. | Did you draw a person instead of a rule?
+- Three triangles. | Wide on top, wide at the bottom, or the same all over. Real people come in every mixture. | gP 50 100 150 100 100 240 ; gP 250 90 200 230 300 230 ; gP 360 100 440 100 440 230 360 230
+- A body for each. | Round off the corners. | S 80 90 50 104 66 160 76 200 72 226 ; S 120 90 150 104 134 160 124 200 128 226 ; S 236 90 216 104 224 150 206 200 200 230 ; S 264 90 284 104 276 150 294 200 300 230 ; S 384 90 360 106 354 160 358 230 ; S 416 90 440 106 446 160 442 230
+- Heads and necks. | All equally big. | C 100 60 16 20 ; C 250 60 16 20 ; C 400 60 16 20 ; L 92 78 88 90 ; L 108 78 112 90 ; L 243 78 240 90 ; L 257 78 260 90 ; L 390 78 388 90 ; L 410 78 412 90
+- Legs. | From the hips. | S 72 226 78 290 84 354 ; S 100 232 98 290 98 354 ; S 128 226 122 290 116 354 ; S 200 230 218 290 232 354 ; S 250 236 246 290 246 354 ; S 300 230 282 290 268 354 ; S 358 230 366 290 372 354 ; S 400 234 396 290 394 354 ; S 442 230 434 290 428 354
+- Hair and clothes. | They tell more than bodies do. | S 84 56 86 38 114 38 116 56 ; S 234 64 230 40 250 32 270 40 268 64 276 90 ; S 234 64 226 90 ; S 384 50 400 34 418 50 ; L 74 200 126 200 ; S 206 200 250 210 294 200 ; L 356 170 444 170
+= A box for the chest, a box for the hips | Build a body out of blocks. | Do the boxes look in different directions?
+- Two boxes. | Each with its own front and side. | P 196 100 278 92 276 160 206 170 ; P 196 100 216 86 296 80 278 92 ; P 278 92 296 80 292 146 276 160 ; P 204 206 270 216 266 258 206 246 ; P 204 206 226 196 290 204 270 216 ; P 270 216 290 204 286 244 266 258
+- A can between them. | The waist is the soft part. | S 212 170 220 186 218 200 ; S 278 158 274 180 282 202
+- A box for the head. | It looks where the person looks. | P 226 38 258 42 256 76 230 72 ; P 226 38 240 30 270 33 258 42 ; P 258 42 270 33 268 66 256 76 ; L 238 74 236 86 ; L 260 74 262 84
+- Tubes for the arms. | Each piece is a can. | L 196 100 160 150 ; L 206 116 176 160 ; C 168 155 10 6 -40 ; L 160 152 180 206 ; L 176 158 192 200 ; L 296 100 336 146 ; L 286 118 322 158 ; C 329 152 10 6 40 ; L 338 148 330 204 ; L 322 158 314 204
+- Tubes for the legs. | Thick on top and thinner at the bottom. | L 208 256 200 306 ; L 240 262 230 308 ; C 215 307 15 6 ; L 202 308 210 360 ; L 228 310 228 360 ; L 250 262 268 306 ; L 284 250 298 300 ; C 283 304 15 6 -14 ; L 270 308 280 360 ; L 296 304 300 360
+= Muscles in five lines | Learn only the ones that show. | Are they soft where the body is soft?
+- A light body from behind. | Shoulders to hips. | S 216 60 214 84 150 104 ; S 284 60 286 84 350 104 ; S 150 104 130 150 126 210 ; S 350 104 370 150 374 210 ; S 176 150 196 220 186 290 ; S 324 150 304 220 314 290
+- The kite. | From the neck to the shoulders and down to the middle of the back. | S 220 70 206 94 166 108 ; S 280 70 294 94 334 108 ; S 166 108 220 140 250 210 ; S 334 108 280 140 250 210
+- The shoulder blades. | Two soft triangles. | tS 200 120 186 160 220 176 ; tS 300 120 314 160 280 176
+- The valley. | The spine is a line that sinks in, and not a line on top. | tS 250 90 248 160 250 230 252 280
+- Round shoulders and the sides. | The big muscle under the arm. | S 150 104 140 130 160 156 ; S 350 104 360 130 340 156 ; tS 180 160 206 200 240 230 ; tS 320 160 294 200 260 230 ; tC 226 280 5 3 ; tC 274 280 5 3
+= Seated in a box | Put a person in perspective. | Do the knees come towards you?
+- Horizon and a box seat. | You have drawn it a hundred times. | gL 40 100 460 100 ; T 1 -60 560 100 240 250 90 .3 .3 ; T 2 -60 560 100 240 250 90 .3 .3 ; T 3 -60 560 100 240 250 90 .3 .3
+- Hips on the lid, chest above. | Boxes on a box. | gP 196 170 280 170 284 220 192 220 ; gP 192 90 284 90 280 160 198 160
+- Thighs that come forward. | Short, because they point at you. | ~wS 194 200 176 230 180 262 212 270 226 240 230 216 ; ~wS 250 216 256 246 268 270 300 260 300 226 284 200
+- Shins straight down. | Now they look long. | L 182 262 188 350 ; L 212 270 212 354 ; L 270 270 270 356 ; L 300 262 294 352 ; P 184 350 214 354 212 374 170 368 ; P 268 356 296 352 312 368 272 376
+- Body, arms and head. | The hands lie on the knees. | S 226 84 196 96 198 160 194 200 ; S 252 84 284 96 280 160 284 200 ; C 238 54 20 26 ; S 196 100 164 160 180 220 ; S 200 124 184 160 200 218 ; S 284 100 316 160 300 220 ; S 278 124 296 160 280 218 ; C 192 230 11 9 ; C 290 230 11 9
+= A crowd with rules | Place ten people in a square. | Are all the eyes on one line?
+- The horizon at eye level. | You are standing among them. | gL 30 130 470 130
+- Heads on the line. | Big ones near you and small ones far away. | C 90 130 26 33 ; C 210 130 14 18 ; C 270 130 9 11 ; C 320 130 6 8 ; C 350 130 5 6 ; C 420 130 18 23 ; C 160 130 7 9
+- Bodies under them. | Seven more heads each. The big ones run off the page. | S 82 164 40 184 34 260 ; S 98 164 140 184 146 260 ; S 34 260 44 370 ; S 146 260 136 370 ; S 206 148 186 158 184 200 190 268 ; S 214 148 234 158 236 200 230 268 ; S 210 206 210 268 ; S 267 141 256 148 258 180 262 214 ; S 273 141 284 148 282 180 278 214 ; S 414 153 390 166 386 220 396 306 ; S 426 153 450 166 454 220 444 306 ; S 420 230 420 306
+- Tiny ones. | Only a head and a wedge. | L 318 138 312 150 316 192 ; L 322 138 328 150 324 192 ; L 349 136 345 146 348 178 ; L 351 136 355 146 352 178 ; L 158 139 150 150 154 200 ; L 162 139 170 150 166 200
+- Children, a dog and a bench. | They may look out below the line. | C 262 236 10 12 ; S 258 248 248 260 252 306 ; S 266 248 276 260 272 306 ; S 306 300 312 286 336 286 346 276 352 282 346 292 344 306 ; L 312 290 310 306
+= From memory: one person | Draw a person without a model. | Which part gave you trouble? That is your next lesson.
+- Eight marks and a line of action. | Safety first. | gL 200 40 300 40 *9 0 40 ; gS 250 40 262 130 250 220 240 360
+- Boxes, balls and cans. | Head, chest, hips, joints. | gC 252 60 17 21 ; gC 258 126 40 44 ; gC 252 196 36 24 ; gC 220 106 10 ; gC 298 106 10 ; gC 236 284 10 ; gC 272 280 10
+- The outline round them. | Curves, but no sausages. | S 246 80 244 90 214 100 220 140 224 166 216 200 224 240 226 282 222 314 230 350 ; S 260 80 264 90 302 98 298 140 290 166 290 200 288 240 284 280 288 314 278 350 ; S 252 214 250 280 246 350 ; S 252 214 260 280 262 350
+- Arms, hands, feet. | One arm does something. | S 214 100 200 140 210 170 230 180 ; S 222 124 216 146 222 160 236 168 ; S 302 98 320 140 322 170 330 212 ; S 296 124 306 150 308 172 316 214 ; C 324 224 8 12 ; L 230 350 214 360 246 360 246 350 ; L 278 350 294 360 262 360 262 350
+- A face, hair and one thing in the hand. | Who is it? | ~kC 247 60 2 ; ~kC 259 60 2 ; S 248 71 253 73 259 71 ; S 236 56 238 38 256 34 270 44 268 60 ; S 324 236 330 270 / 316 300 350 300 / 330 270 ; tS 230 98 250 110 280 98
+@ Tin robot | Boxes for chest and hips, tubes for arms and legs. He is a lesson with a key in his back.
+# Hands and feet | The difficult ones. Slowly.
+= A mitten first | Draw a hand like a glove for snow. | Is the hand as long as a face?
+- The palm. | A box that is a bit wider at the top. | P 190 200 290 190 300 310 206 320
+- One shape for four fingers. | As long as the palm, and rounded at the top. | S 190 200 186 130 196 90 / 230 62 262 66 / 290 100 296 140 290 190
+- The thumb. | It starts low, near the wrist. | S 296 296 336 270 360 220 / 384 214 384 236 / 370 290 330 330 300 336
+- Three lines divide the mitten. | The middle finger is the longest. | S 216 196 212 130 218 78 ; S 240 194 240 120 242 64 ; S 266 192 268 130 272 80
+- Joints. | They lie on curves and not on straight lines. | tS 188 156 214 142 240 138 268 144 292 156 ; tS 190 120 216 108 242 100 270 110 290 124 ; tS 206 230 240 222 280 232
+- The wrist. | Narrower than the hand. | S 206 320 212 350 210 380 ; S 300 336 296 356 298 380
+= One finger | Build a finger from three cans. | Does it bend only at the joints?
+- Three pieces. | Each one is shorter than the last. | P 70 250 100 250 98 170 72 170 ; P 72 164 98 164 96 104 74 104 ; P 74 98 96 98 94 60 76 60
+- One outline. | A bit thicker at the joints. | S 60 260 64 210 60 168 66 130 62 100 68 60 84 46 100 60 106 100 102 130 108 168 104 210 110 260
+- The nail. | On the back, and set in. | S 74 74 74 58 84 52 94 58 94 74 ; S 74 74 84 80 94 74
+- A bent finger from the side. | The top side has corners and the underside has folds. | S 220 280 260 200 / 280 170 300 160 / 360 160 / 386 170 390 190 / 392 240 386 262 372 258 / 366 214 350 200 / 310 206 / 296 226 266 290
+- Wrinkles. | On top of the joint they are small ovals. Underneath they are single lines. | tS 264 192 276 184 286 178 ; tS 270 204 282 194 294 188 ; tS 364 164 372 170 380 174 ; tS 306 206 302 198 ; tS 360 208 368 200 ; S 392 236 400 250 390 262
+= Hand on the table | Draw a hand that rests. | Do the fingers get shorter towards the little finger?
+- The back of the hand. | A flat slanted plate. | S 60 250 120 220 200 180 270 170 ; S 80 330 150 320 210 300 250 290
+- The first finger. | It comes towards you and lies down. | S 270 170 320 180 360 206 400 230 / 416 246 400 254 / 350 236 310 216 276 216
+- The others beside it. | You see a bit less of each one. | S 276 216 330 236 380 262 / 392 278 374 282 / 324 264 276 248 ; S 276 248 320 270 354 288 / 364 302 346 304 / 304 286 266 276 ; S 266 276 296 294 318 304 / 326 318 308 318 / 276 306 250 292
+- The thumb. | It pokes out from under the hand. | S 180 306 216 330 250 340 / 266 352 250 358 / 200 350 160 322
+- Nails and knuckles. | Small, and only on the near ones. | S 384 222 402 228 408 242 392 244 384 222 ; S 364 256 380 264 382 276 368 272 364 256 ; tS 262 178 274 186 270 198 ; tS 262 218 274 226 268 236 ; tS 252 250 264 256 258 266
+- A shadow. | It glues the hand to the table. | H5,4 P 170 326 260 360 330 322 420 256 440 262 350 340 270 372 190 356
+= Fist | Draw a box with a lock. | Does the thumb lie across the fingers?
+- A box. | A bit rounded. | gP 170 128 302 128 302 246 170 246 ; gP 170 128 206 92 350 92 302 128 ; gP 302 128 350 92 350 212 302 246
+- Four rolled fingers. | They stand side by side like books. | S 170 140 176 122 196 124 202 140 ; S 202 140 206 118 230 118 236 136 ; S 236 136 240 116 264 118 270 134 ; S 270 134 276 118 296 122 302 138 ; L 202 140 204 200 ; L 236 136 238 200 ; L 270 134 270 196 ; S 170 140 164 170 170 200 ; S 302 138 306 166 302 196
+- Fingertips curl under. | A second row. | S 170 200 176 216 196 216 204 200 ; S 204 200 210 218 230 218 238 200 ; S 238 200 244 216 262 216 270 196 ; S 270 196 280 210 296 208 302 196
+- The thumb locks it. | From the side, across the first two fingers. | ~wS 330 170 326 220 290 246 240 250 / 212 240 214 224 / 246 222 280 216 / 300 200 ; S 222 230 222 244 236 246
+- Knuckles and wrist. | Four hills on top. | S 176 122 200 100 260 90 330 96 356 130 350 180 330 200 ; S 330 200 340 260 330 340 ; S 190 218 210 270 210 340 ; tS 196 124 210 106 ; tS 230 118 244 100 ; tS 264 118 280 100
+= Pointing | Draw one finger that says everything. | Do you follow the finger?
+- The arm and the hand as one arrow. | Light. | gL 40 220 440 170
+- The long finger. | Straight, and in the middle of the page. | S 250 166 320 160 390 156 / 420 160 420 172 / 392 180 320 188 266 196 ; S 398 158 414 162 414 170
+- The fist behind it. | Three fingers folded up. | S 266 196 300 206 300 224 274 226 ; S 274 226 300 234 296 252 268 250 ; S 268 250 288 260 280 276 252 270 ; S 240 200 252 216 250 236 240 256 252 270
+- The thumb on top. | Relaxed. | S 200 156 240 140 280 138 / 300 146 290 156 / 256 160 240 170
+- Wrist and sleeve. | A sleeve with a button. | S 200 156 170 164 140 170 ; S 252 270 210 262 150 256 ; P 140 150 124 156 134 276 150 270 ; S 124 156 80 150 40 160 ; S 134 276 90 290 40 290 ; C 144 250 4
+= Holding a cup | Let the fingers follow the thing. | Would the cup fall if you took the hand away?
+- The cup first. | The whole cup, even the part you will hide. | gY 1 200 100 60 170 .28 ; gY 2 200 100 60 170 .28
+- Four fingers round it. | They bend like the ovals of the cup. | S 330 150 270 164 210 160 / 194 170 208 184 / 270 192 330 186 ; S 330 186 270 198 214 194 / 200 204 212 218 / 270 226 330 220 ; S 330 220 274 232 224 228 / 210 238 222 250 / 276 258 326 250 ; S 326 250 280 262 236 260 / 226 270 236 280 / 280 286 316 276
+- The back of the hand. | From the fingers to the wrist. | S 330 150 366 170 390 220 420 260 460 280 ; S 316 276 350 300 390 330 450 340
+- The thumb comes from behind. | You only see the tip. | S 322 144 334 110 320 90 / 306 90 304 104 / 310 130 320 146
+- The cup again, clearly. | Only where there are no fingers. | C 260 100 60 17 ; L 200 100 200 164 ; L 320 100 320 90 ; L 200 182 200 200 ; L 200 210 210 236 ; S 200 268 220 282 260 287 300 282 ; tS 240 70 250 54 240 40 250 24 ; tS 272 72 282 56 272 42
+= Two hands | Fold them, shake them or let them hold. | Are there ten fingers in total, even the hidden ones?
+- Two arms that meet. | A light V. | gL 40 330 250 200 ; gL 460 330 250 200
+- The near hand. | The back and four fingers over the other one. | S 60 310 130 260 180 206 220 170 ; S 90 370 170 320 226 280 ; S 220 170 260 150 300 162 / 314 176 300 186 / 262 180 240 196 ; S 240 196 280 186 318 196 / 330 210 314 218 / 276 212 246 222 ; S 246 222 284 218 314 226 / 324 240 308 246 / 272 242 240 248 ; S 240 248 272 248 298 256 / 304 268 290 272 / 256 270 226 280
+- The far hand. | It comes out from under it. | S 440 310 380 260 340 200 310 160 ; S 410 370 350 330 306 276 ; S 310 160 290 140 262 140 250 152
+- Both thumbs. | One on top of the other. | S 196 190 216 150 246 126 / 262 124 262 138 / 246 156 230 172 ; S 262 128 290 116 316 130 / 324 160
+- Sleeves and nails. | Two different sleeves for two people. | L 60 310 46 330 76 380 90 370 ; L 440 310 456 326 424 384 410 370 ; S 302 166 312 174 302 182 ; S 318 200 328 208 316 214 ; S 312 230 322 238 310 242
+= A foot from the side | Draw a wedge with a ball at the back. | Does it stand flat?
+- A wedge. | High at the ankle and flat at the toes. | gP 160 120 230 120 400 290 400 320 140 320
+- Heel and sole. | The sole has a bridge in the middle. | S 160 110 158 200 146 260 130 296 146 322 180 326 230 316 290 312 330 322 380 326 410 320
+- The top of the foot. | A long slide. | S 240 110 244 180 270 220 330 256 390 280 / 414 296 410 320
+- The ankle bone. | A bump on the inside. It is higher than the one on the outside. | S 196 220 212 206 228 222 218 240 ; tS 160 200 176 236 166 270
+- Toes. | From here you mostly see the big one. | S 372 284 366 300 374 322 ; S 392 286 406 288 412 302 398 302 392 286 ; tS 350 270 344 290 350 320
+- Where it stands. | Dark under the heel and the ball, light under the bridge. | L 80 328 460 328 ; H5,3 P 140 326 200 326 200 334 140 334 ; H5,3 P 320 326 410 324 420 334 320 334
+= Feet from the front | Draw toes that go downhill. | Are the ankles crooked? Good, they should be!
+- Two boxes that open to the front. | Feet turn out a little. | gP 170 110 210 110 236 330 120 330 ; gP 290 110 330 110 380 330 264 330
+- Ankles. | High on the inside and low on the outside. | S 166 60 168 120 158 160 164 190 ; S 214 60 212 110 224 140 214 180 ; S 286 60 288 110 276 140 286 180 ; S 334 60 332 120 342 160 336 190
+- The sides. | They get wider at the bottom. | S 164 190 142 240 122 290 ; S 214 180 228 240 238 296 ; S 286 180 272 240 262 296 ; S 336 190 358 240 378 290
+- Toes. | The big one is a box and the rest are peas. | S 238 296 244 326 230 340 208 336 206 304 ; S 206 316 200 336 184 334 184 304 ; S 184 312 176 328 162 326 164 300 ; S 164 306 154 320 142 316 146 294 ; S 146 298 134 310 122 302 122 290 ; S 262 296 256 326 270 340 292 336 294 304 ; S 294 316 300 336 316 334 316 304 ; S 316 312 324 328 338 326 336 300 ; S 336 306 346 320 358 316 354 294 ; S 354 298 366 310 378 302 378 290
+- Nails and tendons. | A square, and dots. | P 216 318 234 318 234 332 218 332 ; P 266 318 284 318 282 332 266 332 ; tS 190 318 196 324 ; tS 304 318 310 324 ; tS 214 200 220 250 224 290 ; tS 196 200 198 250 196 290 ; tS 286 200 280 250 276 290 ; tS 304 200 302 250 304 290
+@ Floating astronaut | Thick gloves and boots: hands and feet as simple as they can be.
+# Clothes | Cloth tells you what is underneath.
+= Where folds begin | Find the points that pull. | Does every fold start somewhere?
+- A cloth on one nail. | One point. | bD 120 60 ; S 120 60 90 160 60 280 ; S 120 60 150 160 190 280 ; S 60 280 90 266 110 286 140 268 160 288 190 280
+- Its folds fan out. | Like the rays of a sun. | tS 120 64 108 160 92 262 ; tS 120 64 122 170 124 270 ; tS 120 64 138 170 158 270 ; S 104 180 98 220 100 266
+- A cloth on two nails. | It hangs in between. | bD 280 80 440 80 ; S 280 80 360 130 440 80 ; S 280 80 270 180 280 280 ; S 440 80 450 180 440 280 ; S 280 280 320 268 360 286 400 268 440 280
+- Bows from nail to nail. | Each one hangs lower. | tS 282 90 360 156 438 90 ; tS 282 104 360 190 438 104 ; tS 280 124 360 228 440 124 ; tS 278 150 300 210 304 266 ; tS 442 150 420 210 416 266
+- Shade beside the folds. | One side only. | H70,5 P 104 180 98 220 100 264 110 280 112 200 ; H70,5 P 138 176 156 262 172 282 150 190 ; H5,4 P 320 138 360 168 400 138 390 158 360 180 330 158
+= A sleeve | Bend an arm in cloth. | Are the folds on the inside of the elbow?
+- A bent arm. | Light. | gS 90 90 180 200 250 270 ; gS 250 270 330 200 400 120 ; gC 90 90 34 ; gC 250 270 28 ; gC 400 120 20
+- The sleeve round it. | Tight outside and loose inside. | S 60 120 130 220 210 310 / 260 324 290 306 / 370 226 430 150 ; S 130 64 190 140 244 210 / 300 160 376 96
+- Folds from the inside of the elbow. | They fan out like a hand. | S 244 210 236 236 214 250 ; S 246 212 252 240 250 270 ; S 250 210 272 232 290 236 ; S 240 208 220 218 196 216 ; S 256 206 280 208 300 200
+- Folds that go round the tube. | At the shoulder and near the cuff. | tS 80 142 110 130 140 76 ; tS 100 170 124 160 146 130 ; tS 346 250 344 220 330 190 ; tS 380 210 376 180 358 160
+- The cuff and the hand. | The cuff is a ring. | P 376 96 390 82 444 138 430 150 ; S 396 90 420 60 456 60 470 90 456 120 440 134 ; S 456 60 476 50 480 70 468 84
+= Trousers | Draw folds that hang and folds that squash. | Do they break over the shoe?
+- Two legs. | One straight and one bent. | gL 200 60 190 340 ; gL 280 60 330 200 290 340
+- The outline. | Loose, about a hand wide around the leg. | S 160 60 150 200 160 330 / 216 334 / 224 200 238 130 ; S 238 130 280 200 266 330 / 320 338 / 362 200 / 340 130 320 60 ; L 160 60 320 60
+- Belt and zip. | They bend with the waist. | S 158 78 240 88 322 78 ; P 228 64 252 64 252 84 228 84 ; S 240 88 244 110 238 130 ; S 170 84 180 110 162 124 ; S 310 84 300 110 326 124
+- Folds from the crotch. | They pull towards the bent knee. | S 238 130 262 138 290 134 ; S 240 136 272 156 306 160 ; S 236 134 214 146 194 144
+- Knee and hem. | Zigzags where the cloth piles up. | S 354 190 330 196 310 214 ; S 356 210 336 222 320 240 ; S 160 290 180 300 200 292 214 304 ; S 158 310 180 318 198 310 216 320 ; S 268 304 290 312 310 304 322 316
+- Shoes. | The cloth lies on them. | S 166 332 140 350 130 366 214 366 216 336 ; S 270 332 262 366 344 368 340 350 318 338
+= Skirts and dresses | Make cloth swing. | Is the hem a wave?
+- A waist and a bell. | Light. | gC 250 70 40 10 ; gL 212 72 110 320 ; gL 288 72 390 320 ; gC 250 320 140 34
+- The hem. | A wave that runs along the oval. | S 110 318 130 340 160 330 180 352 214 340 240 358 270 342 300 354 326 334 352 344 370 324 390 318
+- Folds from the waist down. | From every inner bend of the wave up to the waist. | S 220 78 200 200 160 330 ; S 236 80 230 200 214 340 ; S 254 80 262 200 270 342 ; S 270 79 296 200 326 334 ; S 282 76 326 200 370 324
+- The sides and the back. | Behind the wave you see the inside. | S 212 72 160 200 110 318 ; S 288 72 340 200 390 318 ; S 180 352 186 334 214 330 ; S 240 358 250 336 270 336 ; S 300 354 306 334 326 330
+- Shade the valleys. | Dark at the bottom of the folds. | H80,5 P 212 338 230 200 226 260 236 346 ; H80,5 P 160 330 200 200 192 270 180 344 ; H100,5 P 270 342 262 200 280 260 296 344 ; H100,5 P 326 334 296 200 322 260 350 338
+= A jacket | Draw thick cloth. | Does the collar lie round the neck?
+- Neck and shoulders. | Under every jacket there is a person. | gS 220 40 222 70 140 100 ; gS 280 40 278 70 360 100 ; gL 250 60 250 360
+- The collar. | It stands up behind the neck and folds over. | S 218 56 250 48 282 56 ; P 218 56 196 84 206 120 244 170 236 100 ; P 282 56 304 84 294 120 256 170 264 100
+- Shoulders and sides. | A bit wider than the person. | S 200 76 150 90 128 110 / 120 200 110 300 ; S 300 76 350 90 372 110 / 380 200 390 300 ; S 160 160 164 250 156 340 / 246 348 / 248 180 ; S 340 160 336 250 344 340 / 254 348 / 252 180
+- Buttons, pockets. | Pockets lie on the body and bend with it. | C 256 200 5 ; C 256 240 5 ; C 256 280 5 ; P 176 260 226 266 224 284 174 278 ; P 324 260 274 266 276 284 326 278 ; P 284 180 316 176 317 186 285 190
+- A few big folds. | Thick cloth has few folds and thin cloth has many. | S 160 160 190 176 220 176 ; S 340 160 310 176 280 176 ; S 124 200 146 210 158 204 ; S 376 200 354 210 342 204 ; H60,5 P 206 120 244 170 236 180 200 130
+= Shoes | Draw a boot, a pump and a slipper. | Is there a foot inside?
+- A light foot in each. | Three wedges. | gP 50 120 90 120 180 190 180 210 50 210 ; gP 250 110 280 110 420 200 420 214 330 210 260 150 ; gP 150 280 190 280 300 340 300 356 150 356
+- A boot. | A shaft, a sole and laces. | S 48 50 52 120 44 190 / 44 208 186 208 / 186 184 150 164 110 150 / 100 110 102 50 / 48 50 ; L 40 208 40 220 190 220 190 208 ; L 98 80 78 84 ; L 100 100 80 104 ; L 102 120 84 126 ; L 110 140 90 148 ; bL 40 220 76 220
+- A pump. | High at the back, and one long curve. | S 250 120 246 150 262 164 300 180 350 210 400 218 430 208 / 424 194 390 186 350 176 / 300 150 270 130 250 120 ; L 256 160 254 220 ; L 270 170 262 220 ; L 254 220 262 220
+- A slipper. | Flat and soft, with a pompom. | S 146 300 138 340 150 358 250 362 310 356 / 316 336 280 318 240 306 / 224 318 200 322 160 316 / 146 300 ; ~rB 262 312 270 298 286 300 294 312 286 324 270 324 ; S 146 300 190 296 236 306
+- Shine and stitches. | Boots shine at the toe. | S 150 176 164 180 174 188 ; tS 52 190 100 194 180 194 ; S 390 194 404 198 414 204 ; tS 150 346 220 352 300 348
+= Hats | Put something on every head. | Does the band go round the head?
+- Four heads. | Eggs with an eye line. | gC 90 130 36 46 ; gC 210 130 36 46 ; gC 330 130 36 46 ; gC 430 130 36 46
+- A cap. | The peak points where the nose points. | S 54 116 60 82 90 70 120 82 126 116 ; S 54 116 90 108 126 116 ; S 60 114 40 122 34 134 60 130 92 122 ; C 90 70 4
+- A knitted hat. | It covers the ears. | S 170 130 172 90 210 70 248 90 250 130 ; S 170 130 210 120 250 130 ; S 168 142 210 134 252 142 ; L 170 130 168 142 ; L 250 130 252 142 ; C 210 64 10 ; tL 186 124 186 138 ; tL 202 121 202 135 ; tL 218 121 218 135 ; tL 234 124 234 138
+- A sun hat. | A huge brim, and the crown inside it. | C 330 112 66 18 ; S 298 106 302 74 330 66 358 74 362 106 ; tS 298 98 330 106 362 98
+- A top hat. | A can on an oval. | C 430 100 48 12 ; ~kP 402 96 398 40 462 40 458 96 ; C 430 40 32 8
+- Faces and necks. | Match the person to the hat. | ~kC 78 134 3 ; ~kC 102 134 3 ; S 78 154 90 158 102 154 ; ~kC 198 150 3 ; ~kC 222 150 3 ; S 200 164 210 160 220 164 ; ~kC 318 142 3 ; ~kC 342 142 3 ; S 316 156 330 166 344 156 ; ~kC 418 134 3 ; ~kC 442 134 3 ; S 412 152 424 146 430 150 436 146 448 152 ; tL 84 174 82 200 ; tL 98 174 100 200 ; tL 204 174 202 200 ; tL 216 174 218 200 ; tL 324 174 322 200 ; tL 336 174 338 200 ; tL 424 174 422 200 ; tL 436 174 438 200
+= Patterns on cloth | Bend stripes and dots. | Do they break at every fold?
+- A shirt with folds. | The folds come first. | P 190 60 130 90 100 170 140 190 156 150 156 340 344 340 344 150 360 190 400 170 370 90 310 60 ; S 210 60 250 84 290 60 ; S 210 180 220 240 206 336 ; S 290 170 300 240 296 336 ; S 156 200 180 210 200 204
+- Stripes on the body. | Each one steps up or down when it crosses a fold. | S 158 160 200 168 250 164 300 170 342 160 ; S 158 190 206 200 / 212 192 292 194 / 298 202 342 190 ; S 158 222 212 232 / 218 222 298 226 / 302 234 342 222 ; S 158 254 214 264 / 220 254 300 258 / 304 266 342 254 ; S 158 286 212 296 / 218 286 300 290 / 302 298 342 286 ; S 158 318 206 326 / 212 316 296 320 / 298 328 342 318
+- Stripes on the sleeves. | They run round the arm. | S 124 100 146 112 160 130 ; S 116 122 136 134 154 146 ; S 108 146 128 160 146 172 ; S 376 100 354 112 340 130 ; S 384 122 364 134 346 146 ; S 392 146 372 160 354 172
+- Color every other one. | Now it is a sailor. | H0,4 P 158 190 206 200 212 192 292 194 298 202 342 190 342 222 302 234 298 226 218 222 212 232 158 222 ; H0,4 P 158 254 214 264 220 254 300 258 304 266 342 254 342 286 302 298 300 290 218 286 212 296 158 286
+= Dressed from head to toe | Dress a person in layers. | Can you feel the body through the clothes?
+- A light person. | Eight heads, one leg bent. | gC 250 50 15 19 ; gS 250 70 246 130 252 190 ; gL 216 90 284 86 ; gL 222 190 282 184 ; gL 232 190 228 350 ; gL 272 190 290 270 280 350
+- Trousers and boots. | Bottom first. | S 220 184 210 260 214 330 ; S 252 200 246 260 244 330 ; S 252 200 270 260 266 330 ; S 284 180 312 262 298 330 ; P 212 326 246 326 246 356 196 356 196 346 ; P 264 326 300 326 316 346 316 356 264 356
+- A shirt, and an open coat over it. | The coat hangs from the shoulders. | S 236 70 216 82 200 100 186 180 176 290 ; S 264 70 284 80 302 98 316 180 330 280 ; S 236 74 232 140 222 230 206 296 ; S 264 74 272 140 290 220 312 284 ; L 176 290 206 296 ; L 312 284 330 280 ; tL 250 80 250 180 ; tS 222 186 252 192 286 184
+- Arms. | One hand in the pocket. | S 200 100 170 150 190 200 ; S 212 120 192 156 206 194 ; S 302 98 336 150 332 220 ; S 296 124 316 160 312 220 ; C 322 230 9 12
+- Head, hat and scarf. | The scarf flies. | C 250 48 15 19 ; C 250 38 32 7 ; S 236 34 238 14 262 14 264 34 ; ~rB 234 68 250 76 268 68 / 270 80 250 88 232 80 ; ~rP 266 74 330 60 370 76 366 92 326 78 268 86
+- Two or three folds. | At the elbow, the knee and the boots. | tS 178 150 190 154 198 150 ; tS 312 262 296 256 284 262 ; tS 216 310 230 316 244 308 ; tS 266 312 284 318 300 310 ; tS 190 200 186 240 184 280
+@ Cowboy hat | A brim, a crown and a dent. Then put it on somebody you know.
+# People doing things | Tell what happens.
+= Reading | Join a person and a thing. | Is the whole person looking at the book?
+- One big round shape. | He is rolled up round his book. | gC 250 210 120 140
+- Head and back. | One line from the hair to the seat. | C 214 110 34 40 -20 ; S 236 78 310 110 350 190 350 300 ; S 230 146 260 170 270 210
+- Knees up. | They make a desk. | S 350 300 300 330 260 320 ; S 280 250 210 190 / 180 200 / 170 270 160 330 ; S 260 320 220 270 204 240 ; S 204 240 200 290 196 334 ; L 160 330 130 344 196 346 196 334
+- The book leans on the knees. | And two hands hold it. | ~wP 150 180 196 150 224 196 178 222 ; L 172 166 200 210 ; S 270 170 270 220 226 224 / 206 214 ; S 300 190 292 244 230 240
+- Face. | The eyes look down along the page. | S 184 118 194 124 204 118 ; S 180 106 178 122 188 130 ; S 190 138 200 142 208 138 ; S 196 74 220 64 250 80 254 110 240 130 ; tS 186 96 196 92 206 98
+- A cushion, a lamp and a mug. | A place to stay. | S 340 210 390 200 400 300 360 330 330 320 ; L 60 346 440 346 ; L 420 346 420 90 ; P 396 90 444 90 460 50 380 50 ; P 80 320 104 320 102 346 82 346
+= Playing music | Draw a guitar player. | Do both hands work?
+- The curve of the back. | He bends over his guitar. | C 230 80 26 32 14 ; S 250 106 280 150 286 230 ; S 226 112 206 150 210 200
+- The guitar. | A slanted line first, then the eight. | gL 90 130 330 250 ; ~nB 220 200 236 176 262 182 276 190 / 306 190 334 216 326 254 290 262 262 240 / 236 236 220 220 ; ~kC 276 216 12
+- The neck. | Long and thin. | P 222 190 110 134 104 146 214 206 ; P 110 134 92 122 84 136 104 146 ; tL 100 134 280 222
+- Two arms. | One hand picks and the other holds down the strings. | S 270 134 316 170 300 210 / 280 222 270 212 ; S 256 146 290 176 284 204 ; S 212 130 180 170 150 150 / 142 140 154 138 / 170 146 ; S 206 156 176 190 150 166
+- Legs and a stool. | One foot on a bar. | S 286 230 230 260 170 266 ; S 290 268 240 290 184 292 ; S 170 266 164 310 170 346 ; S 184 292 192 320 192 346 ; L 160 352 196 352 ; C 300 292 40 9 ; L 268 296 256 370 ; L 332 296 344 370 ; L 262 336 338 336
+- Face and notes. | Closed eyes hear better. | S 212 84 220 90 228 84 ; S 206 78 202 94 212 98 ; S 210 106 220 110 228 104 ; S 206 66 224 44 254 56 258 84 ; C 70 90 6 5 ; L 76 90 76 60 90 66 ; C 120 60 6 5 ; L 126 60 126 30 140 36
+= Cooking | Draw steam, pots and concentration. | Can you smell it?
+- The stove and the pot. | An oval at tummy height. | L 60 260 300 260 ; L 60 260 60 370 ; L 300 260 300 370 ; ~eY 1 110 200 60 50 .25 ; ~eY 2 110 200 60 50 .25 ; L 110 216 92 216 ; L 230 216 248 216
+- The cook. | He leans over a little. | C 350 90 28 34 -14 ; S 336 122 316 160 312 240 310 366 ; S 366 120 400 160 404 240 400 366
+- The arm that stirs. | Shoulder, elbow, spoon. | S 330 140 280 170 230 160 ; S 324 170 280 196 232 178 ; C 224 168 11 ; L 220 160 180 206
+- The other arm tastes. | A small spoon at the lips. | S 384 160 380 210 340 160 ; S 400 190 380 234 330 176 ; C 332 166 9 ; L 330 158 322 118
+- Hat, apron and face. | The hat is a cloud on a band. | P 328 66 378 58 380 72 332 80 ; S 328 66 306 40 336 18 360 8 390 20 398 46 378 58 ; ~kC 334 92 3 ; ~kC 352 90 3 ; C 338 112 5 4 ; L 330 130 330 200 ; L 372 128 372 200 ; P 320 200 390 200 396 330 316 330 ; P 336 230 376 230 376 262 336 262
+- Steam. | Three S lines. | tS 140 190 128 150 150 110 136 60 ; tS 170 186 160 140 184 100 172 50 ; tS 200 190 192 150 212 114 204 70
+= On a bicycle | Combine a circle machine and a body. | Do the feet reach the pedals?
+- Two wheels and a frame. | You know them already. | C 140 290 62 ; C 360 290 62 ; L 140 290 236 290 212 200 140 290 ; L 236 290 330 196 212 200 ; L 330 196 360 290 ; L 330 196 324 170 350 160
+- The rider's line. | From the saddle over the back to the handlebars. | C 300 70 24 28 20 ; S 206 184 220 130 270 100 ; S 236 186 256 150 294 118 ; bL 194 188 228 186
+- Arms. | A bit bent. | S 270 104 300 140 344 160 ; S 280 128 306 156 340 170 ; C 346 164 7
+- Legs. | One pushes down and one comes up. | S 210 190 260 220 270 250 ; S 236 186 284 214 286 250 ; S 270 250 250 290 240 320 ; S 286 250 270 290 256 324 ; L 234 324 266 330 ; S 236 186 290 190 300 220 ; S 300 220 280 250 262 262
+- Helmet, scarf, wind. | Everything flies backwards. | S 276 64 286 38 316 38 328 60 ; L 276 64 328 60 ; ~rS 282 96 230 80 180 90 / 184 102 232 94 284 108 ; ~kC 312 72 3 ; S 306 86 314 88 320 82 ; tL 60 120 140 120 ; tL 50 180 110 180
+- The road. | One line, and his shadow. | L 60 354 440 354 ; H4,4 P 120 356 390 356 420 368 150 368 ; tL 140 290 178 240 ; tL 140 290 96 246 ; tL 140 290 110 344 ; tL 140 290 188 330 ; tL 360 290 398 240 ; tL 360 290 316 246 ; tL 360 290 330 344 ; tL 360 290 408 330
+= Football | Freeze a kick. | Is he balanced, just for this one moment?
+- A slanted line. | Head to standing foot. | gS 200 60 220 180 230 350
+- Head and body. | Leaning back. | C 196 76 23 28 -14 ; S 184 104 186 160 202 210 ; S 214 102 240 150 244 200
+- The standing leg. | A bit bent, like a spring. | S 202 210 206 270 214 340 ; S 230 214 236 270 234 340 ; L 208 344 242 344 250 354 206 354
+- The kicking leg. | A long whip, up in the air. | S 244 200 300 220 360 200 ; S 230 226 300 246 366 222 ; L 360 200 394 176 402 190 366 222
+- Arms for balance. | Wide apart. | S 184 108 140 130 90 110 ; S 184 130 140 150 86 126 ; S 216 104 260 90 300 50 ; S 226 120 270 108 310 62 ; C 82 116 8 ; C 308 52 8
+- The ball. | It is off already. The lines show how fast. | C 440 130 24 ; ~kP 440 118 451 126 447 139 433 139 429 126 ; tL 440 118 440 106 ; tL 451 126 463 122 ; tL 447 139 454 150 ; tL 433 139 426 150 ; tL 429 126 417 122 ; tL 400 160 380 176 ; tL 420 170 404 190 ; L 60 356 440 356 ; H4,4 C 230 362 60 5
+= Hugging | Turn two people into one. | Can you see where one ends and the other begins? You should not.
+- One outline for both. | A big egg with two heads. | gB 180 90 250 70 320 100 350 200 340 340 160 340 150 200
+- Two heads that touch. | One looks over the other's shoulder. | C 216 100 28 34 14 ; C 276 104 28 34 -14
+- The backs. | Two brackets. | S 190 124 150 170 150 250 170 360 ; S 304 128 344 170 344 250 326 360
+- Arms that cross over. | They lie on the other person's back. | ~wS 200 134 240 170 300 176 / 330 182 326 200 / 290 208 230 200 190 170 ; S 296 140 330 160 ; ~wS 292 210 240 236 180 230 / 160 232 164 248 / 190 262 250 262 300 240
+- Faces. | Closed eyes, and only half a smile. | S 222 96 230 102 238 96 ; S 256 98 264 104 272 98 ; S 224 114 232 118 238 114 ; S 260 118 266 122 272 118 ; S 190 90 200 64 230 62 244 78 ; S 252 82 270 66 300 78 306 110 316 140
+- Legs. | Four lines are enough. | L 240 262 236 360 ; L 260 262 264 360 ; L 170 360 236 360 ; L 264 360 326 360 ; H4,4 C 250 366 110 6
+= In the rain | Draw a mood with weather. | Do you feel cold?
+- An umbrella. | Half an oval with points. | S 130 150 150 80 250 50 350 80 370 150 ; S 130 150 154 138 178 150 202 136 226 150 250 136 274 150 298 136 322 150 346 138 370 150 ; L 250 50 250 38 ; tS 250 50 200 90 178 150 ; tS 250 50 232 100 226 150 ; tS 250 50 268 100 274 150 ; tS 250 50 300 90 322 150
+- The handle and a hand. | A bit off the middle. | L 250 138 254 230 ; S 254 230 256 244 244 244 ; C 253 214 9 11
+- Somebody under it. | Collar up and shoulders high. | C 222 160 20 24 ; S 204 176 176 190 164 260 160 320 ; S 240 178 262 196 270 260 274 320 ; L 160 320 274 320 ; S 240 190 270 220 262 216 ; S 230 210 246 236 256 226 ; L 196 320 194 352 ; L 216 320 216 352 ; L 232 320 232 352 ; L 252 320 254 352 ; S 194 352 184 362 216 362 216 352 ; S 232 352 228 362 264 362 254 352
+- Rain. | All slanted, but not under the umbrella. | tL 60 40 46 90 ; tL 100 90 86 140 ; tL 80 180 66 230 ; tL 120 240 106 290 ; tL 60 270 46 320 ; tL 120 30 106 80 ; tL 400 40 386 90 ; tL 440 80 426 130 ; tL 420 170 406 220 ; tL 380 200 366 250 ; tL 440 250 426 300 ; tL 390 280 376 330 ; tL 330 230 316 280
+- Puddles. | Rings, and a wobbly reflection. | C 110 350 34 7 ; C 110 350 16 3 ; C 390 360 40 8 ; C 390 360 20 4 ; tS 190 370 200 376 192 384 ; tS 250 370 240 376 250 384
+= At the table | Tell a story with four people. | Who is angry with whom?
+- The table. | Seen a bit from above. | ~wP 140 210 360 210 420 290 80 290 ; L 80 290 80 304 420 304 420 290
+- Two behind the table. | Only heads, shoulders and arms. | C 200 130 22 26 ; S 184 150 156 170 150 210 ; S 216 150 240 170 246 210 ; C 300 130 22 26 ; S 284 150 260 170 256 210 ; S 316 150 344 170 350 210
+- One on each side. | Seen from the side. | C 80 180 24 28 ; S 66 206 40 240 44 330 ; S 92 206 104 230 130 250 ; C 420 180 24 28 ; S 434 206 460 240 456 330 ; S 408 206 396 230 370 250
+- What is on the table? | Plates, a jug and a cake that nobody touches. | C 180 262 28 8 ; C 320 262 28 8 ; C 200 226 20 6 ; C 300 226 20 6 ; P 236 252 264 252 264 230 236 230 ; S 236 236 244 242 250 236 257 242 264 236 ; L 250 230 250 220
+- Faces. | Look: they decide the story. | L 188 120 198 125 ; L 212 120 204 125 ; ~kC 194 130 2 ; ~kC 208 130 2 ; L 192 144 208 144 ; S 290 122 296 118 302 122 ; ~kC 294 130 2 ; ~kC 308 130 2 ; S 294 144 302 140 310 144 ; ~kC 92 178 2 ; S 90 194 96 192 102 194 ; ~kC 408 178 2 ; S 398 192 404 196 410 194
+= A whole scene | Bring everything together. | Can somebody tell you the story without your help?
+- A small sketch first. | Who, where, what? | P 50 50 170 50 170 140 50 140 ; tL 50 110 170 110 ; tC 90 90 8 10 ; tC 130 96 6 8 ; tP 84 100 98 100 100 130 82 130
+- Horizon and ground. | Big, on the real sheet. | gL 40 190 460 190 ; S 40 330 200 316 330 330 460 320
+- The most important person. | The biggest, the clearest, and near the middle. | C 280 130 24 30 ; S 266 158 240 176 246 230 250 270 ; S 294 158 322 176 314 230 312 270 ; S 250 270 250 310 240 350 ; S 280 274 278 310 270 350 ; S 312 270 318 310 330 350 ; S 240 176 210 210 180 200 ; S 322 176 350 140 372 100
+- The second one looks at the first. | Smaller, or lower. | C 150 220 16 19 ; S 140 238 124 256 128 300 122 344 ; S 160 238 174 256 168 300 172 344 ; S 172 250 184 220 186 206
+- The thing they care about. | A kite! | ~rP 420 50 444 70 424 104 400 78 ; S 420 104 410 120 / 372 100 ; S 424 104 440 120 430 140 450 156 ; L 420 50 424 104 ; L 400 78 444 70
+- The world round them. | Light, so that it does not disturb. | tS 40 190 120 160 200 184 330 156 460 186 ; tC 60 270 22 26 ; tL 60 296 60 326 ; tS 220 60 240 44 262 52 280 40 300 56 ; tS 90 150 98 142 106 150 114 142 122 150 ; tS 200 340 206 326 214 338 ; tS 380 340 388 326 394 340
+@ Deep-sea diver | One person, one heavy suit and a whole sea of story round him.

@@ -1,0 +1,292 @@
+## Faces | The most looked at thing in the world.
+# The head | An egg, a cross and a lot of measuring.
+= The egg that becomes a head | Start every head the same way. | Is the wide end on top?
+- An egg, wide end up. | Very light. You will change it later. | gB 250 50 330 80 345 160 326 240 300 306 250 338 200 306 174 240 155 160 170 80
+- A line down the middle. | From the crown to the chin. | gL 250 50 250 340
+- A line across the middle. | Halfway! The eyes live here. Nearly everybody draws them too high. | gL 155 195 345 195
+- Halve the lower half for the nose. | From the eyes to the chin. | gL 175 268 325 268
+- And the mouth. | One third of the way down from the nose. | gL 195 292 305 292
+! Eyes near the top of the head leave no room for a brain. | rB 110 90 160 105 165 180 110 250 55 180 60 105 ; rC 88 130 10 6 ; rC 132 130 10 6 | B 380 90 430 105 435 180 380 250 325 180 330 105 ; C 358 170 10 6 ; C 402 170 10 6 | Measure: crown to eyes is the same as eyes to chin.
+= Five eyes wide | Space the eyes. | Is there one eye between the eyes?
+- The egg and the eye line. | Light. | gB 250 50 330 80 345 160 326 240 300 306 250 338 200 306 174 240 155 160 170 80 ; gL 155 195 345 195
+- Four marks. | They cut the line into five equal pieces. | gL 193 185 193 205 ; gL 231 185 231 205 ; gL 269 185 269 205 ; gL 307 185 307 205
+- Eyes in pieces two and four. | Almonds. | S 193 197 212 185 231 198 212 206 193 197 ; S 269 198 288 185 307 197 288 206 269 198 ; ~kC 212 196 7 ; ~kC 288 196 7
+- The nose is as wide as the gap. | Drop two lines from the inner corners. | gL 231 198 231 268 ; gL 269 198 269 268 ; S 231 262 236 272 250 274 264 272 269 262
+- The mouth reaches the middle of the eyes. | Two more lines straight down. | gL 212 200 212 292 ; gL 288 200 288 292 ; S 212 292 236 290 250 293 264 290 288 292
+= Where the ears go | Hang the ears between two lines. | Do they line up with the eyebrows and the nose?
+- Head, eyes and nose. | You know them now. | B 250 50 330 80 345 160 326 240 300 306 250 338 200 306 174 240 155 160 170 80 ; ~kC 212 196 7 ; ~kC 288 196 7 ; S 231 262 236 272 250 274 264 272 269 262
+- Two lines across. | One at the eyebrows and one under the nose. | gL 120 172 380 172 ; gL 120 270 380 270
+- An ear on each side. | From line to line. They lean back a little. | S 158 178 142 166 130 186 138 226 150 262 170 262 ; S 342 178 358 166 370 186 362 226 350 262 330 262
+- Eyebrows and mouth. | The eyebrows sit on the upper line. | S 188 176 210 166 234 174 ; S 266 174 290 166 312 176 ; S 212 296 250 300 288 296
+- The hairline. | A quarter of the way down from the top. | S 160 160 172 110 220 98 280 98 330 112 342 160
+= The neck | Put the head on something strong. | Is the neck nearly as wide as the head?
+- A head. | Quick. | B 250 40 310 60 322 130 306 190 286 234 250 252 214 234 194 190 178 130 190 60
+- Two lines from under the ears. | They bend out into the shoulders. | S 200 200 204 250 190 280 120 306 60 330 ; S 300 200 296 250 310 280 380 306 440 330
+- The V of the neck. | Two long cords from behind the ears to the pit between the collarbones. | tS 206 208 226 260 244 304 ; tS 294 208 274 260 256 304 ; S 240 302 250 310 260 302
+- Collarbones. | Like the handlebars of a bicycle. | S 240 304 200 300 150 312 110 322 ; S 260 304 300 300 350 312 390 322
+- Shadow under the chin. | It separates the head from the neck. | H30,5 B 204 206 250 254 296 206 290 250 250 280 210 250
+= A ball and a jaw | Build a head you can turn. | Can you see the flat side?
+- A ball. | The skull. | gC 250 150 100
+- Slice off the side. | An oval where the ear will go. | gC 310 152 44 70
+- Eyebrow line and middle line. | They wrap round the ball. | gS 152 158 200 176 270 172 ; gS 200 64 176 110 180 180 190 240
+- The jaw. | From the slice, down to the chin and back up. | S 152 170 158 230 180 290 210 316 250 300 300 250 322 218
+- Marks for the nose and mouth. | From eyebrow to nose is as far as from nose to chin. | gL 162 240 236 240 ; gL 172 268 236 268 ; D 184 240 188 268
+- The face on top. | Now it falls into place. | S 156 172 176 166 192 176 ; S 206 176 234 166 262 172 ; ~kC 174 190 6 ; ~kC 230 190 7 ; S 192 180 176 226 186 242 204 240 ; S 174 272 194 268 226 270 ; S 306 160 330 156 332 190 312 214 302 200
+= Three kinds of heads | Change the shape and change the person. | Whose uncle is this?
+- A square one. | Wide jaw, flat top. | S 60 100 64 60 110 50 156 60 160 100 / 158 180 / 140 214 110 220 80 214 / 62 180 / 60 100
+- A long one. | Narrow, with a pointed chin. | B 250 40 290 60 296 130 280 200 250 250 220 200 204 130 210 60
+- A round one. | Cheeks all over. | C 390 140 68 72
+- The same cross on each. | The measures stay the same. | gL 60 134 160 134 ; gL 110 50 110 220 ; gL 204 145 296 145 ; gL 250 40 250 250 ; gL 322 140 458 140 ; gL 390 68 390 212
+- Faces and hair. | Match the features to the shape. | ~kC 86 134 5 ; ~kC 134 134 5 ; bL 72 120 100 120 ; bL 120 120 148 120 ; L 90 186 132 186 ; S 104 134 100 164 118 166 ; ~kC 232 145 4 ; ~kC 268 145 4 ; S 252 148 246 190 258 192 ; S 238 214 250 218 264 212 ; ~kC 370 140 5 ; ~kC 410 140 5 ; C 390 162 10 8 ; S 360 176 390 194 420 176 ; S 210 70 200 40 250 20 300 40 292 72 ; S 346 86 370 60 390 72 410 56 434 88
+= A face from the side | Find the profile. | Is the ear behind the middle?
+- A box, as wide as it is high. | A head is much deeper than you think. | gP 130 60 380 60 380 320 130 320 ; gL 255 60 255 320 ; gL 130 190 380 190
+- Forehead, nose, lips, chin. | In and out, like a coast. | S 200 66 160 100 152 160 / 158 182 / 138 220 122 240 / 134 250 150 252 / 148 262 136 272 / 148 280 / 140 290 / 154 300 150 318 172 328 200 322
+- The jaw and the neck. | Up to the ear. The neck leans forward. | S 200 322 250 300 270 260 ; S 226 314 236 350 220 380 ; S 360 250 366 320 390 370
+- The back of the head. | A great round curve. | S 200 66 270 50 350 80 384 150 376 220 356 262
+- Eye, eyebrow and nostril. | From the side the eye is a wedge. | S 164 190 182 180 196 182 ; S 166 192 180 200 194 198 ; ~kB 170 184 178 190 172 197 167 191 ; S 158 168 180 160 206 170 ; S 146 242 152 236 160 246
+- The ear. | Behind the middle line, between eyebrow and nose. | S 268 180 290 166 304 190 294 230 274 250 266 236 ; tS 276 190 290 184 292 206 280 226
+= Old and young | Shift the lines to change the age. | Is the child's face low and small?
+- Two heads, equally big. | One long and one round. | B 130 60 190 80 200 170 180 260 130 310 80 260 60 170 70 80 ; B 370 60 450 100 456 190 430 270 370 306 310 270 284 190 290 100
+- The eye lines. | A grown-up's is in the middle. A child's is clearly lower. | gL 60 185 200 185 ; gL 284 214 456 214
+- The child. | Big eyes far apart, a button nose and a small mouth. | ~kC 332 216 12 ; ~kC 408 216 12 ; ~wC 328 211 4 ; ~wC 404 211 4 ; S 362 244 370 249 378 244 ; S 352 268 370 276 388 268 ; S 340 70 360 90 380 74 400 92
+- The grown-up. | Smaller eyes, a longer nose and a wider mouth. | S 84 187 100 178 116 188 100 193 84 187 ; S 144 188 160 178 176 187 160 193 144 188 ; ~kC 100 186 5 ; ~kC 160 186 5 ; S 134 190 122 236 134 242 146 236 ; S 100 266 130 264 162 266
+- Lines of age. | Only a few: from the nose to the mouth, at the eyes and on the forehead. | tS 116 238 98 252 94 272 ; tS 146 238 164 252 168 272 ; tS 72 180 66 176 ; tS 188 180 194 176 ; tS 96 120 130 114 164 120 ; tS 100 134 130 128 160 134 ; S 84 170 100 164 118 170 ; S 144 170 162 164 178 170
+= Yourself | Draw your own face in a mirror. | Did you look more often than you drew?
+- An egg for the head. | Check in the mirror: long, round or square? | gB 250 50 325 80 335 160 320 240 298 304 250 334 202 304 180 240 165 160 175 80
+- The cross. | Measure with your pencil against the mirror. | gL 165 192 335 192 ; gL 250 50 250 335
+- One eye first. | Take your time. The rest hangs on it. | S 190 194 208 182 230 195 210 202 190 194 ; ~kC 210 192 7 ; S 186 172 208 164 234 172
+- Then the other eye, the nose and the mouth. | Always measured from what is already there. | S 270 195 290 182 310 194 290 202 270 195 ; ~kC 290 192 7 ; S 266 172 292 164 314 172 ; S 240 200 232 250 246 262 262 258 268 250 ; S 212 288 236 284 250 288 264 284 288 288 ; S 230 300 250 306 270 300
+- Outline, hair and neck. | At the end, not at the start. | S 172 180 176 236 210 300 250 335 290 300 324 236 328 180 ; S 172 190 150 120 180 50 260 28 330 60 350 130 328 190 / 320 130 290 96 230 100 190 120 172 190 ; S 205 296 206 345 160 370 ; S 295 296 294 345 340 370
+@ Grinning skull | This is what holds up every face. Look for the ball, the slice and the jaw.
+# Eyes and noses | Balls, lids and wedges.
+= An eye is a ball | Put the ball in first. | Do the lids wrap round it?
+- A ball. | You only ever see a slit of it. | gC 250 190 95
+- The upper lid. | A curve over the ball, highest a bit towards the nose. | bS 130 205 180 140 260 120 330 160 370 205
+- The lower lid. | Flatter, lowest a bit away from the nose. | S 130 205 190 245 270 258 330 238 370 205
+- The iris. | A circle. The upper lid cuts off a slice. | E 252 188 52 52 48 264
+- Pupil and light. | The light always sits on the edge of the pupil. | ~kC 252 188 22 ; ~wC 238 172 9
+- The fold and the corner. | One line above the lid and a little pink corner by the nose. | S 140 170 190 110 270 92 350 140 ; S 130 205 142 200 150 206 142 214
+= A bright eye | Shade an iris like a marble. | Does it shine?
+- The eye again. | Lids, iris, pupil. | bS 100 210 160 130 260 105 350 150 400 210 ; S 100 210 180 260 270 272 350 250 400 210 ; C 252 190 68 ; ~kC 252 190 28
+- Keep a window for the light. | Do not shade it. | ~wC 230 164 13
+- Spokes from the pupil. | Like a wheel, uneven. | tL 252 160 252 126 ; tL 272 166 290 134 ; tL 284 184 316 172 ; tL 282 202 312 220 ; tL 270 216 288 246 ; tL 250 222 250 256 ; tL 232 216 212 246 ; tL 222 202 192 220 ; tL 222 182 188 170
+- Dark on top, light at the bottom. | The lid throws a shadow. | H10,4 B 190 160 210 130 250 122 292 130 314 160 290 156 250 150 212 158 - C 230 164 14
+- Gray at the edges of the white. | Even the white of an eye is a ball. | H60,6 P 104 208 140 170 150 200 142 226 ; H-60,6 P 398 208 360 170 344 200 352 232 ; tS 180 260 270 280 352 258
+= Lashes and brows | Draw hair that belongs. | Do the lashes start on the lid?
+- An eye. | Simple. | bS 110 230 170 160 260 145 340 180 380 230 ; S 110 230 180 272 270 282 340 262 380 230 ; ~hC 250 206 44 ; ~kC 250 206 19 ; ~wC 238 194 6
+- Upper lashes. | Down first, then up. They fan out. | S 134 196 118 186 108 168 ; S 156 172 142 158 138 138 ; S 184 156 174 138 176 118 ; S 214 148 210 128 216 108 ; S 246 145 248 124 258 106 ; S 278 147 286 128 300 112 ; S 308 158 322 142 340 130 ; S 334 176 352 162 372 154 ; S 356 200 376 190 396 186
+- Lower lashes. | Short and few. | tS 180 272 176 282 170 288 ; tS 220 279 218 290 214 298 ; tS 262 282 264 294 264 302 ; tS 302 276 308 288 314 294 ; tS 338 262 348 272 356 276
+- The brow. | Upright hairs near the nose, flat ones at the end. | L 130 104 136 74 ; L 144 100 154 68 ; L 160 96 174 62 ; L 178 92 196 58 ; L 198 88 222 56 ; L 220 84 250 56 ; L 244 82 278 58 ; L 268 82 304 64 ; L 292 84 328 72 ; L 314 90 350 82 ; L 334 98 368 94
+= Eyes that look | Move the iris. | Do both eyes look at the same thing?
+- Four pairs of lids. | Two rows. | S 50 110 80 88 120 110 80 124 50 110 ; S 140 110 180 88 210 110 180 124 140 110 ; S 290 110 320 88 360 110 320 124 290 110 ; S 380 110 420 88 450 110 420 124 380 110 ; S 50 260 80 236 120 260 80 276 50 260 ; S 140 260 180 236 210 260 180 276 140 260 ; S 290 262 320 252 360 262 320 278 290 262 ; S 380 262 420 252 450 262 420 278 380 262
+- To the left. | Both irises go into the same corner. | ~kC 70 107 10 ; ~kC 162 107 10
+- To the right. | More white on the left. | ~kC 338 106 10 ; ~kC 430 106 10
+- Up. | The lids open wide. | ~kC 84 248 10 ; ~kC 176 248 10 ; tS 48 240 80 222 122 242 ; tS 138 242 180 222 212 240
+- Down. | The upper lid comes too. You see mostly eyelid. | E 324 266 10 9 90 180 ; E 416 266 10 9 90 180 ; S 286 250 322 226 364 250 ; S 376 250 418 226 454 250
+= Eyes from the side | Draw a wedge. | Does the eye sit back from the nose?
+- The bridge of the nose and the brow. | One line that dips in between. | S 130 60 120 120 / 134 160 / 110 220 80 270
+- A V that lies down. | The front of the eye is round. | L 175 176 280 210 ; S 175 176 172 200 184 226 ; S 184 226 230 232 280 210
+- Lids with thickness. | The upper lid sticks out. | bS 160 178 200 158 250 176 290 212 ; S 168 170 200 146 254 160 296 196
+- The iris is a thin oval. | The side of a ball. | ~hC 188 200 10 24 ; ~kC 182 200 5 12 ; ~wC 184 190 3
+- Lashes and brow. | They stick out in front. | S 162 176 146 178 134 168 ; S 170 172 152 168 142 154 ; S 180 166 164 158 156 144 ; S 148 130 190 106 250 108 300 130 ; S 152 120 190 98 250 100 300 122
+= The nose is a wedge | Build a nose from planes. | Can you see top, sides and bottom?
+- A long wedge. | Narrow on top, wide at the bottom, standing out from the face. | gP 232 60 268 60 290 250 210 250
+- The bottom. | A flat piece that tilts back. | gP 210 250 290 250 270 290 230 290
+- A ball and two wings. | The tip and the nostrils. | C 250 246 30 ; S 222 230 200 240 196 264 214 278 226 268 ; S 278 230 300 240 304 264 286 278 274 268
+- Nostrils. | Commas, not holes. | bS 214 272 226 262 238 272 ; bS 286 272 274 262 262 272 ; S 238 274 250 282 262 274
+- Shade one side and the bottom. | Do not draw lines for the sides. | H70,5 P 268 60 280 60 306 240 300 270 280 250 ; H5,5 B 214 276 250 270 286 276 270 294 230 294
+= Noses of all kinds | Collect five noses. | Do you know somebody with that nose?
+- Straight. | From the side. | S 60 60 58 110 34 160 / 46 172 70 172 ; S 58 166 68 158 74 168
+- Turned up. | You could ski off it. | S 170 60 168 110 / 160 140 134 148 / 138 164 172 176 ; S 156 166 166 158 174 170
+- With a bump. | Or a hook. | S 290 60 280 86 256 104 244 150 230 176 / 250 178 282 174 ; S 262 170 272 160 280 170
+- Like a potato. | From the front. | C 380 140 30 26 ; C 350 148 16 15 ; C 410 148 16 15 ; S 356 156 364 150 372 158 ; S 388 158 396 150 404 156 ; S 370 70 366 96 364 116
+- Only a shadow. | Sometimes three strokes are enough. | S 100 330 112 338 124 330 ; S 78 322 84 334 ; S 144 320 138 334 ; S 230 260 220 310 236 326 252 322 ; H60,5 P 350 330 400 330 390 344 360 344 ; S 372 260 368 296
+= Nose, eyes and brows together | Build a T. | Do they belong to one face?
+- A T. | Brows across and nose down. | gL 130 110 370 110 ; gL 250 110 250 290
+- The brows run into the nose. | One long line on each side. | S 130 120 170 92 225 104 / 238 140 230 210 ; S 370 120 330 92 275 104 / 262 140 266 180
+- Eyes under them. | In the shade of the brows. | S 146 160 180 138 222 162 184 174 146 160 ; S 278 162 316 138 354 160 316 174 278 162 ; ~kC 184 157 11 ; ~kC 316 157 11 ; ~wC 180 153 3 ; ~wC 312 153 3
+- The tip of the nose. | Wings and nostrils. | S 230 210 212 236 222 258 236 252 ; S 236 252 250 266 264 252 ; S 268 210 288 236 278 258 264 252
+- Shade the deep places. | Beside the bridge of the nose. | H60,5 P 226 108 238 140 232 170 218 156 206 142 ; H-60,5 P 274 108 262 140 268 170 282 156 294 142 ; tS 144 140 180 122 226 146 ; tS 274 146 320 122 356 140
+= Glasses | Draw glass without drawing it. | Do they rest on the nose and the ears?
+- A face. | Light. | gB 250 40 330 70 345 160 326 240 300 298 250 328 200 298 174 240 155 160 170 70 ; gL 155 180 345 180
+- Two rounded boxes. | They hide a bit of the brows. | bB 176 156 216 150 236 166 234 204 204 216 176 206 168 180 ; bB 324 156 284 150 264 166 266 204 296 216 324 206 332 180
+- Bridge and arms. | The arms go back to the ears. | bS 236 172 250 164 264 172 ; L 169 172 154 168 ; L 331 172 346 168
+- Eyes behind them. | A bit lighter than the frame. | S 186 184 206 172 226 185 206 193 186 184 ; S 274 185 294 172 314 184 294 193 274 185 ; ~kC 206 183 6 ; ~kC 294 183 6 ; tS 182 142 206 134 230 142 ; tS 270 142 294 134 318 142
+- Shine. | Two slanted lines on each glass. That is all. | tL 186 200 214 156 ; tL 194 204 220 160 ; tL 278 200 304 156 ; tL 286 204 310 162
+- The rest of the face. | Quick. | S 240 210 236 240 250 250 264 240 ; S 214 280 250 286 286 280
+@ Sleepy owl | Huge eyes with heavy lids. That is all he is.
+# Mouths, ears and hair | The parts everybody rushes.
+= Lips | Start with the line in the middle. | Is the middle line the darkest?
+- The line between the lips. | A flat M. It is the only real line. | bS 110 190 170 180 220 186 250 196 280 186 330 180 390 190
+- The upper lip. | Two hills and a valley. | S 110 190 170 164 220 142 250 152 280 142 330 164 390 190
+- The lower lip. | One full curve. Leave gaps at the sides. | S 150 214 200 244 250 250 300 244 350 214
+- Shade the upper lip. | It looks down, so it is darker. | H80,5 B 112 189 / 170 164 220 142 250 152 280 142 330 164 / 388 189 / 330 182 280 188 250 197 220 188 170 182 / 112 189
+- A shadow under the lower lip. | It makes the lip stick out. | H5,5 B 200 258 250 264 300 258 280 274 220 274 ; H80,8 P 170 200 210 200 220 240 180 230
+= A mouth on a barrel | Bend the mouth round the teeth. | Do the corners go back?
+- A barrel lying under the nose. | The teeth push the lips out. | gE 250 190 110 40 -90 180 ; gE 250 190 110 40 90 180 ; gL 140 150 140 240 ; gL 360 150 360 240
+- The middle line bends with it. | The corners are further away than the middle. | bS 160 190 200 196 250 206 300 196 340 190
+- Lips on both sides. | They get thin at the corners. | S 160 190 210 172 236 168 250 176 264 168 290 172 340 190 ; S 170 196 210 230 250 238 290 230 330 196
+- The groove under the nose. | Two soft lines. | S 236 130 238 150 236 166 ; S 264 130 262 150 264 166 ; S 220 120 236 126 250 130 264 126 280 120
+- Corners. | A tiny dark dimple. | bL 154 186 160 194 ; bL 346 186 340 194 ; tS 146 174 140 190 146 206 ; tS 354 174 360 190 354 206
+= A smile | Pull the corners up. | Do the cheeks move too?
+- The line first. | Long and lifted. | S 120 170 180 206 250 216 320 206 380 170
+- The lower edge of the open mouth. | A bowl. | S 120 170 160 236 250 270 340 236 380 170
+- Teeth as one shape. | Do not draw every tooth. That looks like a fence. | S 140 182 190 220 250 230 310 220 360 182 ; tL 250 217 250 229 ; tL 222 215 222 226 ; tL 278 215 278 226
+- Lips. | They get thinner when you smile. | S 120 170 180 186 236 192 250 198 264 192 320 186 380 170 ; S 170 250 250 284 330 250
+- Cheeks. | Two curves that push up. | S 90 110 84 160 110 196 ; S 410 110 416 160 390 196 ; ~kB 180 232 250 246 320 232 290 256 250 262 210 256
+! Lines round every tooth make them look like piano keys. | rS 60 60 120 80 180 60 ; rS 60 60 120 120 180 60 ; rL 80 68 82 84 ; rL 95 74 96 96 ; rL 110 78 110 102 ; rL 125 79 125 103 ; rL 140 76 140 100 ; rL 155 72 155 90 | S 300 60 360 80 420 60 ; S 300 60 360 120 420 60 ; S 314 74 360 100 406 74 | Leave the teeth white and shade the corners of the mouth.
+= Mouths that talk | Draw five sounds. | Can you say them back?
+- M. | Closed and pressed together. | bL 60 110 150 110 ; tS 70 100 105 94 140 100 ; tS 70 120 105 128 140 120
+- AH. | Tall and open. | C 250 110 34 44 ; ~pB 226 130 250 118 274 130 262 150 238 150 ; tL 226 80 274 80
+- OO. | Small and round, with folds. | C 400 110 16 18 ; C 400 110 28 30 ; tL 370 100 380 104 ; tL 430 100 420 104 ; tL 372 124 382 118 ; tL 428 124 418 118
+- EE. | Wide, with teeth. | S 70 260 110 250 160 260 / 110 290 / 70 260 ; tS 76 270 112 276 154 270
+- F. | Teeth on the lip. | S 270 250 320 244 370 250 ; P 296 248 344 248 344 266 296 266 ; tL 320 248 320 266 ; S 280 266 320 282 360 266
+= Chins and jaws | Finish the bottom of the face. | Does the jaw turn below the ear?
+- A light mouth. | It shows you where you are. | gS 200 150 250 158 300 150 ; gS 214 170 250 180 286 170
+- A round chin. | A ball under the lower lip. | S 216 210 224 236 250 246 276 236 284 210 ; tS 224 190 250 198 276 190
+- The jaw. | From the chin up to the ear. It turns a corner. | S 224 238 190 220 150 180 / 136 120 130 60 ; S 276 238 310 220 350 180 / 364 120 370 60
+- A dimple, a beard or a double chin. | Try them all. | L 250 226 250 240 ; tL 160 180 164 192 ; tL 176 194 180 206 ; tL 192 206 196 220 ; tL 210 218 214 234 ; tL 330 180 326 192 ; tL 316 194 312 206 ; tL 300 206 296 220 ; tL 284 218 280 234 ; S 196 246 250 276 304 246
+- Shadow on the neck. | The jaw throws it. | H25,5 B 150 186 200 236 250 256 300 236 350 186 330 280 250 300 170 280 - B 150 180 200 230 250 246 300 230 350 180 250 100
+= An ear | Draw a question mark in a C. | Is there a Y inside?
+- A big C. | Wide on top, narrow at the lobe. | S 310 130 290 70 230 50 180 90 176 160 200 220 210 290 240 330 270 316 274 270
+- The rim. | A second line that rolls in at the front. | S 296 140 280 92 234 74 200 104 198 160 218 212 226 250 ; S 310 130 304 160 280 176 256 170
+- The Y. | A ridge that forks. | S 226 250 250 236 262 210 250 170 230 130 ; S 256 190 270 150 264 118 ; S 230 130 246 116 264 118
+- The little flap in front. | It covers the hole. | S 310 190 296 206 290 226 304 244 ; S 290 226 276 250 256 262 236 252
+- Dark in the deep places. | Under the rim, and in the hole. | H60,4 B 270 200 288 210 286 230 272 246 256 240 266 220 ; H60,5 B 206 110 234 82 270 92 284 116 262 106 240 104 224 124 216 160 206 160
+= Hair is a shape first | Draw a haircut like a hat. | Is there space between skull and hair?
+- A head. | Light, all the way up. | gB 250 90 310 110 322 180 306 240 286 282 250 300 214 282 194 240 178 180 190 110 ; ~kC 222 196 5 ; ~kC 278 196 5 ; S 250 200 244 236 258 238 ; S 228 262 250 268 272 262
+- The outside of the hair. | It stands off the skull. | S 170 270 140 200 150 100 210 50 300 50 356 110 360 200 330 270
+- The inside. | The line on the forehead. | S 196 240 184 180 200 140 250 150 300 116 318 170 306 240
+- The parting. | All the hair starts here. | S 290 56 292 86 300 116
+- Big locks. | Five or six ribbons. Not single hairs. | S 292 80 230 90 190 130 172 190 170 250 ; S 292 90 250 110 210 134 ; S 296 80 330 120 342 180 338 250 ; S 298 100 320 140 326 190 ; S 270 60 210 76 166 130 154 200
+- Dark near the parting and behind the neck. | Leave a shiny band across. | H50,5 B 170 200 184 190 198 250 206 280 176 276 ; H-50,5 B 330 200 318 190 304 250 296 280 326 276 ; H20,5 P 240 60 286 60 288 84 236 92
+= Curls and braids | Repeat a pattern on a head. | Does the pattern turn with the form?
+- A strand that winds. | An S, and an S that crosses it. | S 90 50 130 80 90 120 60 160 100 200 130 240 90 280 ; S 120 50 90 80 124 122 150 160 110 200 80 240 116 280
+- Many of them. | Different sizes, and they overlap. | S 190 60 220 86 194 116 176 146 200 176 222 206 196 240 ; S 212 60 194 86 220 118 236 146 210 178 192 208 218 240 ; S 166 90 180 110 170 130 ; S 240 90 250 116 238 140
+- A braid. | Hearts stacked on top of each other. | S 330 60 300 80 310 110 340 124 370 110 380 80 350 60 / 340 84 / 330 60 ; S 310 110 296 134 310 160 340 172 370 160 384 134 370 110 ; S 310 160 298 184 312 208 340 220 368 208 382 184 370 160 ; S 312 208 304 230 316 250 340 260 364 250 376 230 368 208 ; L 340 124 340 84 ; L 340 172 340 140 ; L 340 220 340 188
+- The end. | A ribbon and a brush. | ~rP 322 254 358 254 356 270 324 270 ; S 326 270 316 300 330 330 / 340 316 / 350 332 364 300 354 270
+- Fine lines. | They follow each section of the braid. | tS 314 84 312 100 328 114 ; tS 366 84 368 100 352 114 ; tS 308 136 314 152 330 162 ; tS 372 136 366 152 350 162 ; tS 310 186 316 200 330 210 ; tS 370 186 364 200 350 210
+= Beards and hats | Dress up a head. | Is there still a head under the hat?
+- A head with its cross. | Light. | gB 250 60 320 90 330 170 314 236 290 290 250 310 210 290 186 236 170 170 180 90 ; gL 170 185 330 185 ; gL 250 60 250 310
+- Eyes, nose, brows. | Simple. | ~kC 218 184 6 ; ~kC 282 184 6 ; bS 196 168 216 160 236 168 ; bS 264 168 284 160 304 168 ; S 242 190 232 226 250 236 268 226 258 190
+- The brim of the hat. | An oval that goes round the head. It covers the forehead. | ~wC 250 136 130 24
+- The crown. | It is wide enough for the whole skull. | ~wS 174 130 180 70 210 40 250 56 290 40 320 70 326 130 250 146 174 130 ; ~kP 174 112 250 126 326 112 326 130 250 146 174 130
+- The beard. | It grows out of the face. The mustache comes from under the nose. | S 250 240 216 238 190 262 180 250 ; S 250 240 284 238 310 262 320 250 ; S 176 190 170 250 180 310 220 352 250 364 280 352 320 310 330 250 324 190 ; tS 200 270 206 306 226 336 ; tS 230 276 234 314 246 346 ; tS 270 276 266 314 254 346 ; tS 300 270 294 306 274 336 ; S 236 254 250 258 264 254
+@ Old wizard | Hat, eyebrows, nose and a beard that never ends.
+# Heads that turn | Three quarters of all portraits are three-quarter views.
+= Turn the egg | Move the cross. | Can you tell where each head looks?
+- Four eggs. | All alike. | gC 80 130 44 58 ; gC 190 130 44 58 ; gC 300 130 44 58 ; gC 410 130 44 58
+- Straight ahead. | Two straight lines. | L 80 72 80 188 ; L 36 130 124 130
+- To the left. | The upright line bends. | E 190 130 24 58 0 -180 ; L 146 130 234 130
+- Up and down. | The flat line bends. | L 300 72 300 188 ; E 300 130 44 20 -90 180 ; L 410 72 410 188 ; E 410 130 44 20 90 180
+- Mix them. | Up to the left and down to the right. | C 140 290 48 62 -10 ; E 140 290 26 62 0 -180 -10 ; E 140 290 48 22 -90 180 -10 ; C 360 290 48 62 10 ; E 360 290 26 62 0 180 10 ; E 360 290 48 22 90 180 10
+= Three-quarter view | Draw the most useful face. | Is the far eye narrower?
+- The egg, the ball and the bent cross. | It looks to the left. | gC 260 140 96 ; gE 240 190 50 140 0 -180 ; gE 250 170 96 24 90 180
+- The far side of the face. | Forehead in, cheekbone out, mouth in, chin out. | S 180 80 162 130 / 170 160 / 156 192 166 230 172 256 / 178 290 204 312
+- Jaw and ear. | You see the whole near side. | S 204 312 250 300 300 262 326 214 ; S 322 160 346 152 352 186 336 222 322 218
+- Eyes. | The far one is narrower and touches the edge of the face. | S 172 176 186 164 200 178 186 186 172 176 ; S 226 180 250 164 276 180 250 190 226 180 ; ~kC 185 175 5 7 ; ~kC 248 176 8 ; S 168 154 184 146 202 156 ; S 222 156 250 142 284 154
+- The nose hides part of the far cheek. | It points where the head points. | S 204 160 200 190 182 226 / 190 240 212 240 224 230
+- Mouth and hair. | The mouth is shorter on the far side. | S 184 266 200 262 214 266 240 262 ; S 192 278 210 284 230 276 ; S 180 80 220 40 300 40 356 90 364 170 350 220 ; S 180 80 210 100 270 90 310 120 326 160
+= A head from below | See the head from below. | Do you see the underside of the chin?
+- The egg with curves that bend up. | Every line is a bowl turned over. | gC 250 180 95 120 ; gE 250 190 95 50 -90 180 ; gE 250 230 90 46 -90 180
+- Ears low, face high. | The ears go down when the head goes back. | S 158 200 140 196 138 226 152 254 164 252 ; S 342 200 360 196 362 226 348 254 336 252
+- Eyes and brows. | Close together and high up. | S 184 150 208 134 228 146 206 152 184 150 ; S 272 146 292 134 316 150 294 152 272 146 ; ~kC 208 143 6 ; ~kC 292 143 6 ; S 180 132 206 116 232 126 ; S 268 126 294 116 320 132
+- The nose from underneath. | A triangle with two holes. | S 222 190 236 170 250 164 264 170 278 190 ; S 222 190 250 200 278 190 ; ~kC 238 188 5 4 ; ~kC 262 188 5 4 ; S 236 146 238 160 ; S 264 146 262 160
+- Mouth and chin. | The upper lip bends like a rainbow. | S 210 230 250 214 290 230 250 236 210 230 ; S 214 266 250 256 286 266 ; S 164 240 186 290 250 312 314 290 336 240
+- The neck. | Long and wide. | S 170 256 172 320 150 370 ; S 330 256 328 320 350 370 ; H20,6 B 180 288 250 316 320 288 316 330 250 344 184 330
+= A head from above | See the head from above. | Is there a lot of hair and very little chin?
+- The egg with curves that bend down. | Every line is a bowl. | gC 250 190 95 120 ; gE 250 200 95 50 90 180 ; gE 250 230 90 44 90 180
+- Ears high. | They rise when the head drops. | S 158 180 140 164 132 186 146 220 162 222 ; S 342 180 360 164 368 186 354 220 338 222
+- Eyes nearly closed. | Low in the face. Lashes on the cheeks. | S 186 238 208 250 230 246 ; S 270 246 292 250 314 238 ; bL 194 244 188 254 ; bL 208 250 206 260 ; bL 222 249 224 259 ; bL 278 249 276 259 ; bL 292 250 294 260 ; bL 306 244 312 254 ; S 182 218 206 226 232 226 ; S 268 226 294 226 318 218
+- The nose hangs over the mouth. | You see the bridge from above. | S 240 230 234 262 250 278 266 262 260 230 ; S 230 286 250 292 270 286
+- A small chin. | And a big top of the head. | S 162 222 184 276 230 306 250 310 270 306 316 276 338 222 ; S 162 180 170 110 220 72 280 72 330 110 338 180 ; S 250 72 240 120 200 170 168 200 ; S 250 72 262 120 302 170 332 200 ; tS 246 90 220 130 182 170 ; tS 256 90 280 130 318 170
+- Shoulders behind it. | The neck is hidden. | S 180 290 130 310 80 360 ; S 320 290 370 310 420 360
+= Tilt the head | Lean it over on the neck. | Is the line of the eyes still at a right angle to the nose?
+- Two eggs, one straight and one leaning. | Turn the whole cross with it. | gC 130 150 56 72 ; gL 130 78 130 222 ; gL 74 156 186 156 ; gC 360 150 56 72 22 ; gL 386 82 334 218 ; gL 306 134 412 176
+- A straight face. | Polite. | ~kC 108 156 5 ; ~kC 152 156 5 ; S 130 160 124 182 136 184 ; S 110 200 130 204 150 200
+- A leaning face. | Everything turns together. | ~kC 336 146 5 ; ~kC 378 162 5 ; S 356 158 344 176 354 182 ; S 328 188 344 200 366 204
+- Necks. | The head leans and the neck stays. | S 108 216 108 262 60 290 ; S 152 216 152 262 200 290 ; S 316 208 326 262 280 290 ; S 372 220 376 262 424 290
+- Hair hangs straight down. | That shows the tilt better than anything. | S 76 140 80 80 130 66 180 80 184 140 ; S 76 140 70 190 78 230 ; S 184 140 190 190 182 230 ; S 318 110 350 72 400 78 420 120 414 180 ; S 318 110 300 160 304 230 ; S 414 180 420 220 414 260 ; S 404 186 408 220 400 256
+= Heads in a row | Draw one person from every side. | Is it the same person every time?
+- Light lines across. | Crown, eyes, nose, chin. | gL 30 90 470 90 ; gL 30 160 470 160 ; gL 30 196 470 196 ; gL 30 230 470 230
+- From the front. | Decide: a big nose, a quiff and a long chin. | S 50 130 54 200 90 232 126 200 130 130 ; ~kC 74 160 4 ; ~kC 106 160 4 ; S 84 164 78 194 90 200 102 194 96 164 ; L 76 212 104 212 ; S 50 130 56 96 90 88 124 92 130 130 / 110 110 90 104 / 100 74 80 80
+- Three-quarter. | The same nose, now sticking out. | S 180 120 176 160 180 206 200 232 230 218 254 180 ; ~kC 190 160 3 4 ; ~kC 216 160 4 ; S 200 160 184 190 200 200 212 194 ; L 188 214 214 212 ; S 180 120 190 92 230 86 262 110 256 170 / 246 140 / 220 108 192 110 / 196 76 178 84 ; C 250 172 7 12
+- From the side. | The nose at its best. | S 320 118 316 154 / 292 192 318 200 / 312 212 / 318 232 340 230 366 200 ; ~kC 328 160 3 4 ; L 314 212 334 212 ; S 320 118 334 90 370 84 400 110 402 160 396 200 / 378 160 / 350 110 322 114 / 310 80 336 82 ; C 372 172 7 12
+- From behind. | Only the hair, the ears and the neck. | S 420 170 416 120 436 88 460 92 474 120 470 170 ; S 424 170 432 200 458 200 466 170 ; S 432 198 430 232 ; S 458 198 460 232 ; C 416 168 5 11 ; C 474 168 5 11
+= Light from one side | Shade a face like a ball with corners. | Is one side quiet?
+- A simple face. | Turned a little. | B 172 130 170 200 190 270 230 318 280 300 322 240 334 160 320 80 250 50 190 74 ; S 190 176 208 166 226 178 208 184 190 176 ; S 258 178 282 166 306 176 282 186 258 178 ; ~kC 208 175 5 ; ~kC 282 175 6 ; S 236 170 222 226 236 240 258 234 ; S 206 270 230 264 270 268
+- The edge of the shadow. | It runs over the brow, the cheek, the mouth and the chin. | gS 290 60 296 110 270 160 300 196 276 236 286 270 260 306
+- One tone over the whole shadow side. | The eye disappears in it too. | H60,5 B 290 60 322 86 334 160 322 240 280 300 262 306 286 270 276 236 300 196 270 160 296 110
+- Cast shadows. | Under the brow, the nose and the lip. | H60,4 P 236 186 250 228 256 234 262 228 250 178 ; H20,4 P 188 162 226 162 226 176 208 166 190 175 ; H20,4 B 214 272 234 270 262 274 240 284
+- Darkest darks. | The nostrils, the line of the mouth and under the chin. | bS 236 240 246 236 254 238 ; bS 206 270 230 264 270 268 ; H20,4 B 236 318 282 302 320 246 330 330 260 340
+= A face from three shadows | Leave out everything but the dark. | Can you still see who it is?
+- No outline. | Only a few marks to steer by. | gL 180 170 320 170 ; gL 250 70 250 310
+- The eye sockets. | Two dark shapes that hang from the brow. | ~kB 184 158 / 206 150 236 160 / 238 176 224 190 / 206 178 190 180 / 184 158 ; ~kB 264 160 / 292 150 318 158 / 312 182 / 294 178 276 190 / 264 160
+- Under the nose. | A flat triangle with a tail. | ~kB 226 236 / 250 230 276 236 / 262 248 240 248 / 226 236 ; ~kB 262 190 272 214 268 230 260 214
+- Mouth and lower lip. | One line and one shadow. | ~kB 214 272 / 250 266 290 272 / 250 280 / 214 272 ; ~kB 232 296 250 292 270 296 250 304
+- The side of the face and the neck. | One big shape. | ~kB 326 110 / 340 170 330 250 290 306 / 250 330 210 306 / 214 350 / 290 360 / 330 340 / 350 240 356 160 / 326 110
+= Quick portraits | Catch somebody in five minutes. | Does it look like them, even a little?
+- The tilt and the outside shape. | One minute. Hair and neck belong to it. | gB 200 70 270 50 330 90 340 180 310 260 250 310 200 260 176 180 180 110 ; gL 234 330 270 60
+- The dark shapes. | One minute. Hair, brows, under the chin. | H60,6 B 190 130 200 70 270 46 340 90 350 180 334 220 320 150 290 110 230 110
+- Eyes, nose and mouth. | Two minutes. Only what makes them special. | S 194 186 212 174 232 186 ; S 266 186 288 172 312 184 ; ~kC 214 183 6 ; ~kC 290 181 6 ; S 190 164 212 152 236 162 ; S 262 160 290 148 318 160 ; S 246 180 232 230 250 242 272 232 ; S 206 266 236 262 260 268 290 260 ; S 224 280 246 286 270 280
+- One clear line. | One minute. The side of the face that you like best. | bS 184 140 176 180 184 230 206 276 246 312 ; S 246 312 292 290 324 240 ; S 214 290 212 346 170 370 ; S 300 280 304 340 360 366
+- Write the name and the date. | In ten years you will be glad. | S 350 330 360 316 366 334 376 316 384 334 ; tL 346 346 430 346
+@ Howling wolf | A head thrown right back. You see its throat and hardly any forehead.
+# Feelings and portraits | A face is only half of a person. The rest is what they feel.
+= Six feelings | Move the brows and the mouth. | Can somebody guess all six?
+- Six heads with eyes. | All the same. | C 90 110 52 ; C 250 110 52 ; C 410 110 52 ; C 90 280 52 ; C 250 280 52 ; C 410 280 52
+- Happy and sad. | Up and down. | S 64 126 90 146 116 126 ; S 64 92 74 84 84 92 ; S 96 92 106 84 116 92 ; S 226 142 250 128 274 142 ; ~kC 232 104 4 ; ~kC 268 104 4 ; L 220 94 240 84 ; L 280 94 260 84
+- Angry and scared. | Brows down in the middle, brows up in the middle. | L 384 140 436 140 ; ~kC 392 108 4 ; ~kC 428 108 4 ; bL 376 88 402 98 ; bL 444 88 418 98 ; C 90 308 14 9 ; C 72 270 8 ; C 108 270 8 ; ~kC 72 270 2 ; ~kC 108 270 2 ; S 58 256 70 246 84 248 ; S 96 248 110 246 122 256
+- Surprised and disgusted. | One is wide open and the other is pulled together. | C 250 306 9 12 ; ~kC 232 272 4 ; ~kC 268 272 4 ; S 220 252 232 242 244 252 ; S 256 252 268 242 280 252 ; S 386 308 400 298 416 306 434 294 ; L 384 268 402 274 ; L 436 268 418 274 ; S 402 284 410 280 418 284 ; L 384 256 402 264
+= Laughing | Let the whole face laugh. | Do the eyes close?
+- A tilted head. | It falls back. | gC 250 180 105 120 -12 ; gL 226 62 274 298 ; gL 148 192 352 156
+- The mouth. | Huge, and it pushes everything else away. | S 186 222 240 226 318 196 / 320 250 270 280 210 262 / 186 222 ; S 196 228 244 234 312 206 ; ~pB 220 260 244 246 280 250 300 244 280 272 246 274
+- Cheeks up, eyes closed. | Two rainbows with folds. | bS 172 176 192 158 214 170 ; bS 256 162 280 144 304 156 ; tS 164 190 188 196 210 188 ; tS 264 178 286 176 310 164 ; tS 160 170 150 164 ; tS 314 150 324 142
+- Nose and brows. | The nose gets wide. | S 222 176 220 200 236 208 250 202 252 186 ; S 164 148 188 136 212 142 ; S 250 134 280 122 306 126
+- Head, ears, hair. | Even the hair laughs. | S 146 180 150 240 190 290 250 300 320 280 356 220 356 160 ; S 146 180 130 176 130 210 150 226 ; S 356 160 372 150 380 184 360 204 ; S 146 180 140 110 170 80 190 90 200 50 230 66 250 40 270 60 300 44 310 76 346 84 350 110 356 160
+- Tears of laughter. | Two drops. | B 150 200 / 142 212 150 220 158 212 / 150 200 ; B 330 170 / 324 182 332 190 340 180 / 330 170
+= Sad | Let everything hang. | Did you feel a bit sad while drawing it?
+- A head that hangs. | Turned down and to the side. | gC 240 190 90 110 10 ; gE 240 200 90 40 90 180 10
+- Brows like a roof. | The inner ends go up. That is the most important line. | bS 170 206 192 186 216 176 ; bS 260 184 286 200 306 224
+- Heavy lids. | The eyes look at the floor. | S 172 226 194 218 216 222 ; S 172 228 194 238 216 224 ; S 250 230 274 230 298 246 ; S 250 232 272 246 298 248 ; tS 170 216 194 206 218 212 ; tS 252 220 278 220 302 236
+- Mouth and nose. | The corners go down and the lip trembles. | S 228 200 218 246 230 258 246 256 ; S 200 284 216 276 236 280 252 294 ; S 208 294 220 290 234 296
+- Outline and hair. | Strands that fall forward. | S 152 170 150 230 176 280 210 310 240 300 290 270 322 220 ; S 152 170 176 100 240 74 310 100 336 160 322 220 ; S 190 96 160 160 146 230 150 260 ; S 210 86 180 140 166 200 ; S 330 160 340 220 330 280
+- One tear. | Only one. | B 188 240 / 180 256 188 264 196 256 / 188 240
+= Angry | Push everything towards the middle. | Would you step aside?
+- A square head, pushed forward. | Low between the shoulders. | S 160 100 170 60 250 44 330 60 340 100 / 344 200 / 316 264 250 284 184 264 / 156 200 / 160 100
+- Brows. | A V that presses on the eyes. | ~kB 172 124 / 200 128 238 156 / 236 168 / 200 148 170 142 / 172 124 ; ~kB 328 124 / 300 128 262 156 / 264 168 / 300 148 330 142 / 328 124
+- Eyes under pressure. | Half hidden, with small irises. | L 180 152 230 168 ; S 184 160 204 176 230 170 ; ~kC 212 166 5 ; L 320 152 270 168 ; S 316 160 296 176 270 170 ; ~kC 288 166 5
+- Nose and folds. | Wide nostrils and wrinkles above the nose. | S 238 172 224 206 232 218 250 214 268 218 276 206 262 172 ; L 244 146 246 160 ; L 256 146 254 160 ; S 216 210 194 226 186 246 ; S 284 210 306 226 314 246
+- Teeth. | A box with a few lines. | P 206 236 294 236 288 258 212 258 ; L 206 247 294 247 ; tL 228 236 228 258 ; tL 250 236 250 258 ; tL 272 236 272 258
+- Shoulders up to the ears. | Steam if you like. | S 158 190 100 210 60 280 50 350 ; S 342 190 400 210 440 280 450 350 ; S 140 90 120 80 130 60 110 50 ; S 360 90 380 80 370 60 390 50
+= Surprise and fear | Open everything. | What did they see?
+- A long egg. | The jaw drops. | B 250 40 320 70 334 160 312 260 250 336 188 260 166 160 180 70
+- Eyes like plates. | White all round the iris. | C 212 160 22 20 ; C 288 160 22 20 ; ~kC 212 160 6 ; ~kC 288 160 6
+- Brows as high as they go. | They push up wrinkles. | bS 186 122 208 108 234 116 ; bS 266 116 292 108 314 122 ; tS 200 92 250 84 300 92 ; tS 206 78 250 70 294 78
+- An open mouth. | A tall oval. | ~kC 250 272 22 32 ; S 242 170 236 212 250 222 264 212
+- Hands on the cheeks. | Now it is fear and not surprise. | S 170 230 150 200 160 170 176 180 178 230 ; S 156 210 134 190 140 168 158 180 ; S 150 240 126 230 120 210 ; S 176 260 160 300 130 370 ; S 150 240 126 290 96 360 ; S 330 230 350 200 340 170 324 180 322 230 ; S 344 210 366 190 360 168 342 180 ; S 350 240 374 230 380 210 ; S 324 260 340 300 370 370 ; S 350 240 374 290 404 360
+= Tired, bored, dreaming | Draw the small feelings. | Is it clear that nothing is happening?
+- A head on a hand. | It is so heavy that the cheek folds. | gC 230 150 80 96 14 ; S 300 210 286 170 300 156 316 190 330 220 330 260 ; S 286 230 300 250 306 300 290 350
+- The cheek pushes up one eye. | The other lid just hangs. | S 180 140 200 128 222 138 ; S 180 142 200 146 222 140 ; S 250 156 272 146 294 158 ; S 254 162 272 164 292 164 ; tS 178 130 200 116 224 128 ; ~kC 202 141 4 ; ~kC 272 159 4
+- Nose, and a crooked mouth. | A bored mouth is a short flat line. | S 232 146 218 188 230 198 246 194 ; S 196 216 214 220 236 218 252 208
+- Outline and messy hair. | Nobody combed it. | S 156 120 150 180 166 226 196 252 230 250 280 236 ; S 156 120 170 70 220 48 290 60 316 110 314 160 ; S 170 74 150 60 164 52 ; S 200 54 196 34 214 42 ; S 250 48 262 28 270 50 ; S 300 74 324 66 318 90
+- A table and a clock. | Now everybody knows why. | L 60 350 440 350 ; S 290 350 340 330 330 260 ; C 410 90 34 ; L 410 90 410 66 ; L 410 90 426 98
+= Caricature | Make the biggest thing bigger. | Do people laugh and say: that is him?
+- An ordinary face. | Look for what is not ordinary. | B 110 70 150 90 156 150 140 200 110 230 80 200 64 150 70 90 ; ~kC 94 146 4 ; ~kC 126 146 4 ; S 110 150 100 184 118 186 ; S 92 206 110 210 128 206 ; rC 108 170 22 26 ; rC 110 224 18 10
+- One small thing smaller. | A tiny head and tiny eyes close together. | gS 330 60 380 80 390 140 ; S 300 130 296 90 320 60 360 56 390 80 392 130 ; ~kC 330 112 3 ; ~kC 346 112 3 ; S 318 100 330 94 340 100 ; S 342 98 352 92 364 100
+- The big thing enormous. | The nose gets a page of its own. | S 332 120 290 170 260 210 270 240 310 246 340 230 / 356 240 376 226 370 200 350 160 346 120 ; S 290 238 300 226 314 238
+- And the chin too. | It pushes everything up. | S 300 130 306 200 ; S 300 250 290 290 310 336 360 344 404 320 410 270 392 200 392 130 ; S 316 270 350 262 384 268 ; tS 330 310 350 304 370 310
+- Hair and ears. | Short and simple. | S 300 90 310 40 340 50 350 30 370 48 396 44 392 84 ; S 392 130 412 120 416 154 396 166
+= A portrait in line | Draw somebody with as few lines as you can. | Is every line necessary?
+- The line of the cheek. | The best line first. | bS 176 100 164 140 / 172 164 / 158 200 170 250 200 296 240 310
+- The eyes. | Two lines each. | S 180 170 196 160 212 172 ; S 240 172 264 158 290 170 ; ~kC 196 169 5 ; ~kC 264 167 6 ; S 176 150 196 142 216 150 ; S 236 148 264 136 296 148
+- Nose and mouth. | Leave gaps. | S 214 196 204 228 / 218 236 232 232 ; S 196 264 216 260 246 264 268 258 ; S 214 276 230 278 246 274
+- One stream of hair. | Long, and full of swing. | S 176 100 210 50 290 40 350 90 360 170 340 240 350 300 390 340 ; S 210 60 260 90 310 120 330 180 320 250 310 310 330 360 ; S 210 60 190 100 200 120
+- Neck and shoulder. | Two lines, then stop. | S 270 300 272 340 250 370 ; S 214 304 210 340 150 366
+= A portrait in light | Draw somebody with shading and nearly no lines. | Do the features come out of the shadow?
+- A light drawing. | Everything in the right place, but hardly visible. | gB 172 130 170 210 200 290 244 320 300 280 330 210 330 130 290 66 220 60 ; gS 190 176 210 166 230 178 ; gS 260 178 284 166 310 176 ; gS 236 176 224 230 242 244 262 236 ; gS 208 274 236 268 274 272
+- The hair as one dark shape. | Two layers. | H60,5 B 160 150 170 80 220 44 290 50 340 96 350 180 336 260 326 200 322 140 290 104 220 110 176 140 ; H-40,6 B 160 150 170 80 220 44 290 50 340 96 350 180 336 260 326 200 322 140 290 104 220 110 176 140 - C 250 74 40 14
+- The shadow side of the face. | One quiet tone. | H60,5 B 300 120 322 150 330 210 300 280 262 312 284 260 290 220 300 180
+- Eyes, nose, mouth. | From dark to light. Only the lash line is a real line. | bS 190 178 210 166 232 180 ; bS 260 180 284 166 312 178 ; ~kC 211 176 7 ; ~kC 285 176 7 ; H30,4 P 186 162 232 164 232 176 210 164 190 174 ; H30,4 P 258 164 314 162 312 174 284 164 262 176 ; H50,4 B 240 220 262 220 266 238 244 248 232 240 ; bS 208 274 236 268 274 272 ; H10,4 B 212 270 236 262 270 268 240 272 ; H10,4 B 222 290 242 286 262 290 242 298
+- Neck, and a dark background on the light side. | It cuts out the bright cheek. | H20,5 B 206 296 246 324 300 284 304 340 250 350 206 340 ; H60,8 P 80 60 158 60 158 150 168 220 196 292 190 340 80 340
+@ Tiger face | Does he feel calm or hungry? You decide with the brows.

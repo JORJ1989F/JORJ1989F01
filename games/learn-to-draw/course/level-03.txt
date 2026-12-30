@@ -1,0 +1,273 @@
+## Light and shadow | Lines make a shape. Shading makes it heavy.
+# Ways to make gray | One pencil, a hundred grays.
+= Five boxes from light to dark | Make an even scale with parallel strokes. | Is every box clearly darker than the one before?
+- Five boxes. | The first one stays white. | P 50 140 130 140 130 260 50 260 *5 80 0
+- Box two. | Light strokes, far apart. | H45,14 P 130 140 210 140 210 260 130 260
+- Box three. | Same pressure, closer together. | H45,8 P 210 140 290 140 290 260 210 260
+- Box four. | Closer still. | H45,5 P 290 140 370 140 370 260 290 260
+- Box five. | Go over it a second time from another side. | H45,4 P 370 140 450 140 450 260 370 260 ; H-45,4 P 370 140 450 140 450 260 370 260
+! Pressing harder and harder makes shiny holes, not gray. | rP 60 300 130 300 130 360 60 360 ; rbL 65 310 125 355 ; rbL 65 325 125 340 ; rbL 70 350 120 305 ; rbL 90 302 95 358 | P 370 300 440 300 440 360 370 360 ; H45,4 P 370 300 440 300 440 360 370 360 ; H-45,4 P 370 300 440 300 440 360 370 360 | Add another layer of light strokes instead.
+= Crossing strokes | Build gray in layers. | Can you still see the paper between the strokes?
+- One layer. | All strokes lean the same way. | P 70 120 190 120 190 280 70 280 ; H45,9 P 70 120 190 120 190 280 70 280
+- Two layers. | The second one leans the other way. | P 190 120 310 120 310 280 190 280 ; H45,9 P 190 120 310 120 310 280 190 280 ; H-45,9 P 190 120 310 120 310 280 190 280
+- Three layers. | Now lying down. | P 310 120 430 120 430 280 310 280 ; H45,9 P 310 120 430 120 430 280 310 280 ; H-45,9 P 310 120 430 120 430 280 310 280 ; H0,9 P 310 120 430 120 430 280 310 280
+- A smooth change. | Let each layer stop a bit earlier than the last. | H45,8 P 70 310 430 310 430 360 70 360 ; H-45,8 P 190 310 430 310 430 360 190 360 ; H0,7 P 310 310 430 310 430 360 310 360
+= Dots | Make gray by tapping. | Squint. Do the dots melt into gray?
+- A box. | Three fingers wide. | P 80 110 420 110 420 280 80 280
+- A few dots on the left. | Tap, do not drag. No little tails. | D 100 140 120 200 110 250 140 160 150 230 135 270 165 130 170 190 180 260
+- More in the middle. | Halve the distance between them. | D 200 130 205 160 210 195 200 225 215 255 225 140 230 175 228 210 235 240 220 270 250 125 248 155 255 190 250 225 258 262 270 140 275 172 272 205 278 240
+- Crowded on the right. | Take your time. This is the slow way, and it is lovely. | D 295 125 292 142 300 158 294 175 302 190 296 208 304 224 297 240 305 256 298 270 316 130 312 148 320 163 314 180 322 197 315 214 323 230 316 246 324 262 336 122 332 138 340 153 334 169 342 184 335 200 343 216 336 232 344 248 337 265 356 128 352 144 360 159 354 175 362 190 355 206 363 222 356 238 364 254 357 270 376 122 372 136 380 150 374 165 382 180 375 195 383 210 376 225 384 240 377 256 385 270 396 128 392 142 400 156 394 170 402 184 395 198 403 212 396 226 404 240 397 254 405 268
+= Scribbles | Make gray with one wandering line. | Did you really never lift the pencil?
+- Loose loops. | Round and round, never stopping. | S 60 200 85 160 110 190 90 225 70 200 100 150 135 170 130 220 100 245 90 210 125 165 165 175 160 225 130 250 120 215 155 170 190 175 195 225 165 250 150 215
+- Tighter loops. | The smaller they are, the darker it gets. | S 200 200 215 170 235 185 225 212 208 200 228 168 250 178 246 210 226 225 222 200 244 172 266 180 264 212 244 228 238 204 258 174 282 182 280 214 260 230 254 206 274 178 296 186 294 214 276 228 272 206
+- As tight as you can. | Like steel wool. | S 310 200 318 182 330 190 325 206 314 200 324 178 338 184 336 204 324 212 322 196 334 178 348 184 346 204 334 214 330 198 344 178 358 186 356 206 344 214 340 198 354 178 368 186 366 206 354 214 350 198 364 178 378 186 376 206 364 214 360 198 374 178 388 186 386 206 374 214 370 198 384 178 398 188 396 206 384 214 380 198 394 180 408 188 406 206 394 214 390 200 404 182 418 190 416 208 402 214
+- Fill a shape with it. | Darker at the bottom. | gC 250 320 150 40 ; S 110 320 140 300 165 318 145 335 135 318 170 295 200 310 185 338 165 330 190 300 225 300 225 335 200 342 205 310 245 295 260 325 235 345 230 315 270 298 295 318 275 345 260 325 295 300 325 312 312 342 290 335 315 305 350 305 350 332 325 340 330 312 370 310 385 325
+= Strokes that follow the form | Bend your strokes round a shape. | Do the strokes make it look round even without an outline?
+- Two circles. | Exactly alike. | C 140 190 75 ; C 360 190 75
+- Straight strokes in the first. | It stays flat, like a coin. | H45,8 C 140 190 73
+- Curved strokes in the second. | Each one bends like the edge nearest to it. | E 360 190 70 74 20 140 ; E 360 190 58 74 18 144 ; E 360 190 46 74 14 152 ; E 360 190 34 74 10 160 ; E 360 190 22 74 6 168
+- Add belts across. | Now it bulges. | E 360 190 74 15 95 170 ; E 360 215 70 15 95 170 ; E 360 238 56 12 95 170 ; E 360 165 70 13 95 170
+= A soft edge | Fade gray into white. | Can you find the place where the gray ends? You should not be able to.
+- Start dark. | Three layers at the left edge. | H90,4 P 60 120 130 120 130 280 60 280 ; H80,5 P 60 120 130 120 130 280 60 280
+- Lighten your hand. | Same strokes, half the pressure. | tH90,5 P 130 120 210 120 210 280 130 280
+- Lighter still, and further apart. | Hold the pencil by its end. | tH90,8 P 210 120 290 120 290 280 210 280
+- Let it disappear. | Only a few strokes more. | tH90,14 P 290 120 370 120 370 280 290 280
+= Rub it out | Draw with an eraser. | Does the light look bright?
+- Gray all over. | Side of the pencil, no pressure. | H30,5 P 70 100 430 100 430 310 70 310 ; H-30,6 P 70 100 430 100 430 310 70 310
+- Wipe out a circle. | This is the moon. The white is your paper. | ~wC 340 170 38
+- Wipe a few streaks. | Clouds in front of the moon. | ~wB 230 180 290 170 360 182 420 176 380 192 300 192 ; ~wB 110 220 180 208 260 222 200 232
+- Darken the ground. | Next to dark, light looks brighter. | H20,4 P 70 270 180 255 300 268 430 252 430 310 70 310 ; bS 70 270 180 255 300 268 430 252
+= Light, middle, dark | Say everything with three grays. | Cover it with your hand and look again. Is it still clear?
+- Three simple hills. | One behind the other. | S 40 190 140 130 260 170 360 120 460 160 ; S 40 240 160 200 300 245 460 200 ; S 40 300 180 270 320 305 460 275
+- The furthest is light. | A few strokes. | tH60,14 P 40 190 140 130 260 170 360 120 460 160 460 200 300 245 160 200 40 240
+- The middle one is gray. | One layer. | H60,8 P 40 240 160 200 300 245 460 200 460 275 320 305 180 270 40 300
+- The nearest is dark. | Two layers. | H60,5 P 40 300 180 270 320 305 460 275 460 360 40 360 ; H-50,6 P 40 300 180 270 320 305 460 275 460 360 40 360
+- Leave the sky alone. | White paper is your brightest light. | tC 390 70 20
+= Your own mark | Invent three ways to make gray. | Which one would you use for hair? And for stone?
+- Three boxes. | Side by side. | P 60 120 180 120 180 260 60 260 ; P 190 120 310 120 310 260 190 260 ; P 320 120 440 120 440 260 320 260
+- Little hooks. | Good for wool and grass. | S 75 140 85 132 95 142 *5 20 0 ; S 85 165 95 157 105 167 *4 20 0 ; S 75 190 85 182 95 192 *5 20 0 ; S 85 215 95 207 105 217 *4 20 0 ; S 75 240 85 232 95 242 *5 20 0
+- Baskets. | Three one way, three the other way. | L 200 130 225 130 *3 0 9 ; L 236 128 236 152 *3 9 0 ; L 270 130 300 130 *3 0 9 ; L 204 162 204 186 *3 9 0 ; L 234 165 262 165 *3 0 9 ; L 272 162 272 186 *3 9 0 ; L 200 200 225 200 *3 0 9 ; L 236 198 236 222 *3 9 0 ; L 270 200 300 200 *3 0 9
+- Little tiles. | Uneven rounds that almost touch. | C 336 138 11 9 ; C 360 136 11 8 ; C 385 140 12 9 ; C 412 137 12 10 ; C 340 162 12 10 ; C 368 160 13 11 ; C 398 164 13 10 ; C 424 160 10 9 ; C 338 188 11 11 ; C 364 188 12 11 ; C 392 190 13 12 ; C 421 186 12 11 ; C 342 216 13 11 ; C 371 216 13 12 ; C 402 218 14 12 ; C 344 243 12 10 ; C 373 243 13 11 ; C 405 245 13 10
+@ Woolly sheep | A whole animal made of hooks and curls. Shade under the tummy when you have finished.
+# A lamp and a ball | Find the light, and the shading does itself.
+= Where is the light? | Learn the five parts of a shaded ball. | Can you point to all five on your drawing?
+- A ball and a lamp. | The lamp is up on the left. | C 240 190 95 ; C 70 60 18 ; L 95 78 130 105 ; L 85 88 112 122 ; L 102 66 145 82
+- One: the light spot. | Leave it white. It faces the lamp. | tC 200 150 20 14 -40
+- Two: the light side. | Hardly any strokes. | tH50,14 C 240 190 94 - C 205 155 62
+- Three: the shadow side. | It begins along a curve and not a straight line. | H50,6 C 240 190 94 - C 212 162 98
+- Four: a little light from the table. | Right at the bottom edge it gets a bit lighter again. | S 262 280 300 262 325 225
+- Five: the shadow on the ground. | It lies away from the lamp. | H14,4 C 305 292 105 15 - C 240 190 95
+= Light from the right | Shade the same ball with the lamp moved. | Did everything move, or did you forget the ground?
+- The ball, and the lamp on the right. | Draw an arrow, so that you do not forget. | C 250 190 95 ; L 440 70 370 115 ; L 370 115 388 112 ; L 370 115 380 99
+- The light spot. | On the right shoulder. | tC 290 150 20 14 40
+- The shadow side. | Now on the left. | H-50,6 C 250 190 94 - C 278 162 98
+- Darker, away from the edge. | The darkest place is not the outline. | H-20,6 C 250 190 92 - C 285 158 106 - C 175 235 50
+- The ground. | The shadow stretches to the left. | H-14,4 C 185 292 105 15 - C 250 190 95
+= Light from above | A lamp right over your head. | Is the shadow directly underneath?
+- The ball and an arrow. | Straight down. | C 250 190 95 ; L 250 40 250 78 ; L 250 78 242 66 ; L 250 78 258 66
+- The light spot. | Near the top, a little towards you. | tC 250 128 28 13
+- The shadow side. | The whole underside. | H0,6 C 250 190 94 - C 250 152 100
+- Darker still. | A second layer in the lower half. | H40,6 C 250 190 92 - C 250 140 116
+- A round shadow. | Small, dark and right below. | H0,4 C 250 296 78 13 - C 250 190 95
+= Light from behind | Draw a ball at sunset. | Is there a thin rim of light?
+- The sun, low, and the ball in front. | We see the dark side. | C 250 200 95 ; gC 250 120 70
+- Nearly all of it is dark. | Leave only the upper edge. | H50,5 C 250 200 93 - E 250 114 100 26 0 360
+- A second layer at the bottom. | It is furthest from the light. | H-50,5 C 250 200 92 - C 250 150 105
+- The shadow comes towards you. | Long, and wider as it gets nearer. | H0,5 P 175 290 325 290 380 375 120 375 - C 250 200 95
+- Rays round the ball. | Short ones, all pointing away from the sun. | L 130 120 95 100 ; L 170 70 145 40 ; L 250 50 250 20 ; L 330 70 355 40 ; L 370 120 405 100
+= A box in the light | Give each side its own gray. | Are there three clear grays?
+- A box. | You see three sides. | K 1 230 200 140 130 130 -35 28 ; K 2 230 200 140 130 130 -35 28 ; K 3 230 200 140 130 130 -35 28
+- The top stays white. | The lamp is above. | tL 215 130 240 124
+- The front is gray. | One layer, all strokes the same. | H70,9 K 1 230 200 140 130 130 -35 28
+- The side is dark. | Two layers. | H70,6 K 2 230 200 140 130 130 -35 28 ; H20,7 K 2 230 200 140 130 130 -35 28
+- The edge between them. | A tiny bit darker just beside the light edge. It makes the corner sharp. | H70,3 P 250 188 260 183 260 296 250 300
+- The shadow. | It starts at the bottom corners and goes to the right. | H10,5 P 250 302 326 252 440 274 368 336
+= A can in the light | Shade something round that also stands up. | Do the dark stripes run up and down?
+- A can. | Light from the left. | Y 1 240 90 80 200 .28 ; Y 2 240 90 80 200 .28
+- The lightest strip. | A third of the way in. Mark it, then leave it alone. | gL 200 115 200 312
+- The shadow strip. | Two thirds of the way across. Upright strokes. | H90,5 P 262 112 302 104 302 306 262 314
+- Softer on both sides of it. | Fewer strokes, no hard edges. | tH90,8 P 230 114 262 112 262 314 230 316 ; tH90,8 P 302 104 320 94 320 294 302 306
+- Inside the rim. | If it is empty, the near wall inside is light and the far one is dark. | H90,6 E 240 90 78 21 -90 180
+- The shadow on the ground. | A band as wide as the can. | H8,5 P 250 318 318 298 450 318 420 345 300 340
+= A cone in the light | Shadow that ends in a point. | Do all the strokes run to the tip?
+- A cone. | Oval below, tip above. | L 140 290 250 70 360 290 ; E 250 290 110 30 90 180
+- The lightest strip. | A thin triangle, left of the middle. | gL 250 70 205 316
+- The dark strip. | Also a triangle. | H66,5 P 250 76 282 318 330 308
+- Lighter towards the edge. | Light bounces up from the table. | tH66,8 P 250 76 330 308 356 292
+- The shadow. | It is a triangle too, lying down. | H10,5 P 262 320 360 296 465 330
+= The egg | Shade something that is round in two ways. | Does it look smooth?
+- An egg on a table. | Fat end down. | B 250 90 300 125 325 200 312 265 250 300 188 265 175 200 200 125
+- A light spot. | Up on the left. | tC 218 150 16 24 20
+- A soft shadow side. | Curved strokes, light hand. | tH60,6 B 250 90 300 125 325 200 312 265 250 300 188 265 175 200 200 125 - C 222 180 82 112
+- One more layer, smaller. | Never let it touch the outline. | tH20,6 B 252 110 290 135 312 200 300 255 250 288 205 265 - C 220 172 92 114
+- The ground. | A pool of shadow, darkest right under the egg. | H10,5 C 290 304 95 13 ; H0,3 C 262 302 48 6
+= Bright light, soft light | Draw the same ball in two kinds of weather. | Which one is the cloudy day?
+- Two balls. | Same size, same place for the light. | C 140 180 72 ; C 360 180 72
+- Sun: a hard edge. | The shadow starts suddenly. | H50,4 C 140 180 71 - C 118 158 76 ; H20,5 C 140 180 71 - C 118 158 76
+- Sun: a hard shadow on the ground. | You can see its shape. | H10,3 C 190 256 72 11 - C 140 180 72
+- Clouds: no edge at all. | It fades so slowly that you cannot say where it begins. | tH50,8 C 360 180 71 - C 345 162 60 ; tH50,6 C 360 180 71 - C 335 150 88
+- Clouds: a blurry puddle. | Light at the rim, dark under the ball. | tH0,7 C 368 258 66 12 - C 360 180 72 ; tH0,3 C 362 254 34 5
+@ Hourglass | Glass, wood and sand. Give each one a different gray.
+# Shadows on the ground | A shadow tells you where a thing stands.
+= Floating or standing? | Move only the shadow. | Can you say how high each ball is?
+- Three balls. | All the same, all at the same height on the page. | C 100 170 42 ; C 250 170 42 ; C 400 170 42
+- A shadow that touches. | This ball lies on the ground. | H8,4 C 118 212 46 7
+- A shadow a bit lower. | This one is bouncing. | H8,5 C 258 262 38 6
+- A shadow far below, smaller and lighter. | This one flies. | tH8,6 C 404 328 28 5
+= The shadow of a stick | Find out how long a shadow is. | Do the light line and the ground line meet at the end of the shadow?
+- A stick in the ground. | Upright. | bL 170 110 170 290
+- The way along the ground. | From the foot of the stick, away from the light. | gL 170 290 440 330
+- The way of the light. | From the sun, over the tip of the stick, down to the ground. | gL 90 40 410 325
+- Where they meet. | That is where the shadow ends. | bL 170 290 412 326
+- A second stick, half as tall. | Same slants. Its shadow is half as long. | bL 110 230 110 320 ; gL 110 230 230 337 ; bL 110 320 230 338
+= The shadow of a box | Use three sticks to find a shadow. | Does the shadow start at the corners?
+- A box. | The upright edges are your sticks. | K 1 180 200 110 110 110 -35 28 ; K 2 180 200 110 110 110 -35 28 ; K 3 180 200 110 110 110 -35 28
+- Ground lines from the corners that touch the table. | All go the same way. | gL 194 285 324 305 ; gL 257 242 387 262 ; gL 257 227 296 233
+- Light lines from the corners above. | All slant the same. | gL 194 187 324 305 ; gL 257 145 387 262
+- Join the ends. | It is as wide as the box. | L 194 285 324 305 387 262 296 233 257 227
+- Fill it in. | Darkest right beside the box. | H15,5 P 196 285 324 305 386 262 296 234 258 228 258 243 ; H-30,6 P 196 285 240 292 300 252 258 238
+= Long shadows, short shadows | Tell the time with a tree. | Which one is noon?
+- Three little trees. | A ball on a stick. | L 90 160 90 210 ; C 90 135 30 ; L 240 160 240 210 ; C 240 135 30 ; L 390 160 390 210 ; C 390 135 30
+- Morning. | Long, and to the right. | H5,5 C 190 228 34 9 ; L 90 210 160 222
+- Noon. | A small dark patch right under the leaves. | H0,4 C 240 212 28 6
+- Evening. | Long, to the left. | H-5,5 C 290 228 34 9 ; L 390 210 320 222
+- The sun for each. | Low, high, low. | C 40 60 12 ; C 240 40 12 ; C 450 60 12
+= A shadow that climbs a wall | Bend a shadow. | Where does it bend?
+- Floor and wall. | One line between them. | L 40 240 460 240
+- A stick. | In front of the wall. | bL 170 150 170 320
+- Along the floor. | Until it bumps into the wall. | bL 170 320 290 240
+- Up the wall. | From there it goes straight up. | bL 290 240 290 155
+- A ball on the stick. | Its shadow is on the wall, a bit squashed. | C 170 130 24 ; H60,5 C 290 134 22 26
+= A shadow on steps | Let a shadow show you a shape. | Can you feel the steps in the shadow?
+- Three steps. | Seen from the front, a bit from above. | L 60 330 440 330 ; L 60 285 440 285 ; L 60 255 440 255 ; L 60 210 440 210 ; L 60 180 440 180 ; L 60 135 440 135 ; L 60 105 440 105
+- A shadow falls across them. | On the flat parts it slants. | P 200 285 230 255 290 255 260 285 ; P 230 210 260 180 320 180 290 210 ; P 260 135 290 105 350 105 320 135
+- On the upright parts it stands. | Straight down from one slant to the next. | P 200 330 200 285 260 285 260 330 ; P 230 255 230 210 290 210 290 255 ; P 260 180 260 135 320 135 320 180
+- Darken it all. | One gray for all of it. | H60,5 P 200 330 200 285 230 255 230 210 260 180 260 135 290 105 350 105 320 135 320 180 290 210 290 255 260 285 260 330
+= A face made of shadows | Draw without outlines. | Is it a face, even though you never drew one?
+- Only the shadow of the brow and the nose. | Light from the upper left. | ~hB 190 150 215 140 235 150 / 232 162 210 160 / 190 150 ; ~hB 252 150 280 140 305 152 / 285 162 262 162 / 258 200 272 218 / 250 222 244 215 / 248 180 / 252 150
+- Under the lip and the chin. | Two small patches. | ~hB 215 250 250 256 282 248 / 260 266 230 264 / 215 250 ; ~hB 200 305 250 330 300 300 / 292 350 250 362 215 350 / 200 305
+- The dark side. | One big shape from the temple to the jaw. | ~hB 305 100 330 150 332 210 318 270 300 300 / 292 262 305 210 300 160 / 305 100
+- The hair. | Also one big shape. | ~kB 160 200 150 110 200 55 270 50 330 85 345 160 332 200 / 325 140 295 100 / 230 105 180 115 / 172 160 160 200
+= Shadows of leaves | Draw light by drawing the dark round it. | Does the sun seem to shine on the wall?
+- A light window shape. | Leaning, because the sun is low. | gP 140 70 300 100 330 320 170 290
+- Dark round the leaves. | Leave leaf shapes white. | ~wB 180 150 / 210 120 250 125 / 220 155 / 180 150 ; ~wB 230 200 / 265 170 300 180 / 265 210 / 230 200 ; ~wB 200 260 / 235 230 275 240 / 235 270 / 200 260
+- Fill the wall with gray. | Everything except the leaves. | H40,6 P 140 70 300 100 330 320 170 290 - B 180 150 210 120 250 125 220 155 - B 230 200 265 170 300 180 265 210 - B 200 260 235 230 275 240 235 270
+- One thin twig. | It is the only thing you draw with a line. | S 165 300 195 240 210 190 250 140 290 105
+= Reflections | Draw what a wet street shows. | Is the reflection straight below, and not slanted like a shadow?
+- The edge of the water. | One line. | L 40 210 460 210
+- A lamp post. | Upright. | bL 170 80 170 210 ; C 170 68 14 ; L 156 82 184 82
+- Its reflection. | Straight down, the same length, upside down. | L 170 210 170 335 ; C 170 350 14
+- Break it with water. | Little flat strokes cut across it. | L 145 240 195 240 ; L 150 262 186 262 ; L 148 290 196 290 ; L 154 318 182 318
+- A house and its reflection. | What is high above is deep below. | P 290 140 390 140 390 210 290 210 ; L 280 140 340 95 400 140 ; tL 290 210 290 280 390 280 390 210 ; tL 280 280 340 325 400 280 ; tL 275 250 405 250
+@ Miner’s lantern | It makes its own light. Leave the middle white, and get darker the further away you go.
+# How things feel | Texture is shading you can touch.
+= Wood | Draw planks that look like planks. | Do the lines flow round the knots?
+- Three planks. | The edges are not perfectly straight. | L 60 100 440 96 ; L 60 170 440 168 ; L 60 240 440 242 ; L 60 310 440 308
+- A knot in each. | Small ovals. | C 150 135 14 8 ; C 320 205 16 9 ; C 210 275 13 8
+- Lines that flow round the knots. | Like water round a stone. | S 60 115 130 118 150 112 175 118 440 110 ; S 60 150 125 152 150 156 178 150 440 155 ; S 60 185 290 184 320 178 350 186 440 182 ; S 60 222 292 224 320 230 350 222 440 226 ; S 60 258 180 260 210 253 238 260 440 256 ; S 60 294 180 292 210 297 240 291 440 294
+- Short lines at the ends. | And two nails. | tL 60 130 100 131 ; tL 380 132 440 130 ; tL 60 205 110 206 ; tL 390 204 440 205 ; tL 60 276 105 277 ; tL 370 276 440 275 ; D 75 108 75 162 425 178 425 234
+= Brick and stone | Suggest a wall without drawing every brick. | Did you leave some of the wall empty?
+- A light wall. | Only its corners. | gP 70 90 430 90 430 320 70 320
+- A few bricks. | In little groups. Never the whole wall. | P 90 110 140 110 140 132 90 132 ; P 144 110 194 110 194 132 144 132 ; P 116 136 166 136 166 158 116 158 ; P 300 200 350 200 350 222 300 222 ; P 354 200 404 200 404 222 354 222 ; P 326 226 376 226 376 248 326 248 ; P 330 174 380 174 380 196 330 196
+- Chips and cracks. | Corners are never perfect. | S 150 160 158 175 150 190 160 205 ; S 240 260 252 270 248 285 262 300
+- Shade under some of them. | Thin and dark. | bL 90 134 140 134 ; bL 144 134 194 134 ; bL 300 224 350 224 ; bL 354 224 404 224
+- Dots and crumbs. | They fill the quiet parts. | D 220 130 250 150 235 180 210 220 270 210 120 230 150 260 190 290 110 290 380 280 410 300 340 290
+= Fur | Draw fur with short strokes that all lie down. | Which way would you stroke it?
+- A shape, very light. | It will disappear. | gC 250 210 150 90
+- Arrows for the direction. | From the head to the tail. | gL 130 190 180 185 ; gL 230 160 285 160 ; gL 330 185 380 205 ; gL 200 240 255 245
+- Tufts along the edge. | The edge is made of fur and not of a line. | S 105 190 118 178 125 160 ; S 118 172 135 162 145 142 ; S 145 152 165 146 178 128 ; S 180 136 202 134 218 118 ; S 220 126 245 126 262 112 ; S 260 122 285 126 305 114 ; S 300 128 325 138 345 130 ; S 340 142 362 156 380 152 ; S 370 164 388 182 404 182 ; S 392 192 400 212 414 218 ; S 398 220 396 240 406 252 ; S 385 246 372 266 378 282 ; S 350 270 330 284 332 300 ; S 310 284 288 294 286 308 ; S 265 294 240 298 236 312 ; S 215 294 190 290 182 304 ; S 170 280 150 270 138 280 ; S 135 258 122 244 108 250 ; S 112 230 106 214 94 214
+- Strokes inside. | In groups, with quiet places between them. | S 160 200 185 194 210 198 ; S 165 210 190 205 212 209 ; S 250 180 278 176 302 182 ; S 254 190 280 187 304 193 ; S 300 230 325 230 345 240 ; S 298 241 322 242 342 252 ; S 200 250 225 250 248 256 ; S 198 261 222 262 245 267
+= Glass | Draw something you can see through. | Did you leave enough white?
+- A tumbler. | Two ovals and two sides. | C 250 90 75 18 ; C 250 310 60 16 ; L 175 90 190 310 ; L 325 90 310 310
+- The thick bottom. | A second oval, a little higher. | C 250 290 61 15
+- Sharp dark shapes. | Along the edges, never in the middle. | ~hB 183 120 / 192 118 200 280 / 192 285 / 183 120 ; ~hB 314 130 / 306 128 300 270 / 308 280 / 314 130
+- A window. | Reflected, and bent. | P 205 130 222 134 224 200 208 196 ; L 206 163 223 166
+- A straw. | It jumps sideways where it goes into the water. | L 280 40 262 165 ; L 290 42 272 166 ; C 250 168 70 16 ; L 270 172 252 288 ; L 280 172 262 290
+= Shiny metal | Put black right beside white. | Does it look polished?
+- A spoon. | An egg shape and a long handle. | B 120 200 135 150 185 135 235 155 255 195 / 260 200 / 255 208 235 245 185 265 135 250 ; S 257 196 320 192 440 180 ; S 257 206 320 204 442 196 ; S 440 180 452 188 442 196
+- The bowl of the spoon. | A second line inside. | B 134 200 146 160 185 148 226 164 240 200 226 236 185 252 146 240
+- A dark band. | Hard edges, and it bends like the spoon. | ~kB 150 180 / 175 160 215 172 / 200 178 172 176 / 150 180
+- A light spot next to it. | Pure white paper. | tB 160 205 185 195 215 205 190 214
+- A dark line on the handle. | Only on one edge. | bS 270 206 330 204 430 197 ; H70,4 P 200 240 230 225 238 205 230 235 205 250
+= Water | Draw a surface that moves. | Are the ripples small far away and big close to you?
+- The far shore. | A flat line. | L 40 110 460 110
+- Ripples far away. | Short, thin and close together. | tL 80 124 110 124 ; tL 160 122 185 122 ; tL 240 126 275 126 ; tL 330 123 355 123 ; tL 400 126 430 126 ; tL 120 136 155 136 ; tL 210 138 240 138 ; tL 300 137 340 137 ; tL 370 139 400 139
+- In the middle. | Longer, like stretched ovals. | S 70 165 95 160 125 166 ; S 170 172 205 166 240 173 ; S 290 164 325 158 360 166 ; S 390 176 420 170 450 177 ; S 110 194 150 187 190 196 ; S 250 200 295 192 335 202
+- Close to you. | Big and curved, with room between them. | S 40 240 100 226 160 244 ; S 200 252 270 236 340 256 ; S 370 236 420 224 465 238 ; S 80 300 160 280 240 304 ; S 280 310 360 290 440 314 ; S 40 350 130 334 220 354
+- A few dark sides. | One side of each big ripple. | H5,4 P 200 252 270 240 340 256 270 248 ; H5,4 P 80 300 160 284 240 304 160 294
+= Cloth | Find the three kinds of fold. | Can you see where the cloth is held?
+- A nail and a cloth. | It hangs from one point. | D 250 70 ; S 250 72 200 140 120 210 90 300 ; S 250 72 300 140 380 210 410 300
+- Folds that fan out from the nail. | Every one starts at the same spot. | S 250 74 230 160 200 310 ; S 250 74 246 180 250 325 ; S 250 74 272 160 300 310 ; S 250 74 215 150 145 300 ; S 250 74 288 150 355 300
+- A hem that goes in and out. | It is a row of S curves. | S 90 300 105 316 125 300 145 300 160 322 185 312 200 310 225 336 250 325 275 336 300 310 320 318 340 300 355 300 380 318 410 300
+- Dark in the valleys. | Between two folds, on one side only. | H80,5 P 250 90 230 160 200 310 218 322 240 180 ; H100,5 P 250 90 272 160 300 310 282 326 262 180
+= Bark and leaves | Tell rough from smooth. | Close your eyes and think of touching both.
+- A piece of trunk. | Two uneven edges. | S 90 60 82 140 94 220 80 340 ; S 220 60 232 150 218 230 236 340
+- Cracks. | Long, broken lines that run up the tree. | S 115 70 108 120 118 170 ; S 140 80 146 140 136 200 ; S 170 65 164 130 174 190 ; S 198 75 204 135 196 190 ; S 110 200 118 260 108 330 ; S 142 230 134 280 146 335 ; S 172 215 180 270 168 332 ; S 202 220 196 280 208 335
+- Little steps between the cracks. | Short, and across. | tS 115 100 128 104 142 98 ; tS 142 160 156 166 168 160 ; tS 172 110 186 114 200 108 ; tS 112 240 126 246 138 240 ; tS 140 290 156 296 172 288 ; tS 174 250 188 256 200 248
+- A smooth leaf beside it. | One clean outline, few veins and a shine. | B 300 300 / 290 200 360 110 440 90 / 440 190 380 280 / 300 300 ; S 300 300 350 210 440 90 ; tS 335 236 340 190 365 160 ; tS 335 236 375 225 405 190
+= Hair | Draw hair as ribbons and not as threads. | Can you count the ribbons?
+- The outline of a lock. | Two S curves that meet at the tip. | S 180 60 130 130 190 210 170 330 ; S 260 60 230 140 280 220 170 330
+- Split it into ribbons. | Three or four. They all flow the same way. | S 200 60 160 135 220 215 172 325 ; S 222 60 188 138 245 220 175 322 ; S 242 60 210 140 264 220 180 318
+- Dark at the roots and where it turns. | Leave the bulges light. | H80,4 P 185 62 258 62 246 90 172 90 ; H60,4 P 178 190 262 195 272 230 185 235
+- A few wild hairs. | Two or three. Not more. | tS 262 70 300 150 290 230 300 300 ; tS 178 70 110 140 160 230 140 300
+- A braid beside it. | Hearts that sit inside each other. | S 380 80 352 105 380 130 ; S 380 80 408 105 380 130 ; S 380 112 346 142 380 168 ; S 380 112 414 142 380 168 ; S 380 150 346 180 380 206 ; S 380 150 414 180 380 206 ; S 380 188 350 216 380 242 ; S 380 188 410 216 380 242 ; S 380 226 368 262 374 300 ; S 380 226 392 262 386 300
+@ Shy Bigfoot | He is all fur. Use it to try every hairy stroke you know.
+# Shaded still lifes | Put light, shadow and texture together.
+= A ball and a box | Shade two things under one lamp. | Do both shadows point the same way?
+- The table. | A line behind everything. | L 40 180 460 180
+- A box and a ball in front of it. | The ball hides a corner of the box. | K 1 180 190 130 120 110 -35 24 ; K 2 180 190 130 120 110 -35 24 ; K 3 180 190 130 120 110 -35 24 ; ~wC 320 270 55
+- The dark sides. | Light from the left. | H70,6 K 2 180 190 130 120 110 -35 24 - C 320 270 55 ; tH70,10 K 1 180 190 130 120 110 -35 24
+- The ball. | Curved strokes, dark on the right. | H50,6 C 320 270 54 - C 302 252 57
+- The box throws a shadow on the ball. | A small dark cap on its left. | H70,4 C 320 270 54 & C 268 262 26
+- Shadows on the table. | Both to the right. | H10,5 C 370 326 74 11 - C 320 270 55 ; H10,5 P 166 310 230 330 270 320 262 292
+= Three eggs in a bowl | Shade white things with very few strokes. | Do they still look white?
+- The bowl. | Oval, sides, foot. | C 250 210 160 42 ; S 90 212 120 290 190 335 ; S 410 212 380 290 310 335 ; E 250 335 60 13 90 180
+- Three eggs. | They lean on each other and stick out of the bowl. | ~wB 250 120 290 145 300 195 270 230 225 230 200 195 212 145 ; ~wB 165 150 205 155 222 190 205 228 160 232 120 215 125 175 ; ~wB 335 145 372 170 378 212 345 232 300 230 285 195 300 160
+- The near edge of the bowl. | It cuts the eggs off. | bE 250 210 160 42 90 180
+- Whisper the shadows. | Only at the edges that touch. | tH60,8 B 270 150 298 180 285 225 260 230 280 190 ; tH60,8 B 190 165 218 190 205 225 185 230 200 195 ; tH60,8 B 350 165 375 200 350 230 330 230 355 200
+- Darken the bowl. | Next to it, the eggs shine. | H70,6 P 92 218 130 240 190 250 250 253 310 250 370 240 408 218 380 290 310 335 190 335 120 290
+= A loaf and a knife | Compare a rough thing and a shiny one. | Which one did you press harder for?
+- The loaf. | A long rounded box. | S 70 240 75 180 130 150 270 145 320 170 330 235 / 70 240 ; S 330 235 335 255 / 78 262 / 70 240
+- Cuts in the crust. | Three leaves, all slanted the same way. | S 120 190 140 165 165 158 ; S 120 190 145 185 165 158 ; S 180 188 200 162 226 156 ; S 180 188 206 183 226 156 ; S 240 188 260 162 284 158 ; S 240 188 266 184 284 158
+- Rough shading. | Dots and short strokes. Leave the cuts white. | H20,7 P 74 215 328 212 332 250 78 260 ; D 100 210 130 220 160 206 200 218 230 208 270 220 300 206
+- The knife. | Long, thin and quiet. | S 110 320 280 305 340 300 / 330 318 270 328 110 325 / 110 320 ; ~kB 340 300 / 430 292 445 302 / 440 314 335 318 / 340 300
+- One dark line on the blade. | That is all it takes to be shiny. | bS 130 322 260 316 330 306 ; H8,5 C 220 336 130 5
+= A jar of brushes | Many small things in one big one. | Do the brushes point in different directions?
+- The jar. | Two ovals and two sides. | C 250 200 60 15 ; L 190 200 196 330 ; L 310 200 304 330 ; E 250 330 54 15 90 180
+- Three handles. | All start inside the jar, and each leans its own way. | L 228 200 180 90 ; L 238 202 192 86 ; L 250 205 255 70 ; L 260 205 266 70 ; L 275 203 330 100 ; L 285 201 341 106
+- Three brush heads. | Flat, round and wild. | ~nB 180 90 / 165 55 168 40 / 190 48 / 192 86 / 180 90 ; ~nB 255 70 / 248 40 262 12 / 274 42 266 70 / 255 70 ; ~nB 330 100 / 340 70 332 58 / 352 66 362 60 / 358 85 341 106 / 330 100
+- Shade the jar. | Upright strokes on the right. | H90,5 P 275 214 309 204 303 336 272 343 ; tH90,9 P 240 216 275 214 272 343 240 346
+- Paint drips. | They run down and stop in a drop. | ~rB 205 212 214 214 216 245 210 252 204 245 ; ~bB 236 216 244 216 246 268 240 276 234 268
+= A candle in the dark | Make light by drawing dark. | Is the flame the whitest thing on the page?
+- The candle. | A can with a melted edge. | C 250 230 34 9 ; L 216 230 218 330 ; L 284 230 282 330 ; E 250 330 32 9 90 180 ; S 216 235 222 262 228 250 236 275 242 246
+- The flame. | A drop, with a smaller drop inside. | S 250 222 250 210 ; B 250 212 232 190 240 160 / 252 125 / 266 162 268 190 ; tB 250 208 242 192 / 250 168 / 258 192
+- A ring of soft gray, not too close. | Leave a glow round the flame. | tH40,8 C 250 170 190 150 - C 250 170 90 80 - P 214 228 286 228 284 340 216 340
+- Darker further out. | Two layers at the edges of the page. | H40,6 P 40 20 460 20 460 370 40 370 - C 250 170 165 140 - P 214 228 286 228 284 340 216 340 ; H-40,6 P 40 20 460 20 460 370 40 370 - C 250 170 200 165
+- The lower part of the candle. | The top glows. The bottom is dark. | H90,5 P 218 290 282 290 282 335 218 335
+= An old boot | Draw something that has been worn. | Can you see where the foot bends?
+- The big shapes. | A leaning can and a wedge. | gP 130 80 230 70 245 220 140 230 ; gP 130 230 245 215 400 290 390 330 130 330
+- The outline. | The collar is an oval. | C 182 82 52 15 -5 ; S 132 88 140 170 128 250 130 312 ; S 233 76 240 150 262 200 320 235 390 262 402 300 392 318
+- The sole and the heel. | Worn down at the back. | S 130 312 200 318 / 210 328 390 330 / 402 322 392 318 ; S 130 312 126 340 / 195 342 / 200 318
+- Wrinkles where it bends. | At the ankle and at the toes. | S 240 175 215 188 185 186 ; S 250 200 225 212 190 208 ; S 305 232 298 258 306 284 ; S 325 240 320 262 328 286
+- Laces. | One of them has come undone. | L 236 110 205 122 ; L 238 135 205 146 ; L 246 165 212 170 ; S 236 100 275 95 290 125 278 150
+- Deep darks. | Inside, under the wrinkles and below the sole. | H60,4 C 182 82 48 12 -5 ; H70,5 P 132 180 160 180 160 310 130 310 128 250 ; H8,4 C 270 340 140 7
+= Draw in the dark | Turn it round: white drawing, dark paper. | Did you keep your hand off the black?
+- Fill the page. | The side of the pencil, layer upon layer. | H45,4 P 60 60 440 60 440 340 60 340 ; H-45,4 P 60 60 440 60 440 340 60 340
+- Rub out a moon and its light. | Your eraser is a white pencil. | ~wC 360 120 30 ; ~wB 320 330 / 335 250 385 250 / 400 330 / 320 330
+- Rub out a roof and a window. | Only the edges that the moon can see. | ~wP 110 220 190 160 194 166 118 224 ; ~wP 190 160 270 220 262 224 188 167 ; ~yP 170 250 210 250 210 290 170 290
+- Put back a few darks. | A cross in the window, and a cat on the roof. | bL 190 250 190 290 ; bL 170 270 210 270 ; ~kB 228 184 / 226 160 / 232 166 240 160 / 244 172 246 190 / 236 194 / 228 184
+= A corner of your room | Use one light for a whole scene. | Can you say where the window is?
+- Floor and two walls. | A Y lying on its side. | L 180 60 180 240 ; L 180 240 40 330 ; L 180 240 460 290
+- A chair. | Four legs, a seat and a back. | P 250 230 330 240 310 275 228 264 ; L 250 230 256 140 ; L 330 240 336 150 ; L 256 140 336 150 ; L 254 175 333 186 ; L 230 264 230 335 ; L 310 275 310 345 ; L 330 242 330 310 ; L 250 268 250 305
+- A patch of window light. | Leaning, on the floor. | P 90 330 150 292 215 306 160 352 ; L 118 342 183 299
+- One wall is darker. | The one with the window in it. | H70,8 P 180 62 180 238 42 326 42 62
+- The shadow of the chair. | Away from the window. | H12,5 P 310 344 330 310 440 330 420 362 ; H12,5 P 232 334 250 306 300 312 290 342
+- Dark under the seat. | It gives the chair its weight. | H12,4 P 230 266 310 277 330 244 330 254 310 290 230 278
+= A pear at the window | Shade one thing really well. | Would you like to eat it?
+- A window sill and a pear. | The sill is two lines. The pear is two balls in one skin. | L 40 300 460 300 ; L 40 330 460 330 ; B 235 90 275 108 285 155 312 205 320 255 285 308 232 318 180 305 155 255 165 200 192 160 198 115
+- Mark the edge of the shadow. | It winds down the pear, thin at the neck and wide at the belly. | gS 262 100 262 155 285 210 285 260 255 316
+- One layer in the shadow. | Follow the skin, not the ruler. | H60,6 B 235 90 275 108 285 155 312 205 320 255 285 308 232 318 180 305 155 255 165 200 192 160 198 115 - B 230 80 262 105 262 155 285 210 285 260 250 320 150 320 120 250 150 180 190 100
+- A second layer, away from the edge. | Leave a thin strip of reflected light on the right. | H20,6 B 275 160 296 210 300 255 275 296 262 300 285 250 280 205 268 165
+- Skin. | Tiny dots, more of them where light turns into shadow. | D 230 180 245 200 255 220 262 240 250 255 240 270 235 230 225 210 270 262 258 285 215 250 222 285
+- Stalk, and the shadow on the sill. | The shadow drops over the edge of the sill. | bS 236 92 240 66 256 50 ; H8,4 P 230 318 330 302 420 302 400 330 250 330 ; H80,5 P 262 330 396 330 390 350 280 350
+@ Cowboy boot | Leather, wood and a shiny star. Shade each one its own way.

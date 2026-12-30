@@ -69,6 +69,17 @@ Several chats may add sets of drawings at the same time.
 
 Produced by Jack Orville Rose Jr
 
+## How to Draw, the course
+
+`course/` holds How to Draw: 500 animated lessons in order, 10 levels of 5 units of 10. A pencil draws a step, then the page waits while you draw it on your own paper. The tenth lesson of every unit is a whole drawing from `fifteen-strokes.js`.
+
+- `level-01.txt` to `level-10.txt`: the lessons, as plain text. The top of `reader.js` says how a line is written.
+- `node build.js` inside `course/`: puts them together as `lessons.js` and `projects.js`. It names every mistake it finds and writes nothing until they are gone. Do not change those two files by hand.
+- `index.html`, `course.js`: the page and the player. The look of the pencil comes from `hand.js`, so a change there changes the lessons too.
+- Progress is kept by the name of a lesson. Lessons can be added and moved without anybody losing theirs; a new name starts a lesson again.
+
+It is separate from the lessons that go with every drawing.
+
 ## Art credits
 
 - `fun-drawings-a.js`: art from [OpenMoji](https://openmoji.org), licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changed here: split into drawing steps. That file is shared under the same license.
