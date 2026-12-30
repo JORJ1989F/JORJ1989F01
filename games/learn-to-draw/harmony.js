@@ -7,7 +7,7 @@ const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('flower
 const LEVEL = ['Very easy', 'Easy', 'Medium', 'Detailed'], ONE = { flower: 'drawing', animal: 'animal', scene: 'landscape', symbol: 'symbol' };
 const isTech = f => /^(tech|contour|circulism|comic|mix|arr|mine|pic)-/.test(f.id), unit = f => f.k === 'animal' || isTech(f) ? 'Step' : 'Line';
 const keyOf = (f, v = 0) => f.k === 'animal' ? `${f.id}-${v + 1}` : f.id, keysOf = f => f.k === 'animal' ? [0, 1, 2, 3, 4].map(v => keyOf(f, v)) : [f.id];
-$('total').textContent = $('total2').textContent = TOTAL.toLocaleString();
+$('total').textContent = $('total2').textContent = TOTAL.toLocaleString('en-US');
 for (const id of ['tool', 'detail']) UI.choice($(id)); UI.ten($('speed'), 'Speed'); UI.ten($('flipSpeed'), 'Speed'); const options = UI.fold($('optBtn'), $('extra'), true); UI.scale($('howmuch'), $('level'));
 
 /* ---------- asking the engine ---------- */
@@ -253,7 +253,7 @@ const INDEX = [
 {
   const spot = new Map(INDEX.flatMap(([, L], i) => L.split('|').map((n, j) => [n, [i, j]]))), rows = INDEX.map(() => []); SHELF.forEach((t, i) => { const [a, j] = spot.get(t.name) || [INDEX.findIndex(r => r[0] === 'Learn a technique'), 99 + i]; rows[a].push([j, i, t]); });
   const entry = (k, n, c, img) => `<button data-t="${k}"><img src="${img}" alt="" loading="lazy" decoding="async"><b>${n}</b> <small>${c}</small></button>`, drawer = (n, L) => `<section class="drawer"><h3>${n}</h3><div class="row">${L}</div></section>`;
-  $('tiles').innerHTML = '<div class="makers">' + entry('flower', 'Flower scene', 'Plant your own flowers', 'covers/flower-scene.webp') + entry('own', 'Make a scene', 'Put anything anywhere', 'covers/own-scene.webp') + entry('comic', 'Comic strip', 'With speech bubbles', 'covers/comic-strip.webp') + entry('card', 'Card maker', 'Write it, then print it', 'covers/card.webp') + entry('fav', 'Favorites', 'Everything with a heart', 'covers/favorites.webp') + entry('mix', 'Random scene', 'A new one every time', 'scene-cover.webp') + entry('mine', 'My pictures', 'Import your own', 'mine-cover.webp') + entry('any', 'Surprise me', 'Any one of them', 'built/cover-dragons-and-unicorns.svg') + '</div>' + rows.map((L, a) => drawer(INDEX[a][0], L.sort((p, q) => p[0] - q[0]).map(([, i, t]) => entry(i, t.name, t.n.toLocaleString(), 'built/' + t.cover)).join(''))).join('');
+  $('tiles').innerHTML = '<div class="makers">' + entry('flower', 'Flower scene', 'Plant your own flowers', 'covers/flower-scene.webp') + entry('own', 'Make a scene', 'Put anything anywhere', 'covers/own-scene.webp') + entry('comic', 'Comic strip', 'With speech bubbles', 'covers/comic-strip.webp') + entry('card', 'Card maker', 'Write it, then print it', 'covers/card.webp') + entry('fav', 'Favorites', 'Everything with a heart', 'covers/favorites.webp') + entry('mix', 'Random scene', 'A new one every time', 'scene-cover.webp') + entry('mine', 'My pictures', 'Import your own', 'mine-cover.webp') + entry('any', 'Surprise me', 'Any one of them', 'built/cover-dragons-and-unicorns.svg') + '</div>' + rows.map((L, a) => drawer(INDEX[a][0], L.sort((p, q) => p[0] - q[0]).map(([, i, t]) => entry(i, t.name, t.n.toLocaleString('en-US'), 'built/' + t.cover)).join(''))).join('');
 }
 /* the last tile is the visitor's own: imported pictures and the ones in the folder my-pictures */
 const MINE = SHELF.push({ name: 'My pictures', n: 0 }) - 1, FAV = SHELF.push({ name: 'Favorites', n: 0 }) - 1;
@@ -302,7 +302,7 @@ function filter() {
     L.sort((a, b) => a.z - b.z || a.n.length - b.n.length); } else near = ''; }
   wall.L = L; wall.live.forEach(b => { b.job?.drop(); b.remove(); }); wall.live.clear(); empty(!front && !L.length && !!ITEMS.length, q, lv); const n = L.reduce((a, f) => a + suits(f, lv).length, 0);
   $('pick').textContent = pack >= 0 ? SHELF[pack].name : q ? `Found for “${$('q').value.trim()}”` : lv ? `${LEVEL[lv]} drawings` : 'All the drawings';
-  const ok = L.reduce((a, f) => a + suits(f, lv).filter(v => done.has(keyOf(f, v))).length, 0); $('prog').textContent = front ? '' : near && near !== q.replace(/\s+/g, '') ? `Nothing has all of those words. Here ${n === 1 ? 'is' : 'are'} ${n.toLocaleString()} for “${near}”` : !G.length ? 'Getting the list of drawings…' : `${n.toLocaleString()} drawing${n === 1 ? '' : 's'}${ok ? `, ${ok} finished` : ''}`; quick.show(front, L, q, lv); lay();
+  const ok = L.reduce((a, f) => a + suits(f, lv).filter(v => done.has(keyOf(f, v))).length, 0); $('prog').textContent = front ? '' : near && near !== q.replace(/\s+/g, '') ? `Nothing has all of those words. Here ${n === 1 ? 'is' : 'are'} ${n.toLocaleString('en-US')} for “${near}”` : !G.length ? 'Getting the list of drawings…' : `${n.toLocaleString('en-US')} drawing${n === 1 ? '' : 's'}${ok ? `, ${ok} finished` : ''}`; quick.show(front, L, q, lv); lay();
 }
 /* nothing to show: say why, and offer the way out */
 function empty(on, q, lv) {
@@ -390,7 +390,7 @@ const hints = f => { const T = wordsOf(f), H = $('tags'); H.hidden = !T.length; 
 $('q').addEventListener('focus', tagsNow);
 
 /* ---------- the flipbook at the top. The moving picture shows a page of every kind; this flips through every single drawing, live ---------- */
-const FLIPSAY = `Every one of the ${TOTAL.toLocaleString()} drawings, or just one category.`; $('flipSay').textContent = FLIPSAY;
+const FLIPSAY = `Every one of the ${TOTAL.toLocaleString('en-US')} drawings, or just one category.`; $('flipSay').textContent = FLIPSAY;
 const flip = (() => {
   let over = false, P = [], at = 0, on = false, held = false, desk = null, X = null, born = 0, raf = 0, air = [], shown = null, blank = false, opening = false, dirty = true, seen = true, bin = [], S = 0; const sharp = () => Math.min(4, Math.max(1.5, ($('book').clientWidth || 640) * BIG.small() / FLIP.W)), pics = new Map();
   /* old pages give their memory back as soon as they are neither on the book nor in the air */
@@ -399,7 +399,7 @@ const flip = (() => {
   const get = i => { let q = pics.get(i); if (q) return q; const [f, v] = P[i], wide = f.k === 'animal' || f.k === 'scene'; q = { im: null }; const px = Math.round(Math.min(2.5, Math.max(1, S / 1.5)) * 100); q.job = crew.ask({ job: 'thumb', r: refOf(f, v), w: px * (wide ? 5 : 4), h: px * (wide ? 4 : 5), lead: lead && !over }, () => -5e6 + Math.max(0, i - at)); q.job.then(im => { if (q.gone) free(im); else q.im = im; }, () => q.im = false); pics.set(i, q); return q; };
   const ahead = () => { for (let i = at; i < Math.min(P.length, at + 14); i++) get(i); for (const [i, q] of pics) if (i < at - 4 || i > at + 16) { toss(q); pics.delete(i); } sweep(); };
   const paintBook = now => { X.setTransform(S, 0, 0, S, 0, 0); X.drawImage(desk, 0, 0, FLIP.W, FLIP.H); FLIP.book(X, shown, air.map(a => [a.im, Math.min(1, (now - a.t) / a.d)]), at / Math.max(1, P.length - 1)); };
-  const tell = () => { $('flipName').textContent = label(at); $('flipSay').textContent = `Page ${(at + 1).toLocaleString()} of ${P.length.toLocaleString()}${$('flipCat').value === '' ? '' : `, ${SHELF[+$('flipCat').value].name}`}`; $('flipAt').value = at; $('flipAt').setAttribute('aria-valuetext', label(at)); };
+  const tell = () => { $('flipName').textContent = label(at); $('flipSay').textContent = `Page ${(at + 1).toLocaleString('en-US')} of ${P.length.toLocaleString('en-US')}${$('flipCat').value === '' ? '' : `, ${SHELF[+$('flipCat').value].name}`}`; $('flipAt').value = at; $('flipAt').setAttribute('aria-valuetext', label(at)); };
   /* the book is painted only when something on it moves, and never while it is off the screen. When nothing can change the loop stops */
   const run = () => { if (on && seen && !raf) raf = requestAnimationFrame(tick); }, stir = () => { dirty = true; run(); };
   const tick = now => {
@@ -429,7 +429,7 @@ const flip = (() => {
     hold(v = !held) { held = v; $('flipPause').textContent = held ? 'Play' : 'Pause'; born = 0; if (!held && at > 0 && at >= P.length - 1) jump(0); /* played to the end: start again from the front */ stir(); }, jump, here: () => P[at]
   };
 })();
-SHELF.forEach((t, i) => { if (i !== MINE && i !== FAV) $('flipCat').add(new Option(`${t.name} (${t.n.toLocaleString()})`, i)); });
+SHELF.forEach((t, i) => { if (i !== MINE && i !== FAV) $('flipCat').add(new Option(`${t.name} (${t.n.toLocaleString('en-US')})`, i)); });
 $('flipCat').onchange = async e => { await listed; const c = e.target.value, S = $('flipSub'), L = c === '' ? [] : G.map((g, i) => [g, i]).filter(([g]) => g.t === +c); S.innerHTML = ''; S.add(new Option('All of them', '')); L.forEach(([g, i]) => S.add(new Option(g.s, i))); S.hidden = L.length < 2; flip.pick(); }; $('flipSub').onchange = () => flip.pick();
 $('flipGo').onclick = $('flipGif').onclick = () => flip.open(); $('flipShut').onclick = () => flip.shut(); $('flipPause').onclick = () => flip.hold(); $('flipLive').onclick = () => flip.hold(); $('flipAt').oninput = e => flip.jump(+e.target.value);
 $('flipDraw').onclick = () => { const [f, v] = flip.here(); flip.hold(true); ctx = null; open(f, v); };
@@ -457,7 +457,7 @@ const row = t => t === FAV ? from() : ITEMS.filter(f => f.t === t), listOf = () 
 const best = f => { const V = suits(f, ''), v = V.find(v => !done.has(keyOf(f, v))); return v ?? 0; };
 async function beside(d) { if (!item) return; await listed; let q = listOf(); if (!q) return; const i = q.L.findIndex(f => f.id === item.id); let j = i + d; if (q.t >= 0 && (j < 0 || j >= q.L.length)) { let k = ORDER.indexOf(q.t), L; do { k = (k + d + ORDER.length) % ORDER.length; L = row(ORDER[k]); } while (!L.length); return open(d > 0 ? L[0] : L[L.length - 1], 0); } j = (j + q.L.length) % q.L.length; if (q.L[j]) open(q.L[j], best(q.L[j])); }
 $('prevD').onclick = () => beside(-1); $('nextD').onclick = () => beside(1);
-const whereAmI = () => { if (!item) return; const q = G.length ? listOf() : null, i = q ? q.L.findIndex(f => f.id === item.id) : -1; $('hereName').textContent = item.n; $('hereIn').textContent = q ? `${q.name}, ${(i + 1).toLocaleString()} of ${q.L.length.toLocaleString()}` : ''; for (const k of ['prevD', 'nextD']) $(k).disabled = !!q && q.L.length < 2 && !(q.t >= 0); };
+const whereAmI = () => { if (!item) return; const q = G.length ? listOf() : null, i = q ? q.L.findIndex(f => f.id === item.id) : -1; $('hereName').textContent = item.n; $('hereIn').textContent = q ? `${q.name}, ${(i + 1).toLocaleString('en-US')} of ${q.L.length.toLocaleString('en-US')}` : ''; for (const k of ['prevD', 'nextD']) $(k).disabled = !!q && q.L.length < 2 && !(q.t >= 0); };
 addEventListener('hashchange', async () => { if (!item && !draw && location.hash.length > 1 && !/^#(gallery|quick-gallery)$/.test(location.hash)) { place.go('view', undefined, false); return start(null, true); } if (/^#mix-/.test(location.hash)) { try { await mixer(); } catch { return told(OFFLINE); } } if (/^#(mine|pic)-/.test(location.hash)) await mineReady; await listed; for (let i = 0; !item && i < 200; i++) await new Promise(ok => setTimeout(ok, 50)); /* the first drawing is still on its way */ const r = find(location.hash.slice(1)); if (!r || !item) return; if (keyOf(...r) !== keyOf(item, view)) { ctx = null; load(...r, 1, true); } place.go('view', undefined, false); });
 
 /* ---------- your own pictures: turned into lines on this device, and never sent anywhere ---------- */

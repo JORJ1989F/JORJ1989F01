@@ -115,7 +115,7 @@ function split(items, deep = 0, said = plainly(items)) {
 /* ---------- what is on the page. kit is what harmony.js lends: its helpers, its lists and the way into a lesson ---------- */
 function start(kit) {
   const { $, crew, SHELF, MINE, esc } = kit, box = $('quick'), kept = new Map(), made = new Map(), few = Math.min(screen.width, screen.height) < 700; let rows = [], now = null, wide = 6, two = true, spot = null, last = null;
-  const num = n => n.toLocaleString(), count = (n, w) => `${num(n)} ${w}${n === 1 ? '' : 's'}`, label = g => { const t = SHELF[g.t].name, s = g.s || g.g; return upper(s.startsWith(t + ': ') ? s.slice(t.length + 2) : s); };
+  const num = n => n.toLocaleString('en-US'), count = (n, w) => `${num(n)} ${w}${n === 1 ? '' : 's'}`, label = g => { const t = SHELF[g.t].name, s = g.s || g.g; return upper(s.startsWith(t + ': ') ? s.slice(t.length + 2) : s); };
   const topics = () => { const at = new Map(SHELF.map((t, i) => [t.name, i])), T = TOPICS.map(([n, L]) => [n, L.split('|').filter(x => at.has(x)).map(x => { const i = at.get(x); at.delete(x); return i; })]).filter(([, L]) => L.length); SHELF.forEach(t => t.cover || at.delete(t.name)); /* the visitor's own pictures and favorites are under Make your own */ if (at.size) T.push(['More drawings', [...at.values()]]); return T; };
   const order = () => topics().flatMap(([, L]) => L);
 

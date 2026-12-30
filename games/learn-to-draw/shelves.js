@@ -9,10 +9,10 @@ const SHELVES = api => {
   /* the list of categories, in the order of the gallery. A search or a small group that the drawing was opened from stands above them */
   let now = null;
   function names() {
-    const at = new Map(SHELF.map((s, i) => [s.name, i])), one = (i, img) => `<button data-t="${i}"><img src="${img}" alt="" loading="lazy" decoding="async"><span>${esc(SHELF[i].name)}</span><small>${(i === FAV || i === MINE ? row(i).length : SHELF[i].n).toLocaleString()}</small></button>`, opt = i => `<option value="${i}">${esc(SHELF[i].name)}</option>`;
+    const at = new Map(SHELF.map((s, i) => [s.name, i])), one = (i, img) => `<button data-t="${i}"><img src="${img}" alt="" loading="lazy" decoding="async"><span>${esc(SHELF[i].name)}</span><small>${(i === FAV || i === MINE ? row(i).length : SHELF[i].n).toLocaleString('en-US')}</small></button>`, opt = i => `<option value="${i}">${esc(SHELF[i].name)}</option>`;
     const G1 = INDEX.map(([n, l]) => [n, l.split('|').map(x => at.get(x)).filter(i => i !== undefined)]), rest = ORDER.filter(i => i !== MINE && !G1.some(([, l]) => l.includes(i))), own = [FAV, MINE].filter(i => row(i).length); if (rest.length) G1.push(['More', rest]);
     const mine = now && !(now.t >= 0) ? now : null;
-    C.innerHTML = (mine ? `<h3>Where you came from</h3><button data-t="ctx"><i></i><span>${esc(mine.name)}</span><small>${mine.L.length.toLocaleString()}</small></button>` : '') + (own.length ? '<h3>Yours</h3>' + own.map(i => one(i, i === FAV ? 'covers/favorites.webp' : 'mine-cover.webp')).join('') : '') + G1.map(([n, l]) => `<h3>${esc(n)}</h3>${l.map(i => one(i, 'built/' + SHELF[i].cover)).join('')}`).join('');
+    C.innerHTML = (mine ? `<h3>Where you came from</h3><button data-t="ctx"><i></i><span>${esc(mine.name)}</span><small>${mine.L.length.toLocaleString('en-US')}</small></button>` : '') + (own.length ? '<h3>Yours</h3>' + own.map(i => one(i, i === FAV ? 'covers/favorites.webp' : 'mine-cover.webp')).join('') : '') + G1.map(([n, l]) => `<h3>${esc(n)}</h3>${l.map(i => one(i, 'built/' + SHELF[i].cover)).join('')}`).join('');
     S.innerHTML = (mine ? `<option value="ctx">${esc(mine.name)}</option>` : '') + own.map(opt).join('') + G1.map(([n, l]) => `<optgroup label="${esc(n)}">${l.map(opt).join('')}</optgroup>`).join('');
   }
   async function show() {

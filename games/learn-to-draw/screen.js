@@ -6,15 +6,17 @@
    BIG.dots(most)  how many dots of the screen lie on one of those sizes: how sharp a canvas has to be
    Load it after the styles and before every other script of the app. Produced by Jack Orville Rose Jr */
 const BIG = (() => {
-  const W = 1920, H = 1080, root = document.documentElement, framed = (() => { try { return self !== top; } catch { return true; } })(), kept = new Map(), asked = new Set(), real = window.matchMedia.bind(window); let z = 1, watching = false;
+  const W = 1920, H = 1080, root = document.documentElement, framed = (() => { try { return self !== top; } catch { return true; } })(), kept = new Map(), asked = new Set(), real = window.matchMedia.bind(window); let z = 1, per = 1, watching = false;
   /* the window from outside, so that the visitor can still zoom in and out with the browser */
   const want = () => { const w = (!framed && outerWidth) || innerWidth, h = (!framed && outerHeight) || innerHeight, k = Math.min(w / W, h / H); return k < 1.08 || !CSS.supports('zoom', '2') ? 1 : Math.round(Math.min(k, 4) * 1000) / 1000; };
   /* the styles say at which width something changes, and use parts of the window's width and height. Both have to know about z */
-  const media = s => s.replace(/((?:min|max)-(?:device-)?(?:width|height)\s*:\s*)([\d.]+)px/g, (m, a, n) => `${a}${Math.round(n * z * 100) / 100}px`), units = s => s.replace(/(-?[\d.]+)([sld]?v(?:w|h|min|max))\b/g, (m, n, u) => `calc(${n}${u}/${z})`), has = /[\d.](?:[sld]?v(?:w|h|min|max))\b/;
+  const media = s => s.replace(/((?:min|max)-(?:device-)?(?:width|height)\s*:\s*)([\d.]+)px/g, (m, a, n) => `${a}${Math.round(n * z * 100) / 100}px`), units = s => s.replace(/(-?[\d.]+)([sld]?v(?:w|h|min|max))\b/g, (m, n, u) => `calc(${n}${u}/${per})`), has = /[\d.](?:[sld]?v(?:w|h|min|max))\b/;
+  /* 100vw grows with the page in Chrome, and does not in Safari. So it is measured, not guessed */
+  const measure = () => { if (z === 1) return 1; const e = document.createElement('i'); e.style.cssText = 'position:absolute;visibility:hidden;width:100vw'; root.append(e); const v = e.offsetWidth * z / innerWidth; e.remove(); return !v || Math.abs(v - 1) < .03 ? 1 : v; };
   const rules = L => { for (const r of L) { const o = kept.get(r); if (r.media && r.cssRules && /px/.test(o || r.media.mediaText)) { if (!o) kept.set(r, r.media.mediaText); r.media.mediaText = media(o || r.media.mediaText); } else if (r.style && (o || has.test(r.style.cssText))) { if (!o) kept.set(r, r.style.cssText); r.style.cssText = units(o || r.style.cssText); } if (r.cssRules) rules(r.cssRules); } };
   const sheets = () => { for (const s of document.styleSheets) try { rules(s.cssRules); } catch { /* styles from somewhere else */ } };
   function size() {
-    const k = want(); if (k === z) return; z = k; root.style.zoom = z === 1 ? '' : z; root.style.setProperty('--z', z); sheets();
+    const k = want(); if (k === z) return; z = k; root.style.zoom = z === 1 ? '' : z; root.style.setProperty('--z', z); per = measure(); sheets();
     if (!watching) { watching = true; new MutationObserver(M => { for (const m of M) for (const n of m.addedNodes) if (n.tagName === 'STYLE') sheets(); else if (n.tagName === 'LINK') n.addEventListener('load', sheets); }).observe(document.head, { childList: true }); }
     asked.forEach(q => q.look());
   }
