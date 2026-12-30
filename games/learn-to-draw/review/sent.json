@@ -2,14 +2,16 @@
  "about": "Every set of drawings and where its review stands. Mark a set \"sent for review\" and push BEFORE looking it over. Leave the sets that somebody else has marked. The rules are in ../README.md.",
  "sets": {
   "3d-shapes": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "ancient-art-styles": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "animals": {
    "status": "reviewed",
@@ -19,9 +21,10 @@
    "note": "penguins had an empty patch of colour: mended"
   },
   "art-styles": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "astronomy-drawings": {
    "status": "reviewed",
@@ -43,9 +46,10 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "blind-contour": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "buildings": {
    "status": "reviewed",
@@ -55,14 +59,16 @@
    "note": "nothing to mend"
   },
   "burnishing": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "calligraphic-line": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "campfires": {
    "status": "reviewed",
@@ -137,9 +143,10 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "cartoon-skulls": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "cat-line-drawings": {
    "status": "reviewed",
@@ -167,9 +174,10 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "chiaroscuro": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "christian-drawings": {
    "status": "reviewed",
@@ -185,9 +193,10 @@
    "note": "nothing to mend"
   },
   "circulism-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "cityscapes": {
    "status": "reviewed",
@@ -204,14 +213,16 @@
    "note": "nothing to mend"
   },
   "construction-drawing": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "contour-hatching-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "country-flags-1": {
    "status": "reviewed",
@@ -250,19 +261,22 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "cross-contour": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "cross-hatching": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "dashing": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "dinosaurs": {
    "status": "reviewed",
@@ -298,14 +312,16 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "empire-art-styles": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "envelope-method": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "everyone": {
    "status": "reviewed",
@@ -334,9 +350,10 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "feathering": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "fish": {
    "status": "reviewed",
@@ -346,9 +363,10 @@
    "note": "nothing to mend"
   },
   "five-line-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "flowers": {
    "status": "reviewed",
@@ -365,9 +383,10 @@
    "note": "nothing to mend"
   },
   "foreshortening": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "forest-drawings": {
    "status": "reviewed",
@@ -376,9 +395,10 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "frottage": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "fruit-and-veg": {
    "status": "reviewed",
@@ -412,14 +432,16 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "funnier": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "funny": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "geography-drawings": {
    "status": "reviewed",
@@ -428,14 +450,16 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "gesture": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "goldpoint": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "goofy-sea": {
    "status": "reviewed",
@@ -445,9 +469,10 @@
    "note": "nothing to mend"
   },
   "gradation": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "graffiti-1": {
    "status": "reviewed",
@@ -474,9 +499,10 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "grid-method": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "halloween": {
    "status": "reviewed",
@@ -486,9 +512,10 @@
    "note": "nothing to mend"
   },
   "hatching": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "heart-mandalas": {
    "status": "reviewed",
@@ -504,9 +531,10 @@
    "note": "nothing to mend"
   },
   "heightening-with-white": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "hippy-drawings": {
    "status": "reviewed",
@@ -522,19 +550,22 @@
    "note": "nothing to mend"
   },
   "implied-line": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "indented-line": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "ink-wash": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "instruments": {
    "status": "reviewed",
@@ -558,9 +589,10 @@
    "note": "nothing to mend"
   },
   "layering": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "leaves": {
    "status": "reviewed",
@@ -570,14 +602,16 @@
    "note": "thin twigs and palm leaves had lines so thick that the green was gone: mended"
   },
   "lifting-out": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "line-and-wash": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "line-art-1": {
    "status": "reviewed",
@@ -736,14 +770,16 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "line-weight": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "lost-and-found-edges": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "mandalas": {
    "status": "reviewed",
@@ -752,19 +788,22 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "mass-drawing": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "modern-art-styles": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "modified-contour": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "monsters": {
    "status": "reviewed",
@@ -844,19 +883,22 @@
    "note": "nothing to mend"
   },
   "negative-space-drawing": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "nineteenth-century-styles": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "notan-study": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "ocean-drawings": {
    "status": "reviewed",
@@ -865,14 +907,16 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "pen-flicking": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "perspective-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "physics-drawings": {
    "status": "reviewed",
@@ -922,9 +966,10 @@
    "note": "nothing to mend"
   },
   "powder-shading": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "psychedelic": {
    "status": "reviewed",
@@ -939,9 +984,10 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "reductive-drawing": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "relaxing-drawings": {
    "status": "reviewed",
@@ -950,9 +996,10 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "renaissance-art-styles": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "river-scenes": {
    "status": "reviewed",
@@ -968,14 +1015,16 @@
    "note": "nothing to mend"
   },
   "scribble-shading": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "scumbling": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "shapes-2d-1": {
    "status": "reviewed",
@@ -1067,19 +1116,22 @@
    "note": "nothing to mend"
   },
   "side-shading": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "sighting": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "silverpoint": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "simple": {
    "status": "reviewed",
@@ -1089,9 +1141,10 @@
    "note": "nothing to mend"
   },
   "smudging": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "space": {
    "status": "reviewed",
@@ -1133,39 +1186,46 @@
    "note": "nothing to mend"
   },
   "stick-house": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "stick-kitchen": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "stick-outdoors": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "stick-pets": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "stick-sports": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "stippling": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "stump-blending": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "summer-drawings": {
    "status": "reviewed",
@@ -1470,34 +1530,40 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "technical-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "technique-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "three-line-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "tick-hatching": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "tilted-contour": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "tonal-ground-drawing": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "tools": {
    "status": "reviewed",
@@ -1521,24 +1587,28 @@
    "note": "nothing to mend"
   },
   "tribal-symbols": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "trois-crayons": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "two-line-drawings": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "underdrawing": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "us-states-1": {
    "status": "reviewed",
@@ -1559,9 +1629,10 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "value-blocking": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "vehicles": {
    "status": "reviewed",
@@ -1621,9 +1692,10 @@
    "reviewed": "2026-12-29 21:39 ET"
   },
   "woven-hatching": {
-   "status": "sent for review",
+   "status": "reviewed",
    "by": "harmony-qa-c41d",
-   "sent": "2026-12-29 21:26 ET"
+   "sent": "2026-12-29 21:26 ET",
+   "reviewed": "2026-12-29 22:02 ET"
   },
   "ten-strokes": {
    "status": "reviewed",
