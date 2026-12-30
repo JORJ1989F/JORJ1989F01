@@ -231,6 +231,7 @@ function lay() {
 let due = 0; const look = () => { if (!due) due = requestAnimationFrame(() => { due = 0; cards(); }); };
 addEventListener('scroll', look, { passive: true }); addEventListener('resize', look);
 function cards() {
+  if ($('wall').hidden) return;   /* the Quick Gallery is showing instead */
   const { L, cols, w, h, gap, th } = wall, el = $('wall'); if (!w || !L.length) { wall.live.forEach(b => { b.job?.drop(); b.remove(); }); wall.live.clear(); el.style.height = 0; return; }
   const H = h + gap; el.style.height = `${Math.ceil(L.length / cols) * H - gap}px`; const top = -el.getBoundingClientRect().top, V = innerHeight, a = Math.max(0, Math.floor((top - V * .7) / H)) * cols, z = Math.min(L.length, Math.ceil((top + V * 1.8) / H) * cols), want = new Set(); wall.mid = (top + V / 2) / H;
   for (let i = a; i < z; i++) want.add(L[i].id); wall.live.forEach((b, id) => { if (!want.has(id) && b !== document.activeElement) { b.job?.drop(); b.remove(); wall.live.delete(id); } });
@@ -268,7 +269,7 @@ function filter() {
     L.sort((a, b) => a.z - b.z || a.n.length - b.n.length); } else near = ''; }
   wall.L = L; wall.live.forEach(b => { b.job?.drop(); b.remove(); }); wall.live.clear(); empty(!front && !L.length && !!ITEMS.length, q, lv); const n = L.reduce((a, f) => a + suits(f, lv).length, 0);
   $('pick').textContent = pack >= 0 ? SHELF[pack].name : q ? `Found for “${$('q').value.trim()}”` : lv ? `${LEVEL[lv]} drawings` : 'All the drawings';
-  const ok = L.reduce((a, f) => a + suits(f, lv).filter(v => done.has(keyOf(f, v))).length, 0); $('prog').textContent = front ? '' : near && near !== q.replace(/\s+/g, '') ? `Nothing has all of those words. Here ${n === 1 ? 'is' : 'are'} ${n.toLocaleString()} for “${near}”` : !G.length ? 'Getting the list of drawings…' : `${n.toLocaleString()} drawing${n === 1 ? '' : 's'}${ok ? `, ${ok} finished` : ''}`; lay();
+  const ok = L.reduce((a, f) => a + suits(f, lv).filter(v => done.has(keyOf(f, v))).length, 0); $('prog').textContent = front ? '' : near && near !== q.replace(/\s+/g, '') ? `Nothing has all of those words. Here ${n === 1 ? 'is' : 'are'} ${n.toLocaleString()} for “${near}”` : !G.length ? 'Getting the list of drawings…' : `${n.toLocaleString()} drawing${n === 1 ? '' : 's'}${ok ? `, ${ok} finished` : ''}`; quick.show(front, L, q, lv); lay();
 }
 /* nothing to show: say why, and offer the way out */
 function empty(on, q, lv) {
@@ -291,7 +292,7 @@ $('groups').onclick = e => { const b = e.target.closest('button'); if (!b) retur
 $('back').onclick = () => { $('level').value = ''; enter(-1); }; let typing = 0; const sift = () => { clearTimeout(typing); filter(); const g = $('find').getBoundingClientRect().top; if (g < 4) $('gallery').scrollIntoView(); }; $('level').onchange = sift; $('q').oninput = () => { clearTimeout(typing); typing = setTimeout(sift, 120); };
 $('wall').onclick = e => { const b = e.target.closest('button'); if (b && e.target.closest('.heart')) return love(b.f); if (b && choosing) return pickOne(b.f); if (b) { const V = suits(b.f, $('level').value), v = V.find(v => !done.has(keyOf(b.f, v))); open(b.f, v ?? V[0] ?? 0); } };
 let hoping = false; const surprise = async () => { if (!G.length) { if (hoping) return; hoping = true; told('Getting the list of drawings…'); await listed; hoping = false; told(''); } const L = (wall.L.length > 1 && !$('wall').hidden && scrollY > $('top').offsetHeight * .7 ? wall.L : ITEMS).filter(f => f !== item && !f.own && !f.made); if (!L.length) return; /* pick a pack first, so the big alphabets do not take over */ const T = [...new Set(L.map(f => f.t))], t = T[Math.floor(Math.random() * T.length)], P = L.filter(f => f.t === t), f = P[Math.floor(Math.random() * P.length)]; open(f, f.k === 'animal' ? Math.floor(Math.random() * 5) : 0); };
-$('lucky').onclick = surprise; document.querySelector('.browse').onclick = e => { e.preventDefault(); if (picked()) { $('level').value = ''; enter(-1); } $('gallery').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); };
+$('lucky').onclick = surprise; document.querySelector('.browse').onclick = e => { e.preventDefault(); quick.set(false); if (picked()) { $('level').value = ''; enter(-1); } $('gallery').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); };
 
 /* ---------- scenes: things that belong together, on a background that suits them ---------- */
 const mixer = (() => { let p; return () => p || (p = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'scene.js'; const come = s.onload = () => { $('theme').innerHTML = '<option value="">Any theme</option>' + SCENE.themes.map(t => `<option value="${t.id}">${t.name}</option>`).join(''); $('theme').value = item?.mix?.wish || ''; ok(SCENE); }; s.onerror = () => { p = null; s.remove(); no(Error('scene.js did not load')); }; typeof SCENE === 'object' ? come() : document.head.append(s); })); })();
@@ -382,6 +383,23 @@ const boxOf = (name, mode, fn) => new Promise(ok => { try { const q = indexedDB.
 const box = (mode, fn) => boxOf('harmony-pictures', mode, fn);
 const save = f => box('readwrite', s => s.put({ id: f.id, n: f.n, detail: f.detail, blob: f.blob }));
 const fetched = {}, extra = src => fetched[src] || (fetched[src] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { delete fetched[src]; s.remove(); no(Error(src + ' did not load')); }; document.head.append(s); }));
+/* ---------- the Quick Gallery: the same drawings in small groups that are easy to skim. quick-gallery.js makes it and is fetched the first time it is wanted.
+   Everything that chooses drawings (a category, the search, the difficulty) works in it as it does in the big gallery, because filter() hands it the same list ---------- */
+const quick = {
+  on: store.get('quick', false) === true, view: null, coming: null,
+  show(front, L, q, lv) {
+    $('gallery').classList.toggle('quick', this.on); $('asBig').setAttribute('aria-pressed', !this.on); $('asQuick').setAttribute('aria-pressed', this.on); $('quick').hidden = !this.on; $('wall').hidden = this.on; if (!this.on) return this.view?.hide(); $('tiles').hidden = true;
+    if (this.view) return this.view.show({ front, L, pack, q, lv, near: !!near });
+    this.coming = this.coming || extra('quick-gallery.js').then(() => { this.view = QUICK.start({ $, crew, SHELF, MINE, esc, canvas, enter, done, keysOf, G: () => G, item: () => item, favs, chosen, choosing: () => choosing, thumb: (f, w, h, rank) => { const ask = () => crew.ask({ job: 'thumb', r: refOf(f), w, h }, rank); return f.own ? slowly(f, ask, rank) : f.mix?.placed ? Object.assign(whole(f).then(ask), { drop() { } }) : ask(); }, take: f => { if (choosing) return pickOne(f); const V = suits(f, $('level').value), v = V.find(v => !done.has(keyOf(f, v))); open(f, v ?? V[0] ?? 0); } }); filter(); }, e => { console.warn(e); this.coming = null; this.set(false); told(OFFLINE); });
+  },
+  set(on) { if (on === this.on) return; this.on = on; store.set('quick', on); group = ''; subs(); filter(); },
+  /* the link at the top: back to the small group a drawing was opened from, or else to the front page of the Quick Gallery */
+  go() { if (this.on && this.view?.back()) return; const was = this.on; this.set(true); if (!was) { $('level').value = ''; enter(-1); } else $('gallery').scrollIntoView(); }
+};
+$('asBig').onclick = () => quick.set(false); $('asQuick').onclick = () => quick.set(true); $('quickGo').onclick = e => { e.preventDefault(); quick.go(); };
+/* the address index.html#quick-gallery opens it straight away */
+const quickly = () => { if (location.hash !== '#quick-gallery') return; try { history.replaceState(null, '', location.pathname + location.search); } catch { } quick.go(); /* the lesson above is still growing while the page loads */ let moved = false; const mine = () => { moved = true; }, L = ['wheel', 'touchstart', 'pointerdown', 'keydown']; L.forEach(k => addEventListener(k, mine, { once: true, passive: true })); const still = new ResizeObserver(() => { if (!moved) $('gallery').scrollIntoView(); }); still.observe($('gallery').previousElementSibling); setTimeout(() => still.disconnect(), 5000); }; addEventListener('hashchange', quickly);
+if (quick.on) filter(); quickly();
 /* any picture file to a canvas of 640 at most */
 async function openPicture(blob, name) {
   if (blob.size > 2e8) throw Error('too big');

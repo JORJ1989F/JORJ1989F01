@@ -3,7 +3,7 @@
      To add drawings: put your file in this folder, then run "node build.js". It gets its own tile by itself. Do not add script tags here. README.md has the details. -->
 <html lang="en">
 <head>
-<meta charset="utf-8"><script src="kit/gamekit.js" data-game="learn-to-draw" data-kind="app" data-levels="open" data-esc="1"></script><script src="../shared/stamp.js" data-updated="2026-12-29 22:47 ET" defer></script>
+<meta charset="utf-8"><script src="kit/gamekit.js" data-game="learn-to-draw" data-kind="app" data-levels="open" data-esc="1"></script><script src="../shared/stamp.js" data-updated="2026-12-29 22:48 ET" defer></script>
 <script src="kit/hubpad.js" data-app="learn-to-draw"></script>
 <!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Produced by Jack Orville Rose Jr"><meta name="theme-color" content="#ffffff">
@@ -141,6 +141,22 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:14px}
 }
 /* a phone on its side: the whole sheet of paper has to fit */
 @media(max-height:520px) and (min-width:560px){#lesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start;gap:var(--s3) var(--s4);padding-block:20px 0;min-height:0}#pad,#pad:has(.wide){min-width:0;margin-inline:auto}#pad{width:min(100%,calc((100svh - 92px)*.8))}#pad:has(.wide){width:min(100%,calc((100svh - 92px)*1.25))}#panel{padding-top:0}#now{margin-top:var(--s2);min-height:112px}#say{font-size:26px}#say.long{font-size:20px}}
+/* The Quick Gallery: small groups that are easy to skim. The front page is an index, one line for each topic; a category is a list of small groups, each with its name and one line of pictures */
+#looks{display:flex;gap:0 var(--s4);margin-left:auto}#looks .btn{font-size:16px;font-weight:400}#looks .btn::before{content:none}#looks svg{flex:none;width:34px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6}#looks [aria-pressed=true]{font-weight:700;text-decoration:underline 4px var(--graphite)}
+.quick #groups .btn:not(.main){display:none}
+.qindex{margin-top:var(--s4);border-bottom:1px solid var(--rule)}.qindex section{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 var(--s4);padding-block:var(--s3);border-top:1px solid var(--rule)}.qindex h3{font-size:var(--t-body);line-height:1.25;padding-top:var(--s2)}
+.qindex section>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:var(--s3)}.qindex button{display:flex;flex-direction:column;padding:0;border:0;background:none;text-align:left}.qindex img{width:100%;height:68px;object-fit:contain;object-position:left bottom;margin-bottom:var(--s1)}.qindex button span{line-height:1.2;overflow-wrap:break-word}.qindex b{font-size:15px}.qindex small{font-size:14px;color:var(--soft)}.qindex button:hover b,.qend button:hover b,.qjump button:hover b{text-decoration:underline 2px;text-underline-offset:4px}
+.qpart{font-size:var(--t-mid);margin-top:var(--s5);padding-bottom:var(--s2);border-bottom:2px solid var(--graphite);scroll-margin-top:84px}.qpart:focus{outline:none}.qpart small,.qg h4 small{font-size:14px;font-weight:400;color:var(--soft);white-space:nowrap}
+.qgrid{display:grid;grid-auto-flow:dense;gap:var(--s4) 48px;margin-top:var(--s3)}.two .qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.qg.out{grid-column:1/-1}.qg{scroll-margin-top:84px}
+.qg h4{display:flex;align-items:baseline;gap:var(--s2);margin:0;min-height:30px;font-size:var(--t-body);line-height:1.25}.qg h4 span{flex:0 1 auto}.qg h4 i{flex:1 1 0;overflow:hidden;font-size:15px;font-style:normal;font-weight:400;text-align:right;text-overflow:ellipsis;white-space:nowrap}.qless{min-height:0!important;font-size:15px}
+.qs{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:var(--s2)}.two .out .qs{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.qc,.qmore{position:relative;aspect-ratio:1;width:100%;padding:0;border:0;background:none}.qc canvas,.qjump canvas{display:block;width:100%;height:100%}.qc:empty{background:linear-gradient(var(--blue),var(--blue)) center/1px 50% no-repeat,linear-gradient(var(--blue),var(--blue)) center/50% 1px no-repeat;opacity:.55}.qc:hover{box-shadow:0 0 0 2px var(--graphite)}.qc.here{box-shadow:0 0 0 3px var(--pop)}
+.qc.ok::after{content:"";position:absolute;right:0;top:0;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 13l5.5 6.5L20 4' fill='none' stroke='%23fdfdfb' stroke-width='7'/%3E%3Cpath d='M4 13l5.5 6.5L20 4' fill='none' stroke='%232b2e31' stroke-width='3.4'/%3E%3C/svg%3E")}
+.qc.fav::before{content:"";position:absolute;left:0;top:0;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.5C5 15 2.500 11.800 2.800 8.300 3.100 5.200 6 3.400 8.600 4.100 10.300 4.500 11.400 5.800 12 7.200 12.700 5.700 14 4.300 15.900 4 18.700 3.600 21.200 5.700 21.300 8.700 21.400 12.100 18.500 15.300 12 20.500Z' fill='%23ef3e6d' stroke='%232b2e31' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E")}.qc.pick{box-shadow:0 0 0 4px var(--yellow)}
+.qmore{display:grid;place-content:center;border:2px solid color-mix(in srgb,var(--graphite) 45%,transparent);font-size:20px;font-weight:700;line-height:1.1}.qmore small{font-size:14px;font-weight:400}.qmore:hover{border-color:var(--graphite)}
+.qjump{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);margin-top:var(--s3)}.qjump button{display:flex;flex:none;align-items:center;gap:var(--s2);min-height:48px;padding:0;border:0;background:none;text-align:left}.qjump span{flex:none;width:48px;height:48px}.qjump b{font-size:16px;font-weight:400}
+.qend{margin-top:var(--s6);border-top:2px solid var(--graphite);padding-top:var(--s4)}.qend button{display:flex;align-items:center;gap:var(--s4);padding:0;border:0;background:none;text-align:left}.qend img{width:120px;height:92px;object-fit:contain}.qend small{display:block;font-size:var(--t-small);color:var(--soft)}.qend b{font-size:var(--t-mid)}
+@media (max-width:760px){#looks{margin-left:0;width:100%}.qindex section{grid-template-columns:minmax(0,1fr);gap:var(--s2)}.qindex h3{padding-top:0}.qindex section>div{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3) var(--s2)}.qindex img{height:60px}.qindex b{font-size:14px;hyphens:auto}.qjump{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--edge)*-1);padding-inline:var(--edge);scrollbar-width:none}.qg h4 i{display:none}}
 </style>
 </head>
 <body>
@@ -151,7 +167,7 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:14px}
     <header>
       <h1>Harmony Draws Everything</h1>
       <p>Pick a drawing. Copy one line at a time, on paper or on the screen.</p>
-      <nav><button class="btn" id="make">Make a scene</button><button class="btn" id="plant">Flower scene</button><button class="btn" id="strips">Comic strip</button><button class="btn" id="cards">Card maker</button><button class="btn" id="loved">Favorites</button><button class="btn" id="import">Import image</button><input type="file" id="file" hidden multiple accept="image/*,.tif,.tiff,.tga,.psd,.ppm,.pgm,.pbm,.qoi,.pcx,.heic,.heif,.avif,.ico,.svg"><button class="btn" id="lucky">Surprise me</button><a class="btn browse" href="#gallery"><span>All <span id="total">106,000</span> drawings</span></a></nav>
+      <nav><button class="btn" id="make">Make a scene</button><button class="btn" id="plant">Flower scene</button><button class="btn" id="strips">Comic strip</button><button class="btn" id="cards">Card maker</button><button class="btn" id="loved">Favorites</button><button class="btn" id="import">Import image</button><input type="file" id="file" hidden multiple accept="image/*,.tif,.tiff,.tga,.psd,.ppm,.pgm,.pbm,.qoi,.pcx,.heic,.heif,.avif,.ico,.svg"><button class="btn" id="lucky">Surprise me</button><a class="btn" id="quickGo" href="#quick-gallery">Quick Gallery</a><a class="btn browse" href="#gallery"><span>All <span id="total">106,000</span> drawings</span></a></nav>
     </header>
     <div id="book">
       <picture><source media="(prefers-reduced-motion:reduce)" srcset="flipbook.jpg"><source media="(max-width:760px)" srcset="flipbook-small.gif"><img id="flipGif" src="flipbook.gif" width="640" height="350" alt="A flipbook on a wooden desk. The pages flick past, each with a different drawing." decoding="async"></picture>
@@ -229,13 +245,14 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:14px}
   <section class="band" id="strip" aria-label="Every step"><div id="reel"></div></section>
 </div>
 <section class="band" id="gallery" aria-label="All drawings">
-  <div id="where"><h2 id="pick" tabindex="-1">All the drawings</h2><p id="prog"></p><button class="btn" id="back" hidden>Back to all categories</button><button class="btn" id="choose" aria-pressed="false" hidden>Choose several</button></div>
+  <div id="where"><h2 id="pick" tabindex="-1">All the drawings</h2><p id="prog"></p><button class="btn" id="back" hidden>Back to all categories</button><div id="looks" role="group" aria-label="How to show the drawings"><button class="btn" id="asBig" aria-pressed="true"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M1 1h14v14H1zM19 1h14v14H19zM1 20h9M19 20h9"/></svg>Big pictures</button><button class="btn" id="asQuick" aria-pressed="false"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M1 2h9M1 5h5v5H1zM8 5h5v5H8zM21 2h9M21 5h5v5h-5zM28 5h5v5h-5zM1 15h9M1 18h5v5H1zM8 18h5v5H8zM21 15h9M21 18h5v5h-5zM28 18h5v5h-5z"/></svg>Quick Gallery</button></div><button class="btn" id="choose" aria-pressed="false" hidden>Choose several</button></div>
   <div id="find">
     <input id="q" type="search" placeholder="Search, like lion" aria-label="Search the drawings" autocomplete="off">
     <select class="btn" id="level" autocomplete="off" aria-label="Difficulty"><option value="">Any difficulty</option><option value="0">Very easy</option><option value="1">Easy</option><option value="2">Medium</option><option value="3">Detailed</option></select>
   </div>
   <div id="groups"></div>
   <div id="tiles"></div>
+  <div id="quick" hidden></div>
   <div id="wall"></div>
   <div id="none" hidden></div>
 </section>
