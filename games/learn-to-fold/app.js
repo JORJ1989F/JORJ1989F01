@@ -39,13 +39,22 @@ function frame(s, p) {
   if (s.cam) return s.cam; let a = 9, b = 9, c = -9, d = -9; for (const m of s.phases) for (const st of [m.a, m.b]) { const q = sheet.flat(st).box; a = Math.min(a, q[0]); b = Math.min(b, q[1]); c = Math.max(c, q[2]); d = Math.max(d, q[3]); }
   return s.cam = { x: v.at ? v.at[0] : (a + c) / 2, y: v.at ? v.at[1] : (b + d) / 2, z: v.at ? v.at[2] : .02, w: Math.max(.5, c - a), h: Math.max(.5, d - b), pitch: v.pitch || 58, yaw: v.yaw || 0, dist: v.dist || 0 };
 }
+/* how much further back the camera has to stand so that the paper stays in the picture: at both ends of a move, and at its widest moment on the way */
+const STRAY = { warp: 1, turn: 1, rot: 1, slide: 1, rig: 1, sim: 1, reverse: 1, puff: 1, curl: 1 };
+function needs(p, f, dist) {
+  const as = stage.cw / stage.ch, key = `${G.phases.indexOf(p)} ${as.toFixed(2)} ${dist.toFixed(2)}`, C = f.nd || (f.nd = {}); if (C[key]) return C[key]; const rad = Math.PI / 180, co = Math.cos(f.pitch * rad), si = Math.sin(f.pitch * rad), cy = Math.cos(f.yaw * rad), sy = Math.sin(f.yaw * rad), D = [sy * co, -cy * co, si], U = [-sy * si, cy * si, co], z = 1 / Math.tan(15 * rad), fy = (as >= 1 ? z : z * Math.max(as, .3)) / .9, fx = fy / as, S = G.states[p.a], T = G.states[p.b], ua = sheet.anc(p.a), ub = sheet.anc(p.b), keep = sheet.pos;
+  const at = t => { sheet.pos = new Float32Array(keep.length); sheet.base(p, t); sheet.keep(p, t); const P = sheet.pos; let m = 0; for (let i = 0; i < sheet.n; i += 3) { const k = sheet.k[i]; if (S[ua[k]].gone || T[ub[k]].gone) continue; const x = P[3 * i] - f.x, y = P[3 * i + 1] - f.y, h = P[3 * i + 2] - f.z, back = x * D[0] + y * D[1] + h * D[2], r = Math.max(Math.abs(x * cy + y * sy) * fx, Math.abs(x * U[0] + y * U[1] + h * U[2]) * fy) + back; if (r > m) m = r; } return m / dist; };
+  const start = Math.max(1, at(0)), end = Math.max(1, at(1)), peak = STRAY[p.kind] ? Math.max(1, at(.2), at(.4), at(.5), at(.6), at(.8)) : 1; sheet.pos = keep; return C[key] = { start, end, peak };
+}
 function wanted(pos) {
   const s = pos.s, last = s.parts[s.parts.length - 1], f = frame(s, pos.end || (pos.q === last && pos.k >= 1) ? null : pos.q.p), as = stage.cw / (stage.ch * (1 - (stage.pad || 0))), half = Math.tan(15 * Math.PI / 180), si = Math.sin(f.pitch * Math.PI / 180); let e = 1; if (f.dist && pos.i) e = smooth(pos.t / s.long * 1.5);
   /* on a tall screen Stage.camera keeps the width in view and shows more above and below */
   const fit = q => { /* on a tall picture the lens is widened, so the width always fits the same and the height has room to spare */ const by = q.h * Math.sin(q.pitch * Math.PI / 180) / 2 / half * Math.min(1, as), bx = q.w / 2 / (half * Math.max(1, as)); return q.dist ? q.dist * (as < 1 ? 1.05 : 1) : Math.max(by, bx) * 1.2 + .28; }, g = f.dist && pos.i ? frame(steps[pos.i - 1]) : f;
   /* paper that swings up comes closer: step back a little while it does */
   const m = pos.q.p, up = f.dist ? 0 : m.kind === 'turn' ? f.w * .8 : m.kind === 'fold' && !m.pose ? Math.min(m.reach || 0, 2) : m.kind === 'slide' ? m.over || 0 : 0, far = 1 + .42 * Math.min(1.1, up / Math.max(f.w, f.h)) * Math.sin(Math.PI * pos.k) * 2;
-  return { x: mix(g.x, f.x, e), y: mix(g.y, f.y, e), z: mix(g.z, f.z, e), pitch: mix(g.pitch, f.pitch, e), yaw: mix(g.yaw, f.yaw, e), dist: mix(fit(g), fit(f), e) * far };
+  /* where the camera is on its way from one view to the next, it is asked about the place it has reached when this move ends */
+  const E1 = f === g ? 1 : smooth(pos.q.to / s.long * 1.5), V = f === g ? f : pos.q.view || (pos.q.view = Object.fromEntries(['x', 'y', 'z', 'pitch', 'yaw'].map(k => [k, mix(g[k], f[k], E1)]))), D = mix(fit(g), fit(f), E1), q = needs(m, V, D), way = q.peak > 1.01 ? 1 + (q.peak - 1) * smooth(pos.k / .3) * smooth((1 - pos.k) / .3) : 1, dist = Math.max(mix(fit(g), fit(f), e) * Math.max(far, way), pos.k > .7 || pos.end ? D * mix(1, q.end, smooth((pos.k - .7) / .3)) : pos.k < .3 ? D * mix(q.start, 1, smooth(pos.k / .3)) : 0);
+  return { x: mix(g.x, f.x, e), y: mix(g.y, f.y, e), z: mix(g.z, f.z, e), pitch: mix(g.pitch, f.pitch, e), yaw: mix(g.yaw, f.yaw, e), dist };
 }
 function look(dt, pos) {
   const w = wanted(pos), k = cam && dt < 1 ? 1 - Math.exp(-dt * 3) : 1; let moved = !cam; if (!cam) cam = { ...w }; for (const q in w) { const d = w[q] - cam[q]; if (Math.abs(d) > 4e-4) { cam[q] += d * k; moved = true; } else cam[q] = w[q]; }
@@ -162,9 +171,9 @@ function dress(st, S) { if (!G.colors && !(PAPERS[paper] && PAPERS[paper].draw))
 /* puts a model on the table. Some folds are kept in a separate file; then this waits for it. False: something else was opened meanwhile */
 async function load(id, x = 0, run = false) {
   const mine = ++loading, next = build(find(id) || MODELS[0]); if (next.missed) next.tried = false; if (lacks(next).length) { busy = true; playing = false; target = null; tell('Fetching the folds for this one'); await ready(next); if (mine !== loading) return false; } busy = false;
-  playing = false; target = null; item = next; if (!item.steps) { item.sheet = new Sheet(item.g, SIMS); item.steps = schedule(item.g); } keep(item); G = item.g; sheet = item.sheet; steps = item.steps; paper = store.get('paper-' + item.id, item.paper); if (typeof paper !== 'string' || !Object.hasOwn(PAPERS, paper)) paper = item.paper;
+  playing = false; target = null; item = next; if (!item.steps) { item.sheet = new Sheet(item.g, SIMS); if (window.LIFTS && LIFTS[item.id]) item.sheet.lifts = { ...LIFTS[item.id] }; item.steps = schedule(item.g); } keep(item); G = item.g; sheet = item.sheet; steps = item.steps; paper = store.get('paper-' + item.id, item.paper); if (typeof paper !== 'string' || !Object.hasOwn(PAPERS, paper)) paper = item.paper;
   turn = { yaw: 0, pitch: 0, zoom: 1 }; $('reset').hidden = true; at = clamp(x, 0, steps.length); shown = marksKey = ''; $('marks').innerHTML = ''; $('name').textContent = item.name; $('about').textContent = item.about; $('facts').textContent = item.facts || ''; $('facts').hidden = !item.facts; const key = item.plan && item.plan.k; $('keyfold').hidden = !key; $('keyfold').open = false; $('keyfold').lastElementChild.textContent = key ? key.replace(/\s*\[\d+\]/g, '') : ''; $('back').hidden = !cameFrom; if (cameFrom) $('back').textContent = `Back to ${cameFrom.name}, step ${cameFrom.step}`; $('bar').max = steps.length; strip(); swatches();
-  $('view').setAttribute('aria-label', `Folding a ${item.name.toLowerCase()} from paper on a table`); store.set('last', item.id); label(); if (stage) lay();
+  $('view').setAttribute('aria-label', `${item.name}: paper being folded on a table`); store.set('last', item.id); label(); if (stage) lay();
   if (run) { playing = true; label(); wake(); } return true;
 }
 /* the paper of the open model onto the table */
@@ -172,8 +181,9 @@ function lay() { stage.marked = stage.penned = ''; mesh(stage); dress(stage, sta
 function swatches() { const g = $('papers'); if (g.children.length < 2) { g.insertAdjacentHTML('beforeend', Object.entries(PAPERS).filter(([, p]) => !p.own).map(([k, p]) => `<button data-p="${k}" aria-label="${p.name}" title="${p.name}"><i style="background-color:${p.c}"></i></button>`).join('')); for (const b of g.querySelectorAll('button')) if (PAPERS[b.dataset.p].draw) b.firstChild.style.backgroundImage = `url(${Prints.side(b.dataset.p, 256).toDataURL('image/jpeg', .85)})`; } /* the paper it came with, when that is a special one */ let o = g.querySelector('[data-own]'); if (!o) { o = document.createElement('button'); o.dataset.own = ''; o.title = 'The paper it came with'; o.setAttribute('aria-label', o.title); o.innerHTML = '<i></i>'; g.firstElementChild.after(o); } const P = PAPERS[item.paper]; o.hidden = !P.own; o.dataset.p = item.paper; o.firstChild.style.backgroundColor = P.c; o.firstChild.style.backgroundImage = P.own && P.draw ? `url(${Prints.side(item.paper, 256).toDataURL('image/jpeg', .85)})` : ''; g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === paper)); }
 
 /* a technique named in a step opens on the same table, with a way back to where you were */
-$('refs').onclick = e => { const b = e.target.closest('button'); if (!b) return; const id = 't-' + b.dataset.t; if (busy || !find(id)) return; cameFrom = cameFrom || { id: item.id, name: item.name, at: Math.floor(at + 1e-6), step: place(at).i + 1 }; load(id, 0, true); };
-$('back').onclick = () => { const f = cameFrom; cameFrom = null; if (f) load(f.id, f.at); };
+$('refs').onclick = e => { const b = e.target.closest('button'); if (!b) return; const id = 't-' + b.dataset.t; if (busy || !find(id)) return; cameFrom = cameFrom || { id: item.id, name: item.name, at: Math.floor(at + 1e-6), step: place(at).i + 1 }; /* the browser's own back button leads back to the step too */ const o = history.state || {}; try { history[o.detour ? 'replaceState' : 'pushState']({ detour: true, home: !!o.home }, '', '#' + id); } catch { } document.title = find(id).name + ', step by step'; load(id, 0, !calm.matches); };
+const resume = () => { const f = cameFrom; cameFrom = null; if (f) { document.title = f.name + ', step by step'; load(f.id, f.at); } };
+$('back').onclick = () => { if (history.state && history.state.detour) history.back(); else resume(); };
 
 /* ---------- buttons ---------- */
 $('play').onclick = () => { if (busy || !steps.length) return; if (flat) return go(at >= steps.length ? 0 : place(at).i + 1); if (playing || target !== null) return stop(); if (at >= steps.length - 1e-6) at = 0; playing = true; label(); wake(); };
@@ -221,27 +231,27 @@ function fill() {
 function total(H) {
   const n = H.filter(m => done.has(m.id)).length, all = kind === 'all' && !$('q').value.trim() && !$('lev').value; const T = H.filter(m => m.kind === 'techs').length, M = H.length - T, num = (v, w) => v ? `${v.toLocaleString('en-US')} ${w}${v === 1 ? '' : 's'}` : ''; $('sum').textContent = H.length ? `${[num(M, all ? 'finished model' : kind === 'planes' ? 'airplane' : 'model'), num(T, 'technique')].filter(Boolean).join(' and ')}. Tap one to fold it yourself.${n ? ` You have folded ${n}.` : ''}` : 'Nothing found';
 }
-function setKind(k) { kind = Object.hasOwn(KINDS, k) && (k === 'all' || LIB[k].length) ? k : 'all'; store.set('kind2', kind); $('kinds').innerHTML = Object.keys(KINDS).filter(q => q === 'all' || LIB[q].length).map(q => `<button class="pill" data-k="${q}" aria-pressed="${q === kind}">${KINDS[q]}</button>`).join(''); const L = ofKind(kind), v = $('lev').value; $('lev').innerHTML = '<option value="">Any difficulty</option>' + Library.LEVEL.slice(1).filter(l => L.some(m => m.level === l)).map(l => `<option${l === v ? ' selected' : ''}>${l}</option>`).join(''); fill(); }
+function setKind(k) { kind = Object.hasOwn(KINDS, k) && (k === 'all' || LIB[k].length) ? k : 'all'; store.set('kind2', kind); $('kinds').innerHTML = Object.keys(KINDS).filter(q => q === 'all' || LIB[q].length).map(q => `<button class="pill" data-k="${q}" aria-pressed="${q === kind}">${KINDS[q]}</button>`).join(''); const L = ofKind(kind), v = $('lev').value; $('lev').innerHTML = '<option value="">Any difficulty</option>' + Library.LEVEL.slice(1).filter(l => L.some(m => m.level === l)).map(l => `<option${l === v ? ' selected' : ''}>${l}</option>`).join(''); $('lev').disabled = $('lev').options.length < 2; fill(); }
 const across = () => { const w = $('shelves').clientWidth; if (!w || w === wide) return; wide = w; $('shelves').style.setProperty('--n', Math.max(2, Math.round(w / 182))); }; new ResizeObserver(across).observe($('shelves'));
 const jump = y => scrollTo({ top: y, behavior: 'instant' }), upTop = () => { if (scrollY > $('find').offsetTop) jump($('find').offsetTop); };
 $('kinds').onclick = e => { const b = e.target.closest('button'); if (b) { setKind(b.dataset.k); upTop(); } }; $('q').oninput = $('lev').onchange = () => { fill(); upTop(); }; $('go').onchange = () => signs[+$('go').value]?.scrollIntoView({ behavior: 'instant' });
 addEventListener('scroll', () => { if ($('home').hidden || signs.length < 2) return; let i = 0; while (i + 1 < signs.length && signs[i + 1].getBoundingClientRect().top < 90) i++; if ($('go').value !== '' + i) $('go').value = i; }, { passive: true });
-$('shelves').onclick = e => { if (e.target.closest('[data-kids]')) { setKind('kids'); upTop(); return; } const b = e.target.closest('.m'); if (b) open(b.dataset.id); }; $('lucky').onclick = () => { const H = hits().filter(m => m !== item); if (H.length) open(H[Math.floor(Math.random() * H.length)].id); };
+$('shelves').onclick = e => { if (e.target.closest('[data-kids]')) { setKind('kids'); upTop(); return; } const b = e.target.closest('.m'); if (b) open(b.dataset.id); }; $('lucky').onclick = () => { const A = hits(), B = A.filter(m => m !== item), H = B.length ? B : A; if (H.length) open(H[Math.floor(Math.random() * H.length)].id); };
 function ticks() { for (const b of document.querySelectorAll(`#shelves [data-id="${CSS.escape(item.id)}"]`)) b.classList.add('done'); }
 
 /* ---------- going between the shelves and the table ---------- */
 let shelfY = 0;
 async function show(id, run) {
   const b = !!id, mine = ++visit; if (b && $('build').hidden) shelfY = scrollY; $('home').hidden = b; $('build').hidden = !b;
-  if (!b) { loading++; busy = false; if ($('lesson').classList.contains('big')) big(false); try { if (document.fullscreenElement) document.exitFullscreen()?.catch?.(() => { }); } catch { } playing = false; target = null; label(); total(hits()); document.title = 'Learn to fold'; across(); jump(shelfY); return; }
+  if (!b) { loading++; busy = false; if ($('lesson').classList.contains('big')) big(false); try { if (document.fullscreenElement) document.exitFullscreen()?.catch?.(() => { }); } catch { } playing = false; target = null; label(); total(hits()); document.title = 'Learn to fold'; across(); jump(shelfY); cameFrom = null; if (item) document.querySelector(`#shelves [data-id="${CSS.escape(item.id)}"]`)?.focus({ preventScroll: true }); return; }
   cameFrom = null; const m = find(id); document.title = m.name + ', step by step'; $('name').textContent = m.name; if (!stage && !flat) tell('Laying out the paper'); jump(0);
   if (!await load(id) || mine !== visit) return; await table(); if (stage && run && mine === visit && item.id === id && !playing && target === null && at === 0) { playing = true; label(); wake(); }
 }
 const idOf = () => { let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch { } return byId.has(h) ? h : ''; };
 function open(id) { try { history.pushState({ home: true }, '', '#' + id); } catch { } show(id, !calm.matches); }
 for (const b of document.querySelectorAll('.kit')) { if (!window.GameKit || !GameKit.show) b.hidden = true; b.onclick = () => GameKit.show(); }
-$('home2').onclick = () => { if (history.state && history.state.home) history.back(); else { try { history.pushState(null, '', location.pathname + location.search); } catch { } show(''); } };
-addEventListener('popstate', () => { const id = idOf(); if (id && item && id === item.id && !busy && !$('build').hidden) return; show(id, !calm.matches); });
+$('home2').onclick = () => { if (history.state && history.state.home) history.go(history.state.detour ? -2 : -1); else { try { history.pushState(null, '', location.pathname + location.search); } catch { } show(''); } };
+addEventListener('popstate', () => { const id = idOf(); if (cameFrom && id === cameFrom.id && !$('build').hidden) return resume(); if (id && item && id === item.id && !busy && !$('build').hidden) return; show(id, !calm.matches); });
 
 /* for tools/covers.mjs and tools/sprites.mjs, which make the pictures in the gallery */
 window.libIds = k => LIB[k].map(m => m.id);

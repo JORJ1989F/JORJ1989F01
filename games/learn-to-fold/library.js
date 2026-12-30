@@ -10,6 +10,8 @@ const ODD = { rex: 'dinosaur', trex: 'dinosaur', dino: 'dinosaur', dinos: 'dinos
 const single = w => ODD[w] || (w.length < 4 || /(ss|us|is)$/.test(w) ? w : /ies$/.test(w) && w.length > 5 ? w.slice(0, -3) + 'y' : /(ch|sh|x|ss|zz)es$/.test(w) ? w.slice(0, -2) : /s$/.test(w) ? w.slice(0, -1) : w);
 /* the words somebody typed, each as it is and as one of its kind */
 const asked = t => plain(t).split(' ').filter(Boolean).map(w => [...new Set([w, single(w)])]);
+/* models that would stand alone on a shelf of their own go with their kind */
+const SHELF = { 'Food and drink': 'Food', 'Cards and pop-ups': 'Pop-up cards', 'Insects and spiders': 'Insects, reptiles and amphibians', 'Envelopes and pockets': 'Envelopes and folded letters', 'Useful: signs, displays and frames': 'Useful things for home and desk', 'Useful: notebooks and book covers': 'Useful things for home and desk', 'Useful: organizers and stands': 'Useful things for home and desk' };
 const KINDWORDS = { planes: 'paper airplane plane', techs: 'technique', plans: 'origami', sheets: 'origami', start: 'origami' };
 /* the order of the shelves: the ones children like best come first, airplanes are at the very bottom */
 const FIRST = ['Fun for kids', 'Start here', 'Fun and cute', 'Animal faces', 'Birds, fish and other creatures', 'Pop-up cards', 'Paper chains and snowflakes', 'People and holidays', 'Homes, vehicles and everyday things', 'Food', 'Hearts and stars', 'Corner bookmarks', 'Clothes', 'Land animals', 'Birds', 'Sea creatures', 'Insects, reptiles and amphibians', 'Flowers and plants', 'Toys, games and action models', 'Faces, people and holidays', 'Stars, hearts and ornaments', 'Boats, vehicles and space', 'Hats, clothes and jewelry', 'Boxes, bowls and containers'], rank = c => { const i = FIRST.indexOf(c); return c.startsWith('Airplanes:') ? 900 : c === 'Folding techniques' ? 800 : i >= 0 ? i : /^Useful/.test(c) ? 300 : 200; };
@@ -27,7 +29,7 @@ root.Library = { LEVEL, words, rank, plain, asked,
     L.kids = L.plans.filter(m => m.plan.n > 2000 || KIDS.has(m.plan.n)); L.best = BEST.map(n => L.plans.find(m => m.plan.n === n)).filter(Boolean);
     /* a hundred models to begin with: the hand-made ones and the easiest of the plans, short ones first */
     const easy = L.plans.filter(m => m.plan.lv === 1).sort((a, b) => a.n - b.n || a.plan.n - b.plan.n); L.start = [...L.start, ...easy.slice(0, 100 - L.start.length)];
-    const name = n => techs[n - 1] ? techs[n - 1].name : ''; for (const m of [...L.start, ...L.plans, ...L.sheets, ...L.planes, ...L.techs]) { const p = m.plan; m.hay = plain([m.name, m.cat, m.level, m.about, m.fly || '', p ? p.paper || '' : '', KINDWORDS[m.kind] || '', ...(p && p.t ? p.t.map(name) : [])].join(' ')); m.find = plain(m.name); m.tags = KINDWORDS[m.kind] || ''; }
+    const name = n => techs[n - 1] ? techs[n - 1].name : ''; for (const m of [...L.start, ...L.plans, ...L.sheets, ...L.planes, ...L.techs]) { const p = m.plan; m.cat = SHELF[m.cat] || m.cat; m.hay = plain([m.name, m.cat, m.level, m.about, m.fly || '', p ? p.paper || '' : '', KINDWORDS[m.kind] || '', ...(p && p.t ? p.t.map(name) : [])].join(' ')); m.find = plain(m.name); m.tags = KINDWORDS[m.kind] || ''; }
     return L;
   }
 };

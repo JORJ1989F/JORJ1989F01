@@ -15,6 +15,7 @@ Origami you can fold along with, step by step, on realistic paper. The start pag
 - `prints.js`: paper colours, patterns and pens
 - `models.js`, `origami.js`, `sheets.js`, `planes.js`, `techs.js`: the models, airplanes and techniques. `dsl.js` is the short notation most of them are written in
 - `sims.js` and `sims/`: worked-out shapes for folds that move in 3D
+- `lifts.js`: for models that stand up, which part is drawn in front where two parts touch
 - `data/`: the words for every step
 - `img/`: the bookcase and the cut-out pictures on it, fifty to a sheet. `cuts.js` says which models have one
 - `app.js`, `index.html`: the bookcase and the lesson player
