@@ -3,7 +3,7 @@
 const TEACH = api => {
   const { $, store, esc, calm, tool } = api, NS = 'http://www.w3.org/2000/svg', opt = api.opt, stage = $('stage'), layer = $('teach'), more = $('more');
   const PARTS = [['look', 'Look'], ['warm', 'Warm up'], ['plan', 'Plan'], ['draw', 'Draw'], ['check', 'Check'], ['color', 'Color'], ['turn', 'Your turn']], no = p => PARTS.findIndex(q => q[0] === p);
-  let L = null, part = 'look', at = 0, key = '', quick = 0, traced = null, ink = {}, peek = false, thumbs = [], busy = 0, lost = false, eager = false;   /* eager: the lesson was started before it was here */
+  let L = null, part = 'look', at = 0, key = '', traced = null, ink = {}, peek = false, thumbs = [], busy = 0, lost = false, eager = false;   /* eager: the lesson was started before it was here */
   /* which parts of which lessons are finished */
   const seen = () => store.get('lessons', {}), bits = () => +seen()[key] || 0, tick = p => { if (!key || bits() & 1 << no(p)) return; const s = seen(); s[key] = bits() | 1 << no(p); store.set('lessons', s); tabs(); };
   const pages = p => !L ? 1 : p === 'warm' ? L.warm.length : p === 'plan' ? L.plan.length : p === 'check' ? L.checks.length : p === 'color' ? L.color.length : p === 'turn' ? L.alone.length : 1;
@@ -28,7 +28,7 @@ const TEACH = api => {
   /* ---------- showing one page of the lesson ---------- */
   function to(p, i = 0) {
     if (!api.ready() || (!L && p !== 'look' && p !== 'draw')) return; if (part !== p && no(p) > no(part) && at >= pages(part) - 1 && part !== 'draw') tick(part);
-    api.stop(); quick = 0; part = p; at = Math.max(0, Math.min(pages(p) - 1, i)); peek = false; clean(); swap(); hand(p === 'warm' || (p === 'turn' && at === 0)); $('panel').dataset.part = p; $('panel').dataset.at = at; stage.classList.add('t-' + p + (p === 'turn' && at ? '-done' : '')); tabs();
+    api.stop(); part = p; at = Math.max(0, Math.min(pages(p) - 1, i)); peek = false; clean(); swap(); hand(p === 'warm' || (p === 'turn' && at === 0)); $('panel').dataset.part = p; $('panel').dataset.at = at; stage.classList.add('t-' + p + (p === 'turn' && at ? '-done' : '')); tabs();
     if (p !== 'draw') { tool.away(); api.still(); }
     ({ look, warm, plan, check, color, turn })[p]?.();
   }
@@ -78,17 +78,16 @@ const TEACH = api => {
     $('count').textContent = c; $('say').textContent = s; $('say').className = s.length > 26 ? 'long' : ''; $('hint').textContent = h; $('aim').textContent = part === 'warm' ? 'Go over the pale lines here, or copy them on paper.' : '';
   }
 
-  const race = () => { const T = api.steps().reduce((a, s) => a + Math.min(s.lines.length > 40 ? 5000 : 2400, Math.max(260, s.lines.reduce((q, l) => q + l.l, 0) * 2.1)) + 480, 0); quick = Math.max(1, T / 6500); };
   /* a new drawing: show it finished, or let the pencil race through it once */
   function open(k, lesson, go, stay) {
     api.stop(); key = k; L = null; lost = eager = false; ink = {}; leaf = 'draw'; traced && hand(false); busy++; lesson.then(v => { if (key !== k || !api.ready()) return; L = v; if (part === 'draw') { api.show(); tabs(); } else if (eager) to('warm'); else { more.replaceChildren(); words(); look(); tabs(); api.label(); } }, e => { if (key !== k) return; console.warn('no lesson', e); lost = true; if (eager && part === 'look') watch(); else if (api.ready()) api.label(); });
     if (stay) { part = 'draw'; clean(); $('panel').dataset.part = 'draw'; tabs(); return; }
-    part = 'look'; at = 0; clean(); $('panel').dataset.part = 'look'; stage.classList.add('t-look'); tabs(); if (go && !calm.matches) { race(); api.play(); } else api.still();
+    part = 'look'; at = 0; clean(); $('panel').dataset.part = 'look'; stage.classList.add('t-look'); tabs(); if (go && !calm.matches) api.play(); else api.still();
   }
   /* the teacher's note arrives when the list of drawings does */
   const renew = (k, lesson) => lesson.then(v => { if (key !== k) return; L = v; if (part === 'look') { more.replaceChildren(); words(); look(); tabs(); api.label(); } }, () => { });
   /* the pencil was showing something and is interrupted: finish its lines */
   const settle = () => { const g = layer.querySelector('.show'); if (g?.live) { g.live = 0; for (const p of g.children) { if (p.full) p.setAttribute('d', p.full); p.style.visibility = ''; } } tool.away(); };
-  const redo = () => { if (part === 'warm') { settle(); again(); } else if (part === 'look') { race(); api.rerun(); } else { api.go(1); api.play(); } };
-  return { open, renew, settle, redo, shows: () => part === 'warm' || (part === 'look' && end()), to, next, prev, press, label, words, mark, again, get part() { return part; }, get L() { return L; }, get quick() { return part === 'look' ? quick : 0; }, drawing: () => part === 'draw', flood: () => (part === 'look' && end()) || (part === 'turn' && at > 0) || (part === 'color' && at === pages('color') - 1), fills: () => (part === 'look' && end()) || part === 'color' || part === 'turn', draw() { if (part === 'draw') return; if (part === 'plan') tick('plan'); quick = 0; part = 'draw'; at = 0; clean(); swap(); hand(false); $('panel').dataset.part = 'draw'; tabs(); }, finished: () => tick('draw'), first: () => part === 'look' };
+  const redo = () => { if (part === 'warm') { settle(); again(); } else if (part === 'look') api.rerun(); else { api.go(1); api.play(); } };
+  return { open, renew, settle, redo, shows: () => part === 'warm' || (part === 'look' && end()), to, next, prev, press, label, words, mark, again, get part() { return part; }, get L() { return L; }, drawing: () => part === 'draw', flood: () => (part === 'look' && end()) || (part === 'turn' && at > 0) || (part === 'color' && at === pages('color') - 1), fills: () => (part === 'look' && end()) || part === 'color' || part === 'turn', draw() { if (part === 'draw') return; if (part === 'plan') tick('plan'); part = 'draw'; at = 0; clean(); swap(); hand(false); $('panel').dataset.part = 'draw'; tabs(); }, finished: () => tick('draw'), first: () => part === 'look' };
 };

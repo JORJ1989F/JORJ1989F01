@@ -22,19 +22,29 @@ const UI = (() => {
     behind(s, () => { const v = V.get.call(s); B.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); word.textContent = s.options[s.selectedIndex]?.textContent || ''; }, box); box.onclick = e => { const b = e.target.closest('button'); if (b) pick(s, b.dataset.v === s.value ? '' : b.dataset.v); };
   }
 
+  /* one to ten, as ten strokes of a pencil that get longer. Behind them lies an ordinary slider */
+  function ten(input, word) {
+    const box = document.createElement('span'), n = document.createElement('b'), say = document.createElement('span'), bars = document.createElement('span'); box.className = 'ten'; say.className = 'say'; say.textContent = word; bars.className = 'bars'; input.before(box); bars.innerHTML = Array.from({ length: 10 }, (_, i) => `<i style="height:${7 + i * 1.7}px"></i>`).join(''); bars.append(input); box.append(say, bars, n); input.setAttribute('aria-label', input.getAttribute('aria-label') || word);
+    const P = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value'), show = () => { const v = +P.get.call(input); [...bars.querySelectorAll('i')].forEach((b, i) => b.classList.toggle('on', i < v)); n.textContent = v; input.setAttribute('aria-valuetext', `${v} of 10`); };
+    Object.defineProperty(input, 'value', { configurable: true, get() { return P.get.call(this); }, set(x) { P.set.call(this, x); show(); } }); input.addEventListener('input', show); input.addEventListener('keydown', e => e.stopPropagation()); show(); return box;
+  }
+
   /* a colored pencil, cut with a knife and standing up */
   const stub = c => `<svg viewBox="0 0 14 60" aria-hidden="true"><path d="M7 0 13 20H1Z" fill="#f2dcc0"/><path d="M7 0 13 20H9Z" fill="#d6b388"/><path d="M7 0 9.200 7.400H4.800Z" fill="${c}"/><path d="M1 19 5 15 9 18.500 13 14.500V60H1Z" fill="${c}"/><path d="M1 19 5 15V60H1Z" fill="#fff" opacity=".22"/><path d="M9 18.500 13 14.500V60H9Z" opacity=".18"/></svg>`;
 
   /* things that fold out: they close again with Esc, with a press beside them, and when something in them is chosen */
   const open = new Set(), menu = document.querySelector('script[data-game]')?.dataset;
   const shut = (o, back) => { if (!open.delete(o)) return; o.p.classList.remove('open'); o.b.setAttribute('aria-expanded', 'false'); if (back) o.b.focus(); if (!open.size && menu) menu.esc = '1'; };
-  function fold(b, p) { const o = { b, p }; b.onclick = () => { if (open.has(o)) return shut(o); open.add(o); p.classList.add('open'); b.setAttribute('aria-expanded', 'true'); if (menu) menu.esc = ''; }; p.addEventListener('click', e => { const x = e.target.closest('a,button'); if (x && !x.hasAttribute('aria-expanded')) [...open].forEach(o => shut(o)); }); return o; }
+  function fold(b, p, stay) { const o = { b, p, shut: () => shut(o) }; b.onclick = () => { if (open.has(o)) return shut(o); open.add(o); p.classList.add('open'); b.setAttribute('aria-expanded', 'true'); if (menu) menu.esc = ''; }; if (!stay) p.addEventListener('click', e => { const x = e.target.closest('a,button'); if (x && !x.hasAttribute('aria-expanded')) [...open].forEach(o => shut(o)); }); return o; }
   addEventListener('pointerdown', e => [...open].forEach(o => { if (!o.p.contains(e.target) && !o.b.contains(e.target)) shut(o); }), true);
   addEventListener('keydown', e => { if (e.key !== 'Escape' || !open.size) return; e.preventDefault(); e.stopPropagation(); shut([...open].pop(), true); }, true);
 
-  /* at the top: on a phone everything but the search goes into one menu */
+  /* at the top there is one row. What does not fit goes into one menu: on a phone everything but the search. The heart then moves down to the speed */
   if ($('menu')) {
-    fold($('makesBtn'), $('makes')); fold($('menuBtn'), $('menu')); const small = matchMedia('(max-width:760px),(max-height:520px) and (min-width:560px)'), put = () => { $('askQ').placeholder = small.matches || innerWidth < 1181 ? 'Find a drawing' : 'What do you want to draw?'; [...open].forEach(o => shut(o)); if (small.matches) $('menu').append(...$('browse').children, ...$('ways').children); else if ($('menu').children.length) { const M = [...$('menu').children]; $('browse').append(...M.filter(e => e.dataset.at === 'browse')); $('ways').append(...M.filter(e => e.dataset.at === 'ways')); } }; put(); small.addEventListener('change', put); matchMedia('(max-width:1180px)').addEventListener('change', put);
+    fold($('makesBtn'), $('makes')); fold($('menuBtn'), $('menu'));
+    const small = matchMedia('(max-width:760px),(max-height:520px) and (min-width:560px)'), mid = matchMedia('(max-width:1319px)'), up = matchMedia('(max-width:760px),(max-width:900px) and (min-height:900px),(max-height:520px) and (min-width:560px)'), ALL = [...$('browse').children, ...$('ways').children];
+    const put = () => { $('askQ').placeholder = innerWidth < 1181 ? 'Find a drawing' : 'What do you want to draw?'; [...open].forEach(o => shut(o)); for (const e of ALL) (small.matches || (mid.matches && !e.hasAttribute('data-keep')) ? $('menu') : $(e.dataset.at)).append(e); if (up.matches) $('optBtn').before($('fav')); else $('who').append($('fav')); };
+    put(); for (const m of [small, mid, up, matchMedia('(max-width:1180px)')]) m.addEventListener('change', put);
   }
-  return { choice, scale, stub };
+  return { choice, scale, stub, ten, fold };
 })();

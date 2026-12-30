@@ -9,7 +9,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
 const HERE = __dirname, OUT = path.join(HERE, 'built'), read = f => fs.readFileSync(path.join(HERE, f), 'utf8'), put = (f, s) => fs.writeFileSync(path.join(OUT, f), s);
 
-const SYSTEM = ['ui', 'lesson', 'lesson-notes', 'lesson-page', 'sketch', 'engine', 'harmony', 'build', 'app', 'counts', 'pic-kit', 'look-kit', 'scene', 'trace', 'decode', 'flipbook', 'quick-gallery', 'hand', 'arrange', 'export', 'keywords'];
+const SYSTEM = ['ui', 'lesson', 'lesson-notes', 'lesson-page', 'sketch', 'engine', 'harmony', 'build', 'app', 'counts', 'pic-kit', 'look-kit', 'scene', 'trace', 'decode', 'flipbook', 'quick-gallery', 'shelves', 'hand', 'arrange', 'export', 'keywords'];
 /* files that share helpers stay together, in this order */
 const TOGETHER = { animals: ['rig-quad', 'mammals', 'mammals2', 'primates', 'rig-bird', 'birds', 'reptiles', 'sea', 'bugs', 'critters'], landscapes: ['scene-kit', 'scenes1', 'scenes2'] };
 /* the landscapes borrow a few helpers from the first animal file */
@@ -295,5 +295,5 @@ console.log(shelf.map(t => `${t.name} ${t.n} ${t.hue}`).join(' | '));
 
 /* The page asks for its own scripts by a number worked out from what is in them, so nobody gets the new page with an old script the browser kept. */
 for (const page of ['index.html', 'course/index.html']) { const F = require('fs'), D = require('path'), P = D.join(__dirname, page), was = F.readFileSync(P, 'utf8');
-  const now = was.replace(/src="((?:(?:\.\.\/)?kit\/gamekit|(?:\.\.\/)?hand|ui|lesson-page|harmony|reader|course)\.js)(?:\?v=\w+)?"/g, (m, f) => `src="${f}?v=${require('crypto').createHash('md5').update(F.readFileSync(D.join(D.dirname(P), f))).digest('hex').slice(0, 8)}"`);
+  const now = was.replace(/src="((?:(?:\.\.\/)?kit\/gamekit|(?:\.\.\/)?hand|ui|lesson-page|shelves|harmony|reader|course)\.js)(?:\?v=\w+)?"/g, (m, f) => `src="${f}?v=${require('crypto').createHash('md5').update(F.readFileSync(D.join(D.dirname(P), f))).digest('hex').slice(0, 8)}"`);
   if (now !== was) F.writeFileSync(P, now); }

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!-- Harmony Draws Everything.
      To add drawings: put your file in this folder, then run "node build.js". It gets its own tile by itself. Do not add script tags here. README.md has the details. -->
-<html lang="en">
+<html lang="en" data-mode="view">
 <head>
-<meta charset="utf-8"><script src="kit/gamekit.js?v=c4660c1b" data-game="learn-to-draw" data-kind="app" data-levels="open" data-esc="1" data-tab="0"></script><script src="../shared/stamp.js" data-updated="2026-12-30 03:05 ET" defer></script>
+<meta charset="utf-8"><script src="kit/gamekit.js?v=c4660c1b" data-game="learn-to-draw" data-kind="app" data-levels="open" data-esc="1" data-tab="0"></script><script src="../shared/stamp.js" data-updated="2026-12-30 05:32 ET" defer></script>
 <script src="kit/hubpad.js" data-app="learn-to-draw"></script>
 <!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Produced by Jack Orville Rose Jr"><meta name="theme-color" content="#434648">
@@ -34,11 +34,13 @@
  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.500 1.500 6 6l4.500-4.500' fill='none' stroke='%23232628' stroke-width='1.600'/%3E%3C/svg%3E");
  --tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.500 8.300l3 3.200 6-7' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E");
  --done-tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.500 8.300l3 3.200 6-7' fill='none' stroke='%23232628' stroke-width='1.800'/%3E%3C/svg%3E");
+ --lens:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M12 12l4.500 4.500M13 7.500a5.500 5.500 0 1 1-11 0 5.500 5.500 0 0 1 11 0Z' fill='none' stroke='%23f4f4f1' stroke-width='1.800'/%3E%3C/svg%3E");
  --heart:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20C5.500 15 3 12 3 8.600 3 6 5 4.200 7.400 4.200 9.400 4.200 11 5.400 12 7.200 13 5.400 14.600 4.200 16.600 4.200 19 4.200 21 6 21 8.600 21 12 18.500 15 12 20Z' fill='%23fcfcfb' stroke='%23232628' stroke-width='1.500'/%3E%3C/svg%3E")}
 #top,#studio,#tray{--ink:#f4f4f1;--soft:#c6cacb;--rule:rgb(255 255 255/.17);--line:rgb(255 255 255/.45);--field:rgb(0 0 0/.2);--on:#f4f4f1;--on-ink:#232628;--hover:rgb(255 255 255/.09);
  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.500 1.500 6 6l4.500-4.500' fill='none' stroke='%23f4f4f1' stroke-width='1.600'/%3E%3C/svg%3E");
  --tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.500 8.300l3 3.200 6-7' fill='none' stroke='%23232628' stroke-width='2'/%3E%3C/svg%3E");
  --done-tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.500 8.300l3 3.200 6-7' fill='none' stroke='%23f4f4f1' stroke-width='1.800'/%3E%3C/svg%3E");
+ --lens:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M12 12l4.500 4.500M13 7.500a5.500 5.500 0 1 1-11 0 5.500 5.500 0 0 1 11 0Z' fill='none' stroke='%23f4f4f1' stroke-width='1.800'/%3E%3C/svg%3E");
  --heart:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20C5.500 15 3 12 3 8.600 3 6 5 4.200 7.400 4.200 9.400 4.200 11 5.400 12 7.200 13 5.400 14.600 4.200 16.600 4.200 19 4.200 21 6 21 8.600 21 12 18.500 15 12 20Z' fill='none' stroke='%23f4f4f1' stroke-width='1.500'/%3E%3C/svg%3E");
  color:var(--ink)}
 #paper,#reel,.nextup span{color:var(--ink)}
@@ -55,16 +57,19 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer}[hidden]{di
    Everything is 44 high to the finger. The frames are drawn 36 high, so that the page stays light */
 .btn{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0;border:0;background:none;text-decoration:none;white-space:nowrap}
 a.btn{color:inherit}.btn:hover:not(:disabled){text-decoration:underline 1px;text-underline-offset:5px}.btn:disabled{opacity:.42;cursor:default}
-:is(#take,#opts,#traceOpts,#mixer,#mineOpts,#flipBtns,#flipCtl,#none,#tray,#stDo,#stTools,#stAdd,.svRow,#wait)>button.btn:not(.main,[aria-pressed]),#redo,#menuBtn,#back{position:relative;padding:0 13px}
-:is(#take,#opts,#traceOpts,#mixer,#mineOpts,#flipBtns,#flipCtl,#none,#tray,#stDo,#stTools,#stAdd,.svRow,#wait)>button.btn:not(.main,[aria-pressed])::after,#redo::after,#menuBtn::after,#back::after{content:"";position:absolute;inset:4px 0;border:1px solid var(--line);border-radius:3px;pointer-events:none}
-:is(#take,#opts,#traceOpts,#mixer,#mineOpts,#flipBtns,#flipCtl,#none,#tray,#stDo,#stTools,#stAdd,.svRow,#wait)>button.btn:not(.main,[aria-pressed]):hover:not(:disabled),#redo:hover,#menuBtn:hover,#back:hover{text-decoration:none}
-:is(#take,#opts,#traceOpts,#mixer,#mineOpts,#flipBtns,#flipCtl,#none,#tray,#stDo,#stTools,#stAdd,.svRow,#wait)>button.btn:not(.main,[aria-pressed]):hover:not(:disabled)::after,#redo:hover::after,#menuBtn:hover::after,#back:hover::after{border-color:var(--ink);background:var(--hover)}
+:is(#take,#opts,#traceOpts,#mixer,#mineOpts,#flipBtns,#flipCtl,#none,#tray,#stDo,#stTools,#stAdd,.svRow,#wait)>button.btn:not(.main,[aria-pressed]),:is(#redo,#menuBtn,#back,#optBtn,#resume){position:relative;padding:0 13px}
+:is(#take,#opts,#traceOpts,#mixer,#mineOpts,#flipBtns,#flipCtl,#none,#tray,#stDo,#stTools,#stAdd,.svRow,#wait)>button.btn:not(.main,[aria-pressed])::after,:is(#redo,#menuBtn,#back,#optBtn,#resume)::after{content:"";position:absolute;inset:4px 0;border:1px solid var(--line);border-radius:3px;pointer-events:none}
+:is(#take,#opts,#traceOpts,#mixer,#mineOpts,#flipBtns,#flipCtl,#none,#tray,#stDo,#stTools,#stAdd,.svRow,#wait)>button.btn:not(.main,[aria-pressed]):hover:not(:disabled),:is(#redo,#menuBtn,#back,#optBtn,#resume):hover{text-decoration:none!important}
+:is(#take,#opts,#traceOpts,#mixer,#mineOpts,#flipBtns,#flipCtl,#none,#tray,#stDo,#stTools,#stAdd,.svRow,#wait)>button.btn:not(.main,[aria-pressed]):hover:not(:disabled)::after,:is(#redo,#menuBtn,#back,#optBtn,#resume):hover::after{border-color:var(--ink);background:var(--hover)}
 .btn.main{height:44px;padding:0 20px;border-radius:3px;background:var(--cedar);color:var(--graphite);font-weight:600}.btn.main:hover:not(:disabled){background:var(--cedar-lit);text-decoration:none}.btn.main:active:not(:disabled){background:var(--cedar-dim)}.btn.main:disabled{opacity:.55}
 .btn[aria-pressed]::before{content:"";flex:none;width:16px;height:16px;border:1.5px solid var(--line);border-radius:2px;background:var(--field)}.btn[aria-pressed=true]::before{border-color:var(--on);background:var(--on) var(--tick) center/14px no-repeat}.btn[aria-pressed]:hover{text-decoration:none!important}.btn[aria-pressed]:hover::before{border-color:var(--ink)}
 select.btn{appearance:none;display:block;max-width:100%;padding-right:22px;text-overflow:ellipsis;border-bottom:1px solid var(--line);background:var(--chev) right 3px center/11px no-repeat}select.btn:hover{border-bottom-color:var(--ink);text-decoration:none}select.btn option,select.btn optgroup{color:#232628;background:#fff}
 /* a few choices side by side, instead of a list that has to be opened first */
 .choice{position:relative;display:inline-flex;height:44px}.choice::before{content:"";position:absolute;inset:4px 0;border:1px solid var(--line);border-radius:3px;pointer-events:none}
 .choice button{min-height:44px;padding:0 13px;border:0;background:none}.choice button+button{background:linear-gradient(var(--line),var(--line)) left center/1px 36px no-repeat}.choice button:hover{background:linear-gradient(var(--hover),var(--hover)) center/100% 34px no-repeat}.choice [aria-checked=true],.choice [aria-checked=true]:hover{color:var(--on-ink);background:linear-gradient(var(--on),var(--on)) center/100% 36px no-repeat}.choice button:first-child{border-radius:3px 0 0 3px}.choice :focus-visible{outline-offset:0}
+/* one to ten: ten strokes that get longer. An ordinary slider lies over them. Each cell is as wide as the slider's thumb, so the stroke under the finger is the one that is set */
+.ten{display:inline-flex;align-items:center;gap:var(--s2);font-size:15px}.ten b{min-width:1.3em;font-variant-numeric:tabular-nums}.bars{position:relative;display:flex;align-items:flex-end;height:44px;padding-bottom:10px}.bars i{width:16px;background:linear-gradient(var(--line),var(--line)) center/3px 100% no-repeat}.bars .on{background:linear-gradient(var(--on),var(--on)) center/6px 100% no-repeat}.bars:hover i:not(.on){background-image:linear-gradient(var(--soft),var(--soft))}
+.bars input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;touch-action:none}.bars:has(:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
 /* how much there is to draw, as the boxes of a value scale: the fuller the box, the more lines */
 #howmuch{display:flex;align-items:center;gap:var(--s2)}#howmuch button{width:44px;height:44px;margin-left:-8px;padding:9px;border:0;background:none}#howmuch svg{display:block;width:26px;height:26px;border:1px solid var(--ink);background:var(--field);stroke:var(--ink);stroke-width:1.3;fill:none}#howmuch button:hover svg{outline:1px solid var(--ink)}#howmuch [aria-pressed=true] svg{outline:3px solid var(--mark)}#howmuch span{min-width:7.2em;font-size:15px}
 
@@ -72,26 +77,41 @@ select.btn{appearance:none;display:block;max-width:100%;padding-right:22px;text-
 #top{position:relative;overflow:clip}
 #calm,#flood{position:absolute;inset:0;pointer-events:none}#calm{background:var(--desk)}
 #flood{background:var(--done);opacity:0;transition:opacity .3s,background .9s}.done #flood{opacity:1;transition:opacity .9s,background .9s}.bloom #flood{background:var(--tint)}
-#cover{position:relative;z-index:4;display:grid;grid-template:"name rest" auto "ask ask" auto/auto minmax(0,1fr);gap:0 var(--s4);align-items:center;padding-block:var(--s1) var(--s2);padding-right:max(64px,var(--edge));border-bottom:1px solid var(--rule);font-size:15px}
-#cover h1{font-size:17px;font-weight:700;white-space:nowrap}
+#cover{position:relative;z-index:7;flex:none;display:grid;grid-template:"name ask rest" 56px/auto minmax(0,1fr) auto;gap:0 28px;align-items:center;padding-right:max(64px,var(--edge));border-bottom:1px solid var(--rule);font-size:15px}
+#cover h1{font-size:17px;font-weight:700;white-space:nowrap}#homeBtn{display:flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}#homeBtn:hover{text-decoration:underline 1px;text-underline-offset:5px}
 #ways{grid-area:rest;display:flex;justify-content:flex-end;gap:0 20px}
-#ask{grid-area:ask;display:flex;align-items:center;gap:0 20px}#ask form{flex:0 1 400px;display:flex;align-items:center;height:46px;border:1px solid var(--line);border-radius:3px;background:var(--field)}
+#ask{grid-area:ask;display:flex;align-items:center;gap:0 20px}#ask form{flex:0 1 320px;min-width:180px;display:flex;align-items:center;height:46px;border:1px solid var(--line);border-radius:3px;background:var(--field)}
 #askQ{flex:1;height:100%;padding:0 12px;border:0;border-radius:0;background:none;appearance:none}#askQ::placeholder{color:var(--soft);opacity:1}#askQ:focus{outline:none}#ask form:focus-within{outline:2px solid var(--ink);outline-offset:1px}#ask form button{height:100%;padding:0 14px;font-weight:600}
-#browse{display:flex;flex-wrap:wrap;gap:0 20px}#menuBtn,#menu:not(.open){display:none}
+#browse{display:flex;gap:0 20px}#menu:not(.open){display:none}#menu.open{position:absolute;inset:100% var(--edge) auto auto;z-index:5;width:min(330px,calc(100vw - 32px));max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow:auto;padding:4px 14px}#menuBtn{margin-left:auto}
 .makes{position:relative}.makes>.btn::after{content:"";width:11px;height:8px;background:var(--chev) center/contain no-repeat}
 .makes>div,#menu.open{border:1px solid var(--rule);border-radius:4px;background:#303335;box-shadow:0 14px 34px -8px rgb(0 0 0/.55)}
 .makes>div{position:absolute;right:0;top:100%;z-index:5;width:290px;padding:6px}.makes>div:not(.open){display:none}.makes>div button{display:block;width:100%;padding:8px 10px;border:0;border-radius:3px;background:none;text-align:left}.makes>div button:hover{background:var(--hover)}.makes b{display:block;line-height:1.35}.makes small{font-size:13px;color:var(--soft)}
 #menu .btn{width:100%}#menu>*+*{border-top:1px solid var(--rule)}#menu .makes>div{position:static;width:auto;padding:0 0 6px;border:0;background:none;box-shadow:none}
-@media(max-width:1639px){.far{display:none}}
-@media(min-width:1320px){#cover{grid-template:"name ask rest" 60px/auto minmax(0,1fr) auto;padding-block:0;gap:0 28px}#browse{flex-wrap:nowrap}#ask form{flex:0 1 320px;min-width:200px}#lesson{--room:calc(100svh - 292px)!important}}
+@media(max-width:1639px){.far{display:none}}@media(min-width:1320px){#menuBtn{display:none}}
+
+/* ---------- the screens ----------
+   One thing at a time: a drawing (view), or everything (gallery). A drawing always fits in the window, whatever its size, and nothing on that screen scrolls. harmony.js changes data-mode */
+[data-mode=view] body{overflow:hidden;overscroll-behavior:none}[data-mode=view] :is(#flipbook,#gallery,footer),[data-mode=gallery] #lesson{display:none!important}
+[data-mode=view] #top{position:fixed;inset:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overscroll-behavior:none}[data-mode=gallery] #top{overflow:visible;z-index:7}
 
 /* ---------- the lesson: the drawing in the middle of the desk, and everything about it in one column beside it ---------- */
-#lesson{--room:calc(100svh - 342px);position:relative;scroll-margin-top:0;display:grid;grid-template:"pad parts" 52px "pad panel" auto "strip panel" 1fr/minmax(0,1fr) var(--side);gap:0 calc(var(--s5) + 32px);padding:0 var(--edge);background:linear-gradient(to left,rgb(0 0 0/.15) calc(var(--edge) + var(--side) + 32px),var(--rule) 0,var(--rule) calc(var(--edge) + var(--side) + 33px),transparent 0)}
-#parts{grid-area:parts;display:flex;gap:0 18px;margin-top:var(--s2);overflow-x:auto;scrollbar-width:none;box-shadow:inset 0 -1px var(--rule);font-size:15px}#parts::-webkit-scrollbar{display:none}
+#lesson{position:relative;flex:1;min-height:0;display:grid;grid-template:"bar1 parts" 52px "board panel" minmax(0,1fr) "strip panel" auto/minmax(0,1fr) var(--side);gap:0 calc(var(--s5) + 32px);padding:0 var(--edge);background:linear-gradient(to left,rgb(0 0 0/.15) calc(var(--edge) + var(--side) + 32px),var(--rule) 0,var(--rule) calc(var(--edge) + var(--side) + 33px),transparent 0)}
+/* to the drawing before and after this one, and between them the drop-down with all the others */
+#bar1{grid-area:bar1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--s3);font-size:15px}#bar1 svg{width:9px;height:13px;fill:none;stroke:currentColor;stroke-width:2;flex:none}
+#listBtn{justify-self:center;max-width:100%;padding:0 34px 0 14px;gap:var(--s3);position:relative}#listBtn::before{content:"";position:absolute;inset:3px 0;border:1px solid var(--line);border-radius:3px;pointer-events:none}#listBtn::after{content:"";position:absolute;right:13px;top:18px;width:11px;height:8px;background:var(--chev) center/contain no-repeat}#listBtn:hover,#listBtn[aria-expanded=true]{text-decoration:none!important}#listBtn:hover::before,#listBtn[aria-expanded=true]::before{border-color:var(--ink);background:var(--hover)}
+#hereName{font-weight:600;overflow:hidden;text-overflow:ellipsis}#hereIn{flex:0 1 auto;font-size:var(--t-small);color:var(--soft);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
+/* the drop-down: categories on the left, their pictures on the right. Only this scrolls, and only inside itself */
+#shelves{position:absolute;z-index:6;inset:52px calc(var(--edge) + var(--side) + 33px) var(--s3) var(--edge);display:none;grid-template-columns:232px minmax(0,1fr);overflow:hidden;border:1px solid var(--rule);border-radius:4px;background:#303335;box-shadow:0 24px 50px -10px rgb(0 0 0/.6)}#shelves.open{display:grid}
+#shCats,#shGrid{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}#shCats{padding:0 0 var(--s3);border-right:1px solid var(--rule)}#shCats h3{padding:var(--s3) var(--s3) var(--s1);font-size:var(--t-small);color:var(--soft)}
+#shCats button{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:44px;padding:3px var(--s3);border:0;background:none;text-align:left;font-size:15px;line-height:1.2}#shCats button:hover{background:var(--hover)}#shCats [aria-current]{background:rgb(255 255 255/.14);font-weight:600}#shCats small{font-size:13px;font-weight:400;color:var(--soft)}#shCats img{width:40px;height:36px;padding:2px;object-fit:contain;background:#fcfcfb}#shCats :focus-visible{outline-offset:-3px}
+#shSide{display:flex;flex-direction:column;min-height:0}#shCat{display:none!important}#shGrid{flex:1;min-height:0;padding:var(--s3)}#shGrid:focus{outline:none}#shAll{position:relative}
+#shAll button{position:absolute;left:0;top:0;padding:0;border:0;background:none;text-align:left;font-size:13px;line-height:22px;white-space:nowrap}#shAll .cv{display:grid;place-items:center;background:#fcfcfb}#shAll canvas{display:block;width:100%;height:100%}#shAll b{display:block;font-weight:400;overflow:hidden;text-overflow:ellipsis}#shAll button:hover .cv,#shAll button:hover b{outline:0;text-decoration:underline 1px;text-underline-offset:3px}#shAll button:hover .cv{box-shadow:0 0 0 2px var(--line)}#shAll [aria-current]>.cv{box-shadow:0 0 0 3px var(--mark)}#shAll [aria-current] b{font-weight:600}#shAll p{padding:var(--s4) var(--s3);color:var(--soft)}
+#parts{grid-area:parts;display:flex;justify-content:space-between;gap:0 10px;align-self:end;box-shadow:inset 0 -1px var(--rule);font-size:15px}
 #parts .btn{flex:none;color:var(--soft);gap:3px}#parts .btn:hover:not(:disabled){color:var(--ink);text-decoration:none}#parts [aria-current]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px var(--ink)}#parts :focus-visible{outline-offset:-3px}
 #parts .ok::after{content:"";width:14px;height:14px;background:var(--done-tick) center/14px no-repeat}
-#pad{grid-area:pad;justify-self:center;align-self:start;margin-top:34px;width:min(calc(var(--room)*.8),100%);background:var(--paper);box-shadow:0 1px 1px rgb(0 0 0/.3),0 24px 40px -18px rgb(0 0 0/.5)}
-#pad:has(.wide){width:min(calc(var(--room)*1.25),100%)}
+/* the pad is as big as the room on the desk allows, in the shape of its paper */
+#board{grid-area:board;container-type:size;display:grid;place-items:center;padding-top:14px}
+#pad{width:min(100cqw,calc((100cqh - 56px)*var(--ar,.8)));background:var(--paper);box-shadow:0 1px 1px rgb(0 0 0/.3),0 24px 40px -18px rgb(0 0 0/.5)}
 #scrub{position:relative;height:40px;touch-action:pan-y}#scrub svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 #scrub:has(:focus-visible){outline:2px solid var(--ink);outline-offset:9px}
 #scrub .hole{fill:#4a4f52}#scrub .loop{fill:none;stroke:var(--wire);stroke-width:1.7;stroke-linecap:round}#scrub .here{stroke:var(--pop);stroke-width:2.6}
@@ -119,14 +139,14 @@ select.btn{appearance:none;display:block;max-width:100%;padding-right:22px;text-
 #stage.t-warm :is(#lines,#fills,#toothF),#stage:is(.t-plan,.t-check) #fills{display:none}#stage.t-plan #lines{opacity:.15}#stage.t-turn :is(#lines,#fills){opacity:0}#stage.t-peek #lines{opacity:.32}#stage.t-color #fills path{transition-delay:0s}
 #stage #mine path{stroke:var(--graphite);stroke-width:3.4}#stage.trace{touch-action:none;cursor:crosshair}
 #pencil .body{fill:var(--pop)}#pencil{pointer-events:none}#hand{transition:transform .38s cubic-bezier(.2,.8,.3,1),opacity .25s}#pencil.off #hand{transform:translate(120px,-140px);opacity:0;transition-timing-function:ease-in}.a-pen,.pen .a-pencil,.none #pencil{display:none}.pen .a-pen{display:block}
-#panel{grid-area:panel;padding-bottom:var(--s4)}
+#panel{grid-area:panel;display:flex;flex-direction:column;min-height:0;padding-bottom:18px}#panel>*{flex:none}#panel>#mid{flex:1 1 auto;min-height:0;overflow:hidden;margin:0 -10px;padding:0 10px}
 #who{display:flex;align-items:center;justify-content:space-between;gap:0 var(--s3);margin-top:var(--s2)}#name{font-size:var(--t-mid);overflow-wrap:anywhere}#name.xl{font-size:var(--t-body)}#fav{flex:none;font-size:var(--t-small)}
 #latin{font-style:italic}#latin,#tip{font-size:15px;color:var(--soft)}#latin:empty,#tip:empty{display:none}
-#now{margin-top:var(--s4);min-height:196px}#count{font-size:var(--t-small);color:var(--soft);font-variant-numeric:tabular-nums}#aim{margin-top:var(--s2)}#hint{margin-top:6px}#aim:empty,#hint:empty{display:none}
+#now{margin-top:var(--s4);min-height:196px}#line{display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}#redo{margin-block:-12px;font-size:15px}#count{font-size:var(--t-small);color:var(--soft);font-variant-numeric:tabular-nums}#aim{margin-top:var(--s2)}#hint{margin-top:6px}#aim:empty,#hint:empty{display:none}
 #panel[data-part=look] #now{min-height:128px}
 #say{font-size:var(--t-say);line-height:1.15;font-weight:600;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}#say.long{font-size:23px}
 /* the pencil you steer with. The dipped end takes the last line back, the barrel plays, and the point draws the next line. Where there is nothing to play, barrel and point are one button */
-#ctl{display:grid;grid-template-columns:100px minmax(0,1fr) 132px;margin-top:var(--s2);filter:drop-shadow(0 7px 7px rgb(0 0 0/.32));transition:translate .12s;color:var(--graphite)}
+#ctl{display:grid;grid-template-columns:100px minmax(0,1fr) 132px;margin-top:var(--s2);padding-bottom:4px;filter:drop-shadow(0 7px 7px rgb(0 0 0/.32));transition:translate .12s;color:var(--graphite)}
 #ctl:has(#next:active,#play:active){translate:4px}#ctl:has(#prev:active:not(:disabled)){translate:-4px}
 #ctl button{height:52px;margin:0;border:0;border-radius:0;padding:0;justify-content:center;font-weight:600;text-decoration:none}
 #ctl #prev{padding-right:14px;color:#f4f4f1;background:var(--cap) 0 0/100% 100% no-repeat}#ctl #prev:disabled{opacity:1;color:#8f9699}#ctl #prev:hover:not(:disabled){text-decoration:underline 1px}
@@ -139,16 +159,26 @@ select.btn{appearance:none;display:block;max-width:100%;padding-right:22px;text-
 .stubs,#more .swatches{display:flex;flex-wrap:wrap;align-content:flex-start;gap:7px}#more .swatches{flex:1 0 100%;padding-top:10px}.stubs svg,.swatches svg{display:block;width:14px;height:60px}
 .swatches button{padding:12px 8px 0;margin-left:-4px;border:0;background:none;display:flex;gap:3px;transition:translate .15s}.swatches [aria-current]{translate:0 -10px}.swatches .later{opacity:.38}
 #more .nextup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);flex:1 0 100%}.nextup button{display:flex;flex-direction:column;padding:0;border:0;background:none;text-align:left}.nextup span{display:grid;place-items:center;aspect-ratio:4/5;margin-bottom:var(--s2);background:var(--paper)}.nextup canvas{width:100%;height:auto}.nextup small{font-size:13px;color:var(--soft)}.nextup b{line-height:1.25}.nextup button:hover b{text-decoration:underline 1px;text-underline-offset:3px}
-/* the settings: a word on the left, what you can set on the right. What does not belong to this part of the lesson is not shown */
-#opts{display:grid;gap:var(--s1);margin-top:var(--s4);padding-top:var(--s2);border-top:1px solid var(--rule);font-size:15px}#opts>div:first-child{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:0 var(--s4);justify-items:start}#opts>div+div{display:grid;gap:var(--s1)}
-.pair{display:grid;grid-template-columns:104px auto;align-items:center;justify-content:start}#traceOpts,#mixer,#mineOpts,#take{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s2);font-size:15px}#traceOpts{margin-top:var(--s2)}#traceOpts span{flex:1 0 100%;color:var(--soft)}.say{color:var(--soft)}#mixer,#mineOpts{gap:0 var(--s3);margin-top:var(--s3)}
-#take{margin-top:var(--s3);padding-top:var(--s2);border-top:1px solid var(--rule)}#tags{margin-top:var(--s2);font-size:var(--t-small);color:var(--soft)}#tags .btn{margin-left:12px;color:var(--ink)}
-#panel:not([data-part=draw]) :is(#colour,#guides),#panel:not([data-part=draw],[data-part=turn],[data-part=warm]) #trace,#panel:not([data-part=draw],[data-part=warm]) .pair:not(.tone),#panel:not([data-part=draw]) #only,#panel:is([data-part=plan],[data-part=check],[data-part=color]) #opts,#panel[data-part=turn]:not([data-at="0"]) #opts{display:none}
-#versions{margin-top:var(--s3)}#versions p{font-size:var(--t-small);color:var(--soft)}
-#vlist{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s2);margin-top:6px}
+/* under the pencil: the speed, and the settings. In a tall window the settings lie open, otherwise they fold out over the words */
+#foot{position:relative;padding-top:var(--s2);border-top:1px solid var(--rule)}#run{display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
+#extra{font-size:15px}#opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:0 var(--s4);justify-items:start}
+.pair{display:grid;grid-template-columns:104px auto;align-items:center;justify-content:start}#traceOpts,#mixer,#mineOpts,#take{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s2);font-size:15px}.say{color:var(--soft)}#mixer,#mineOpts{gap:0 var(--s3)}
+#take{margin-top:var(--s1)}#tags{font-size:var(--t-small);color:var(--soft)}#tags .btn{margin-left:12px;color:var(--ink)}
+@media(max-height:919px),(max-width:900px){#extra{position:absolute;right:0;bottom:calc(100% + 8px);z-index:5;width:min(100%,400px);padding:var(--s2) var(--s3);border:1px solid var(--rule);border-radius:4px;background:#303335;box-shadow:0 14px 34px -8px rgb(0 0 0/.55)}#extra:not(.open){display:none}}@media(min-height:920px) and (min-width:901px){#optBtn{display:none}}
+#panel:not([data-part=draw]) :is(#colour,#guides),#panel:not([data-part=draw],[data-part=turn],[data-part=warm]) #trace,#panel:not([data-part=draw]) #only{display:none}
+
+#vlist{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s2);margin-bottom:var(--s2)}
 #vlist button{position:relative;display:flex;flex-direction:column;align-items:center;min-height:44px;padding:0 0 5px;border:0;border-bottom:2px solid transparent;background:none;color:var(--soft);font-size:13px;line-height:1.2}
 #vlist canvas{display:block;width:100%;aspect-ratio:5/4;margin-bottom:5px;background:var(--paper)}#vlist [aria-pressed=true]{border-color:var(--ink);color:var(--ink);font-weight:600}
-#strip{grid-area:strip;align-self:start;position:relative;overflow-x:auto;margin-top:26px;padding-bottom:20px;scrollbar-width:none}#strip::-webkit-scrollbar{display:none}
+#strip{grid-area:strip;position:relative;justify-self:center;max-width:100%;overflow:hidden;margin-top:18px;padding-bottom:14px}@media(max-height:699px){#strip{display:none!important}}
+/* when the window is too small for all the words, the least important step back first. fit() in harmony.js counts up until everything fits */
+#panel:is([data-fit="1"],[data-fit="2"],[data-fit="3"],[data-fit="4"],[data-fit="5"],[data-fit="6"],[data-fit="7"],[data-fit="8"]) #tip{display:none}
+#panel:is([data-fit="2"],[data-fit="3"],[data-fit="4"],[data-fit="5"],[data-fit="6"],[data-fit="7"],[data-fit="8"]){--t-say:25px}#panel:is([data-fit="2"],[data-fit="3"],[data-fit="4"],[data-fit="5"],[data-fit="6"],[data-fit="7"],[data-fit="8"]) :is(#latin){display:none}#panel:is([data-fit="2"],[data-fit="3"],[data-fit="4"],[data-fit="5"],[data-fit="6"],[data-fit="7"],[data-fit="8"]) #now{min-height:130px;margin-top:var(--s3)}
+#panel:is([data-fit="3"],[data-fit="4"],[data-fit="5"],[data-fit="6"],[data-fit="7"],[data-fit="8"]) #now{min-height:0;margin-top:var(--s2)}#panel:is([data-fit="3"],[data-fit="4"],[data-fit="5"],[data-fit="6"],[data-fit="7"],[data-fit="8"]) #more{margin-top:var(--s2);font-size:14px}#panel:is([data-fit="3"],[data-fit="4"],[data-fit="5"],[data-fit="6"],[data-fit="7"],[data-fit="8"]) .nextup span{aspect-ratio:1}
+#panel:is([data-fit="4"],[data-fit="5"],[data-fit="6"],[data-fit="7"],[data-fit="8"]){--t-say:21px}#panel:is([data-fit="4"],[data-fit="5"],[data-fit="6"],[data-fit="7"],[data-fit="8"]) #now{font-size:15px;line-height:1.4}#panel:is([data-fit="4"],[data-fit="5"],[data-fit="6"],[data-fit="7"],[data-fit="8"]) #say.long{font-size:19px}
+#panel:is([data-fit="5"],[data-fit="6"],[data-fit="7"],[data-fit="8"]) .stubs,#panel:is([data-fit="5"],[data-fit="6"],[data-fit="7"],[data-fit="8"]) #vlist canvas{display:none}#panel:is([data-fit="5"],[data-fit="6"],[data-fit="7"],[data-fit="8"]) :is(#hint,#aim){margin-top:2px}#panel:is([data-fit="5"],[data-fit="6"],[data-fit="7"],[data-fit="8"]) .nextup span{aspect-ratio:3/2}
+#panel:is([data-fit="6"],[data-fit="7"],[data-fit="8"]) #now{font-size:14px;line-height:1.35}#panel:is([data-fit="6"],[data-fit="7"],[data-fit="8"]) #more ul{display:none}#panel:is([data-fit="6"],[data-fit="7"],[data-fit="8"]) #more>div:not(.nextup,.swatches){display:none}
+#panel:is([data-fit="7"],[data-fit="8"]){--t-say:18px}#panel:is([data-fit="7"],[data-fit="8"]) #say.long{font-size:17px}#panel:is([data-fit="7"],[data-fit="8"]) #aim{display:none}#panel[data-fit="8"] #more{display:none}#panel[data-fit="8"] #ctl{margin-top:0;padding-bottom:0}#panel[data-fit="8"] #ctl button{height:46px;min-height:44px}#panel[data-fit="8"] #ctl:has(#next[hidden]) #play::after{height:46px}
 #reel{position:relative;height:var(--fh);margin-inline:auto}#reel canvas{position:absolute;z-index:1;left:0;top:0;height:100%;pointer-events:none}
 #reel button{position:absolute;top:0;width:var(--fw);height:var(--fh);padding:3px 7px;border:0;background:var(--paper);color:var(--soft);text-align:left;font-size:12px;line-height:1.2;display:flex;align-items:flex-start}
 #reel button[aria-current=true]{box-shadow:0 5px 0 -1px #f4f4f1,0 0 0 1px #f4f4f1;color:var(--ink);font-weight:700}#reel button:focus-visible{z-index:2;outline-offset:-3px}
@@ -206,20 +236,11 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:13px}
 
 /* ---------- smaller screens ---------- */
 @media (max-width:760px){.qindex section{grid-template-columns:minmax(0,1fr);gap:var(--s2)}.qindex h3{padding-top:0}.qindex section>div{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3) var(--s2)}.qindex img{height:60px}.qindex b{font-size:13px;hyphens:auto}.qjump{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--edge)*-1);padding-inline:var(--edge);scrollbar-width:none}.qg h4 i{display:none}}
-@media(min-width:761px) and (max-width:1180px){:root{--side:372px;--t-say:27px}#lesson{gap:0 56px}#parts{gap:0 13px;font-size:14px}#ctl{grid-template-columns:86px minmax(0,1fr) 108px}#ctl:has(#next[hidden]) #play::after{width:108px}#howmuch span{display:none}.makers{grid-template-columns:repeat(3,minmax(0,1fr))}.drawer{grid-template-columns:150px minmax(0,1fr)}}
-@media(min-width:761px) and (max-width:900px){:root{--side:340px}#lesson{gap:0 50px;padding-right:20px}#parts{gap:0 8px;font-size:13px}#browse,#ways{gap:0 14px;font-size:14px}#ask{gap:0 14px}#ask form{flex-basis:230px}.makers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:761px) and (max-width:1180px){:root{--side:372px;--t-say:27px}#lesson{gap:0 56px}#shelves{grid-template-columns:200px minmax(0,1fr)}#parts{gap:0 6px;font-size:14px}.wide{display:none}#cover{gap:0 20px}#ctl{grid-template-columns:86px minmax(0,1fr) 108px}#ctl:has(#next[hidden]) #play::after{width:108px}#howmuch span{display:none}.makers{grid-template-columns:repeat(3,minmax(0,1fr))}.drawer{grid-template-columns:150px minmax(0,1fr)}}
+@media(min-width:761px) and (max-width:900px){:root{--side:340px}#lesson{gap:0 50px;padding-right:20px}#shelves{grid-template-columns:minmax(0,1fr)}#shCats{display:none}#shCat{display:block!important}#parts{gap:0 4px;font-size:13px}#hereIn{display:none}#lucky{display:none}.makers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
  :root{--t-head:24px;--edge:16px}
- #cover{display:block;padding:4px 16px 10px}#cover h1{font-size:17px;line-height:40px;padding-right:44px}
- #ask{position:relative;gap:10px}#ask form{flex:1}#ask form button{padding:0 12px}#menuBtn{display:inline-flex}
- #ways,#browse{display:none}#menu.open{display:block;position:absolute;inset:100% 0 auto;z-index:5;margin-top:6px;padding:4px 14px}
- #lesson{--room:calc(100svh - 344px);display:block;background:none;padding-inline:16px}
- #parts{gap:0 16px;margin:0 -16px;padding-inline:16px 56px}
- #pad{margin:26px auto 0;width:min(100%,calc(var(--room)*.8));min-width:min(100%,240px)}#pad:has(.wide){width:min(100%,calc(var(--room)*1.25))}#scrub{height:36px}
- #panel{display:flex;flex-direction:column;padding:6px 0 0}#who{margin:0}#name{font-size:17px}#name:is(.long,.xl)~#fav{gap:0;font-size:0}#now{order:1;margin-top:var(--s3);min-height:96px}#say{font-size:25px}#say.long{font-size:20px}
- #ctl{margin-top:2px;grid-template-columns:86px minmax(0,1fr) 108px}#ctl:has(#next[hidden]) #play::after{width:108px}
- #more{order:2;margin-top:var(--s3)}#opts,#traceOpts,#mixer,#mineOpts{order:3}#versions{order:4}#take{order:5}#latin,#tip{order:6}#tip:not(:empty){margin-top:var(--s2)}#tags{order:7}
- #strip{margin-top:var(--s4)}
+ #cover{grid-template:"name ask" 48px/auto minmax(0,1fr);gap:0 12px;padding:0 54px 0 16px}#cover h1{font-size:17px}#ways,#browse,.full{display:none}#ask{gap:8px}#ask form{flex:1;min-width:0}#ask form button{padding:0 8px;font-size:0}#ask form button::before{content:"";width:18px;height:18px;background:var(--lens) center/contain no-repeat}#askQ{width:100%;padding:0 0 0 10px}#menuBtn{padding:0 10px}#menu.open{right:16px}
  #flipbook,#flipbook:has(#flipLive:not([hidden])){grid-template-columns:minmax(0,1fr);gap:var(--s3)}
  #gallery{padding-block:var(--s5)}#shows{margin-left:0;width:100%;justify-content:space-between}#find{grid-template-columns:minmax(0,1fr);gap:0;padding-right:0}#q{font-size:17px;width:calc(100% - 44px)}
  #groups{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;gap:0 18px;scrollbar-width:none}#groups .btn{flex:none}
@@ -227,16 +248,29 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:13px}
  .makers{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;font-size:15px}.makers button{grid-template-columns:58px minmax(0,1fr);gap:0 10px}.makers img{width:58px;height:50px}.makers small{font-size:13px;line-height:1.3}
  #tray{padding-top:6px}
 }
-/* a phone on its side: the whole sheet of paper and the pencil have to fit */
-@media(max-height:520px) and (min-width:560px){
- #cover{display:grid;grid-template:"name ask rest" auto/auto minmax(0,1fr) auto;align-items:center;gap:0 var(--s3);padding:4px 60px 4px 16px}#cover h1{padding:0;font-size:16px}#ask{position:relative;gap:10px}#ask form{flex:1}
- #ways,#browse{display:none}#menuBtn{display:inline-flex}#menu.open{display:block;position:absolute;inset:100% 0 auto auto;width:min(420px,70vw);max-height:calc(100svh - 70px);overflow:auto;z-index:5;padding:4px 14px}
- #lesson{--room:calc(100svh - 66px)!important;display:grid;grid-template:"pad parts" auto "pad panel" minmax(0,1fr) "strip strip" auto/auto minmax(0,1fr);gap:0 var(--s4);padding:0 16px;background:none}
- #pad{width:min(calc(var(--room)*.8),44vw);min-width:0;margin:20px 0 0}#pad:has(.wide){width:min(calc(var(--room)*1.25),46vw);min-width:0}#scrub{height:34px}
- #parts{gap:0 12px;margin:0;padding-inline:0 48px;font-size:14px}
- #panel{display:flex;flex-direction:column;padding:0}#who{margin:0}#now{order:1;min-height:96px;margin-top:var(--s2)}#say{font-size:23px}#say.long{font-size:19px}#ctl{margin-top:0}#more{order:2}#opts,#traceOpts,#mixer,#mineOpts{order:3}#versions{order:4}#take{order:5}#latin,#tip{order:6}#tags{order:7}
+/* a phone, and a tablet held upright: the pad above, the words and the pencil under it */
+@media(max-width:760px),(max-width:900px) and (min-height:900px){
+ #lesson{display:grid;grid-template:"bar1" 45px "parts" 44px "board" minmax(min(50%,100% - 326px),1fr) "panel" minmax(0,auto)/minmax(0,1fr);gap:0;padding:0 16px;background:none}
+ :is(#bar1,#parts,#panel){width:100%;max-width:640px;justify-self:center}#lesson:has(#panel:is([data-part=look],[data-part=turn]:not([data-at="0"]))){grid-template-rows:45px 44px minmax(min(36%,100% - 340px),1fr) minmax(0,auto)}#lesson:has(#panel[data-part=warm]){grid-template-rows:45px 44px minmax(min(48%,100% - 366px),1fr) minmax(0,auto)}
+ #bar1{gap:6px;font-size:14px}.wide,#hereIn{display:none}#listBtn{padding:0 28px 0 10px;font-size:15px}#listBtn::after{right:10px}#who{display:none}
+ #shelves{inset:45px 0 0;grid-template-columns:minmax(0,1fr);border-width:1px 0 0;border-radius:0}#shCats{display:none}#shCat{display:block!important;margin:var(--s1) var(--s3) 0}
+ #parts{gap:0 4px;font-size:13px;align-self:stretch}#parts .btn{min-height:44px;gap:1px}#parts .ok::after{width:11px;height:11px;background-size:11px}
+ #board{padding-top:10px}#pad{width:min(100cqw,calc((100cqh - 46px)*var(--ar,.8)))}#scrub{height:34px}
+ #panel{padding:0 0 max(6px,env(safe-area-inset-bottom))}#now{margin-top:var(--s2);min-height:0}#panel[data-part] #now{min-height:0}#say{font-size:min(23px,var(--t-say))}#say.long{font-size:min(19px,var(--t-say))}#hint{margin-top:2px}#aim{margin-top:2px}#now{font-size:15px;line-height:1.4}
+ #ctl{margin-top:6px;grid-template-columns:86px minmax(0,1fr) 108px}#ctl:has(#next[hidden]) #play::after{width:108px}#more{margin-top:var(--s2);font-size:14px}#more ul{margin:0}.nextup span{aspect-ratio:1!important}.stubs{display:none!important}
+ #foot{padding-top:2px;margin-top:4px}#foot:has(#traceOpts:not([hidden])){display:flex;align-items:center;gap:0 6px}#panel[data-part=turn][data-at="0"] #foot #run{margin-left:auto}#panel[data-part=turn][data-at="0"] .ten{display:none}#panel:not([data-part=turn]) #foot{flex-wrap:wrap}#panel:not([data-part=turn]) #run{flex:1 0 100%}#traceOpts .btn{font-size:14px;padding:0 10px}#run{gap:4px}.ten{gap:5px;font-size:14px}#run .bars i{width:13px}#run #fav{width:44px;font-size:0;justify-content:center;gap:0}#optBtn{padding:0 10px}#latin,#tip,#vlist canvas{display:none}#vlist{margin-bottom:0}#strip{display:none}
 }
-@media(max-width:380px){#ctl{grid-template-columns:78px minmax(0,1fr) 94px}#ctl #play{font-size:15px}#ctl:has(#next[hidden]) #play::after{width:94px}#ctl #next{padding-left:20px;font-size:15px}#opts>div:first-child{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s2)}.pair{grid-template-columns:86px auto}.pair .choice button{padding:0 9px}}
+/* a phone on its side: the pad on the left, everything else beside it */
+@media(max-height:520px) and (min-width:560px){
+ #cover{grid-template:"name ask" 48px/auto minmax(0,1fr);gap:0 var(--s3);padding:0 60px 0 16px}#cover h1{font-size:16px}#ways,#browse{display:none}#menu.open{right:16px}
+ #lesson{grid-template:"board bar1" 44px "board parts" 44px "board panel" minmax(0,1fr)/minmax(0,.8fr) minmax(0,1fr);gap:0 var(--s4);padding:0 16px;background:none}
+ #bar1{gap:6px;font-size:14px}.wide,#hereIn,#who,#latin,#tip,#vlist canvas,.stubs,#strip{display:none!important}#shelves{inset:0 0 0;grid-template-columns:minmax(0,1fr);z-index:8}#shCats{display:none}#shCat{display:block!important;margin:0 var(--s3)}
+ #parts{gap:0 4px;font-size:13px;align-self:stretch}#parts .btn{min-height:44px;gap:1px}#board{padding-top:8px}#pad{width:min(100cqw,calc((100cqh - 42px)*var(--ar,.8)))}#scrub{height:32px}
+ #panel{padding-bottom:4px}#now{margin-top:4px;min-height:0!important}#say{font-size:min(21px,var(--t-say))}#say.long{font-size:min(18px,var(--t-say))}#now{font-size:15px;line-height:1.35}#ctl{margin-top:4px}#ctl button{height:46px;min-height:44px}#ctl:has(#next[hidden]) #play::after{height:46px}#foot{padding-top:0}#foot:has(#traceOpts:not([hidden])){display:flex;align-items:center;gap:0 6px}#panel[data-part=turn][data-at="0"] #foot #run{margin-left:auto}#panel[data-part=turn][data-at="0"] .ten{display:none}#panel:not([data-part=turn]) #foot{flex-wrap:wrap}#panel:not([data-part=turn]) #run{flex:1 0 100%}#traceOpts .btn{font-size:14px;padding:0 10px}#more{margin-top:6px;font-size:14px}.nextup span{aspect-ratio:3/2!important}#run #fav{width:44px;font-size:0;justify-content:center;gap:0}#extra{bottom:44px;max-height:240px;overflow:auto}
+}
+@media(max-width:380px){#ctl{grid-template-columns:78px minmax(0,1fr) 94px}#ctl #play{font-size:15px}#ctl:has(#next[hidden]) #play::after{width:94px}#ctl #next{padding-left:20px;font-size:15px}#opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s2)}.pair{grid-template-columns:86px auto}.pair .choice button{padding:0 9px}#parts{font-size:12.5px;gap:0 2px}}
+@media(max-width:760px) and (max-height:600px){#lesson:has(#panel[data-part=turn]){grid-template-rows:44px 44px minmax(22%,1fr) minmax(0,auto)!important}}
+@media(max-width:350px){#run .bars i{width:10px}#parts{font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -244,7 +278,7 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:13px}
 <div id="top">
   <div id="calm" aria-hidden="true"></div><div id="flood" aria-hidden="true"></div>
   <header class="band" id="cover">
-    <h1>Harmony Draws Everything</h1>
+    <h1><a href="#" id="homeBtn">Harmony<span class="full">&nbsp;Draws Everything</span></a></h1>
     <div id="ways">
       <a class="btn" data-at="ways" href="course/index.html">How to Draw<span class="far">: 500 lessons</span></a>
       <div class="makes" data-at="ways"><button class="btn" id="makesBtn" aria-expanded="false" aria-controls="makes">Make something</button>
@@ -253,14 +287,20 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:13px}
     <div id="ask">
       <form id="askForm" role="search"><input id="askQ" type="search" placeholder="What do you want to draw?" aria-label="What do you want to draw?" autocomplete="off" enterkeyhint="search"><button class="btn">Find it</button></form>
       <button class="btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
-      <div id="browse"><a class="btn browse" data-at="browse" href="#gallery"><span>All <span id="total">106,000</span> drawings</span></a><a class="btn" data-at="browse" id="quickGo" href="#quick-gallery">Quick Gallery</a><button class="btn" data-at="browse" id="loved">Favorites</button><button class="btn" data-at="browse" id="lucky">Surprise me</button></div>
+      <div id="browse"><button class="btn" data-at="browse" data-keep id="resume" hidden>Back to the drawing</button><a class="btn browse" data-at="browse" data-keep href="#gallery"><span>All <span id="total">106,000</span> drawings</span></a><a class="btn" data-at="browse" id="quickGo" href="#quick-gallery">Quick Gallery</a><button class="btn" data-at="browse" id="loved">Favorites</button><button class="btn" data-at="browse" data-keep id="lucky">Surprise me</button></div>
       <div id="menu"></div>
     </div>
     <input type="file" id="file" hidden multiple accept="image/*,.tif,.tiff,.tga,.psd,.ppm,.pgm,.pbm,.qoi,.pcx,.heic,.heif,.avif,.ico,.svg">
   </header>
   <section id="lesson" aria-label="Drawing lesson">
+    <div id="bar1" role="group" aria-label="Go through the gallery">
+      <button class="btn" id="prevD"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M9 2 3 8l6 6"/></svg><span>Previous<span class="wide"> drawing</span></span></button>
+      <button class="btn" id="listBtn" aria-expanded="false" aria-controls="shelves"><span id="hereName"></span><small id="hereIn"></small></button>
+      <button class="btn" id="nextD"><span>Next<span class="wide"> drawing</span></span><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M3 2l6 6-6 6"/></svg></button>
+    </div>
+    <div id="shelves" role="dialog" aria-label="Pictures from every category"><div id="shCats"></div><div id="shSide"><select class="btn" id="shCat" aria-label="Category"></select><div id="shGrid" tabindex="-1"><div id="shAll"></div></div></div></div>
     <div id="parts" role="group" aria-label="Parts of the lesson"></div>
-    <div id="pad">
+    <div id="board"><div id="pad">
       <div id="scrub"><svg aria-hidden="true"></svg><input type="range" id="bar" min="1" max="10" value="1" aria-label="Step"></div>
       <div id="paper">
       <svg id="stage" viewBox="0 0 400 500" role="img" aria-label="Drawing"><defs><clipPath id="edge"><rect id="sheet" width="400" height="500"/></clipPath><pattern id="patF" width="256" height="256" patternUnits="userSpaceOnUse"><image id="paperF" width="256" height="256"/></pattern><pattern id="patL" width="170" height="170" patternUnits="userSpaceOnUse"><image id="paperL" width="170" height="170"/></pattern></defs><defs id="defs"></defs><g id="fills" clip-path="url(#edge)"></g><rect id="toothF" width="400" height="500" fill="url(#patF)" aria-hidden="true"/><g id="lines"></g><g id="teach"></g><g id="mine"></g><rect id="toothL" width="400" height="500" fill="url(#patL)" aria-hidden="true"/>
@@ -273,38 +313,43 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:13px}
       </svg>
       <p id="wait" role="status" hidden></p>
       </div>
-    </div>
+    </div></div>
     <div id="panel">
       <div id="who"><h2 id="name">&nbsp;</h2><button class="btn" id="fav" aria-pressed="false">Add to favorites</button></div>
       <p id="latin"></p>
       <p id="tip"></p>
-      <div id="now" aria-live="polite"><p id="count"></p><p id="say"></p><p id="hint"></p><p id="aim"></p></div>
-      <div id="ctl" role="group" aria-label="The pencil: rub out a line, play, next line">
-        <button class="btn" id="prev">Back</button>
-        <button class="btn main" id="play">Play</button>
-        <button class="btn" id="next">Next</button>
+      <div id="mid">
+        <div id="now" aria-live="polite"><div id="line"><p id="count"></p><button class="btn" id="redo" hidden>Show me again</button></div><p id="say"></p><p id="hint"></p><p id="aim"></p></div>
+        <div id="ctl" role="group" aria-label="The pencil: rub out a line, play, next line">
+          <button class="btn" id="prev">Back</button>
+          <button class="btn main" id="play">Play</button>
+          <button class="btn" id="next">Next</button>
+        </div>
+        <div id="more"></div>
       </div>
-      <div id="more"></div>
-      <div id="mixer" hidden>
-        <button class="btn" id="rework" hidden>Change this picture</button><button class="btn" id="alive" hidden>Bring it to life</button><button class="btn" id="unmake" hidden>Remove it</button>
-        <button class="btn" id="again">Make another scene</button>
-        <select class="btn" id="theme" aria-label="Theme of the scene"><option value="">Any theme</option></select>
+      <div id="foot">
+        <div id="mixer" hidden>
+          <button class="btn" id="rework" hidden>Change this picture</button><button class="btn" id="alive" hidden>Bring it to life</button><button class="btn" id="unmake" hidden>Remove it</button>
+          <button class="btn" id="again">Another scene</button>
+          <select class="btn" id="theme" aria-label="Theme of the scene"><option value="">Any theme</option></select>
+        </div>
+        <div id="mineOpts" hidden>
+          <select class="btn" id="detail" aria-label="How much detail"><option value="0">Fewer lines</option><option value="1">Medium detail</option><option value="2">More lines</option></select>
+          <button class="btn" id="drop">Remove this picture</button>
+        </div>
+        <div id="versions" hidden><div id="vlist" role="group" aria-label="Five versions to draw"></div></div>
+        <div id="traceOpts" hidden>
+          <button class="btn" id="undo">Undo</button><button class="btn" id="clear">Rub it all out</button><button class="btn" id="only" aria-pressed="false">Show only mine</button>
+        </div>
+        <div id="run"><input type="range" id="speed" min="1" max="10" step="1" value="4" aria-label="Speed"><button class="btn" id="optBtn" aria-expanded="false" aria-controls="extra">Options</button></div>
+        <div id="extra">
+          <div id="opts"><button class="btn" id="trace" aria-pressed="false">Draw on top</button><button class="btn" id="colour" aria-pressed="false">Show the colors</button><button class="btn" id="guides" aria-pressed="true">Helper lines</button><button class="btn" id="sound" aria-pressed="true">Sound</button></div>
+          <div class="pair tone"><span class="say">Shown in</span><select id="tone" autocomplete="off" aria-label="Show pictures in"></select></div>
+          <div class="pair with"><span class="say">Drawn with</span><select id="tool" autocomplete="off" aria-label="Drawn with"><option value="pencil">Pencil</option><option value="pen">Pen</option><option value="none">Nothing</option></select></div>
+          <div id="take"><button class="btn" id="put">Put it in a scene</button><button class="btn" id="keep">Print or save</button></div>
+          <p id="tags" hidden></p>
+        </div>
       </div>
-      <div id="mineOpts" hidden>
-        <select class="btn" id="detail" aria-label="How much detail"><option value="0">Fewer lines</option><option value="1">Medium detail</option><option value="2">More lines</option></select>
-        <button class="btn" id="drop">Remove this picture</button>
-      </div>
-      <div id="opts">
-        <div><button class="btn" id="redo" hidden>Show me again</button><button class="btn" id="trace" aria-pressed="false">Draw on top</button><button class="btn" id="colour" aria-pressed="false">Show the colors</button><button class="btn" id="guides" aria-pressed="true">Helper lines</button><button class="btn" id="sound" aria-pressed="true">Sound</button></div>
-        <div><span class="pair tone"><span class="say">Shown in</span><select id="tone" autocomplete="off" aria-label="Show pictures in"></select></span><span class="pair"><span class="say">Speed</span><select id="speed" autocomplete="off" aria-label="Speed"><option value=".5" selected>Slow</option><option value="1">Normal</option><option value="2.4">Fast</option></select></span><span class="pair"><span class="say">Drawn with</span><select id="tool" autocomplete="off" aria-label="Drawn with"><option value="pencil">Pencil</option><option value="pen">Pen</option><option value="none">Nothing</option></select></span></div>
-      </div>
-      <div id="traceOpts" hidden>
-        <span>Trace with a finger, pen or mouse.</span>
-        <button class="btn" id="undo">Undo</button><button class="btn" id="clear">Rub it all out</button><button class="btn" id="only" aria-pressed="false">Show only mine</button>
-      </div>
-      <div id="take"><button class="btn" id="put">Put it in a scene</button><button class="btn" id="keep">Print or save</button></div>
-      <p id="tags" hidden></p>
-      <div id="versions" hidden><p>Five versions to draw</p><div id="vlist"></div></div>
     </div>
     <section id="strip" aria-label="Every step"><div id="reel"></div></section>
   </section>
@@ -323,7 +368,7 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:13px}
       <input type="range" id="flipAt" min="0" value="0" aria-label="Page of the flipbook">
       <button class="btn" id="flipPause">Pause</button>
       <button class="btn" id="flipDraw">Draw this one</button>
-      <select id="flipSpeed" aria-label="Flipping speed"><option value="420">Slow</option><option value="150" selected>Normal</option><option value="65">Fast</option></select>
+      <input type="range" id="flipSpeed" min="1" max="10" step="1" value="4" aria-label="Flipping speed">
       <button class="btn" id="flipShut">Close the book</button>
     </div>
   </div>
@@ -348,9 +393,10 @@ footer{padding-block:0 var(--s5);color:var(--soft);font-size:13px}
 
 <script src="built/shelf.js"></script>
 <script src="hand.js?v=7aa7ad83"></script>
-<script src="ui.js?v=ece95c39"></script>
-<script src="lesson-page.js?v=acaa7ee8"></script>
-<script src="harmony.js?v=8837f67b"></script>
+<script src="ui.js?v=eeae88dd"></script>
+<script src="lesson-page.js?v=b5018ce0"></script>
+<script src="shelves.js?v=1a326a42"></script>
+<script src="harmony.js?v=98fc49c0"></script>
 <script src="built/catalog.js" async onerror="window.NOCATALOG&&NOCATALOG()"></script>
 </body>
 </html>

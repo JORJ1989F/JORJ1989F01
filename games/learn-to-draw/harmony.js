@@ -8,7 +8,7 @@ const LEVEL = ['Very easy', 'Easy', 'Medium', 'Detailed'], ONE = { flower: 'draw
 const isTech = f => /^(tech|contour|circulism|comic|mix|arr|mine|pic)-/.test(f.id), unit = f => f.k === 'animal' || isTech(f) ? 'Step' : 'Line';
 const keyOf = (f, v = 0) => f.k === 'animal' ? `${f.id}-${v + 1}` : f.id, keysOf = f => f.k === 'animal' ? [0, 1, 2, 3, 4].map(v => keyOf(f, v)) : [f.id];
 $('total').textContent = TOTAL.toLocaleString();
-for (const id of ['speed', 'tool', 'flipSpeed', 'detail']) UI.choice($(id)); UI.scale($('howmuch'), $('level'));
+for (const id of ['tool', 'detail']) UI.choice($(id)); UI.ten($('speed'), 'Speed'); UI.ten($('flipSpeed'), 'Speed'); const options = UI.fold($('optBtn'), $('extra'), true); UI.scale($('howmuch'), $('level'));
 
 /* ---------- asking the engine ---------- */
 /* how finished pictures are shown: shaded with graphite, or in color. The color part of a lesson and the pages for the printer always have their true colors */
@@ -67,7 +67,9 @@ function scrub() {
   for (let i = 0; i < m; i++) { const x = r1(12 + gap * (i + .5)); d += `<rect class="hole" x="${r1(x - 3 * k)}" y="${27 - 3.5 * k}" width="${6 * k}" height="${7 * k}"/>`; if (i <= at) for (const o of [-1.7 * k, 1.7 * k]) d += `<path class="loop${i === at ? ' here' : ''}" d="M${r1(x + o)} 27C${r1(x + o - 7 * k)} 18 ${r1(x + o - 6 * k)} -9 ${r1(x + o + .5)} -9S${r1(x + o + 5 * k)} 4 ${r1(x + o + 3 * k)} 9"/>`; }
   s.innerHTML = d;
 }
-new ResizeObserver(() => { scrub(); lay(); }).observe($('top'));
+new ResizeObserver(() => { scrub(); lay(); fit(); }).observe($('top')); new ResizeObserver(() => { scrub(); frame(); fit(); }).observe($('board')); let fits = 0; new MutationObserver(() => { if (!fits) fits = requestAnimationFrame(() => { fits = 0; fit(); }); }).observe($('mid'), { childList: true, subtree: true, characterData: true });
+/* the view of a drawing never scrolls. When the window is small, what matters least gets smaller and then goes, one thing at a time, until everything fits */
+function fit() { const P = $('panel'), M = $('mid'); if (place.now !== 'view' || !M.clientHeight) return; for (let i = 0; i < 9; i++) { P.dataset.fit = i; if (M.scrollHeight <= M.clientHeight + 1) break; } }
 
 /* ---------- player ---------- */
 let live = null, item = null, view = 0, draw = null, step = 1, playing = false, raf = 0, timer = 0, mine = [], mend = k => k.replace(/^(fish-[a-z-]+)undefined$/, '$1-in-open-water') /* four fish once had a broken name */, done = new Set([].concat(store.get('done', [])).filter(k => typeof k === 'string').map(mend)), turn = 0;
@@ -94,13 +96,13 @@ function lessonOf(f, v) {
 async function load(f, v = 0, at = 1, go = false, stay = false) {
   const my = ++turn; stop(); live = null; tied.splice(0).forEach(p => p.drop()); const slow = setTimeout(() => my === turn && waiting('Getting the drawing…'), 500); let d; try { if (f.own) { if (!f.data) f.now = true; await lines(f); } if (f.mix?.placed) await whole(f); d = await tie(crew.ask({ job: 'drawing', r: refOf(f, v) }, () => -1e9, true)); } catch (e) { console.error(e); clearTimeout(slow); if (my !== turn) return; if (f.own) { waiting(''); told(why(e)); } else waiting(`“${f.n}” did not load. Check your internet connection.`, () => load(f, v, at, go)); return false; } clearTimeout(slow); if (my !== turn) return; waiting('');
   const other = !item || item.id !== f.id; item = f; view = v; draw = d; mine = []; music.i = -1; setHue(hueDeg(f.c, f.id), !f.c || f.c === 'x');
-  const wide = d.W > d.H; $('stage').setAttribute('viewBox', `0 0 ${d.W} ${d.H}`); $('paper').classList.toggle('wide', wide); $('paper').style.aspectRatio = d.W * 4 === d.H * 5 || d.W * 5 === d.H * 4 ? '' : `${d.W}/${d.H}`; $('paper').classList.toggle('scene', f.k === 'scene' || /^(city|nature|mix|arr|sunrise|sunset|ocean|winter|spring|summer|fall|campfire|camping|christian)-/.test(f.id));
+  const wide = d.W > d.H; $('stage').setAttribute('viewBox', `0 0 ${d.W} ${d.H}`); $('paper').classList.toggle('wide', wide); $('paper').style.aspectRatio = d.W * 4 === d.H * 5 || d.W * 5 === d.H * 4 ? '' : `${d.W}/${d.H}`; $('pad').style.setProperty('--ar', d.W / d.H); $('paper').classList.toggle('scene', f.k === 'scene' || /^(city|nature|mix|arr|sunrise|sunset|ocean|winter|spring|summer|fall|campfire|camping|christian)-/.test(f.id));
   tooth(d.paper || 'fill'); for (const id of ['sheet', 'toothF', 'toothL']) { $(id).setAttribute('width', d.W); $(id).setAttribute('height', d.H); }
   $('defs').innerHTML = [['s', c => c], ['l', HAND.lead]].map(([n, to]) => d.grads.map((g, i) => `<radialGradient id="${n}${i}" gradientUnits="userSpaceOnUse" cx="${g.x}" cy="${g.y}" r="${g.r}">${g.c.map((c, k) => `<stop offset="${k / (g.c.length - 1)}" stop-color="${to(c)}"/>`).join('')}</radialGradient>`).join('')).join('') + d.clips.map((c, i) => `<clipPath id="sc${i}"><path d="${c}"/></clipPath>`).join('');
   $('fills').innerHTML = d.fills.map((q, i) => `<path d="${q.d}"${q.e ? ' fill-rule="evenodd"' : ''}${q.k >= 0 ? ` clip-path="url(#sc${q.k})"` : ''} style="--c:${paint(q.c)};--l:${q.c[0] === '@' ? `url(#l${q.c.slice(1)})` : HAND.lead(q.c)};--d:${r1(i / d.fills.length * 1.1)}s"/>`).join('');
   $('lines').innerHTML = d.steps.map(s => `<g class="${s.guide ? 'guide' : ''}">${s.lines.map(l => `<path d="${l.o}"/>`).join('')}</g>`).join('');
   const N = $('name'); N.textContent = f.n; N.className = f.n.length > 34 ? 'xl' : f.n.length > 17 ? 'long' : ''; $('latin').textContent = (f.l || '').replace(/  also .*/, ''); $('tip').textContent = d.tip; $('mixer').hidden = !f.mix; for (const k of ['again', 'theme']) $(k).hidden = !!f.mix?.placed; for (const k of ['rework', 'alive', 'unmake']) $(k).hidden = !f.mix?.placed; $('put').hidden = !!f.mix; hearts(); hints(f); $('mineOpts').hidden = !f.own; if (f.own) { $('detail').value = f.detail; $('drop').hidden = f.url; } if (f.mix) $('theme').value = f.mix.wish || '';
-  $('bar').max = last(); $('stage').setAttribute('aria-label', `Line drawing: ${f.n}${d.views ? ', ' + d.views[v] : ''}`);
+  whereAmI(); $('bar').max = last(); $('stage').setAttribute('aria-label', `Line drawing: ${f.n}${d.views ? ', ' + d.views[v] : ''}`);
   step = Math.max(1, Math.min(at > 0 && at < 1 ? Math.ceil(d.steps.length * at) : at, last())); versions(other); reel(my); drawMine(); store.set('last', keyOf(f, v)); store.set('lastref', f.own ? null : { ...slim(f), v });
   document.querySelectorAll('#wall .open').forEach(b => b.classList.remove('open')); wall.live.get(f.id)?.classList.add('open'); teach.open(keyOf(f, v), lessonOf(f, v), go, stay); if (stay) show(); return true;
 }
@@ -108,7 +110,7 @@ async function load(f, v = 0, at = 1, go = false, stay = false) {
 const BLOOM = 5000, bloom = { t: 0, was: false, key: '', start() { clearTimeout(this.t); if (!lead) return; $('top').classList.add('bloom'); this.t = setTimeout(() => { this.stop(); /* a mouse that happens to lie on the drawing does not hold the color: it has to leave and come back */ $('stage').classList.remove('peek'); }, BLOOM + (calm.matches ? 0 : 1600)); }, stop() { clearTimeout(this.t); $('top').classList.remove('bloom'); },
   look(full, drawn) { const key = keyOf(item, view); if (!full) { if (this.was) this.stop(); this.was = false; return; } if (this.was && this.key === key) return; const fresh = drawn || this.key !== key; this.was = true; this.key = key; if (fresh) this.start(); } };
 /* paint the page as it should look at the current step */
-function show(animate = false) {
+function show(animate = false, then) {
   cancelAnimationFrame(raf); const end = step === last(), on = teach.drawing(); if (!animate || end) tool.away(); const G = $('lines').children;
   for (let i = 0; i < G.length; i++) { const g = G[i], hide = i >= step || (g.classList.contains('guide') && (end || !opt.guides)); g.style.display = hide ? 'none' : ''; g.classList.toggle('now', i === step - 1); if (g.live) { g.live = 0; for (const p of g.children) { if (p.full) p.setAttribute('d', p.full); p.style.visibility = ''; } } }
   const was = $('top').classList.contains('done'); $('top').classList.toggle('done', on ? end : teach.flood()); $('fills').classList.toggle('on', on ? end || opt.colour : teach.fills()); $('stage').classList.toggle('trace', opt.trace); $('stage').classList.toggle('mine', opt.trace && opt.only); bloom.look(on ? end : teach.part === 'look' && teach.flood(), animate);
@@ -117,9 +119,9 @@ function show(animate = false) {
   $('count').textContent = end ? last() === 2 ? `${word} done` : `All ${last() - 1} ${word.toLowerCase()}s done` : `${word} ${step} of ${last() - 1}`;
   $('say').textContent = end ? 'Finished' : s.say; $('say').className = !end && s.say.length > 30 ? 'long' : '';
   $('hint').textContent = end ? item.k === 'animal' ? 'Check it now, or try another version.' : 'Now look at it the way a teacher would.' : (teach.L?.hints[step - 1] ?? s.hint); $('aim').textContent = end ? '' : teach.L?.where[step - 1] || ''; teach.mark(end ? -1 : step - 1); }
-  $('bar').value = step; $('bar').setAttribute('aria-valuetext', end ? 'Finished' : `${word} ${step}: ${s.say}`); scrub(); $('prev').disabled = teach.first(); $('next').hidden = !on || end; $('redo').hidden = !(on ? end : teach.shows()); playLabel(); frame();
+  $('bar').value = step; $('bar').setAttribute('aria-valuetext', end ? 'Finished' : `${word} ${step}: ${s.say}`); scrub(); $('prev').disabled = teach.first(); $('next').hidden = !on || end; $('redo').hidden = !(on ? end : teach.shows()); playLabel(); frame(); fit();
   if (end && on) { teach.finished(); const key = keyOf(item, view); if (!done.has(key)) { for (const k of [].concat(store.get('done', []))) if (typeof k === 'string') done.add(mend(k)); /* finished in another tab meanwhile */ done.add(key); store.set('done', [...done]); ticks(); } } if (end && animate && !was) party();
-  return animate && !end ? trail(G[step - 1], s) : 0;
+  if (animate && !end) trail(G[step - 1], s, then);
 }
 /* the pencil or pen. Its tip follows the line; between lines it lifts off the paper and glides over */
 const tool = {
@@ -128,22 +130,24 @@ const tool = {
   here() { return !$('pencil').classList.contains('off'); }, come() { $('pencil').classList.remove('off'); }, away() { $('pencil').classList.add('off'); },
   pick(k) { $('stage').classList.toggle('pen', k === 'pen'); $('stage').classList.toggle('none', k === 'none'); $('tool').value = k; }
 };
-{ const v = store.get('speed', ''); if ([...$('speed').options].some(o => o.value === v)) $('speed').value = v; $('speed').addEventListener('change', e => store.set('speed', e.target.value)); }
+/* ten speeds. 4 is about as fast as a hand that draws along. 1 is for following every stroke, 10 is for looking */
+const PACE = [.08, .13, .2, .3, .42, .58, .8, 1.2, 1.8, 2.8], FLIPGAP = [2600, 1900, 1400, 1000, 700, 480, 320, 200, 120, 65];
+{ const v = +store.get('pace', 4); $('speed').value = v >= 1 && v <= 10 ? Math.round(v) : 4; $('speed').addEventListener('input', e => store.set('pace', +e.target.value)); const f = +store.get('flippace', 4); $('flipSpeed').value = f >= 1 && f <= 10 ? Math.round(f) : 4; $('flipSpeed').addEventListener('input', e => store.set('flippace', +e.target.value)); }
 tool.pick(store.get('tool', 'pencil')); $('tool').onchange = e => { store.set('tool', e.target.value); tool.pick(e.target.value); };
 /* draw the new line stroke by stroke; returns how long it takes */
-function trail(g, s) {
-  const speed = pace(), L = s.lines.reduce((a, l) => a + l.l, 0) || 1, P = [...g.children], n = P.length, ms = Math.min(isTech(item) ? 8000 : n > 40 ? 5000 : 2400, Math.max(260, L * 2.1)) / speed;
-  if (g.style.display === 'none') { tool.away(); lineNote(); return calm.matches ? 500 / speed : 0; }
+function trail(g, s, then) {
+  const speed = pace(), L = s.lines.reduce((a, l) => a + l.l, 0) || 1, P = [...g.children], n = P.length, ms = Math.min(isTech(item) ? 5000 : n > 40 ? 5000 : 2400, Math.max(260, L * 2.1)) / speed;
+  if (g.style.display === 'none') { tool.away(); lineNote(); timer = setTimeout(() => then?.(), calm.matches ? 500 / speed : 0); return; }
   const len = s.lines.map(l => l.l || .1), spot = (i, q) => HAND.at(s.lines[i], q), guide = !opt.trace, whole = p => { p.setAttribute('d', p.full); p.style.visibility = ''; }; if (!guide) tool.away();
-  if (calm.matches) { if (guide) { const e = spot(n - 1, 1); tool.put(e.x, e.y); tool.come(); } lineNote(); return 500 / speed; }
+  if (calm.matches) { if (guide) { const e = spot(n - 1, 1); tool.put(e.x, e.y); tool.come(); } lineNote(); timer = setTimeout(() => then?.(), 500 / speed); return; }
   /* when each stroke starts, and the hop through the air before it */
   let end = 0, from = guide && tool.here() ? [tool.x, tool.y] : null; const begin = [], hop = [], took = [];
   P.forEach((p, i) => { const a = spot(i, 0), gap = from ? Math.hypot(a.x - from[0], a.y - from[1]) : 0; hop[i] = !from ? 220 / speed : gap > 5 && (n <= 14 || !i) ? Math.min(420, 110 + gap * 1.1) / Math.max(1, speed) : 0; begin[i] = end; took[i] = s.lines[i].l / L * ms; end += hop[i] + took[i]; const z = n <= 14 ? spot(i, 1) : a; from = [z.x, z.y]; });
   g.live = 1; P.forEach((p, i) => { p.full = s.lines[i].o; p.style.visibility = 'hidden'; });
-  const t0 = performance.now(), first = spot(0, 0); let on = 0, was = [tool.x, tool.y], off = [0, 0], since = 0;
+  let clock = 0, seen = performance.now(); const first = spot(0, 0); let on = 0, was = [tool.x, tool.y], off = [0, 0], since = 0;
   if (guide && !tool.here()) { tool.put(first.x, first.y); was = [first.x, first.y]; tool.come(); } lineNote();
   const tick = now => {
-    const t = now - t0, old = on; while (on < n - 1 && t >= begin[on + 1]) { whole(P[on]); on++; if (n <= 60 || on % 6 === 0) lineNote(); }
+    clock += Math.min(200, now - seen) * pace() / speed; seen = now; /* the speed can be changed in the middle of a line */ const t = clock, old = on; while (on < n - 1 && t >= begin[on + 1]) { whole(P[on]); on++; if (n <= 60 || on % 6 === 0) lineNote(); }
     if (on !== old) was = [tool.x, tool.y];
     const p = P[on], u = t - begin[on], q = Math.max(0, Math.min(1, (u - hop[on]) / (took[on] || 1)));
     if (u < hop[on]) { const a = spot(on, 0), e = u / hop[on], k = e * e * (3 - 2 * e); if (guide) tool.put(was[0] + (a.x - was[0]) * k, was[1] + (a.y - was[1]) * k, Math.sin(Math.PI * e) * Math.min(22, Math.hypot(a.x - was[0], a.y - was[1]) * .16)); }
@@ -151,18 +155,18 @@ function trail(g, s) {
       p.style.visibility = ''; if (!s.lines[on].dot) p.setAttribute('d', q < 1 ? HAND.part(s.lines[on].q, q) || 'M0 0' : p.full);
       if (guide) { const c = spot(on, q); if (on !== old && !hop[on]) { off = [was[0] - c.x, was[1] - c.y]; since = now; } const k = Math.exp((since - now) / 45), w = Math.min(1, len[on] / 40); tool.put(c.x + off[0] * k, c.y + off[1] * k, 0, Math.sin(now / 95) * 1.6 * w); }
     }
-    if (t < end) raf = requestAnimationFrame(tick); else { P.forEach(whole); if (guide) { const c = spot(n - 1, 1); tool.put(c.x, c.y, playing ? 0 : 7); } }
+    if (t < end) raf = requestAnimationFrame(tick); else { P.forEach(whole); if (guide) { const c = spot(n - 1, 1); tool.put(c.x, c.y, playing ? 0 : 7); } then?.(); }
   };
-  raf = requestAnimationFrame(tick); return end;
+  raf = requestAnimationFrame(tick);
 }
 /* the finish */
 function party() { chord(); }   /* the desk takes the color of the drawing (that is in the style sheet), and the chord sounds */
-const pace = () => teach.quick || +$('speed').value;   /* the first look at a drawing goes fast */
+const pace = () => PACE[+$('speed').value - 1];
 function playLabel() { const plain = teach.drawing() && !(draw && step === last()); $('play').innerHTML = !plain ? teach.label() : playing ? ICON.pause + 'Pause' : ICON.play + 'Play'; }
 function stop() { playing = false; clearTimeout(timer); cancelAnimationFrame(raf); if (draw) playLabel(); }
 /* a page nobody can see does not draw or play notes. It carries on when it is looked at again */
 let away = false; document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing) { stop(); away = true; } if (music.c?.state === 'running') music.c.suspend().catch(() => { }); } else if (away) { away = false; if (draw) play(); } });
-function play() { if (document.hidden) { away = true; return; } away = false; if (step === last()) step = 1; playing = true; music.i = -1; const run = () => { const ms = show(true); if (step === last()) return stop(); timer = setTimeout(() => { step++; run(); }, ms + 260 / pace()); }; run(); }
+function play() { if (document.hidden) { away = true; return; } away = false; if (step === last()) step = 1; playing = true; music.i = -1; const run = () => { const me = step; show(true, () => { if (playing && step === me) timer = setTimeout(() => { step++; run(); }, Math.min(1600, 260 / pace())); }); if (step === last()) stop(); }; run(); }
 function go(n, animate = true) { if (!draw) return; teach.draw(); const fwd = n > step; stop(); away = false; step = Math.max(1, Math.min(last(), n)); show(animate && fwd); }
 
 /* the seven parts of a lesson: lesson-page.js */
@@ -181,21 +185,22 @@ const teach = TEACH({
 $('redo').onclick = () => teach.redo();
 $('prev').onclick = () => teach.prev(); $('next').onclick = () => teach.next(); $('play').onclick = () => { if (!draw || teach.press()) return; if (playing) { stop(); show(); } else play(); }; $('bar').oninput = e => go(+e.target.value, false);
 for (const k of ['colour', 'guides', 'trace', 'only']) $(k).onclick = () => { opt[k] = !opt[k]; $(k).setAttribute('aria-pressed', opt[k]); if (k === 'trace') { $('traceOpts').hidden = !opt.trace; if (opt.trace) { stop(); tool.away(); } } if (!draw) return; if (!playing) show(); else $('fills').classList.toggle('on', opt.colour); };
-const inView = () => { const r = $('lesson').getBoundingClientRect(); return r.bottom > 80 && r.top < innerHeight - 80; };   /* down in the gallery the space bar scrolls, as on any page */
+const inView = () => place.now === 'view';   /* in the gallery the space bar scrolls, as on any page */
 addEventListener('keydown', e => {
-  if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
-  if (e.key === 'ArrowRight') { e.preventDefault(); if (draw) teach.next(); } else if (e.key === 'ArrowLeft') { e.preventDefault(); if (draw) teach.prev(); } else if (e.key === 'f') { const c = document.activeElement?.f; if (c) love(c); else if (item && inView()) love(item); } else if (e.key === ' ' && !/^(BUTTON|A)$/.test(e.target.tagName) && inView()) { e.preventDefault(); $('play').click(); }
+  if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.target.closest?.('#shelves')) return;
+  if (!inView() && e.key !== 'f') return; if (e.key === 'PageDown' || e.key === 'PageUp') { e.preventDefault(); beside(e.key === 'PageDown' ? 1 : -1); } else if (e.key === 'ArrowRight') { e.preventDefault(); if (draw) teach.next(); } else if (e.key === 'ArrowLeft') { e.preventDefault(); if (draw) teach.prev(); } else if (e.key === 'f') { const c = document.activeElement?.f; if (c) love(c); else if (item && inView()) love(item); } else if (e.key === ' ' && !/^(BUTTON|A)$/.test(e.target.tagName) && inView()) { e.preventDefault(); $('play').click(); }
 });
 
 /* every stage as a small picture, painted as one long sheet */
 const GAP = 9;
 async function reel(my) {
   const wide = draw.W > draw.H, w = wide ? 116 : 88, h = wide ? 93 : 110, n = last(), R = $('reel'), k = Math.min(2, devicePixelRatio || 1, 15500 / ((w + GAP) * n)), W = Math.round(w * k), H = Math.round(h * k), G = Math.round(GAP * k);
-  R.style.cssText = `width:${(w + GAP) * n - GAP}px;--fw:${w}px;--fh:${h}px`; R.innerHTML = draw.steps.map((s, i) => `<button data-n="${i + 1}" style="left:${i * (w + GAP)}px" aria-label="${unit(item)} ${i + 1}: ${esc(s.say)}">${i + 1}</button>`).join('') + `<button data-n="${n}" style="left:${(n - 1) * (w + GAP)}px" aria-label="Finished"></button>`; $('strip').scrollLeft = 0;
+  R.style.cssText = `width:${(w + GAP) * n - GAP}px;--fw:${w}px;--fh:${h}px`; R.innerHTML = draw.steps.map((s, i) => `<button data-n="${i + 1}" style="left:${i * (w + GAP)}px" aria-label="${unit(item)} ${i + 1}: ${esc(s.say)}">${i + 1}</button>`).join('') + `<button data-n="${n}" style="left:${(n - 1) * (w + GAP)}px" aria-label="Finished"></button>`; frame(true);
   let b; try { b = await tie(crew.ask(R.job = { job: 'strip', r: refOf(item, view), w: W, h: H, top: Math.round(11 * k), gap: G, now: getComputedStyle($('held').querySelector('.body')).fill || '#ef3e6d' }, () => -1e8, true)); } catch { return; } if (my !== turn) return free(b);
   const c = canvas(b); c.style.width = `${(w + GAP) * n}px`; /* the same pitch as the numbers, whatever the screen's zoom */ R.prepend(c);
 }
-function frame() { const B = $('reel').querySelectorAll('button'), was = $('reel').querySelector('[aria-current]'), b = B[step - 1]; if (was && was !== b) was.removeAttribute('aria-current'); if (!b) return; b.setAttribute('aria-current', true); const S = $('strip'); S.scrollTo({ left: b.offsetLeft - S.clientWidth / 2 + b.offsetWidth / 2, behavior: calm.matches ? 'auto' : 'smooth' }); }
+/* the steps under the drawing: as many whole ones as fit side by side, with the one that is being drawn in the middle. They move along by themselves */
+function frame(now) { const R = $('reel'), S = $('strip'), B = R.querySelectorAll('button'), was = R.querySelector('[aria-current]'), b = B[step - 1]; if (!b || !draw) return; const p = (parseFloat(R.style.getPropertyValue('--fw')) || 88) + GAP, m = Math.max(1, Math.min(B.length, Math.floor(($('board').clientWidth + GAP) / p))); S.style.width = `${m * p - GAP}px`; if (was && was !== b) was.removeAttribute('aria-current'); b.setAttribute('aria-current', true); S.scrollTo({ left: Math.max(0, Math.min(B.length - m, step - 1 - (m - 1 >> 1))) * p, behavior: now === true || calm.matches ? 'auto' : 'smooth' }); }
 $('reel').onclick = e => { const b = e.target.closest('button'); if (b) go(+b.dataset.n); };
 const canvas = b => { if (b instanceof HTMLCanvasElement) return b; if (b.transferToImageBitmap) b = b.transferToImageBitmap(); const c = document.createElement('canvas'); c.width = b.width; c.height = b.height; const x = c.getContext('bitmaprenderer'); if (x) x.transferFromImageBitmap(b); else c.getContext('2d').drawImage(b, 0, 0); return c; };
 
@@ -308,12 +313,14 @@ function subs() {
 const picked = () => pack >= 0 || !!$('q').value.trim() || !!$('level').value;   /* the gallery shows a choice, not the front page */
 function enter(t) {
   clearTimeout(typing);
-  pack = t; group = ''; $('q').value = ''; subs(); filter(); $('gallery').scrollIntoView({ behavior: 'auto' }); $('pick').focus({ preventScroll: true });
+  pack = t; group = ''; $('q').value = ''; subs(); filter(); toGallery(); $('pick').focus({ preventScroll: true });
 }
 $('tiles').onclick = e => { const b = e.target.closest('button'); if (!b) return; /^(flower|own|comic|card)$/.test(b.dataset.t) ? studio(b.dataset.t === 'own' ? 'any' : b.dataset.t) : b.dataset.t === 'fav' ? enter(FAV) : b.dataset.t === 'any' ? surprise() : b.dataset.t === 'mix' ? scenery() : b.dataset.t === 'mine' ? enter(MINE) : enter(+b.dataset.t); };
 $('groups').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.g === '+') return $('file').click(); group = b.dataset.g; [...$('groups').children].forEach(x => x.setAttribute('aria-pressed', x === b)); filter(); };
-$('back').onclick = () => { $('level').value = ''; enter(-1); }; let typing = 0; const sift = () => { clearTimeout(typing); filter(); const g = $('find').getBoundingClientRect().top; if (g < 4) $('gallery').scrollIntoView(); }; $('level').onchange = sift; $('q').oninput = () => { clearTimeout(typing); typing = setTimeout(sift, 120); };
-$('wall').onclick = e => { const b = e.target.closest('button'); if (b && e.target.closest('.heart')) return love(b.f); if (b && choosing) return pickOne(b.f); if (b) { const V = suits(b.f, $('level').value), v = V.find(v => !done.has(keyOf(b.f, v))); open(b.f, v ?? V[0] ?? 0); } };
+$('back').onclick = () => { $('level').value = ''; enter(-1); }; let typing = 0; const sift = () => { clearTimeout(typing); filter(); const g = $('find').getBoundingClientRect().top; if (g < 4) toGallery(); }; $('level').onchange = sift; $('q').oninput = () => { clearTimeout(typing); typing = setTimeout(sift, 120); };
+$('wall').onclick = e => { const b = e.target.closest('button'); if (b && e.target.closest('.heart')) return love(b.f); if (b && choosing) return pickOne(b.f); if (b) { const V = suits(b.f, $('level').value), v = V.find(v => !done.has(keyOf(b.f, v))); ctx = nowList(); open(b.f, v ?? V[0] ?? 0); } };
+/* the list in the gallery that a drawing is opened from. A whole category needs no list of its own */
+const nowList = () => pack >= 0 && pack !== FAV && !group && !$('q').value.trim() && !$('level').value ? null : { name: group && pack >= 0 && pack !== FAV ? G.find(g => g.t === pack && g.g === group)?.s || SHELF[pack].name : $('pick').textContent, L: wall.L.slice() };
 /* the switch between graphite and color. There is one beside the drawing, one above the gallery and one in the maker, and they always say the same */
 const tones = [], toneChoice = (s, then) => { s.innerHTML = '<option value="graphite">Graphite</option><option value="color">Color</option>'; UI.choice(s); tones.push([s, then]); s.value = lead ? 'graphite' : 'color'; s.onchange = () => setTone(s.value); };
 const sayTone = () => { document.documentElement.classList.toggle('lead', lead); $('colour').textContent = lead ? 'Show the shading' : 'Show the colors'; for (const [s] of tones) s.value = lead ? 'graphite' : 'color'; };
@@ -339,11 +346,11 @@ hueOn($('reel'), 'button:last-child', (b, c) => [`strip ${keyOf(item, view)}`, (
 { const F = $('flipLive'); let t = 0; const set = v => { clearTimeout(t); t = setTimeout(() => flip.hue(v), v ? 140 : 60); }; F.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') set(true); }); F.addEventListener('pointerleave', () => set(false)); }
 function setTone(v) {
   if (lead === (v !== 'color')) return; lead = v !== 'color'; store.set('tone', lead ? 'graphite' : 'color'); sayTone(); setHue(hue, !item?.c || item.c === 'x');
-  bloom.stop(); wall.kept.clear(); quick.forget(); filter(); flip.again(); if (draw) { const at = $('strip').scrollLeft; reel(turn); frame(); $('strip').scrollLeft = at; versions(true); } for (const [, then] of tones) then?.();
+  bloom.stop(); wall.kept.clear(); quick.forget(); shelves.forget(); filter(); flip.again(); if (draw) { reel(turn); versions(true); } for (const [, then] of tones) then?.();
 }
 toneChoice($('tone')); toneChoice($('toneG')); sayTone();
-let hoping = false; const surprise = async () => { if (!G.length) { if (hoping) return; hoping = true; told('Getting the list of drawings…'); await listed; hoping = false; told(''); } const L = (wall.L.length > 1 && !$('wall').hidden && scrollY > $('top').offsetHeight * .7 ? wall.L : ITEMS).filter(f => f !== item && !f.own && !f.made); if (!L.length) return; /* pick a pack first, so the big alphabets do not take over */ const T = [...new Set(L.map(f => f.t))], t = T[Math.floor(Math.random() * T.length)], P = L.filter(f => f.t === t), f = P[Math.floor(Math.random() * P.length)]; open(f, f.k === 'animal' ? Math.floor(Math.random() * 5) : 0); };
-$('lucky').onclick = surprise; $('askForm').onsubmit = e => { e.preventDefault(); const s = $('askQ').value.trim(); $('askQ').blur(); $('askQ').value = ''; quick.set(false); pack = -1; group = ''; $('level').value = ''; $('q').value = s; subs(); filter(); $('gallery').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); }; document.querySelector('.browse').onclick = e => { e.preventDefault(); quick.set(false); if (picked()) { $('level').value = ''; enter(-1); } $('gallery').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); };
+let hoping = false; const surprise = async () => { if (!G.length) { if (hoping) return; hoping = true; told('Getting the list of drawings…'); await listed; hoping = false; told(''); } const L = (wall.L.length > 1 && !$('wall').hidden && place.now === 'gallery' ? wall.L : ITEMS).filter(f => f !== item && !f.own && !f.made); if (!L.length) return; /* pick a pack first, so the big alphabets do not take over */ const T = [...new Set(L.map(f => f.t))], t = T[Math.floor(Math.random() * T.length)], P = L.filter(f => f.t === t), f = P[Math.floor(Math.random() * P.length)]; open(f, f.k === 'animal' ? Math.floor(Math.random() * 5) : 0); };
+$('lucky').onclick = surprise; $('askForm').onsubmit = e => { e.preventDefault(); const s = $('askQ').value.trim(); $('askQ').blur(); $('askQ').value = ''; quick.set(false); pack = -1; group = ''; $('level').value = ''; $('q').value = s; subs(); filter(); toGallery(); }; document.querySelector('.browse').onclick = e => { e.preventDefault(); quick.set(false); if (picked()) { $('level').value = ''; enter(-1); } toGallery(); };
 
 /* ---------- scenes: things that belong together, on a background that suits them ---------- */
 const mixer = (() => { let p; return () => p || (p = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'scene.js'; const come = s.onload = () => { $('theme').innerHTML = '<option value="">Any theme</option>' + SCENE.themes.map(t => `<option value="${t.id}">${t.name}</option>`).join(''); $('theme').value = item?.mix?.wish || ''; ok(SCENE); }; s.onerror = () => { p = null; s.remove(); no(Error('scene.js did not load')); }; typeof SCENE === 'object' ? come() : document.head.append(s); })); })();
@@ -374,7 +381,7 @@ $('choose').onclick = () => choose(!choosing); $('unpick').onclick = () => choos
 /* ---------- five more words for every drawing. They are a file of their own, fetched when somebody searches or a drawing has been open for a moment ---------- */
 let tags = null; const tagsNow = () => extra('built/keywords.js').catch(() => { }); window.KEYWORDS = (W, codes) => { const at = c => c > 92 ? c - 36 : c - 35; /* two signs for every word */ listed.then(() => { let i = 0; const T = new Map(); for (const f of ITEMS) if (!f.own && !f.made) { const o = []; for (let k = 0; k < 5; k++) { const p = (i * 5 + k) * 2; o.push(W[at(codes.charCodeAt(p)) * 91 + at(codes.charCodeAt(p + 1))]); } T.set(f.id, o); i++; } tags = T; if (item) hints(item); if ($('q').value.trim()) again(); }); };
 const wordsOf = f => f.tags || tags?.get(f.id) || [], tagged = q => { const L = bare(q).trim().split(' ').filter(Boolean).map(one); return f => { const T = L.length ? wordsOf(f) : []; if (!T.length) return 9; if (T.includes(q)) return 5.5; /* one of its five words, letter for letter */ const all = f.j || (f.j = ` ${T.join('  ')} ${bare(words(f))} `); return L.every(A => A.some(x => all.includes(` ${x} `))) ? 7.5 : 9; }; };
-const hints = f => { const T = wordsOf(f), H = $('tags'); H.hidden = !T.length; H.innerHTML = T.length ? 'More like this: ' + T.map(w => `<button class="btn">${esc(w)}</button>`).join(' ') : ''; if (!tags && !f.own && !f.made) { clearTimeout(hints.t); hints.t = setTimeout(tagsNow, 2500); } }; $('tags').onclick = e => { const b = e.target.closest('button'); if (!b) return; pack = -1; group = ''; $('level').value = ''; $('q').value = b.textContent; subs(); filter(); $('gallery').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); };
+const hints = f => { const T = wordsOf(f), H = $('tags'); H.hidden = !T.length; H.innerHTML = T.length ? 'More like this: ' + T.map(w => `<button class="btn">${esc(w)}</button>`).join(' ') : ''; if (!tags && !f.own && !f.made) { clearTimeout(hints.t); hints.t = setTimeout(tagsNow, 2500); } }; $('tags').onclick = e => { const b = e.target.closest('button'); if (!b) return; pack = -1; group = ''; $('level').value = ''; options.shut(); $('q').value = b.textContent; subs(); filter(); toGallery(); };
 $('q').addEventListener('focus', tagsNow);
 
 /* ---------- the flipbook at the top. The moving picture shows a page of every kind; this flips through every single drawing, live ---------- */
@@ -391,7 +398,7 @@ const flip = (() => {
   /* the book is painted only when something on it moves, and never while it is off the screen. When nothing can change the loop stops */
   const run = () => { if (on && seen && !raf) raf = requestAnimationFrame(tick); }, stir = () => { dirty = true; run(); };
   const tick = now => {
-    raf = 0; if (!on || !seen) return; const gap = +$('flipSpeed').value, flying = air.length; air = air.filter(a => now - a.t < a.d); if (air.length !== flying) dirty = true;
+    raf = 0; if (!on || !seen) return; const gap = FLIPGAP[+$('flipSpeed').value - 1], flying = air.length; air = air.filter(a => now - a.t < a.d); if (air.length !== flying) dirty = true;
     if (!held && !document.hidden && now - born >= gap) { const n = shown === null && !blank ? at : at + 1, q = P[n] && get(n);   /* a page that did not load is turned over like any other */
       if (!q) { held = true; $('flipPause').textContent = 'Play'; } else if (q.im !== null) { if (shown) air.push({ im: shown, t: now, d: Math.max(230, gap * 1.7) }); at = n; shown = q.im || null; blank = !shown; born = now; dirty = true; tell(); ahead(); } }
     if (dirty || air.length) { dirty = false; paintBook(now); } if (!held || air.length) run();
@@ -419,12 +426,27 @@ const flip = (() => {
 SHELF.forEach((t, i) => { if (i !== MINE && i !== FAV) $('flipCat').add(new Option(`${t.name} (${t.n.toLocaleString()})`, i)); });
 $('flipCat').onchange = async e => { await listed; const c = e.target.value, S = $('flipSub'), L = c === '' ? [] : G.map((g, i) => [g, i]).filter(([g]) => g.t === +c); S.innerHTML = ''; S.add(new Option('All of them', '')); L.forEach(([g, i]) => S.add(new Option(g.s, i))); S.hidden = L.length < 2; flip.pick(); }; $('flipSub').onchange = () => flip.pick();
 $('flipGo').onclick = $('flipGif').onclick = () => flip.open(); $('flipShut').onclick = () => flip.shut(); $('flipPause').onclick = () => flip.hold(); $('flipLive').onclick = () => flip.hold(); $('flipAt').oninput = e => flip.jump(+e.target.value);
-$('flipDraw').onclick = () => { const [f, v] = flip.here(); flip.hold(true); open(f, v, false); $('lesson').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); };
+$('flipDraw').onclick = () => { const [f, v] = flip.here(); flip.hold(true); ctx = null; open(f, v); };
 
 const find = key => { key = mend(key || ''); const mx = /^mix-([a-z]+)-(\d{1,6})$/.exec(key || ''); if (mx && typeof SCENE === 'object') { const f = mixed(mx[1], +mx[2], ''); return f && [f, 0]; } let f = byId.get(key); if (f) return [f, 0]; const m = /^(.+)-([1-5])$/.exec(key || ''); f = m && byId.get(m[1]); return f && f.k === 'animal' ? [f, m[2] - 1] : null; };
-const setHash = key => { try { if (location.hash !== '#' + key) history.replaceState(null, '', '#' + key); } catch { } };   /* Safari refuses more than 100 changes in 30 seconds */
-function open(f, v = 0, top = true) { setHash(keyOf(f, v)); if (top) $('lesson').scrollIntoView(); load(f, v, 1, true); }
-addEventListener('hashchange', async () => { if (/^#mix-/.test(location.hash)) { try { await mixer(); } catch { return told(OFFLINE); } } if (/^#(mine|pic)-/.test(location.hash)) await mineReady; await listed; for (let i = 0; !item && i < 200; i++) await new Promise(ok => setTimeout(ok, 50)); /* the first drawing is still on its way */ const r = find(location.hash.slice(1)); if (r && item && keyOf(...r) !== keyOf(item, view)) load(...r, 1, true); });
+const setHash = key => { try { if (location.hash !== '#' + key) history.replaceState(null, '', key ? '#' + key : location.pathname + location.search); } catch { } };   /* Safari refuses more than 100 changes in 30 seconds */
+/* ---------- the screens. 'view' is one drawing and never scrolls; 'gallery' is the flipbook and every drawing. The browser's own Back button goes from one to the other ---------- */
+const place = { now: '', at: {}, go(m, hash, push = true) {
+  const was = this.now; if (was === m) { if (hash !== undefined) setHash(hash); return; } if (was) this.at[was] = scrollY; if (push && was) try { history.pushState(null, '', hash ? '#' + hash : location.pathname + location.search); } catch { } else if (hash !== undefined) setHash(hash);
+  this.now = m; document.documentElement.dataset.mode = m; this.credit?.(); if (m !== 'view') { stop(); away = false; tool.away(); } $('resume').hidden = !(m === 'gallery' && item); scrollTo(0, m === 'view' ? 0 : this.at[m] || 0); if (m === 'view') { scrub(); if (draw) frame(); fit(); } else { lay(); look(); }
+} };
+const toGallery = (keep = false) => { place.go('gallery', 'gallery'); if (!keep) $('gallery').scrollIntoView(); };
+$('resume').onclick = () => item && place.go('view', keyOf(item, view));
+addEventListener('popstate', () => { const h = location.hash; if (h === '#gallery') place.go('gallery', undefined, false); else if (item && (!h || h === '#' + keyOf(item, view))) place.go('view', undefined, false); });
+function open(f, v = 0) { const key = keyOf(f, v); place.go('view', key); setHash(key); load(f, v, 1, true); }
+/* ---------- the drawing before and after this one, in the order of the gallery. A drawing opened from a search, the favorites or a small group goes on through that list; every other one goes on through its category, and then into the next category ---------- */
+let ctx = null; const ORDER = INDEX.flatMap(([, L]) => L.split('|')).map(n => SHELF.findIndex(t => t.name === n)).filter(t => t >= 0); SHELF.forEach((t, i) => { if (!ORDER.includes(i) && i !== FAV) ORDER.push(i); });
+const row = t => t === FAV ? from() : ITEMS.filter(f => f.t === t), listOf = () => { if (ctx && item && ctx.L.some(f => f.id === item.id)) return ctx; const me = item && byId.get(item.id); return me ? { name: SHELF[me.t].name, t: me.t, L: row(me.t) } : null; };
+const best = f => { const V = suits(f, ''), v = V.find(v => !done.has(keyOf(f, v))); return v ?? 0; };
+async function beside(d) { if (!item) return; await listed; let q = listOf(); if (!q) return; const i = q.L.findIndex(f => f.id === item.id); let j = i + d; if (q.t >= 0 && (j < 0 || j >= q.L.length)) { let k = ORDER.indexOf(q.t), L; do { k = (k + d + ORDER.length) % ORDER.length; L = row(ORDER[k]); } while (!L.length); return open(d > 0 ? L[0] : L[L.length - 1], 0); } j = (j + q.L.length) % q.L.length; if (q.L[j]) open(q.L[j], best(q.L[j])); }
+$('prevD').onclick = () => beside(-1); $('nextD').onclick = () => beside(1);
+const whereAmI = () => { if (!item) return; const q = G.length ? listOf() : null, i = q ? q.L.findIndex(f => f.id === item.id) : -1; $('hereName').textContent = item.n; $('hereIn').textContent = q ? `${q.name}, ${(i + 1).toLocaleString()} of ${q.L.length.toLocaleString()}` : ''; for (const k of ['prevD', 'nextD']) $(k).disabled = !!q && q.L.length < 2 && !(q.t >= 0); };
+addEventListener('hashchange', async () => { if (/^#mix-/.test(location.hash)) { try { await mixer(); } catch { return told(OFFLINE); } } if (/^#(mine|pic)-/.test(location.hash)) await mineReady; await listed; for (let i = 0; !item && i < 200; i++) await new Promise(ok => setTimeout(ok, 50)); /* the first drawing is still on its way */ const r = find(location.hash.slice(1)); if (!r || !item) return; if (keyOf(...r) !== keyOf(item, view)) { ctx = null; load(...r, 1, true); } place.go('view', undefined, false); });
 
 /* ---------- your own pictures: turned into lines on this device, and never sent anywhere ---------- */
 const OFFLINE = 'That part did not load. Check your internet connection and try again.', SORRY = 'That file could not be opened. Try saving it as a JPG or PNG.', NOTHING = 'There is nothing to draw in that picture. Try one with clear shapes or lines.', why = e => /nothing to draw/.test(e?.message) ? NOTHING : SORRY, myOwn = [], told = s => { $('told').textContent = s; $('told').hidden = !s; clearTimeout(told.t); if (s && !/…$/.test(s)) told.t = setTimeout(() => told(''), 8000); };
@@ -444,16 +466,16 @@ const quick = {
   show(front, L, q, lv) {
     $('gallery').classList.toggle('quick', this.on); $('asBig').setAttribute('aria-pressed', !this.on); $('asQuick').setAttribute('aria-pressed', this.on); $('quick').hidden = !this.on; $('wall').hidden = this.on; if (!this.on) return this.view?.hide(); $('tiles').hidden = true;
     if (this.view) return this.view.show({ front, L, pack, q, lv, near: !!near });
-    this.coming = this.coming || extra('quick-gallery.js').then(() => { this.view = QUICK.start({ $, crew, SHELF, MINE, esc, canvas, enter, done, keysOf, G: () => G, item: () => item, favs, chosen, choosing: () => choosing, tone: () => lead, thumb: (f, w, h, rank) => { const ask = () => crew.ask({ job: 'thumb', r: refOf(f), w, h }, rank); return f.own ? slowly(f, ask, rank) : f.mix?.placed ? Object.assign(whole(f).then(ask), { drop() { } }) : ask(); }, take: f => { if (choosing) return pickOne(f); const V = suits(f, $('level').value), v = V.find(v => !done.has(keyOf(f, v))); open(f, v ?? V[0] ?? 0); } }); filter(); }, e => { console.warn(e); this.coming = null; this.set(false); told(OFFLINE); });
+    this.coming = this.coming || extra('quick-gallery.js').then(() => { this.view = QUICK.start({ $, crew, SHELF, MINE, esc, canvas, enter, done, keysOf, G: () => G, item: () => item, favs, chosen, choosing: () => choosing, tone: () => lead, thumb: (f, w, h, rank) => { const ask = () => crew.ask({ job: 'thumb', r: refOf(f), w, h }, rank); return f.own ? slowly(f, ask, rank) : f.mix?.placed ? Object.assign(whole(f).then(ask), { drop() { } }) : ask(); }, take: f => { if (choosing) return pickOne(f); const V = suits(f, $('level').value), v = V.find(v => !done.has(keyOf(f, v))); ctx = nowList(); open(f, v ?? V[0] ?? 0); } }); filter(); }, e => { console.warn(e); this.coming = null; this.set(false); told(OFFLINE); });
   },
   set(on) { if (on === this.on) return; this.on = on; store.set('quick', on); group = ''; subs(); filter(); },
   forget() { this.view?.forget(); },
   /* the link at the top: back to the small group a drawing was opened from, or else to the front page of the Quick Gallery */
-  go() { if (this.on && this.view?.back()) return; const was = this.on; this.set(true); if (!was) { $('level').value = ''; enter(-1); } else $('gallery').scrollIntoView(); }
+  go() { const was = this.on; if (was) { toGallery(true); if (this.view?.back()) return; } this.set(true); if (!was) { $('level').value = ''; enter(-1); } else toGallery(); }
 };
 $('asBig').onclick = () => quick.set(false); $('asQuick').onclick = () => quick.set(true); $('quickGo').onclick = e => { e.preventDefault(); quick.go(); };
 /* the address index.html#quick-gallery opens it straight away */
-const quickly = () => { if (location.hash !== '#quick-gallery') return; try { history.replaceState(null, '', location.pathname + location.search); } catch { } quick.go(); /* the lesson above is still growing while the page loads */ let moved = false; const mine = () => { moved = true; }, L = ['wheel', 'touchstart', 'pointerdown', 'keydown']; L.forEach(k => addEventListener(k, mine, { once: true, passive: true })); const still = new ResizeObserver(() => { if (!moved) $('gallery').scrollIntoView(); }); still.observe($('gallery').previousElementSibling); setTimeout(() => still.disconnect(), 5000); }; addEventListener('hashchange', quickly);
+const quickly = () => { if (location.hash !== '#quick-gallery') return; try { history.replaceState(null, '', location.pathname + location.search); } catch { } quick.go(); }; addEventListener('hashchange', quickly);
 if (quick.on) filter(); quickly();
 /* any picture file to a canvas of 640 at most */
 async function openPicture(blob, name) {
@@ -491,15 +513,17 @@ const mineReady = (async () => {
 let ready; const listed = new Promise(ok => ready = ok);
 window.CATALOG = groups => {
   G = groups; groups.forEach((g, gi) => g.r.split('\n').forEach(row => { const [n, l = '', s = '1', d = '0', c = 'x', id, p] = row.split('\t'), f = { n, l, s, d, c, id: id || g.pre + n.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), p: p || g.p, k: g.k, g: gi, t: g.t }; ITEMS.push(f); byId.set(f.id, f); })); groups.forEach(g => delete g.r); G.push({ g: 'My pictures', s: 'My pictures', t: MINE, k: 'flower' }); myOwn.forEach(shelve); made.slice().reverse().forEach(shelveMade);
-  if (pack >= 0) subs(); if (picked()) filter(); ready();
+  if (pack >= 0) subs(); if (picked()) filter(); ready(); whereAmI();
 };
 
 /* the list is a separate file. If it does not arrive, ask again a few times before saying so */
 let asked = 0; window.NOCATALOG = () => { if (++asked > 3) return told('The list of drawings did not load. Check your internet connection and reload the page.'); setTimeout(() => { const s = document.createElement('script'); s.src = 'built/catalog.js'; s.onerror = NOCATALOG; document.head.append(s); }, 1500 * asked ** 2); };
 
 /* on a small screen the credit line would lie over the drawing, so there it stands at the very end of the page */
-{ const small = matchMedia('(max-width:760px),(max-height:480px)'), put = () => { const e = $('jorj-made-by'); if (e) e.style.setProperty('position', small.matches ? 'static' : 'fixed', 'important'); }; small.addEventListener?.('change', put); addEventListener('load', put); put(); }
+{ const small = matchMedia('(max-width:760px),(max-height:480px)'), put = () => { const e = $('jorj-made-by'); if (e) { e.style.setProperty('position', small.matches ? 'static' : 'fixed', 'important'); e.style.setProperty('display', small.matches && place.now === 'view' ? 'none' : 'block', 'important'); } }; place.credit = put; small.addEventListener?.('change', put); addEventListener('load', put); put(); }
 
+/* the drop-down with pictures from every category: shelves.js */
+const shelves = SHELVES({ $, crew, refOf, canvas: b => canvas(b), free, esc, SHELF, INDEX, ORDER, MINE, FAV, hueOn, inColor, done, keysOf, listed, tone: () => lead, row, slowly: (f, a, r) => slowly(f, a, r), whole, here: () => item && byId.get(item.id), list: listOf, open: f => { ctx = null; open(f, best(f)); }, keep: f => open(f, best(f)), fav: f => { ctx = { name: 'Favorites', L: from() }; open(f, best(f)); } });
 /* ---------- start, or pick up where a page update left off ---------- */
 const start = async d => {
   const saved = d && d.key, want = saved || location.hash.slice(1), ref = store.get('lastref', null), known = r => r && [r.p, r.id, r.n].every(x => x && typeof x === 'string') && r.k in ONE && typeof (r.s ?? '') === 'string', ver = r => r.k === 'animal' && r.v >= 0 && r.v < 5 ? Math.floor(r.v) : 0;
@@ -510,5 +534,6 @@ const start = async d => {
   if (!want && !store.get('last', '')) return begin(FIRST, FIRST.v || 0);
   if (/^mix-/.test(want)) await mixer().catch(() => { }); const key = want || store.get('last', ''); if (/^(mine|pic)-/.test(key)) await mineKept; await listed; if (/^pic-/.test(key) && !find(key)) await mineReady; const r = find(want) || find(store.get('last', '')); r ? begin(...r) : begin(FIRST, FIRST.v || 0);
 };
+if (location.hash === '#gallery') toGallery(); else if (!place.now) place.go('view');
 const hot = window.claude?.hot; hot?.snapshot?.(() => item && { key: keyOf(item, view), step, mine, opt }); if (hot?.ready) hot.ready(start); else start(hot?.data);
 }
