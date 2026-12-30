@@ -51,7 +51,7 @@ root.FLYPAPER = ['card_r', 'flystars', 'card_y', 'flyrace', 'card_g', 'flycomic'
 const WHITE = '#f3eee4', cache = new Map();
 root.Prints = {
   /* the printed side as a picture, size S */
-  side(id, S) { const k = id + S; if (cache.has(k)) return cache.get(k); const c = canvas(S), g = c.getContext('2d'), p = PAPERS[id]; g.fillStyle = p ? p.c : WHITE; g.fillRect(0, 0, S, S); if (p && p.draw) p.draw(g, S); if (p) cache.set(k, c); return c; },
+  side(id, S) { const p = PAPERS[id]; /* one flat colour needs no more than a few dots */ if (!p || !p.draw) S = 16; const k = id + S; if (cache.has(k)) return cache.get(k); const c = canvas(S), g = c.getContext('2d'); g.fillStyle = p ? p.c : WHITE; g.fillRect(0, 0, S, S); if (p && p.draw) p.draw(g, S); if (p) { /* of the big printed ones only the latest is kept: each is 16 MB */ if (S > 512) for (const q of cache.keys()) if (cache.get(q).width > 512) cache.delete(q); cache.set(k, c); } return c; },
   /* several pieces of paper in different colours, each on its own part of the sheet. k: 0 the printed side, 1 the other */
   pieces(G, S, k) { const c = canvas(S), g = c.getContext('2d'); g.fillStyle = WHITE; g.fillRect(0, 0, S, S); /* first with a wide rim, then once more without it, so that no piece paints over the edge of its neighbour */ for (const rim of [.012, .008 / Math.max(G.w, G.h)]) for (const [id, P, both] of G.colors) { const p = PAPERS[id] || {}, X = P.map(q => [(q[0] / G.w + .5) * S, (.5 - q[1] / G.h) * S]), x = X.map(q => q[0]), y = X.map(q => q[1]), m = S * rim, b = [Math.min(...x) - m, Math.min(...y) - m, Math.max(...x) + m, Math.max(...y) + m]; g.fillStyle = k && !both ? p.back || WHITE : p.c || WHITE; g.fillRect(b[0], b[1], b[2] - b[0], b[3] - b[1]); if (!k && p.draw) { const t = canvas(512), h = t.getContext('2d'); h.fillStyle = p.c; h.fillRect(0, 0, 512, 512); p.draw(h, 512); g.drawImage(t, b[0], b[1], b[2] - b[0], b[3] - b[1]); } } return c; },
   white(S = 16, col) { const c = canvas(S), g = c.getContext('2d'); g.fillStyle = col || WHITE; g.fillRect(0, 0, S, S); return c; },
@@ -74,6 +74,7 @@ root.Prints = {
       for (const m of list) { const c = PENS[m.c] || m.c || pen; path(m.p); if (m.w) { q.strokeStyle = c; q.lineWidth = m.w * S / Math.max(G.w, G.h) * 1.0; q.stroke(); } else { q.closePath(); q.fillStyle = c; q.globalAlpha = .02; q.strokeStyle = c; q.lineWidth = S * .006; q.stroke(); q.globalAlpha = 1; q.fill(); } }
       q.globalCompositeOperation = 'destination-in'; path(on); q.closePath(); q.fillStyle = q.strokeStyle = '#000'; q.lineWidth = 1.5; const k = this.cut || (this.cut = document.createElement('canvas')); if (k.width !== S) k.width = k.height = S; const h = k.getContext('2d'); h.clearRect(0, 0, S, S); h.beginPath(); on.forEach((p, i) => i ? h.lineTo(...X(p)) : h.moveTo(...X(p))); h.closePath(); h.fill(); h.lineWidth = 1.5; h.stroke(); q.drawImage(k, 0, 0); q.globalCompositeOperation = 'destination-out';
       for (const o of faces) if (faces.under ? o.z < f.z : o.z > f.z) { path(o.poly.map(p => ap(o.T, p))); q.closePath(); q.fill(); } g.drawImage(t, side, 0); }
+    /* the two scratch sheets are 16 MB each, so they are let go until the next drawing */ t.width = t.height = 0; if (this.cut) this.cut.width = this.cut.height = 0;
   }
 };
 })(window);
