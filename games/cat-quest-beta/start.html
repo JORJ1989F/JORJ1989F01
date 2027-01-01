@@ -26,5 +26,5 @@ const bs=[...box.children];(box.querySelector('[data-id="'+(G(localStorage,P+'le
 const move=d=>{const i=bs.indexOf(document.activeElement);bs[(Math.max(0,i)+d+bs.length)%bs.length].focus()};
 addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();move(1)}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();move(-1)}});
 let was=null;(function pad(){const p=[...(navigator.getGamepads?navigator.getGamepads():[])].find(Boolean);if(p){const now=[p.buttons[0]?.pressed,p.buttons[15]?.pressed||p.buttons[13]?.pressed||p.axes[0]>.6,p.buttons[14]?.pressed||p.buttons[12]?.pressed||p.axes[0]<-.6];
-if(was){if(now[1]&&!was[1])move(1);if(now[2]&&!was[2])move(-1);if(now[0]&&!was[0]&&document.activeElement.dataset.id)pick(document.activeElement.dataset.id)}was=now}requestAnimationFrame(pad)})();})();
+if(was){if(now[1]&&!was[1])move(1);if(now[2]&&!was[2])move(-1);if(now[0]&&!was[0]){if(document.activeElement.dataset.id)pick(document.activeElement.dataset.id);else if(document.activeElement===document.body)move(0)}}was=now}requestAnimationFrame(pad)})();})();
 </script></body></html>
