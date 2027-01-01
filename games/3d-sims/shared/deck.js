@@ -161,11 +161,17 @@ function jump(dx, dy) { // D-pad: move to the nearest control that way
   let best = null, bd = 1e9; document.querySelectorAll(PICKABLE).forEach(e => { if (e.disabled) return; const r = e.getBoundingClientRect(); if (r.width < 6 || r.height < 6 || r.bottom < 0 || r.right < 0 || r.top > innerHeight || r.left > innerWidth) return; const x = r.left + r.width / 2, y = r.top + r.height / 2, ax = (x - cx) * dx + (y - cy) * dy; if (ax < 5) return; const off = Math.abs((x - cx) * dy) + Math.abs((y - cy) * dx), s = ax + off * 2.4; if (s < bd) { const t = at(x, y); if (!(e === t || e.contains(t))) return; bd = s; best = [x, y, e]; } });
   if (best) { cx = best[0]; cy = best[1]; magnet = .25; try { best[2].focus({ preventScroll: true }); lastF = document.activeElement; } catch (e) {} } else { const sc = scrollable(at(cx, cy)); if (sc && dy) sc.scrollTop += dy * 160; }
 }
-let lastF = null;
+let lastF = null, left = 0;
 function snap(force) { // a screen that opens with a button picked: put the pointer on it, so A presses what is lit up
   const a = document.activeElement; if (!force && a === lastF) return; lastF = a; if (!a || a === document.body || !a.matches(PICKABLE) || a.disabled) return;
   const r = a.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (r.width < 6 || r.height < 6 || x < 0 || y < 0 || x > innerWidth || y > innerHeight) return; const t = at(x, y); if (a !== t && !a.contains(t)) return; cx = x; cy = y; magnet = .25;
 }
+function startOn() { // nothing picked yet: start on the largest button in view
+  const u = at(cx, cy); if (u.closest && u.closest(PICKABLE)) return; let best = null, big = 0; const W = innerWidth * innerHeight;
+  document.querySelectorAll(PICKABLE).forEach(e => { if (e.disabled || /^(INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(e.tagName)) return; const r = e.getBoundingClientRect(), a = r.width * r.height, x = r.left + r.width / 2, y = r.top + r.height / 2; if (r.width < 6 || r.height < 6 || a > W * .12 || x < 0 || y < 0 || x > innerWidth || y > innerHeight) return; const t = at(x, y); if (e !== t && !e.contains(t)) return; const s = a * (/\b(main|go|primary|cta|start|play)\b/i.test(e.className + ' ' + e.id) ? 3 : 1); if (s > big) { big = s; best = [x, y]; } });
+  if (best) { cx = best[0]; cy = best[1]; magnet = .25; }
+}
+if (typeof Element !== 'undefined' && Element.prototype.setPointerCapture) { const spc = Element.prototype.setPointerCapture; Element.prototype.setPointerCapture = function (id) { try { spc.call(this, id); } catch (e) { } }; } // the controller's pointer has no id that the browser knows
 const dz = v => Math.abs(v) < .16 ? 0 : Math.sign(v) * (Math.abs(v) - .16) / .84;
 function pads() { try { return [...(navigator.getGamepads ? navigator.getGamepads() : [])].filter(p => p && p.connected); } catch (e) { return []; } }
 function poll(dt) {
@@ -173,7 +179,7 @@ function poll(dt) {
   const b = i => !!(p.buttons[i] && (p.buttons[i].pressed || p.buttons[i].value > .5)), v = i => p.buttons[i] ? p.buttons[i].value : 0, hit = i => { const x = b(i), w = down[i]; down[i] = x; return x && !w; }, up = i => down[i] && !b(i);
   const lx = dz(p.axes[0] || 0), ly = dz(p.axes[1] || 0), rx = dz(p.axes[2] || 0), ry = dz(p.axes[3] || 0);
   const any = lx || ly || rx || ry || p.buttons.some(x => x.pressed);
-  if (any) { lastPad = performance.now(); if (!padSeen) { padSeen = true; cx = innerWidth / 2; cy = innerHeight / 2; snap(true); document.documentElement.classList.add('sd-pad'); if (O.pad.hello) D.tip(O.pad.hello, 7000); O.pad.onSeen && O.pad.onSeen(); } }
+  if (any) { lastPad = performance.now(); if (!padSeen) { padSeen = true; cx = innerWidth / 2; cy = innerHeight / 2; snap(true); startOn(); document.documentElement.classList.add('sd-pad'); if (O.pad.hello) D.tip(O.pad.hello, 7000); O.pad.onSeen && O.pad.onSeen(); } }
   if (!padSeen) return;
   const own = typeof O.pad.own === 'function' ? O.pad.own() : O.pad.own;
   if (own && !open) { [8, 9].forEach(i => { const x = hit(i); if (x && i === 9 && O.pad.start !== false) D.open(); }); [0, 1, 2, 3, 4, 5, 10, 11, 12, 13, 14, 15].forEach(i => { down[i] = b(i); }); cur.style.display = 'none'; return; }
@@ -192,7 +198,8 @@ function poll(dt) {
   magnet = Math.max(0, magnet - dt); const over = at(cx, cy), hot = over.closest && over.closest(PICKABLE), sp = (hot ? 520 : 980) * dt, l = Math.hypot(lx, ly);
   if (l) { cx = clamp(cx + lx * (.35 + l * .65) * sp, 2, innerWidth - 3); cy = clamp(cy + ly * (.35 + l * .65) * sp, 2, innerHeight - 3); const t = dragEl || at(cx, cy); fire(t, 'pointermove', cx, cy, dragEl ? 1 : 0); fire(t, 'mousemove', cx, cy, dragEl ? 1 : 0); const r = dragEl && dragEl.closest && dragEl.closest('input[type=range]'); if (r) setRange(r, cx); }
   cur.style.transform = `translate(${cx}px,${cy}px)`; cur.style.color = hot ? 'var(--sd)' : '#fff';
-  if (b(0) && !down[0]) press(); if (up(0)) release(); down[0] = b(0);
+  if (l) left = 0; if (b(0) && !down[0]) { left = hot ? -1 : 0; press(); } if (up(0)) { release(); if (left < 0) left = performance.now() + 450; } down[0] = b(0);
+  if (left > 0 && performance.now() > left) { left = 0; const u = at(cx, cy); if (!(u.closest && u.closest(PICKABLE))) { snap(true); startOn(); } } // the button that was pressed has gone: start again on the page's main one
   if (hit(1)) { if (pick) document.getElementById('sd-pick').classList.remove('on'); else if (open) { page === 'help' ? (page = 'main', draw()) : D.close(); } else O.pad.back ? O.pad.back() : D.tapKey('Escape', 'Escape'); }
   const now = performance.now(); [[12, 0, -1], [13, 0, 1], [14, -1, 0], [15, 1, 0]].forEach(([i, x, y]) => { const t = 'r' + i; if (b(i)) { if (!down[i]) { rng(x) || jump(x, y); down[t] = now + 380; } else if (now > down[t]) { rng(x) || jump(x, y); down[t] = now + 110; } } down[i] = b(i); });
   const m = O.pad.keys || {}; if (!open && !pick) [2, 3, 4, 5, 8, 10, 11].forEach(i => { if (hit(i) && m[i]) typeof m[i] === 'function' ? m[i]() : D.tapKey(m[i][0], m[i][1]); }); else [2, 3, 4, 5, 8, 10, 11].forEach(i => { down[i] = b(i); });
