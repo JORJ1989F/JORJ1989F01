@@ -1651,7 +1651,7 @@ function renderMusic(){const m=MUS.meta;if(!$('#np'))return;$('#np').innerHTML=m
 
 /* ---------- SEATS ---------- */
 function sitGen(c){if(NPCS.some(n=>n.f===P.floor&&n.seat&&Math.hypot(n.x-c.x,n.z-c.z)<.55)){toast('Someone is already sitting there.');return}
-  P.seat=c;P.x=c.x;P.z=c.z;P.yaw=c.yaw;P.pitch=c.pitch;toast(P.floor===5?'You recline. Look up. Press E to stand.':'You sit down. Press E to stand.',3.5)}
+  P.seat=c;P.x=c.x;P.z=c.z;P.yaw=c.yaw;P.pitch=c.pitch;toast(P.floor===5?'You recline. Look up. Press E, or A on a controller, to stand.':'You sit down. Press E, or A on a controller, to stand.',3.5)}
 function cinemaSit(h){const i=Math.max(0,Math.min(11,Math.round((Math.abs(h.pt.x)-1.5)/.95))),x=h.sd*(1.5+.95*i);sitGen({x,z:h.zc,yaw:0,sx:x,sz:h.zc+.62,y:h.top,pitch:.02,fl:4})}
 
 /* ---------- FLOOR APPS ---------- */

@@ -1422,7 +1422,7 @@ function renderObj(){const OL=activeObj();const act=OL.find(o=>!S.done[o.id]);co
 const isStar=a=>{if(a.length<5)return false;for(let i=1;i<5;i++){const d=((a[i]-a[i-1])%5+5)%5;if(d!==2&&d!==3)return false}return true};
 
 /* ================= UI HELPERS ================= */
-function toast(msg,kind='info',topic){const d=document.createElement('div');d.className='toast '+kind;d.textContent=msg;if(topic){const k=document.createElement('span');k.className='sm dim';k.textContent='  ['+keyLabel(CFG.keys.explain)+'] Explain why';d.appendChild(k);lastTopic={id:topic,t:performance.now()}}const box=$('#toasts');box.appendChild(d);while(box.children.length>4)box.firstChild.remove();setTimeout(()=>d.remove(),kind==='bad'?7000:5000)}
+function toast(msg,kind='info',topic){if(lastInput==='pad')try{msg=String(msg).replace(/([Pp])ress E\b/g,'$1ress A')}catch(e){}const d=document.createElement('div');d.className='toast '+kind;d.textContent=msg;if(topic){const k=document.createElement('span');k.className='sm dim';k.textContent='  ['+keyLabel(CFG.keys.explain)+'] Explain why';d.appendChild(k);lastTopic={id:topic,t:performance.now()}}const box=$('#toasts');box.appendChild(d);while(box.children.length>4)box.firstChild.remove();setTimeout(()=>d.remove(),kind==='bad'?7000:5000)}
 let lastTopic=null;
 const modalOpen=()=>!!$('.modal.open');
 function openM(id){$$('.modal.open').forEach(m=>{if(m.id!=='m-title')m.classList.remove('open')});$('#'+id).classList.add('open');if(locked)try{document.exitPointerLock()}catch(e){}if(S&&S.eng)release();keys.clear()}
