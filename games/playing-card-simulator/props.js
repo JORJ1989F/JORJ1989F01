@@ -11,6 +11,7 @@ function makeProps(E) {
   const fit = (c, t, size, max, face = '700') => { c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `${face} ${size}px Rokkitt,Georgia,serif`; const w = c.measureText(t).width; if (w > max) c.font = `${face} ${size * max / w}px Rokkitt,Georgia,serif`; };
 
   /* ---------- chips ---------- */
+  const TAG = { k1: ['#8d9aa3', '1\u00a2'], k5: ['#b3402a', '5\u00a2'], k25: ['#2f7d5b', '25\u00a2'], k100: ['#e9e4d6', '$1'], k500: ['#c01526', '$5'], k2500: ['#14703f', '$25'], k10000: ['#17161a', '$100'], k50000: ['#5b2a86', '$500'], k100000: ['#c8961e', '$1K'], k500000: ['#8a3a12', '$5K'], k2500000: ['#1d4fa8', '$25K'], t5: ['#e9e4d6', '5'], t25: ['#14703f', '25'], t100: ['#17161a', '100'], t500: ['#5b2a86', '500'], t1000: ['#c8961e', '1K'], t5000: ['#c01526', '5K'], t25000: ['#1d4fa8', '25K'], t100000: ['#8a3a12', '100K'], t500000: ['#3c8a8a', '500K'], d1: ['#f6f2e6', 'D'] };
   const CHIP = { 1: '#e9e4d6', 5: '#c01526', 10: '#1d4fa8', 25: '#14703f', 50: '#d9701c', 100: '#17161a', 500: '#5b2a86', 1000: '#c8961e' }, MAXC = 480, THICK = .17, chips = []; let cm = null, cw = null, cCol, cInk, cCell, cGlow, cLab;
   function buildChips() {
     cLab = labels(8, 8, 128, (c, k, px) => { fit(c, k, px * .5, px * .82); c.fillStyle = '#fff'; c.fillText(k, 0, px * .03); });
@@ -30,8 +31,8 @@ function makeProps(E) {
     cw = new T3.InstancedMesh(sg, new T3.ShaderMaterial({ transparent: true, depthWrite: false, premultipliedAlpha: true, vertexShader: 'attribute vec2 aG;varying vec2 vP;varying vec2 vG;void main(){vP=position.xz;vG=aG;vec4 e=viewMatrix*instanceMatrix*vec4(position,1.);e.z+=.01;gl_Position=projectionMatrix*e;}', fragmentShader: 'varying vec2 vP;varying vec2 vG;void main(){float d=length(vP)-1.,a=clamp(1.-d/.42,0.,1.),b=clamp(1.-(d-.02)/.3,0.,1.),g=vG.y*b*b;gl_FragColor=vec4(vec3(1.,.83,.3)*g,g+vG.x*a*a*(1.-g));}' }), MAXC); cw.frustumCulled = false; cw.count = 0; group.add(cw, cm);
   }
   /* casino sets: a poker table has 5, 25, 100, 500 and 1,000; the other tables use 1, 5, 10, 50 and 100 */
-  const SETS = { b: [1000, 500, 100, 25, 5, 1], a: [1000, 500, 100, 50, 10, 5, 1], c: [1000, 500, 100, 25, 10, 5, 1], u: [1] }, split = (v, max = 14, set = 'a') => { const o = []; for (const d of SETS[set] || SETS.a) while (v >= d && o.length < max) { o.push(d); v -= d; } return o; }, stacks = new Map(); let hand = null;
-  const edgeOf = to => to === 'bank' ? V(0, 2, E.TB.z0 - 4) : V(0, 2, E.TB.z1 + 4), HEX = [0, 1, 2, 3, 4, 5, 6].map(i => [-2.08 * i, 0]);
+  const SETS = { k: [2500000, 500000, 100000, 50000, 10000, 2500, 500, 100, 25, 5, 1], t: [500000, 100000, 25000, 5000, 1000, 500, 100, 25, 5], d: [1], b: [1000, 500, 100, 25, 5, 1], a: [1000, 500, 100, 50, 10, 5, 1], c: [1000, 500, 100, 25, 10, 5, 1], u: [1] }, split = (v, max = 14, set = 'a') => { const o = []; for (const d of SETS[set] || SETS.a) while (v >= d && o.length < max) { o.push(TAG[set + d] ? set + d : d); v -= d; } return o; }, stacks = new Map(); let hand = null;
+  const edgeOf = to => to && to.x !== undefined ? V(to.x, .5, to.z) : to === 'bank' ? V(0, 2, E.TB.z0 - 4) : V(0, 2, E.TB.z1 + 4), HEX = [0, 1, 2, 3, 4, 5, 6].map(i => [-2.08 * i, 0]);
   function slide(c, to, o = {}) { c.a = { t0: time + (o.late || 0), dur: o.dur || 330, from: c.p.clone(), to, y0: c.yaw, y1: o.yaw ?? c.yaw, s0: c.s, s1: o.s ?? c.s, arc: o.arc ?? 1, gone: o.gone }; }
   /* where the i-th chip of a stack rests; the pot is a heap with one column for each value */
   function seats(w, list) { const col = new Map(), n = {}; if (w.pile) for (const v of [...new Set(list)].reverse()) col.set(v, col.size); return list.map((v, i) => { if (!col.has(v)) col.set(v, col.size % 7); const q = w.pile ? HEX[col.get(v)] : HEX[0], h = w.pile ? n[v] = (n[v] ?? -1) + 1 : i, l = w.pile ? h * .05 : (i - (list.length - 1) / 2) * Math.min(.13, .9 / list.length); return { x: w.x + (q[0] + l) * w.s, y: (h + .5) * THICK * w.s + (w.on ? .42 * w.s : 0), z: w.z + (q[1] - l) * w.s, low: h === 0 }; }); }
@@ -50,14 +51,14 @@ function makeProps(E) {
       const w = b.w; if (b.c) { b.k.c.push(b.c); slide(b.c, b.put(b.c, b.q), { s: w.s, late: n++ * 22, dur: 400, arc: .9 }); continue; } if (chips.length >= MAXC) continue;
       const c = { v: b.v, s: w.s, jx: E.rnd(-.05, .05), jz: E.rnd(-.05, .05), yaw: w.face ? 0 : E.rnd(-3, 3), p: V(0, 0, 0) }, to = b.put(c, b.q); b.k.c.push(c); chips.push(c);
       if (w.face) { c.p.copy(to); if (w.first) { c.p.z = E.TB.z1 + 3; slide(c, to, { late: n++ * 45, dur: 420, arc: .6 }); } continue; }
-      c.p.copy(w.from === 'bank' ? edgeOf('bank') : w.from === 'here' ? V(w.x, .4, w.z - 5 * w.s) : hand ? V(hand.x, .6, hand.z) : edgeOf('me')); slide(c, to, { late: n++ * 55, dur: 380, arc: 1.5 * w.s + 1, yaw: E.rnd(-.2, .2) }); c.land = true;
+      c.p.copy(w.from && w.from.x !== undefined ? edgeOf(w.from) : w.from === 'bank' ? edgeOf('bank') : w.from === 'here' ? V(w.x, .4, w.z - 5 * w.s) : hand ? V(hand.x, .6, hand.z) : edgeOf('me')); slide(c, to, { late: n++ * 55, dur: 380, arc: 1.5 * w.s + 1, yaw: E.rnd(-.2, .2) }); c.land = true;
     }
     const pot = want.find(w => w.pile); for (const o of out) slide(o.c, o.k.pile ? win ? V(win.x, .5, win.z) : edgeOf('bank') : pot && !o.k.to ? V(pot.x, .3, pot.z) : edgeOf(o.cut ? o.k.to || 'me' : o.k.to || hint), { gone: true, late: o.late, dur: 440, arc: .4 });
     chipsDraw();
   }
   function chipsDraw() {
     cm.count = cw.count = Math.min(MAXC, chips.length);
-    chips.forEach((c, i) => { if (i >= MAXC) return; M.compose(tmp.copy(c.p), q1.setFromAxisAngle(E.AY, c.yaw), one.setScalar(c.s)); cm.setMatrixAt(i, M); const col = rgb(CHIP[c.v] || '#c8961e'), pale = c.v === 1; cCol.setXYZ(i, ...col); cInk.setXYZ(i, ...(pale ? rgb('#2c5c9a') : rgb('#f6f0e0'))); cCell.setX(i, cLab.get(c.v >= 1000 && c.v % 1000 === 0 ? c.v / 1000 + 'K' : String(c.v))); const f = Math.max(0, 1 - (c.p.y - THICK * c.s / 2) / (c.s * 1.2)); M.compose(tmp.set(c.p.x, .004, c.p.z), q1.identity(), one.setScalar(c.s)); cw.setMatrixAt(i, c.low || c.a ? M : Z); cGlow.setXY(i, .62 * f, c.sel && !(c.a && c.a.gone) ? .9 : 0); });
+    chips.forEach((c, i) => { if (i >= MAXC) return; M.compose(tmp.copy(c.p), q1.setFromAxisAngle(E.AY, c.yaw), one.setScalar(c.s)); cm.setMatrixAt(i, M); const tag = TAG[c.v], col = rgb(tag ? tag[0] : CHIP[c.v] || '#c8961e'), pale = c.v === 1 || c.v === 'k100' || c.v === 't5' || c.v === 'd1'; cCol.setXYZ(i, ...col); cInk.setXYZ(i, ...(pale ? rgb('#2c5c9a') : rgb('#f6f0e0'))); cCell.setX(i, cLab.get(tag ? tag[1] : c.v >= 1000 && c.v % 1000 === 0 ? c.v / 1000 + 'K' : String(c.v))); const f = Math.max(0, 1 - (c.p.y - THICK * c.s / 2) / (c.s * 1.2)); M.compose(tmp.set(c.p.x, .004, c.p.z), q1.identity(), one.setScalar(c.s)); cw.setMatrixAt(i, c.low || c.a ? M : Z); cGlow.setXY(i, .62 * f, c.sel && !(c.a && c.a.gone) ? .9 : 0); });
     for (const a of [cm.instanceMatrix, cw.instanceMatrix, cCol, cInk, cCell, cGlow]) a.needsUpdate = true; E.dirty();
   }
   function chipsTick() {

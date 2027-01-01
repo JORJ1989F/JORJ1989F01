@@ -128,7 +128,8 @@ function gamesMenu(E, ui) {
   function home() {
     const last = load('games-last', null), lastGame = GAMES.find(g => g.id === last), list = SECTIONS.flatMap(s => { const gs = GAMES.filter(g => g.sec === s), h = el('h3', '', `${TITLE[s]} `), grid = el('div', 'tiles'); h.append(el('i', '', gs.length)); grid.append(...gs.map(g => { const b = el('button', 'tile'); b.append(picture(g.id), el('b', '', g.n), el('small', '', facts(g) || g.who.split(',')[0])); b.onclick = () => sheet(g); return b; })); return [h, grid]; });
     const go = el('div', 'quick'), r = el('button', 'main', 'Surprise me'), code = el('button', '', 'Enter a level code'); r.onclick = () => { const g = GAMES[Math.random() * GAMES.length | 0]; play(g, { rand: true }); }; code.onclick = enterCode; go.append(r, code); if (lastGame) { const q = el('button', '', `Play ${lastGame.n} again`); q.onclick = () => sheet(lastGame); go.append(q); }
-    show(`${GAMES.length} games`, null, go, ...list); fill();
+    const room = el('button', 'roomtile'), rt = el('span'); rt.append(el('b', '', 'Lantern Street Card Room'), el('small', '', `${RoomWorld.crowd().toLocaleString('en-US')} players at cash games, blitz, sit & gos and tournaments. Play money, all computer players.`)); room.append(rt, el('em', '', 'Open')); room.onclick = () => { toggle(false); roomLobby.open('home'); };
+    show(`${GAMES.length} games`, null, room, go, ...list); fill();
   }
   function play(g, how = {}) { store('games-last', g.id); toggle(false); stage.open(g.id, how); }
 
