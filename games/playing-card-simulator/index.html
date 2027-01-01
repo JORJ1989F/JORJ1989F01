@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="../shared/screen.js" data-game="playing-card-simulator"></script>
+<meta charset="utf-8">
+<title>Playing card simulator</title>
+<meta name="claude:search" content="A realistic 3D game table with 100 games. Cards: Klondike, FreeCell, Spider and ten more solitaires, gin rummy, hearts, blackjack, Texas hold'em, video poker, baccarat. Casino: roulette, keno, bingo, craps. Board games against the computer or a friend: chess, checkers, Chinese checkers, Mancala, Nine Men's Morris, Hex, five in a row, tic-tac-toe, Property Tycoon. Dice: Yacht, Farkle, Liar's Dice. Modes, 680 boards, adventure levels and save codes, 101 card decks and 111 tables. Or just handle the deck: shuffles, spreads and card tricks.">
+<!-- Produced by Jack Orville Rose Jr -->
+<meta name="description" content="A card table that looks real, with 101 decks, 111 tables and 100 games to play on it.">
+<meta name="author" content="Produced by Jack Orville Rose Jr">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d5a3f'/%3E%3Crect x='8' y='4' width='16' height='24' rx='2' fill='%23fdfcf7'/%3E%3Cpath d='M16 9l4.5 7-4.5 7-4.5-7z' fill='%23c4122b'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="lettering.css">
+<style>
+:root{--card:#fdfcf7;--ink:#14110f;--red:#c4122b;--line:#d9d5ca;--r:0px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:#06231a;color:var(--card);font:500 17px/1.35 "Rokkitt","Rockwell","Roboto Slab",Georgia,serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:0;border-radius:var(--r);min-height:44px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="../shared/stamp.js" data-updated="2027-01-01 18:08 ET" defer></script>
+</head>
+<body>
+<style>
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#shade{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(0,0,0,.42) 100%)}
+header{position:fixed;left:0;right:0;top:0;padding:14px 16px;display:flex;gap:16px;align-items:flex-start;justify-content:space-between;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.65)}
+h1{margin:0;font-size:25px;line-height:1.05;font-weight:700}
+#status{margin:5px 0 0;font-size:17px}
+#hint{margin:2px 0 0;font-size:15px;opacity:.85;max-width:44em}
+#tools{display:flex;gap:8px;flex:none}#tools button{white-space:nowrap;flex:none}
+#tools button{pointer-events:auto;padding:0 18px;font-weight:600;box-shadow:0 2px 0 #b9b4a6,0 6px 14px rgba(0,0,0,.35)}
+#tools button.main{background:var(--red);color:#fff;box-shadow:0 2px 0 #7d0718,0 6px 14px rgba(0,0,0,.35)}
+#field{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#field iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:auto;background:transparent;color-scheme:light}
+#cells{display:flex;gap:1px;flex:0 1 auto;justify-content:center;background:rgba(253,252,247,.22);text-shadow:none}
+#cells div{background:rgba(12,9,7,.72);padding:5px 16px 6px;min-width:84px;text-align:center;white-space:nowrap}
+#cells small{display:block;font-size:14px;line-height:1.1;opacity:.85}#cells b{display:block;font-size:22px;line-height:1.05;font-weight:600;font-variant-numeric:tabular-nums}#cells .warn b{color:#ff9c8c}#cells .turn{box-shadow:inset 0 -3px 0 #ffd561}
+.playing #settings .cnt,.playing #settings .two,.playing #settings #neworder,.playing #settings .chk:last-child{display:none}
+.playing #what{flex:1 1 0;max-width:420px}.playing #cells{margin:0 auto}.playing #tools{flex:0 0 auto}
+#wait{position:fixed;inset:0;display:grid;place-content:center;text-align:center;font-size:21px;background:#06231a;padding:16px;z-index:5}
+#plain{position:fixed;left:50%;top:66px;transform:translateX(-50%);z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;width:max-content;max-width:calc(100vw - 24px);padding:8px 10px 8px 16px;background:rgba(12,9,7,.9);font-size:16px;line-height:1.25}#plain span{flex:0 1 auto;margin-right:6px}#plain button{min-height:40px;padding:0 14px;font-size:15px;font-weight:600;background:var(--card);color:var(--ink)}#plain[hidden],#help3d[hidden]{display:none}
+#help3d{position:fixed;inset:0;z-index:6;display:grid;place-content:center;padding:20px;background:#06231af2;overflow:auto}#help3d>div{max-width:560px;font-size:18px;line-height:1.35}#help3d h2{margin:0 0 10px;font-size:26px;line-height:1.1}#help3d p{margin:0 0 10px}#help3d ol{margin:0 0 20px;padding-left:22px;display:grid;gap:8px}#help3d button{min-height:46px;padding:0 22px;margin:0 8px 8px 0;font-size:17px;font-weight:600;background:var(--card);color:var(--ink)}#help3d button.main{background:var(--red);color:#fff}#help3d small{display:block;margin-top:10px;font-size:14px;line-height:1.3;opacity:.75;overflow-wrap:anywhere}
+#wait progress{appearance:none;-webkit-appearance:none;border:0;border-radius:var(--r);overflow:hidden;background:#fdfcf733;display:block;width:230px;height:8px;margin:14px auto 0;accent-color:var(--red)}
+#wait progress::-webkit-progress-bar{background:#fdfcf733}#wait progress::-webkit-progress-value{background:var(--red);border-radius:var(--r)}#wait progress::-moz-progress-bar{background:var(--red);border-radius:var(--r)}
+</style>
+<canvas id="view" tabindex="0" aria-label="Card table. Use the buttons below to handle the deck."></canvas>
+<div id="shade"></div>
+<div id="field" hidden></div>
+<header id="top">
+  <div id="what"><h1 id="title">Playing card simulator</h1><p id="status" aria-live="polite"></p><p id="hint">Tap a card to flip or draw it. Drag to move it. Double-tap for the close-up.</p><div id="play" hidden></div></div>
+  <div id="cells" hidden></div>
+  <div id="tools"><button id="leave" title="Back to the deck" hidden>Leave</button><button id="opengames" class="main" aria-expanded="false" aria-controls="games">Games</button><button id="opendecks" aria-expanded="false" aria-controls="picker">Decks</button><button id="opentables" aria-expanded="false" aria-controls="picker">Tables</button><button id="openset" aria-expanded="false" aria-controls="settings">Setup</button><button id="viewset" title="Change where you look from" hidden>View</button></div>
+</header>
+
+<style>
+#picker{position:fixed;right:0;top:0;bottom:0;width:min(470px,100vw);background:var(--card);color:var(--ink);box-shadow:-12px 0 40px rgba(0,0,0,.5);display:flex;flex-direction:column;z-index:4}
+#pickhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 16px;border-bottom:2px solid var(--ink)}
+#picktitle{flex:1 1 auto;margin:0;font-size:25px;line-height:1.05}
+#pickgroup{border:1.5px solid var(--ink);padding:0 10px;font-size:16px}
+#pickclose{background:var(--ink);color:var(--card);padding:0 18px;font-weight:600}
+#pickgrid{flex:1;overflow:auto;padding:14px 16px 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:12px;align-content:start;grid-auto-rows:max-content}
+#pickgrid button{padding:0 0 8px;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:16px;line-height:1.15;background:#eee9dc;outline-offset:-3px}
+#pickgrid button[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:0 0 0 3px var(--red)}
+#pickgrid span{flex:1;display:grid;place-content:center;min-height:2.3em;padding:0 4px}
+#pickgrid canvas{display:block;width:100%;aspect-ratio:270/168;flex:none;margin-bottom:6px;background:#d8d2c2}
+#pickgrid.decks canvas{background:#2c4a3e;aspect-ratio:255/300}
+@media(hover:hover){#pickgrid button:not([aria-pressed=true]):hover{background:#e0d9c6}}
+</style>
+<section id="picker" aria-labelledby="picktitle" hidden><div id="pickhead"><h2 id="picktitle"></h2><select id="pickgroup" aria-label="Material"></select><button id="pickclose">Close</button></div><div id="pickgrid"></div></section>
+
+<style>
+#settings{position:fixed;right:16px;top:70px;z-index:5;width:min(310px,calc(100vw - 32px));max-height:calc(100% - 90px);overflow:auto;background:var(--card);color:var(--ink);border-radius:0;padding:20px;box-shadow:0 14px 40px rgba(0,0,0,.5);display:grid;gap:14px;z-index:3}
+#settings fieldset{border:0;margin:0;padding:0}
+#settings legend,#settings label>span{font-weight:600;padding:0}
+.sw{display:flex;gap:16px;margin-top:6px}
+.sw button{flex:0 0 44px;width:44px;min-height:44px;border-radius:var(--r);background:var(--c);border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.two label{display:grid;gap:4px}
+#settings select{width:100%;padding:0 14px;border:1.5px solid var(--ink);font-size:17px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px}
+.chk input{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:var(--r);background:linear-gradient(#fff,#fff) 4px 50%/20px 20px no-repeat #b9b4a6;margin:0;flex:none;cursor:pointer}
+.chk input:checked{background:linear-gradient(#fff,#fff) 22px 50%/20px 20px no-repeat var(--red)}
+#count{display:block;width:100%;height:44px;margin:0;accent-color:var(--red);cursor:pointer}#countout{display:block;font-size:16px}
+#settings small{font-size:14px;display:block;color:#5a544b}#gfxrow{display:block}#gfxrow select{margin:4px 0 7px}#gfxnote:empty{display:none}#gfxnote{margin-bottom:8px}#gfxhelp{min-height:38px;padding:0 14px;margin:0 0 10px;font-size:15px;font-weight:600;border:1.5px solid var(--ink)}#gfxhelp[hidden]{display:none}
+#neworder{background:var(--ink);color:var(--card);font-weight:600}
+</style>
+<section id="settings" aria-label="Table setup" hidden>
+  <div class="cnt"><label><span>Decks in play</span><input type="range" id="count" min="1" max="20" step="1"></label><output id="countout" for="count"></output></div>
+  <fieldset id="backset"><legend>Classic card back</legend><div class="sw" id="backs"></div></fieldset>
+  <div class="two"><label><span>Hands</span><select id="hands"></select></label><label><span>Cards each</span><select id="each"></select></label></div>
+  <div>
+    <label id="gfxrow"><span>Graphics</span><select id="gfx"></select></label><small id="res"></small><small id="gfxnote"></small><button id="gfxhelp" hidden>How to turn them on</button>
+    <label class="chk"><input type="checkbox" id="sound"><span>Card sounds</span></label>
+    <label class="chk"><input type="checkbox" id="jokers"><span>Add two jokers</span></label>
+  </div>
+  <button id="neworder">Open a new deck, in order</button>
+</section>
+
+<style>
+#dock{position:fixed;left:0;right:0;bottom:0;padding:10px max(14px,calc(50vw - 640px)) 16px;display:grid;grid-template:"tabs utils" auto "acts acts" auto/auto minmax(0,1fr);gap:10px 24px;justify-content:space-between;pointer-events:none}
+#dock button,#play button{pointer-events:auto;padding:0 16px;font-weight:600;font-size:17px;white-space:nowrap}
+#utils button,#acts button,#play button{box-shadow:0 2px 0 #b9b4a6,0 6px 14px rgba(0,0,0,.35)}
+#tabs{grid-area:tabs;justify-self:start;display:flex;background:rgba(0,0,0,.5);border-radius:var(--r);padding:4px;pointer-events:auto}
+#tabs button{background:none;color:var(--card);flex:1 1 auto;min-width:92px}
+#tabs button[aria-pressed=true]{background:var(--red);color:#fff}
+#utils{grid-area:utils;justify-self:end;display:flex;gap:8px;align-items:center}
+#acts{grid-area:acts;display:flex;flex-wrap:wrap;justify-content:center;gap:9px 8px}
+#acts button{flex:1 1 104px;max-width:170px}
+#play{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;text-shadow:none}
+#play button.main{background:var(--red);color:#fff;box-shadow:0 2px 0 #7d0718,0 6px 14px rgba(0,0,0,.35)}
+#utils button:active,#acts button:active,#play button:active,header button:active{transform:translateY(2px);box-shadow:0 0 0 #b9b4a6,0 2px 6px rgba(0,0,0,.4)}
+@media(hover:hover){#utils button:hover,#acts button:hover{background:#fff}#tabs button:not([aria-pressed=true]):hover{background:rgba(255,255,255,.16)}}
+@media(max-width:1180px){#acts button{flex-basis:96px;padding:0 6px}}
+@media(max-width:1020px){#acts{min-height:97px;align-content:flex-end}#acts button{flex:0 1 calc(16.66% - 8px);padding:0}#dock{gap:10px}#tabs button{min-width:0;padding:0 13px}#utils button{padding:0 13px}#dock button{font-size:16px}}
+@media(max-width:700px){#dock{grid-template:"tabs" auto "acts" auto "utils" auto/minmax(0,1fr);gap:9px;padding:8px 10px 12px;justify-content:stretch}#tabs,#utils{justify-self:stretch}#tabs button{padding:0 4px}#utils button{flex:1;padding:0 6px}#acts{min-height:0;display:grid;grid-template-rows:44px 44px;grid-auto-flow:column;grid-auto-columns:104px;justify-content:start;gap:8px 7px;margin:0 -10px;padding:0 10px 5px;overflow-x:auto;scrollbar-width:none;pointer-events:auto;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}#acts::-webkit-scrollbar{display:none}#acts.end{-webkit-mask:none;mask:none}#acts button{padding:0}h1{font-size:22px}#hint{font-size:14px}header{flex-direction:column;gap:9px;padding:12px 12px}#tools{order:-1;width:100%}#tools button{flex:1;padding:0}}
+@media(max-height:460px){#hint{display:none}}
+/* on a wide screen the hint stands between the tabs and the buttons, clear of the cards */
+@media(min-width:1021px){#hint{position:fixed;left:calc(50% + 38px);bottom:97px;margin:0;transform:translate(-50%,50%);width:max-content;max-width:calc(min(100vw,1308px) - 730px);text-align:center;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.7)}}
+@media(min-width:1021px){#play{position:fixed;left:50%;transform:translateX(-50%);bottom:74px;margin:0;flex-wrap:nowrap}}
+@media(max-width:700px){#play{width:calc(100vw - 32px)}}
+#lens{position:fixed;left:0;right:0;bottom:0;padding:14px 16px 18px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;pointer-events:none;text-shadow:0 1px 3px #000;background:linear-gradient(transparent,rgba(0,0,0,.72) 45%)}
+#lens p{flex:1 0 100%;margin:0 0 4px;text-align:center;font-size:18px}
+#lens button{pointer-events:auto;padding:0 18px;font-weight:600;text-shadow:none}
+@media(max-width:460px){#lens button{padding:0 11px}}
+</style>
+<style>
+#gamebar{position:fixed;left:0;right:0;bottom:0;padding:8px 16px 14px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+#gamebar>div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#gamebar button{pointer-events:auto;padding:0 18px;min-width:96px;font-weight:600;font-size:18px;white-space:nowrap;box-shadow:0 2px 0 #b9b4a6,0 6px 14px rgba(0,0,0,.35)}
+#gamebar button.main{background:var(--red);color:#fff;box-shadow:0 2px 0 #7d0718,0 6px 14px rgba(0,0,0,.35)}
+#gamebar button:disabled{opacity:.45;cursor:default}#gamebar button:not(:disabled):active{transform:translateY(2px);box-shadow:0 0 0 #b9b4a6,0 2px 6px rgba(0,0,0,.4)}
+#gamebar i{font-style:normal;background:var(--ink);color:var(--card);padding:0 6px;margin-left:8px;font-size:15px}
+#gamebar span{background:rgba(12,9,7,.72);padding:4px 11px;font-size:16px}#gamebar span.good{background:#136b34}#gamebar span.bad{background:#8f1426}
+#tip{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);background:rgba(12,9,7,.88);padding:11px 20px;font-size:20px;font-weight:600;max-width:min(560px,86vw);text-align:center;pointer-events:none;z-index:2}
+#card{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(430px,calc(100vw - 28px));max-height:92vh;overflow:auto;background:var(--card);color:var(--ink);padding:24px;box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 0 100vmax rgba(6,4,3,.5);z-index:4;text-align:center}
+#card h2{margin:0;font-size:32px;line-height:1.05}#card p{margin:8px 0 14px}
+#games{position:fixed;right:0;top:0;bottom:0;width:min(560px,100vw);background:var(--card);color:var(--ink);box-shadow:-12px 0 40px rgba(0,0,0,.5);display:flex;flex-direction:column;z-index:4}
+#gamehead{display:flex;gap:10px;align-items:center;padding:14px 16px;border-bottom:2px solid var(--ink)}#gametitle{flex:1;margin:0;font-size:25px;line-height:1.05}
+#gamehead button{background:var(--ink);color:var(--card);padding:0 18px;font-weight:600}#gameback{background:#eee9dc!important;color:var(--ink)!important}
+#gamelist{flex:1;overflow:auto;padding:14px 16px 28px}
+#gamelist h3{margin:22px 0 9px;font-size:22px;line-height:1.1}#gamelist h3 i{font-style:normal;font-weight:500;color:#5a544b}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;padding:0 0 10px;text-align:left;background:#eee9dc}
+.tile canvas,.hero canvas{display:block;width:100%;background:#1f4a39}.tile b{padding:9px 11px 0;font-size:18px;line-height:1.1;font-weight:700}.tile small{padding:3px 11px 0;font-size:14.5px;line-height:1.2;color:#5a544b}
+.hero{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start}.say{margin:0 0 6px;font-size:18px;line-height:1.3}.facts{margin:0;font-size:16px;color:#5a544b}
+.acts,.quick{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}.acts button,.quick button,.code button,.codein button{padding:0 17px;font-weight:600;background:#eee9dc;flex:1 1 auto}
+.quick{margin-top:0}.acts button.main,.quick button.main,.codein button.main{background:var(--red);color:#fff}
+#gamelist details{margin-top:12px;background:#eee9dc;padding:0 14px}#gamelist summary{min-height:44px;display:flex;align-items:center;font-weight:700;font-size:18px;cursor:pointer}#gamelist details p{margin:0 0 12px}
+#gamelist dl{margin:0 0 12px}#gamelist dt{font-weight:700}#gamelist dd{margin:0 0 8px}
+.brief{background:#eee9dc;padding:14px 16px;margin-top:10px}.brief h4{margin:2px 0 4px;font-size:30px;line-height:1.05}.brief ul{margin:8px 0;padding-left:20px}.brief li{margin:3px 0}
+.code{display:flex;gap:14px;align-items:center;margin:12px 0;padding:10px 14px;background:#eee9dc;flex-wrap:wrap}.code small{flex:1 1 120px;font-size:16px;text-align:left}.code b{font-size:34px;letter-spacing:.12em;line-height:1}.code button{background:var(--card);flex:0 0 auto}
+.codein{display:flex;gap:8px;margin:0 0 12px}.codein input{width:130px;font:700 28px/1 inherit;font-family:inherit;text-align:center;letter-spacing:.14em;text-transform:uppercase;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);height:50px}
+.map .facts{margin:16px 0 6px;font-weight:600;color:var(--ink)}.dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.dots button{min-height:40px;padding:0;font-size:15px;font-weight:600;background:#eee9dc}.dots button:disabled{opacity:.45;cursor:default}.dots .done{background:#c9dfc8}.dots .next{background:var(--red);color:#fff}.dots .now{background:var(--ink);color:#fff}
+@media(hover:hover){.tile:hover,.acts button:not(.main):hover,.quick button:not(.main):hover{background:#e0d9c6}#gamebar button:not(.main):not(:disabled):hover{background:#fff}}
+@media(max-width:1180px){.playing header{flex-wrap:wrap;gap:8px 14px}.playing #cells{order:3}}
+@media(max-width:700px){.playing #top{gap:7px;padding:8px 10px}.playing #tools button{font-size:15px;min-height:40px}.playing h1{font-size:20px}.playing #status{font-size:15px;margin:1px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cells{width:100%}#cells div{flex:1;min-width:0;padding:3px 4px 4px}#cells small{font-size:13px}#cells b{font-size:18px}#gamebar{padding:6px 10px 10px;gap:6px}#gamebar>div{gap:6px}#gamebar button{flex:1 1 auto;min-width:56px;padding:0 7px;font-size:16px}#gamebar span{font-size:14px;padding:2px 8px}#tip{font-size:18px;width:max-content}.hero{grid-template-columns:130px minmax(0,1fr)}.dots button{min-height:36px}}
+</style>
+<style>
+/* panels glide in, buttons follow one another */
+@keyframes inright{from{transform:translateX(56px);opacity:0}}@keyframes indown{from{transform:translateY(-12px);opacity:0}}@keyframes inup{from{transform:translateY(14px);opacity:0}}@keyframes inpop{from{scale:.93;opacity:0}}
+#picker,#games{animation:inright .26s cubic-bezier(.2,.8,.2,1)}#settings,#cells{animation:indown .24s cubic-bezier(.2,.8,.2,1)}#gamebar,#lens{animation:inup .32s cubic-bezier(.2,.8,.2,1)}#tip{animation:inpop .16s ease-out}#card{animation:inpop .24s cubic-bezier(.2,1.3,.4,1)}
+#acts button{animation:inup .26s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*18ms)}#gamelist>*{animation:inup .24s cubic-bezier(.2,.8,.2,1) backwards}
+#tabs button,#pickgrid button,#tools button,.tile,.dots button{transition:background-color .16s,color .16s}
+</style>
+<nav id="gamebar" aria-label="Game actions" hidden></nav>
+<div id="tip" role="status" hidden></div>
+<div id="card" role="dialog" hidden></div>
+<section id="games" aria-labelledby="gametitle" hidden><div id="gamehead"><button id="gameback" hidden>Back</button><h2 id="gametitle"></h2><button id="gameclose">Close</button></div><div id="gamelist"></div></section>
+<nav id="dock" aria-label="Deck actions"><div id="tabs" role="group" aria-label="Kinds of move"></div><div id="utils"></div><div id="acts"></div></nav>
+<div id="lens" hidden><p id="lenstext" aria-live="polite"></p><button id="prev">Previous</button><button id="turn">Flip</button><button id="next">Next</button><button id="done">Back to table</button></div>
+<div id="wait"><span id="waittext">Printing the deck</span><progress id="bar" max="54" value="0"></progress></div>
+<div id="plain" role="status" hidden><span>3D graphics are off in this browser, so the table is drawn in a simpler way.</span><button id="plainhow">How to turn them on</button><button id="plainshut">Close</button></div>
+<section id="help3d" aria-label="How to turn on 3D graphics" hidden><div>
+  <h2>3D graphics are off in this browser</h2>
+  <p>The games work, and the full table comes back by itself as soon as 3D is on again. This usually helps:</p>
+  <ol><li>Close the browser completely, all windows, and open it again. In the Claude app on a computer, quit the app and start it again.</li><li>In Chrome or Edge, open Settings, then System. Turn on "Use graphics acceleration when available" and restart the browser.</li></ol>
+  <button id="waitagain" class="main">Look again now</button><button id="helpshut">Back to the table</button><small id="waitwhy"></small>
+</div></section>
+
+<script src="vendor/three.min.js"></script>
+<script src="art.js"></script>
+<script src="decks.js"></script>
+<script src="faces.js"></script>
+<script src="faces-a.js"></script>
+<script src="faces-b.js"></script>
+<script src="faces-c.js"></script>
+<script src="more-a.js"></script>
+<script src="more-b.js"></script>
+<script src="more-c.js"></script>
+<script src="more-d.js"></script>
+<script src="boards.js"></script>
+<script src="games.js"></script>
+<script src="adventures.js"></script>
+<script src="dice.js"></script>
+<script src="props.js"></script>
+<script src="pieces-c.js"></script>
+<script src="pieces-d.js"></script>
+<script src="pieces-b.js"></script>
+<script src="pieces.js"></script>
+<script src="stage.js"></script>
+<script src="games-menu.js"></script>
+<script src="table.js"></script>
+</body>
+</html>

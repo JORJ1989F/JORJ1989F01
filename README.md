@@ -6,7 +6,7 @@ Produced by Jack Orville Rose Jr
 
 How each game was made to load faster: [SPEED.md](SPEED.md)
 
-This repo holds 21 games and apps, about 868 MB in all.
+This repo holds 22 games and apps, about 875 MB in all.
 
 | Title | Folder | Extra files |
 | --- | --- | --- |
@@ -23,6 +23,7 @@ This repo holds 21 games and apps, about 868 MB in all.
 | Melody Steps | `games/melody-steps/` |  |
 | Paint Runner | `games/paint-runner/` |  |
 | Pelagic | `games/pelagic/` |  |
+| Playing Card Simulator | `games/playing-card-simulator/` |  |
 | PopFold Studio | `games/popfold-studio/` | `game-data` branch |
 | PopStudio05 | `games/popstudio-5/` | `game-data` branch |
 | PrintLab | `games/3d-sims/` | `game-data` branch |
