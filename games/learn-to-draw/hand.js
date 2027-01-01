@@ -8,7 +8,7 @@ const HAND = (() => {
   const seedOf = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
   const dice = a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   /* drawings made with a ruler and compasses, and maps: a steadier hand */
-  const STEADY = /^(technical-drawings|perspective-drawings|3d-shapes|showpiece-3d-shapes|shapes-2d|us-states|country-|where-is|geography|pipes-|puzzles|visual-tools|educational|symbols)/;
+  const STEADY = /^(technical-drawings|perspective-drawings|3d-shapes|showpiece-3d-shapes|shapes-2d|us-states|country-|where-is|geography|pipes-|puzzles|visual-tools|educational|symbols|game-heroes-pixels|game-3d-letters|game-3d-shapes|game-2d-shapes)/;
 
   /* what the colour is put on with. Everything not named here is coloured pencil */
   const WASH = /^(ink-wash|line-and-wash|notan-study|stippling|technical-drawings)$/, BRUSH = /^(ancient-art|empire-art|renaissance-art|nineteenth-century|modern-art)-?styles$|^tribal-symbols$/;

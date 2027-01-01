@@ -3,14 +3,14 @@
      To add drawings: put your file in this folder, then run "node build.js". It gets its own tile by itself. Do not add script tags here. README.md has the details. -->
 <html lang="en" data-mode="home">
 <head>
-<meta charset="utf-8"><script src="kit/gamekit.js?v=c4660c1b" data-game="learn-to-draw" data-kind="app" data-levels="open" data-esc="1" data-tab="0"></script><script src="../shared/stamp.js" data-updated="2026-12-30 11:36 ET" defer></script>
+<meta charset="utf-8"><script src="kit/gamekit.js?v=c4660c1b" data-game="learn-to-draw" data-kind="app" data-levels="open" data-esc="1" data-tab="0"></script><script src="../shared/stamp.js" data-updated="2027-01-01 01:13 ET" defer></script>
 <script src="kit/hubpad.js" data-app="learn-to-draw"></script>
 <!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Produced by Jack Orville Rose Jr"><meta name="theme-color" content="#434648">
-<meta name="description" content="Harmony draws everything, one line at a time, and shows you how: 106,000 drawings of animals, dinosaurs, dragons, food, robots, hearts, stars, houses, vehicles, cities, flowers, leaves, people, mandalas, landscapes, letters and symbols.">
+<meta name="description" content="Harmony draws everything, one line at a time, and shows you how: 129,000 drawings of coloring book pages, game heroes, animals, dinosaurs, dragons, food, robots, hearts, stars, houses, vehicles, cities, flowers, leaves, people, mandalas, landscapes, letters and symbols.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23434648'/%3E%3Cg transform='translate(6 26.500)rotate(45)'%3E%3Cpath d='M0 0-3.500-11H3.500Z' fill='%23f2dcc0'/%3E%3Cpath d='M0 0-1.400-4.400H1.400Z' fill='%23fff'/%3E%3Cpath d='M-3.500-11H3.500V-27H-3.500Z' fill='%23d9ab7b'/%3E%3C/g%3E%3C/svg%3E">
 <title>Harmony Draws Everything</title>
-<meta name="claude:search" content="A drawing teacher: every drawing is a whole lesson with warm-ups, a plan, steps, checks and coloring. More than 106,000 step by step drawings: animals, dinosaurs, dragons, unicorns, mermaids, monsters, robots, space, food, sweets, toys, Christmas, Halloween, pirates, mazes, optical illusions, cats, dogs, birds, hearts, stars, trees, houses, vehicles, cityscapes, naturescapes, flowers, wildflowers, leaves, fish, mandalas, stained glass, people, buildings, landscapes, 3D shapes, shading techniques such as hatching, stippling and blending, art styles, perspective, art history from cave painting to pop art, stick figure comics, letters and symbols. Make random scenes, import your own pictures, and flip through everything in a flipbook. A pencil draws each one line by line while every line plays a note, and the whole page takes its colours from the picture. Play, step back and forward, trace on top, search, or ask for a surprise. Also: learn to draw, how to draw, sketching lessons, tracing.">
+<meta name="claude:search" content="A drawing teacher: every drawing is a whole lesson with warm-ups, a plan, steps, checks and coloring. More than 129,000 step by step drawings: animals, dinosaurs, dragons, unicorns, mermaids, monsters, robots, space, food, sweets, toys, Christmas, Halloween, pirates, mazes, optical illusions, cats, dogs, birds, hearts, stars, trees, houses, vehicles, cityscapes, naturescapes, flowers, wildflowers, leaves, fish, mandalas, stained glass, people, buildings, landscapes, 3D shapes, shading techniques such as hatching, stippling and blending, art styles, perspective, art history from cave painting to pop art, stick figure comics, letters and symbols. Make random scenes, import your own pictures, and flip through everything in a flipbook. A pencil draws each one line by line while every line plays a note, and the whole page takes its colours from the picture. Play, step back and forward, trace on top, search, or ask for a surprise. Also: learn to draw, how to draw, sketching lessons, tracing.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -23,7 +23,7 @@
   <h1>Harmony Draws Everything</h1>
   <div id="books">
     <a class="book" id="bookL" href="techniques/index.html"><span class="in"><span class="lid black"><img src="covers/book-lessons.webp" alt="" width="400" height="500"><b>Lessons</b></span><svg class="wire" aria-hidden="true"></svg></span><small><strong>100 techniques</strong><span id="saysL">Each one drawn for you, step by step</span></small></a>
-    <a class="book" id="bookD" href="#gallery"><span class="in"><span class="lid kraft"><img src="covers/book-draw.webp" alt="" width="400" height="500"><b>Draw</b></span><svg class="wire" aria-hidden="true"></svg></span><small><strong><span id="total2">106,000</span> drawings</strong><span id="saysD">Pick one and follow it line by line</span></small></a>
+    <a class="book" id="bookD" href="#gallery"><span class="in"><span class="lid kraft"><img src="covers/book-draw.webp" alt="" width="400" height="500"><b>Draw</b></span><svg class="wire" aria-hidden="true"></svg></span><small><strong><span id="total2">129,000</span> drawings</strong><span id="saysD">Pick one and follow it line by line</span></small></a>
   </div>
 </section>
 <div id="top">
@@ -38,7 +38,7 @@
     <div id="ask">
       <form id="askForm" role="search"><input id="askQ" type="search" placeholder="What do you want to draw?" aria-label="What do you want to draw?" autocomplete="off" enterkeyhint="search"><button class="btn">Find it</button></form>
       <button class="btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
-      <div id="browse"><button class="btn" data-at="browse" data-keep id="resume" hidden>Back to the drawing</button><a class="btn browse" data-at="browse" data-keep href="#gallery"><span>All <span id="total">106,000</span> drawings</span></a><a class="btn" data-at="browse" id="quickGo" href="#quick-gallery">Quick Gallery</a><button class="btn" data-at="browse" id="loved">Favorites</button><button class="btn" data-at="browse" data-keep id="lucky">Surprise me</button></div>
+      <div id="browse"><button class="btn" data-at="browse" data-keep id="resume" hidden>Back to the drawing</button><a class="btn browse" data-at="browse" data-keep href="#gallery"><span>All <span id="total">129,000</span> drawings</span></a><a class="btn" data-at="browse" id="quickGo" href="#quick-gallery">Quick Gallery</a><button class="btn" data-at="browse" id="loved">Favorites</button><button class="btn" data-at="browse" data-keep id="lucky">Surprise me</button></div>
       <div id="menu"></div>
     </div>
     <input type="file" id="file" hidden multiple accept="image/*,.tif,.tiff,.tga,.psd,.ppm,.pgm,.pbm,.qoi,.pcx,.heic,.heif,.avif,.ico,.svg">
@@ -144,11 +144,11 @@
 <footer class="band"><p>Lettering: Libre Franklin and Andika. Symbol shapes: DejaVu Sans and Noto Sans CJK.</p></footer>
 
 <script src="built/shelf.js"></script>
-<script src="hand.js?v=87f1549d"></script>
+<script src="hand.js?v=3ac318b9"></script>
 <script src="ui.js?v=350c7a84"></script>
 <script src="lesson-page.js?v=79afc24d"></script>
 <script src="shelves.js?v=2ef484b3"></script>
-<script src="harmony.js?v=b2ddcdb8"></script>
+<script src="harmony.js?v=ff9a28fd"></script>
 <script src="built/catalog.js" async onerror="window.NOCATALOG&&NOCATALOG()"></script>
 </body>
 </html>

@@ -5,6 +5,7 @@
 const QUICK = (() => {
 /* the front page: categories that belong together, ten at most in a row. One that is not named here is listed under "More drawings" */
 const TOPICS = [
+  ['Coloring book', 'Coloring book: animals|Coloring book: fairy tales|Coloring book: food|Coloring book: places|Coloring book: letters'],
   ['Pets and farm', 'Dogs|Cats|Cat line drawings|Horses|Farm animals|Baby animals'],
   ['Wild animals', 'Animals|Showpiece animals|Reptiles and frogs|Dinosaurs|Animal eyes|Animal tracks|Animal skeletons'],
   ['Birds, bugs and fish', 'Birds|Birds in flight|Butterflies and moths|Bugs and spiders|Fish|Coral reef fish|Goofy sea friends'],
@@ -12,6 +13,13 @@ const TOPICS = [
   ['Just for fun', 'Funny|Funnier|Fun drawings|Fun things to draw|Surreal ink|Cartoon skulls|Stick comics|Illusions and mazes'],
   ['Storybook', 'Dragons and unicorns|Mermaids and fairies|Monsters|Robots|Pirates|Christian'],
   ['People', 'People|Portraits|Body poses|Gesture|Dancers|Athletes'],
+  ['Worlds from my games', 'Seamrippers|Plush Hill|Hollow Woods|Hollow Woods II|Post, the game|Farm, the game|LockDown|Duskbell|Kitefur|Cardboard Hero|Tumblewick|Tumblefell'],
+  ['More from my games', 'More creatures|More plants and rocks|More buildings|More vehicles|More things to find|Game things A to C|Game things D to H|Game things I to L|Game things M to P|Game things Q to S|Game things T to Z'],
+  ['Heroes in 80 art styles', 'Heroes: pixels and screens|Heroes: comics and street art|Heroes: drawing and painting|Heroes: prints and paper|Heroes: cloth and thread|Heroes: toys and sweets|Heroes: carved and built|Heroes: metal and machines|Heroes: old world and modern art|Heroes: light and elements'],
+  ['Enemies in 80 art styles', 'Enemies: pixels and screens|Enemies: comics and street art|Enemies: drawing and painting|Enemies: prints and paper|Enemies: cloth and thread|Enemies: toys and sweets|Enemies: carved and built|Enemies: metal and machines|Enemies: old world and modern art|Enemies: light and elements'],
+  ['Ground and platforms in 80 art styles', 'Ground: pixels and screens|Ground: comics and street art|Ground: drawing and painting|Ground: prints and paper|Ground: cloth and thread|Ground: toys and sweets|Ground: carved and built|Ground: metal and machines|Ground: old world and modern art|Ground: light and elements'],
+  ['Game pieces in 3D', 'Game shapes|Game platforms|Game nature|Game buildings|Game racing|Game farm|Game arena|Game pickups|Game characters|Game vehicles|Game lights and effects|Game city|Game trees|Game plants|Game crops|Game stones|Game furniture|Game houses|Game building parts|Game home|Game food|Game people|Game animals|Game sea life|Game monsters|Game cars and trucks|Game trains|Game planes and spaceships|Game boats|Game rolling balls|Game letters|Game tools and weapons|Game sports|Game toys|Game music|Game town|Game land pieces|Game fighters|Game karts'],
+  ['Game pieces in 2D', '2D game heroes|2D game enemies|2D game ground|2D game pick-ups|2D game level|2D game scenery|2D game shapes|2D game power-ups|2D game machines|2D game sound|2D game backdrops|Speech bubbles'],
   ['Faces and hands', 'Realistic face guide|Facial expressions|Human eyes|Noses, mouths and ears|Hairstyles|Hands|Feet and shoes'],
   ['Flowers and plants', 'Flowers|Showpiece flowers|Wildflowers|Garden|Houseplants|Cacti and succulents|Herbs and vegetables|Mushrooms'],
   ['Trees and leaves', 'Trees|Forest|Leaves'],
