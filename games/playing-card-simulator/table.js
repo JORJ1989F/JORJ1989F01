@@ -291,7 +291,7 @@ function put(c, pose) { c.pose = pose; apply(c); }
 /* forget which face a card shows, and free that face's place in its pool */
 function clearFace(c) { M0.toArray(pools.face[c.id].u.m.array, c.d * 16); pools.face[c.id].u.m.needsUpdate = true; }
 function apply(c) {
-  const P = c.pose, sc = c.sc || 1, pos = tmp2.copy(P.p); if (c.h > .001) { if (stage.on) pos.y += c.h * .55 * sc; else { tmp.set(0, c.h, 0).applyQuaternion(P.q); pos.add(tmp); } } M.compose(pos, P.q, ONE.setScalar(sc)); const shown = c.on ? M : M0, here = lens.on === c ? M0 : shown;
+  const P = c.pose, sc = c.sc || 1, pos = tmp2.copy(P.p); if (c.h > .001) { if (stage.on) { if (c.way) pos.add(tmp.set(0, c.h * .9 * sc, 0).applyQuaternion(P.q)); else pos.y += c.h * .4 * sc; } else { tmp.set(0, c.h, 0).applyQuaternion(P.q); pos.add(tmp); } } M.compose(pos, P.q, ONE.setScalar(sc)); const shown = c.on ? M : M0, here = lens.on === c ? M0 : shown;
   if (c.uid < pools.D * 54) { write(pools.back.u, c.uid, here, P, c.curl, c.tone * (c.dim || 1), c.neu ?? 1); if (c.id >= 0) write(pools.face[c.id].u, c.d, here, P, c.curl, c.dim || 1); } if (lens.on === c) for (const m of lens.meshes) write(m.u, 0, shown, P, 0, 1);
   tmp.copy(pos); tmp.y -= T * .46 * sc; M.compose(tmp, P.q, ONE); ONE.setScalar(1); if (c.uid < 1080) { const g = c.on && c.glow && GLOW[c.glow]; ao.setMatrixAt(c.uid, M); aoAttr.setXY(c.uid, c.on ? P.ao[0] * (1 - c.h) : 0, P.ao[1]); if (g || glowAttr.array[c.uid * 4 + 3]) { glowAttr.setXYZW(c.uid, ...(g || [0, 0, 0, 0])); glowAttr.needsUpdate = true; } ao.instanceMatrix.needsUpdate = aoAttr.needsUpdate = true; } dirty = true;
 }
@@ -847,6 +847,13 @@ async function closeLens() {
 }
 
 /* ---------- camera ---------- */
+/* in the game library the buttons Smaller and Full screen belong to the library's own page: they get a place of their own, so they never lie on ours */
+const shell = (() => { try { return parent !== window && parent.__screenShell || null; } catch (e) { return null; } })();
+function corner() {
+  let w = 0; try { const c = shell && shell.doc.body.classList.contains('whole') && shell.doc.getElementById('corner'); if (c) w = Math.ceil(c.offsetWidth * (innerWidth / parent.innerWidth || 1)); } catch (e) { } const s = document.documentElement.style, was = s.getPropertyValue('--cornerx') + s.getPropertyValue('--cornery'), wide = innerWidth > 1240, top = $('top'), a = w && wide ? w + 14 + 'px' : '0px', b = w && !wide ? '46px' : '0px';
+  if (s.getPropertyValue('--cornerx') !== a) s.setProperty('--cornerx', a); if (s.getPropertyValue('--cornery') !== b) s.setProperty('--cornery', b); const u = top && !top.hidden ? Math.round(top.getBoundingClientRect().bottom + 6) + 'px' : '60px'; if (s.getPropertyValue('--under') !== u) s.setProperty('--under', u); if (was !== a + b && started) fit();
+}
+setInterval(corner, 700); addEventListener('resize', () => setTimeout(corner, 60)); setTimeout(corner, 0);
 const ABOVE = PI / 2 - 1e-4, cam = { auto: 1, over: null, h: 0, yaw: 0, pitch: ABOVE, zoom: 1, y: 0, p: ABOVE, z: 1, dist: 50, ease: 260, tz: 0, off: 0, oy: 0 }; let size = [0, 0], dockH = 110;
 function fit() {
   const w = innerWidth, h = innerHeight, a = w / h; size = [w, h]; camera.aspect = a; VW = a > 1.2 ? 21 : a > .85 ? 16.5 : 11.8; VD = a > 1.2 ? 12 : a > .85 ? 13 : 17; if (stage.on) { stage.fit(w, h); resolution(true); dirty = true; checkTable(); return; }

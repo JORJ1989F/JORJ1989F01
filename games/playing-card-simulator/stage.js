@@ -12,7 +12,7 @@ const stage = (() => {
   const GLOW = { sel: [1, .83, .3, .95], hint: [.62, 1, .74, .9], win: [1, .83, .3, 1], gold: [1, .83, .3, .8], ok: [1, .95, .8, .34], lit: [1, .83, .3, .95] };
   const VIEWS = [['Seen from a chair', 1.05], ['Seen standing up', 1.25], ['Seen from straight above', PI / 2 - 1e-4]];
   let E, T3, on = false, game = null, adv = null, frame = null, win = null, doc = null, saved = null, flat = true, zoom = 1, page = 0;
-  let view = 2, tween = null, live = [], spare = [], used = [], fresh = false, special = '', four = false, hot = null, pulses = false, clock = 0, barSig = '', hudSig = '', placeSig = '', tipRun = 0, lastTouch = 0;
+  let view = 2, tween = null, live = [], spare = [], used = [], fresh = false, special = '', four = false, hot = null, raised = [], pulses = false, clock = 0, barSig = '', hudSig = '', placeSig = '', tipRun = 0, lastTouch = 0;
   const geo = { w: 390, h: 640, k: .1, cx: 0, cz: 0, p: 1.25, D: 60, oy: 0, top: 0, left: 0, aw: 0, ah: 0 };
   try { view = Math.min(2, Math.max(0, +(localStorage.getItem('cards-view') ?? 2) || 0)); } catch (e) { }
 
@@ -251,7 +251,13 @@ const stage = (() => {
     init(e) { E = e; T3 = E.THREE; E.stageEdge = () => geo.w / 2 * geo.k; E.above = () => view > 1; }, get calm() { return E.calm; }, fit, look, tick, open, leave, get on() { return on; }, get game() { return game; }, get saved() { return saved; }, get win() { return win; }, get live() { return live; }, get special() { return special; }, get touchedAt() { return lastTouch || -1e9; }, reprint: () => special && pack(special), get dice() { return dice; }, get props() { return props; }, get men() { return men; }, geo,
     ready(w) { win = w; doc = w.document; if (adv && adv.label) $('status').textContent = adv.label; },
     sync(s) { if (!win || !on) return; const ch = flat !== s.flat; flat = s.flat; zoom = s.zoom || 1; const f4 = doc.body.classList.contains('four'); if (f4 !== four) { four = f4; E.fourColour(f4); } try { bars(); cardsNow(); diceNow(); propsNow(); } catch (e) { console.error(e); } if (ch) { pin(); E.dirty(); } $('field').classList.toggle('flat', flat); },
-    dealt() { fresh = true; }, touched() { lastTouch = performance.now(); E.wake(); closePanels(); }, hover(el) { const c = el && live.find(x => x.el === el) || null; if (c === hot) return; if (hot) hot.hot = false; hot = c && c.up && !c.held ? c : null; if (hot) hot.hot = true; E.dirty(); },
+    dealt() { fresh = true; }, touched() { lastTouch = performance.now(); E.wake(); closePanels(); }, /* the card under the mouse: a card that nothing covers is lifted a little; a covered one keeps its place, so it never hides the card on top of it.
+       In a column the cards lying on it rise with it, in a hand it slides out a little way */
+    hover(el) {
+      const c = el && live.find(x => x.el === el) || null; if (c === hot) return; for (const x of raised) x.hot = false; raised = []; hot = c && c.up && !c.held ? c : null; if (!hot) { E.dirty(); return; }
+      raised = [hot]; let first = null; for (let i = 0; i < raised.length && i < 60; i++) { const a = raised[i].at; for (const x of live) if (x.at && x.at.n > a.n && !raised.includes(x) && Math.abs(x.at.x - a.x) < (x.at.w + a.w) / 2 - 2 && Math.abs(x.at.y - a.y) < (x.at.w + a.w) * .7 - 2) { if (!i && (!first || x.at.n < first.at.n)) first = x; raised.push(x); } }
+      hot.way = 0; if (first && Math.abs(first.at.x - hot.at.x) > Math.abs(first.at.y - hot.at.y)) { raised = [hot]; hot.way = 1; } for (const x of raised) { if (x !== hot) x.way = 0; x.hot = true; } E.dirty();
+    },
     link(id) { id === 'hub' ? leave() : open(id); }, won() { if (adv && adv.won) adv.won(); }, effect(style) { E.celebrate(style, live); },
     view() { view = (view + 1) % 3; try { localStorage.setItem('cards-view', view); } catch (e) { } const cam = E.camera; tween = { u: .35, p: cam.position.clone(), t: E.V(geo.cx, 0, geo.cz), oy: cam.view.offsetY }; $('tip').textContent = VIEWS[view][0]; $('tip').hidden = false; clearTimeout(tipRun); tipRun = setTimeout(() => { $('tip').hidden = true; }, 1300); E.fit(); E.dirty(); }
   };
