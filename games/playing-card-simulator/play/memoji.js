@@ -1,0 +1,5 @@
+MG({id:'memoji',name:'Emoji Recall',emoji:'🧠',tag:'Memorise pictures, then pick them out of decoys.',
+ opts:[{g:'Board',k:'t',l:'Theme',v:[['all','Mixed'],['food','Food'],['animals','Animals'],['things','Things']],def:'all'},{g:'Variant',k:'w',l:'Shown',v:[['a','All at once'],['o','One by one']],def:'a'},{g:'Board',k:'x',l:'Decoys',v:[[1,'Equal to shown'],[2,'Double']],def:1}],
+ how:'<p>Pictures are shown, then mixed with decoys. Tap every picture you saw; the round checks when you have chosen as many as were shown.</p>',
+ gen:function(L){var pool=EM[ST.t],k=Math.min(8,2+Math.ceil(L*.6)),items=sample(pool,k),dn=Math.min(pool.length-k,k*ST.x),dec=sample(pool.filter(function(x){return items.indexOf(x)<0}),dn),cells=shuf(items.concat(dec)),q={t:'set',cells:cells,set:items.map(function(x){return cells.indexOf(x)}),cols:cells.length>12?5:4,p:'Tap the '+k+' you saw',fs2:30,cs:60,ch:44};
+  if(ST.w==='o'){q.stream=items;q.each=900}else{q.show='<div class="tc" style="font-size:40px;margin:16px 6px;line-height:1.35">'+items.join(' ')+'</div>';q.ms=800*k+800}return q}});

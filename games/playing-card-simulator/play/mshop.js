@@ -1,0 +1,5 @@
+MG({id:'mshop',name:'Shopping List',emoji:'🛒',tag:'Remember the list, then fill the basket.',
+ opts:[{g:'Board',k:'c',l:'Items',v:[['f','Food'],['h','Household'],['m','Mixed'],['n','Nature words']],def:'f'},{g:'Variant',k:'w',l:'Shown',v:[['a','All at once'],['o','One by one']],def:'a'},{g:'Board',k:'x',l:'Decoys',v:[[1,'Equal to list'],[2,'Double']],def:1}],
+ how:'<p>A list of words is shown. Afterwards tap every word that was on the list; the round checks once you have chosen as many as the list had.</p>',
+ gen:function(L){var pool=ST.c==='f'?W_FOOD:ST.c==='h'?W_HOME:ST.c==='n'?W_NAT:W_FOOD.concat(W_HOME),k=Math.min(9,2+Math.ceil(L*.6)),items=sample(pool,k),dn=Math.min(pool.length-k,k*ST.x),cells=shuf(items.concat(sample(pool.filter(function(x){return items.indexOf(x)<0}),dn))),q={t:'set',cells:cells,set:items.map(function(x){return cells.indexOf(x)}),cols:3,p:'Tap the '+k+' items on the list',fs2:15,cs:92,ar:'5/2',ch:42};
+  if(ST.w==='o'){q.stream=items;q.each=1000;q.sfs=40}else{q.show='<div class="tc" style="font-size:22px;font-weight:800;margin:14px 6px;line-height:1.7">'+items.join('<br>')+'</div>';q.ms=900*k+900}return q}});

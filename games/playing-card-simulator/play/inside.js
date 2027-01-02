@@ -52,14 +52,14 @@
   let was = null, due = false, fresh = true;
   function report() {
     due = false; const flat = open(); if (flat !== was) { if (was && !flat) fresh = true; was = flat; document.body.classList.toggle('flat', flat); }
-    for (const i of OVER) { const e = $(i); if (e && e.classList.contains('on')) plain(e); } const t = field(); if (t) plain(t);
-    if (!flat) { fit(fresh); fresh = false; } look.takeRecords(); tell('sync', { flat, zoom });
+    for (const i of OVER) { const e = $(i); if (e && e.classList.contains('on')) plain(e); } const t = field(), blocks3 = !!(window.B3 && B3.on); if (t && !blocks3) plain(t);
+    if (!flat) { if (!blocks3) fit(fresh); else if (zoom !== 1) setZ(1); fresh = false; } look.takeRecords(); tell('sync', { flat, zoom });
   }
   const ask = () => { if (!due) { due = true; requestAnimationFrame(report); } };
   const look = new MutationObserver(ask);
   window.insideReady = () => {
     if (window.solidHook) window.solidHook(go.id);
-    fits = !!go.fit; document.body.classList.toggle('fit', fits);
+    fits = !!go.fit || !!window.__puz3 && !(window.B3 && B3.on); document.body.classList.toggle('fit', fits);
     look.observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'style', 'disabled'] });
     addEventListener('resize', () => { fresh = true; ask(); });
     /* links to other games open them on this table */

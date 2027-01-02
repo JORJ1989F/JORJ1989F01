@@ -1,0 +1,20 @@
+var P=null;
+var G={id:'wsort',name:'Theme Sort',emoji:'🗂️',tag:'Sort each word into the right group as fast as you can.',
+ opts:[{g:'Variant',k:'mode',l:'Mode',v:[['timed','Timed 60 s'],['acc','20 words, no hurry'],['race','Race 20 words']],def:'timed'},
+ {g:'Variant',k:'bins',l:'Groups',v:[[2,'2'],[3,'3'],[4,'4']],def:3},
+ {g:'Settings',k:'diff',l:'Topics',v:[['e','Very different'],['h','Similar']],def:'e'}],
+ get low(){return ST.mode==='race'},key:function(s){return s.mode+' '+s.bins+' '+s.diff},fmt:function(v){return ST.mode==='race'?K_fmt(v):ST.mode==='acc'?v+'/20 right':v+' words'},
+ how:'<p>Words appear one at a time. Tap the group it belongs to. <b>Timed</b>: sort as many as you can in 60 s (a mistake costs 3 s). <b>20 words, no hurry</b> scores correct answers. <b>Race</b> asks for 20 correct, with a 3 s penalty per mistake.</p><p>With <b>Similar</b> topics the groups come from related themes, which is trickier.</p>',start:start,act:act};
+function SIMF(a,b){var S=[['Animals','Birds','Insects','Ocean','Dinosaurs','Farm'],['Food','Fruits','Vegetables','Desserts','Drinks','Spices','Bakery'],['Sports','Games','Fitness'],['Music','Orchestra','Dance','Theater','Art'],['Space','Science','Geology','Math','Robots','Technology'],['Transport','Railway','Airport','Travel'],['Jobs','Office','Hospital','Law'],['Weather','Winter','Summer','Beach','Nature','Plants','Trees','Flowers','Garden']];return S.some(function(g){return g.indexOf(a)>=0&&g.indexOf(b)>=0})}
+function start(){var names=[];if(ST.diff==='h'){var g=pick([['Animals','Birds','Insects','Ocean','Farm'],['Food','Fruits','Vegetables','Desserts','Drinks'],['Space','Science','Geology','Math','Technology'],['Weather','Winter','Summer','Beach','Nature','Plants'],['Music','Orchestra','Dance','Theater','Art']]);names=shuf(g.slice()).slice(0,ST.bins)}else{var tn=shuf(TN.slice());while(names.length<ST.bins){var c=tn.pop();if(names.every(function(x){return !SIMF(x,c)}))names.push(c)}}
+ var all={},items=[];names.forEach(function(n){TH0[n].forEach(function(w){all[w]=(all[w]||0)+1})});names.forEach(function(n){TH0[n].forEach(function(w){if(all[w]===1)items.push([w,n])})});shuf(items);
+ P={names:names,items:items,i:0,s:0,miss:0,over:0,t0:Date.now(),pen:0,msg:''};draw();loop(function(){hudu();if(ST.mode==='timed'&&Date.now()-P.t0>=60000-P.pen*1000&&!P.over)fin()})}
+function hudu(){var t=Math.floor((Date.now()-P.t0)/1000)+P.pen;K_hud([ST.mode==='timed'?['Sorted',P.s]:['Done',(P.s+P.miss)+'/20'],ST.mode==='timed'?['Left',Math.max(0,60-t)+'s']:['Time',K_fmt(t)],['Misses',P.miss]])}
+function draw(){var it=P.items[P.i%P.items.length],h='<div class="tc" id="kmsg" style="margin:10px 0;min-height:22px;color:#ffd75e;font-weight:800">'+P.msg+'</div><div class="tc" style="margin:14px 0 22px"><div class="big" style="display:inline-flex;min-width:200px;height:84px;padding:0 24px;background:#f4efe2;color:#14171c;font-size:36px;text-transform:capitalize;border-radius:16px;box-shadow:0 6px 0 #0004">'+it[0]+'</div></div><div style="display:grid;grid-template-columns:'+(P.names.length===3?'1fr':'1fr 1fr')+';gap:10px;margin:0 10px">'+P.names.map(function(n,i){return '<button class="wbtn'+(P.names.length===3&&false?'':'')+'" data-a="b" data-v="'+n+'" style="font-size:18px;min-height:60px;background:hsl('+(i*80+210)+',45%,38%)">'+n+'</button>'}).join('')+'</div>';
+ K_set('<div style="height:100%">'+h+'</div>');hudu();K_ctl([])}
+function act(d){if(P.over||K.busy||d.a!=='b')return;var it=P.items[P.i%P.items.length];
+ if(d.v===it[1]){P.s++;P.msg='✔'}else{P.miss++;P.pen+=ST.mode==='acc'?0:3;P.msg='✖ '+it[0]+' → '+it[1]}
+ P.i++;if(ST.mode!=='timed'&&P.s+P.miss>=20){fin();return}draw()}
+function fin(){P.over=1;var t=Math.round((Date.now()-P.t0)/1000)+P.pen;
+ if(ST.mode==='timed')K_end('Time!',P.s+' sorted · '+P.miss+' mistakes',true,P.s,300,true);else if(ST.mode==='acc')K_end('Done!',P.s+' of 20 correct',true,P.s,300,true);else K_end('Done! 🗂️','20 words in '+K_fmt(t)+' ('+P.miss+' mistakes)',true,t,300,true)}
+K_run(G);

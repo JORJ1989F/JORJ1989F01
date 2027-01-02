@@ -1,0 +1,6 @@
+QG({id:'zcolor',name:'Colour Names',emoji:'🎨',tag:'Name the colour swatch.',
+ opts:[{g:'Board',k:'n',l:'Choices',v:[[3,'3'],[4,'4'],[6,'6']],def:4},{g:'Board',k:'p',l:'Palette',v:[[8,'Basic 8'],[16,'16 colours'],[28,'All 28']],def:16},{g:'Variant',k:'d',l:'Direction',v:[['n','Swatch → name'],['s','Name → swatch']],def:'n'}],
+ how:'<p>Name the colour shown, or pick the swatch matching the name. Shades like Crimson and Maroon, or Cyan and Turquoise, are close — look carefully.</p>',
+ gen:function(){var pool=COLS.slice(0,ST.p===8?0:ST.p),pl=ST.p===8?[0,4,6,8,13,16,19,22].map(function(i){return COLS[i]}):ST.p===16?COLS.filter(function(c,i){return i%2===0||i<4}).slice(0,16):COLS,c=pick(pl);
+  if(ST.d==='n')return {p:'Which colour is this?',q:'<div style="width:130px;height:80px;border-radius:14px;background:'+c[1]+';border:3px solid rgba(255,255,255,.6)"></div>',h:90,o:mix(c[0],pl.map(function(x){return x[0]}),ST.n),a:c[0]};
+  var ch=mix(c,pl,ST.n);return {p:'Tap the colour:',q:c[0],o:ch.map(function(x){return '<span style="display:block;width:64px;height:34px;border-radius:8px;margin:auto;background:'+x[1]+';border:2px solid rgba(255,255,255,.6)"></span>'}),a:'<span style="display:block;width:64px;height:34px;border-radius:8px;margin:auto;background:'+c[1]+';border:2px solid rgba(255,255,255,.6)"></span>',show:c[0],cols:ST.n===3?3:2}}});

@@ -3,9 +3,9 @@
 <head><script src="../shared/screen.js" data-game="playing-card-simulator"></script>
 <meta charset="utf-8">
 <title>Playing card simulator</title>
-<meta name="claude:search" content="A realistic 3D game table with 180 games and a play-money card room. 68 solitaires: Klondike, FreeCell, Spider, Pyramid, La Belle Lucie and more. Mahjong, Sudoku, 2048, Minesweeper, Peg Solitaire, Tower of Hanoi, word search. Poker lobby with cash games and tournaments against computer players. Eight 3D slot machines. Gin rummy, hearts, blackjack, roulette. Chess, checkers, Chinese checkers, Mancala. Yacht, Farkle. Modes, 1,144 boards, adventure levels, 101 card decks and 111 tables. Or shuffle, fan and deal up to 20 decks.">
+<meta name="claude:search" content="A realistic 3D game table with 298 games and a play-money card room. 68 solitaires: Klondike, FreeCell, Spider and more. Mahjong, Sudoku, 2048, Minesweeper. Word games, math drills, quizzes on flags, capitals, clocks and music, memory and reflex games, each with its own 3D set. Poker lobby with tournaments against computer players, slot machines. Blackjack, roulette, hearts. Chess, checkers, Mancala. Yacht, Farkle. 1,144 boards, adventure levels, 101 card decks and 111 tables. Or shuffle, fan and deal up to 20 decks.">
 <!-- Produced by Jack Orville Rose Jr -->
-<meta name="description" content="A card table that looks real, with 180 games, 101 decks, a poker room with a live lobby and eight 3D slot machines.">
+<meta name="description" content="A card table that looks real, with 298 games, 101 decks, a poker room with a live lobby and eight 3D slot machines.">
 <meta name="author" content="Produced by Jack Orville Rose Jr">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d5a3f'/%3E%3Crect x='8' y='4' width='16' height='24' rx='2' fill='%23fdfcf7'/%3E%3Cpath d='M16 9l4.5 7-4.5 7-4.5-7z' fill='%23c4122b'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,7 +24,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="../shared/stamp.js" data-updated="2027-01-01 22:39 ET" defer></script>
+<script src="../shared/stamp.js" data-updated="2027-01-01 23:00 ET" defer></script>
 </head>
 <body>
 <style>
@@ -37,7 +37,7 @@ h1{margin:0;font-size:25px;line-height:1.05;font-weight:700}
 #tools{display:flex;gap:8px;flex:none}#tools button{white-space:nowrap;flex:none}
 #tools button{pointer-events:auto;padding:0 18px;font-weight:600;box-shadow:0 2px 0 #b9b4a6,0 6px 14px rgba(0,0,0,.35)}
 #tools button.main{background:var(--red);color:#fff;box-shadow:0 2px 0 #7d0718,0 6px 14px rgba(0,0,0,.35)}
-#field{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#field{position:fixed;inset:0;overflow:hidden;pointer-events:none;transition:background-color .18s}#field.flat{background-color:rgba(6,4,3,.5)}
 #field iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:auto;background:transparent;color-scheme:light}
 #cells{display:flex;gap:1px;flex:0 1 auto;justify-content:center;background:rgba(253,252,247,.22);text-shadow:none}
 #cells div{background:rgba(12,9,7,.72);padding:5px 16px 6px;min-width:84px;text-align:center;white-space:nowrap}
@@ -214,6 +214,7 @@ h1{margin:0;font-size:25px;line-height:1.05;font-weight:700}
 <script src="pieces.js"></script>
 <script src="solid-pics.js"></script>
 <script src="solids.js"></script>
+<script src="b3.js"></script>
 <script src="room-table.js"></script>
 <script src="stage.js"></script>
 <script src="room-rules.js"></script>

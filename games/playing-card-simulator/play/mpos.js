@@ -1,0 +1,5 @@
+MG({id:'mpos',name:'Position Recall',emoji:'📍',tag:'What was in the highlighted square?',
+ opts:[{g:'Board',k:'n',l:'Grid',v:[[2,'2×2'],[3,'3×3'],[4,'4×4']],def:3},{g:'Board',k:'c',l:'Contents',v:[['e','Emoji'],['d','Digits'],['l','Letters']],def:'e'},{g:'Board',k:'o',l:'Choices',v:[[3,'3'],[4,'4'],[6,'6']],def:4}],
+ how:'<p>A grid of pictures appears briefly. One square is then hidden — pick what was in it.</p>',
+ gen:function(L){var n=ST.n,N=n*n,pool=ST.c==='e'?EM.all:ST.c==='d'?'0123456789'.split('').concat('11 12 13 14 15 16 17 18 19 20'.split(' ')):'ABCDEFGHJKLMNPQRSTUVWXYZ'.split(''),vals=sample(pool,Math.min(N,pool.length)),tgt=R(N),cs=n===4?60:n===3?72:84;
+  return {t:'opt',show:gh(N,n,function(i){return {h:vals[i]}},cs,n===4?26:32),ms:Math.max(1400,N*420-L*90)+800,p:'What was in the ?',q:gh(N,n,function(i){return i===tgt?{h:'❓',c:'lit'}:{h:vals[i]}},cs,n===4?24:30),o:mix(vals[tgt],pool.filter(function(x){return vals.indexOf(x)<0||x===vals[tgt]}),ST.o),a:vals[tgt],cols:ST.o===3?3:2,ofs:30,fs:20}}});

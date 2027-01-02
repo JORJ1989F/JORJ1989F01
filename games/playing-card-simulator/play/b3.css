@@ -1,0 +1,9 @@
+/* Pages whose sets come from PlaySomething! Beta (play/b3-scenes.js). Their own styles are in that file; here is only what this table changes. */
+html.b3on body #table:not(#_):not(#__):not(#___){left:0!important;top:0!important;width:100%!important;height:100%!important;margin:0!important;padding:10px!important;box-sizing:border-box;transform:none!important;box-shadow:none!important;border-radius:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;overflow:visible!important}
+html.b3on body #table:not(#_):not(#__)>div{margin-left:auto!important;margin-right:auto!important}
+html.b3on body #table #kmsg:not(#_):not(#__):not(#___){position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;min-height:0!important;overflow:visible!important;visibility:visible!important;opacity:1!important;text-align:center;flex:none}
+html.b3on body #table #kmsg:empty:not(#_):not(#__):not(#___){display:none!important}
+html.b3on body #table,html.b3on body #table button{font-family:Rokkitt,Rockwell,Georgia,serif!important}
+html.b3on body #table *{outline:0!important}
+#table div:has(>.mcell){width:100%;box-sizing:border-box}
+#table .big sup,#table .qq sup{font-size:.6em;vertical-align:super;line-height:0}

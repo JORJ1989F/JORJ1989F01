@@ -51,7 +51,8 @@ table{font-weight:600}
 .pay td,#table table td{background:rgba(12,9,7,.55)}.pay tr.hit td,#table tr[style*="e0a000"] td{background:var(--red)!important;color:#fff!important}
 
 /* menus, pickers and messages: the app's own paper */
-#menu,#picker,#d5,#qp,#sp,#modal,#pxsh{background:rgba(6,4,3,.5)!important;padding:0!important}
+/* the table is dimmed by the app, up to the edges of the window */
+#menu,#picker,#d5,#qp,#sp,#modal,#pxsh{background:none!important;padding:0!important}
 #menu,#picker{align-items:center}
 .mscroll{background:var(--paper);color:var(--ink);width:min(760px,100%);padding:16px 18px 14px!important}
 .mwrap{max-width:none!important}
