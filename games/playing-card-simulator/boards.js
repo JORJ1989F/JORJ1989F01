@@ -139,7 +139,7 @@ const finishOf = b => { const f = FINISH[b.f]; return Object.assign({ coat: 0, r
 
 const GLSL_BASE = `precision highp float;
 uniform vec3 c1,c2,c3,c4;uniform vec4 a,tb;uniform float px;uniform vec4 reg;varying vec2 vU;
-uniform sampler2D tC,tN;uniform vec4 pm,pa;vec2 gN=vec2(0.);
+uniform sampler2D tC,tN;uniform vec4 pm,pa;uniform float gw;vec2 gN=vec2(0.);
 float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 vec2 h2(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.xx+q.yz)*q.zy);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+1.),f.x),f.y);}
