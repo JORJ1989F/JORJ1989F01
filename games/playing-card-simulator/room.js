@@ -139,6 +139,9 @@ const cardRoom = (() => {
   function size(i) { if (!ask) return; const H = T.hand, all = ask.total + ask.call, v = [ask.min, H.cur + all * .5, H.cur + all, ask.max, ask.to - T.bb, ask.to + T.bb][i]; ask.to = i === 0 ? ask.min : i === 3 ? ask.max : tidy(v); draw(); }
   const sizeTo = v => { if (ask) { ask.to = tidy(v); draw(); } };
   function sidePots(G) { const put = G.put.map((x, s) => x - G.bet[s]), l = RR.alive(G), o = []; if (!l.some(s => G.all[s])) return [{ amt: G.pot }]; let prev = 0, had = 0; for (const lv of [...new Set(l.map(s => put[s]))].sort((a, b) => a - b)) { const amt = put.reduce((n, x) => n + Math.min(x, lv) - Math.min(x, prev), 0), n = l.filter(s => put[s] >= lv).length, z = o[o.length - 1]; if (z && z.n === n) z.amt += amt; else if (amt) o.push({ amt, n }); had += amt; prev = lv; } if (o.length && G.pot > had) o[o.length - 1].amt += G.pot - had; return o.length ? o : [{ amt: G.pot }]; }
+  /* the chips in front of a player: a few columns, mostly the values that are used for the blinds */
+  const VAL = { k: [1, 5, 25, 100, 500, 2500, 10000, 50000, 100000, 500000, 2500000], t: [5, 25, 100, 500, 1000, 5000, 25000, 100000, 500000] };
+  function stackOf(v) { if (!v || !T) return ''; const set = X ? 't' : 'k', l = VAL[set]; let i = 0; while (i < l.length - 1 && l[i + 1] <= T.bb) i++; i = Math.max(0, i - (l[i] * 2 > T.bb ? 1 : 0)); const o = []; for (let k = i, n = [7, 9, 11, 14, 14][0]; k < l.length && v > 0 && o.length < 4; k++) { const q = l[k], next = l[k + 1], most = [6, 9, 12, 14][o.length]; n = Math.min(most, Math.floor(v / q)); if (next && v > q * most) n = Math.max(2, Math.min(most, Math.round(v / q * .25))); if (n > 0) { o.push(`${set}${q}*${n}`); v -= n * q; } } return o.reverse().join(','); }
   const handText = (G, s) => G.board.length < 3 ? '' : RR.name(RR.score(G.game, G.hole[s], G.board));
   /* a hand in words, for the history */
   const SUIT = '\u2660\u2665\u2663\u2666', FACE = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'], cards = l => l.map(c => FACE[c % 13] + SUIT[c / 13 | 0]).join(' ');
@@ -151,6 +154,6 @@ const cardRoom = (() => {
   function register(t) { const c = t.buy + t.fee; if (A.bal < c || A.reg.some(r => r.id === t.id)) return false; A.bal -= c; A.reg.push({ id: t.id, paid: c, at: t.start }); t.keep = true; save(); W.say(`You are in for ${t.name}`, 'you'); return true; }
   function unregister(t) { const r = A.reg.find(r => r.id === t.id); if (!r) return; A.bal += r.paid; A.reg = A.reg.filter(x => x !== r); save(); }
 
-  return { A, save, init(e) { E = e; }, get table() { return T; }, get tour() { return X; }, get ask() { return ask; }, live, cash, blitz, sitgo, mtt, resume, register, unregister, leave, left: left0, draw, amount, usd, chips, nth, mmss, cells, buttons, press, size, sizeTo, sidePots, handText, chipSet: () => X ? 't' : 'k', rank, count: () => X ? left() : 0, rate: () => X };
+  return { A, save, init(e) { E = e; }, get table() { return T; }, get tour() { return X; }, get ask() { return ask; }, live, cash, blitz, sitgo, mtt, resume, register, unregister, leave, left: left0, draw, amount, usd, chips, nth, mmss, cells, buttons, press, size, sizeTo, sidePots, handText, stackOf, look: () => ({ look: X ? X.final ? 'final' : 'mtt' : T && T.kind === 'blitz' ? 'blitz' : T ? T.game : 'nl', cups: innerWidth < innerHeight ? 8 : 10, tray: !!T && T.seats.length !== 6 && innerWidth > innerHeight }), chipSet: () => X ? 't' : 'k', rank, count: () => X ? left() : 0, rate: () => X };
 })();
 window.cardRoom = cardRoom;

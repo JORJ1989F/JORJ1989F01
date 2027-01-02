@@ -2,16 +2,17 @@
 html,body{margin:0;height:100%;overflow:hidden}*{box-sizing:border-box}
 #table{overflow:hidden}#table>*{position:absolute}
 .ink{color:transparent}
-.pl{background:linear-gradient(#25211d,#14110f);box-shadow:inset 0 0 0 1px rgba(233,197,101,.34),0 3px 8px rgba(0,0,0,.55);color:#f6f0e0;text-align:center;line-height:1.1;padding:3px 6px 0;overflow:hidden;transition:opacity .2s}
+.pl{background:linear-gradient(#332c26,#1a1512 46%,#120e0b);border:1px solid #b8924e;box-shadow:inset 0 1px 0 rgba(255,232,180,.35),0 3px 7px rgba(0,0,0,.6),0 10px 18px rgba(0,0,0,.35);color:#f6f0e0;line-height:1.08;padding:4px 6px 0 42px;transition:opacity .2s}
+.pl s{position:absolute;left:4px;top:50%;width:33px;height:33px;margin-top:-16.5px;border-radius:50%;text-decoration:none;text-align:center;font:700 18px/33px Rokkitt,Georgia,serif;color:#fff3d6;text-shadow:0 1px 1px rgba(0,0,0,.7);background:radial-gradient(circle at 36% 28%,rgba(255,255,255,.5) 0,rgba(255,255,255,0) 34%),radial-gradient(circle,var(--c) 0 62%,transparent 63%),conic-gradient(from 20deg,#f7df9c,#9a7228,#ffe9ac,#8a6420,#f3d484,#a37a2e,#f7df9c);box-shadow:0 1px 3px rgba(0,0,0,.7)}
 .pl b{display:block;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pl b.said{color:#ffd34d}
-.pl em{display:block;font-style:normal;font-weight:600;font-size:16px;color:#e9c565;font-variant-numeric:tabular-nums}
-.pl.me{background:linear-gradient(#3a2a16,#1c140b)}.pl.out{opacity:.48}.pl.free{opacity:.42;padding-top:11px;cursor:pointer}.pl.free b{font-size:14px}
-.pl.turn{box-shadow:inset 0 0 0 2px #ffd34d,0 0 16px rgba(255,211,77,.45),0 3px 8px rgba(0,0,0,.55);background:linear-gradient(#4a3a1c,#231a0c)}.pl.won{box-shadow:inset 0 0 0 2px #58c27d,0 0 18px rgba(88,194,125,.5);background:linear-gradient(#1f4a2e,#0f2617)}
+.pl em{display:block;font-style:normal;font-weight:600;font-size:16.5px;color:#f0cf74;font-variant-numeric:tabular-nums}
+.pl.me{background:linear-gradient(#5a4320,#2a1c0c 50%,#1c1207)}.pl b.lg{font-size:12.5px;line-height:16px}.pl.out{filter:brightness(.6) saturate(.55)}.pl.free{opacity:.42;padding:12px 4px 0;cursor:pointer;text-align:center;border-color:rgba(184,146,78,.5);background:rgba(10,8,6,.5)}.pl.free b{font-size:14px}
+.pl.turn{border-color:#ffd34d;box-shadow:0 0 0 1.5px #ffd34d,0 0 20px rgba(255,211,77,.55),0 3px 8px rgba(0,0,0,.55);background:linear-gradient(#6a5020,#2e200c)}.pl.won{border-color:#7fdca0;box-shadow:0 0 0 1.5px #58c27d,0 0 20px rgba(88,194,125,.6);background:linear-gradient(#245a38,#0f2a18)}
 .pl u{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#ffd34d;transform-origin:0 50%;animation:left linear both}@keyframes left{60%{background:#ffd34d}to{transform:scaleX(0);background:#e2352b}}
 .potl,.hv,.amt2,.talk{pointer-events:none;white-space:nowrap}.potl{text-align:center}.potl span{background:rgba(12,9,7,.66);padding:2px 12px 3px;font-weight:600;font-size:18px;line-height:20px;display:inline-block}.potl.sm span{font-size:13px;line-height:14px;padding:1px 8px}.potl.big span{font-size:22px;line-height:26px;padding:6px 18px;white-space:normal}
 .hv{text-align:center}.hv span{font-size:15px;font-weight:600;line-height:18px;color:#ffe9ad;text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.7)}
 .amt2 span{font-size:16px;font-weight:600;line-height:20px;text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.8);font-variant-numeric:tabular-nums}
-.ko{text-align:center;font-size:12px;line-height:14px;color:#ffc2b0;text-shadow:0 1px 2px #000}
+.amt2.lf{text-align:right}.ko{text-align:center;font-size:12px;line-height:14px;color:#ffc2b0;text-shadow:0 1px 2px #000}
 .talk{text-align:center}.talk span{background:#fdfcf7;color:#14110f;font-weight:600;font-size:14px;line-height:20px;padding:1px 9px 2px;display:inline-block;box-shadow:0 2px 8px rgba(0,0,0,.5);animation:talk .18s ease-out}@keyframes talk{from{transform:translateY(5px);opacity:0}}
-@media(max-aspect-ratio:1/1){.pl b{font-size:13.5px}.pl em{font-size:14.5px}.pl{padding:3px 3px 0}.potl span{font-size:17px}.amt2 span{font-size:14.5px}}
+@media(max-aspect-ratio:1/1){.pl b{font-size:13px}.pl em{font-size:14px}.pl{padding:4px 3px 0 29px}.pl s{left:2px;width:25px;height:25px;margin-top:-12.5px;font-size:14px;line-height:25px}.potl span{font-size:17px}.amt2 span{font-size:13.5px}}
 @media(prefers-reduced-motion:reduce){.pl u{animation-duration:0s!important;display:none}}

@@ -77,8 +77,12 @@ const keep = () => { try { localStorage.setItem('cards-setup', JSON.stringify(se
 const styleNow = () => DECKS[set.deck].id ? DECKS[set.deck] : null; setStyle(styleNow());
 
 /* ---------- soft shadows that sharpen where a card touches the table ---------- */
+THREE.ShaderChunk.tonemapping_pars_fragment += `
+#if defined( TONE_MAPPING )
+vec3 clubTone(vec3 c){c*=toneMappingExposure;float x=min(c.r,min(c.g,c.b)),o=x<.08?x-6.25*x*x:.04;c-=o;float p=max(c.r,max(c.g,c.b));if(p<.76)return c;float q=1.-.0576/(p-.52);c*=q/p;return mix(c,vec3(q),1.-1./(.15*(p-q)+1.));}
+#endif`;
 THREE.ShaderChunk.tonemapping_fragment = `#if defined( TONE_MAPPING )
- gl_FragColor.rgb=toneMapping(gl_FragColor.rgb);float lm=dot(gl_FragColor.rgb,vec3(.2126,.7152,.0722));gl_FragColor.rgb=max(vec3(0.),mix(vec3(lm),gl_FragColor.rgb,1.22));gl_FragColor.rgb=mix(gl_FragColor.rgb,gl_FragColor.rgb*gl_FragColor.rgb*(3.-2.*gl_FragColor.rgb),.35);
+ gl_FragColor.rgb=clubTone(gl_FragColor.rgb);float lm=dot(gl_FragColor.rgb,vec3(.2126,.7152,.0722));gl_FragColor.rgb=max(vec3(0.),mix(vec3(lm),gl_FragColor.rgb,1.06));gl_FragColor.rgb=mix(gl_FragColor.rgb,gl_FragColor.rgb*gl_FragColor.rgb*(3.-2.*gl_FragColor.rgb),.18);
 #endif`;
 const SHADOWS = THREE.ShaderChunk.shadowmap_pars_fragment, softShadows = () => { THREE.ShaderChunk.shadowmap_pars_fragment = SHADOWS
   .replace('float getShadow(', `
@@ -109,7 +113,7 @@ const room = new THREE.Scene(); {
 }
 function makeRenderer() {
   if (!gl) { renderer = new softDraw(canvas, { get pulse() { return pulse; }, Matrix4: THREE.Matrix4, Box3: THREE.Box3, now: () => ({ cards, pools, ao, aoAttr, glowAttr, mats, table, TB, ctr: light.ctr.value, sun, fill, dim, lens, held: insp && insp.c, marks: markSet }) }); aniso = 1; maxTex = 4096; gone = false; return; }
-  renderer = new THREE.WebGLRenderer({ canvas, context: gl }); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer = new THREE.WebGLRenderer({ canvas, context: gl }); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.5; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   aniso = Math.min(L === LEVELS[1] ? 4 : 16, renderer.capabilities.getMaxAnisotropy()); maxTex = renderer.capabilities.maxTextureSize; softShadows();
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(room, .03).texture; pm.dispose(); gone = false;
 }
@@ -203,7 +207,7 @@ async function applyBoard(id, show) {
 }
 
 /* ---------- reflections: the cards seen from below the table, for polished surfaces ---------- */
-let kMirror = 0; const mirrorCam = new THREE.PerspectiveCamera(), mirrorRT = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }); mirrorU.tRef.value = mirrorRT.texture; const clearWas = new THREE.Color();
+let kMirror = 0, mirrorWas = 0; const mirrorCam = new THREE.PerspectiveCamera(), mirrorRT = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }); mirrorU.tRef.value = mirrorRT.texture; const clearWas = new THREE.Color();
 function renderMirror() {
   const s = renderer.getDrawingBufferSize(new THREE.Vector2()), w = Math.max(4, s.x >> 1), h = Math.max(4, s.y >> 1); if (mirrorRT.width !== w || mirrorRT.height !== h) mirrorRT.setSize(w, h);
   const f = V(0, 0, -1).applyQuaternion(camera.quaternion), u = V(0, 1, 0).applyQuaternion(camera.quaternion); f.y *= -1; u.y *= -1; mirrorCam.position.copy(camera.position); mirrorCam.position.y *= -1; mirrorCam.up.copy(u); mirrorCam.lookAt(mirrorCam.position.clone().add(f)); mirrorCam.updateMatrixWorld(); mirrorCam.projectionMatrix.copy(camera.projectionMatrix); mirrorCam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
@@ -1024,7 +1028,7 @@ async function openPicker(kind) {
   $('pickgroup').onchange = () => show($('pickgroup').value); show('All'); const on = $('pickgrid').querySelector('[aria-pressed=true]'); if (on) on.scrollIntoView({ block: 'nearest' });
 }
 async function fillThumbs(kind) { const me = ++thumbRun, list = kind === 'decks' ? DECKS : BOARDS; if (kind === 'decks') await Promise.all(DECKS.map(loadFont)); for (const b of [...$('pickgrid').children]) { while (gone) await pause(200); if (me !== thumbRun || picking !== kind) return; const cv = b.firstChild; if (cv.done) continue; try { (kind === 'decks' ? drawDeckThumb : drawBoardThumb)(cv, list[b.dataset.id]); cv.done = true; } catch (e) { console.error(e); } await pause(); } }
-function choose(kind, id) { [...$('pickgrid').children].forEach(b => b.setAttribute('aria-pressed', +b.dataset.id === id)); if (kind === 'decks') { if (set.deck !== id) { set.deck = id; $('backset').hidden = id > 0; changeDeck(); } } else if (set.board !== id) { set.board = id; applyBoard(id, true); } keep(); if (innerWidth < 700) openPicker(kind); }
+function choose(kind, id) { if (kind !== 'decks' && stage.on && stage.game.id === 'room' && !cardRoom.A.own) { cardRoom.A.own = true; cardRoom.save(); setTimeout(fit, 0); } [...$('pickgrid').children].forEach(b => b.setAttribute('aria-pressed', +b.dataset.id === id)); if (kind === 'decks') { if (set.deck !== id) { set.deck = id; $('backset').hidden = id > 0; changeDeck(); } } else if (set.board !== id) { set.board = id; applyBoard(id, true); } keep(); if (innerWidth < 700) openPicker(kind); }
 $('opendecks').onclick = () => openPicker('decks'); $('opentables').onclick = () => openPicker('tables'); $('pickclose').onclick = () => openPicker(picking);
 $('count').value = set.decks; const countText = () => { $('countout').textContent = `${$('count').value} ${$('count').value === '1' ? 'deck' : 'decks'}, ${$('count').value * PK()} cards`; }; countText(); $('count').oninput = countText; $('count').onchange = () => { set.decks = +$('count').value; keep(); act(newDeck); };
 const fillSel = (id, n, v) => { $(id).innerHTML = Array.from({ length: n }, (_, i) => `<option>${i + 1}</option>`).join(''); $(id).value = v; $(id).onchange = () => { set[id] = +$(id).value; keep(); }; };
@@ -1075,7 +1079,7 @@ const engine = {
   onTable() { return [...deck.slice(-54), ...loose].slice(-54).filter(c => c.on).map(c => ({ pose: copy(c.pose), sc: c.sc || 1, id: c.id, up: isUp(c) })); },
   exit(s, from = []) { stockCards(set.decks); cards.forEach(c => { if (c.id >= 0 && c.sc !== undefined) clearFace(c); c.id = c.uid % 54; c.d = c.uid / 54 | 0; c.sc = c.dim = 1; c.glow = null; c.h = 0; c.hot = false; c.k++; }); cam.over = null; cam.auto = 1; cam.lift = cam.h = cam.y = 0; fit(); const g = stage.geo; if (calm) cam.tz = cam.off = 0; else { cam.p = g.p; cam.z = cam.dist / g.D; cam.tz = g.cz - cam.bias; cam.off = g.oy - cam.oy; } restore(s && !s.play ? s : opening()); unfold(from); dirty = true; },
   paintFace(i, draw) { const m = mats.face[i], old = m.map; m.map = texture(cardCanvas(faceH(), c => draw(c)), true); if (old) old.dispose(); else m.needsUpdate = true; dirty = true; },
-  fourColour(on) { setFour(on); paintDeck(); }, celebrate(style, live) { celebrate(style, live); }
+  fourColour(on) { setFour(on); paintDeck(); }, surf: { lit: surfaceLit, rail: railSurface, bake, get L() { return L; }, max: () => maxTex }, hideTable(v) { if (v === !table.visible) return; table.visible = !v; if (v) { mirrorWas = kMirror; kMirror = 0; } else kMirror = mirrorWas || kMirror; dirty = true; }, celebrate(style, live) { celebrate(style, live); }
 };
 /* a win: the cards on the table leap up like a fountain and come down where they were */
 function celebrate(style, live) {

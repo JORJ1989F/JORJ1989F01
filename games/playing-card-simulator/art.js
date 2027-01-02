@@ -314,6 +314,12 @@ function drawFace(c, id) {
   } else court(c, r, s);
   twice(c, () => indexMark(c, r, s));
 }
+/* the card room's cards: white stock and a large index in the corners, the kind used in casinos */
+function jumboFace(c, id) {
+  c.fillStyle = '#ffffff'; c.fillRect(0, 0, CW, CH); if (id >= 52) { court(c, 'X', id === 52 ? 'S' : 'H'); return; } const s = SUITS[id / 13 | 0], r = RANKS[id % 13], paper = PAPER;
+  if (r === 'A') pip(c, s, CW / 2 + 8, CH / 2, s === 'S' ? 350 : 290); else if (LAYOUT[r]) for (const [x, y] of LAYOUT[r]) pip(c, s, CW / 2 + (x - 1) * 100, 176 + y * (CH - 352) / 6, 92, y > 3); else { c.save(); c.translate(CW / 2, CH / 2); c.scale(.66, .8); c.translate(-CW / 2, -CH / 2); COURT = '#ffffff'; court(c, r, s); c.restore(); }
+  twice(c, () => { c.fillStyle = suitColor(s); c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.save(); c.translate(92, 202); c.font = '700 252px ' + INDEX_FONT; const m = c.measureText(r).width, max = r === '10' ? 158 : 146; c.scale(Math.min(1, max / m), 1); c.fillText(r, 0, 0); c.restore(); pip(c, s, 92, 278, 112); });
+}
 function aceOfSpades(c) {
   c.save(); c.translate(CW / 2, CH / 2 - 6);
   const S = 3.55, sp = new Path2D(PIP.S);

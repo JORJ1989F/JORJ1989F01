@@ -40,7 +40,7 @@ function makeProps(E) {
     if (!want.length && !chips.length) return; if (!cm) buildChips(); const on = new Set(want.map(w => w.key)), out = [], born = []; hand = want.find(w => w.on) || null; let n = 0;
     for (const [key, k] of stacks) if (!on.has(key)) { k.c.forEach((c, i) => out.push({ c, k, late: (k.c.length - i) * 18 })); stacks.delete(key); }
     for (const w of want) {
-      let k = stacks.get(w.key); if (!k) stacks.set(w.key, k = { c: [] }); const list = w.face ? [w.v] : split(w.v, w.pile ? 40 : w.set === 'u' ? 25 : 14, w.set), at = seats(w, list), put = (c, q) => { c.low = q.low; c.sel = !!w.on; return V(q.x + (w.face ? 0 : c.jx * w.s), q.y, q.z + (w.face ? 0 : c.jz * w.s)); }; let keep = 0; while (keep < list.length && keep < k.c.length && k.c[keep].v === list[keep]) keep++;
+      let k = stacks.get(w.key); if (!k) stacks.set(w.key, k = { c: [] }); const list = w.list ? w.list.split(',').flatMap(x => { const [v, n] = x.split('*'); return Array(Math.min(24, +n || 1)).fill(v); }) : w.face ? [w.v] : split(w.v, w.pile ? 40 : w.set === 'u' ? 25 : 14, w.set), at = seats(w, list), put = (c, q) => { c.low = q.low; c.sel = !!w.on; return V(q.x + (w.face ? 0 : c.jx * w.s), q.y, q.z + (w.face ? 0 : c.jz * w.s)); }; let keep = 0; while (keep < list.length && keep < k.c.length && k.c[keep].v === list[keep]) keep++;
       k.to = w.to; k.pile = w.pile; for (const c of k.c.splice(keep)) out.push({ c, k, late: 0, cut: true });
       k.c.forEach((c, i) => { const to = put(c, at[i]), was = c.a ? c.a.to : c.p; if (was.distanceTo(to) > .01 * w.s || Math.abs((c.a ? c.a.s1 : c.s) - w.s) > .001) slide(c, to, { s: w.s, arc: .3, dur: 200 }); });
       for (let i = keep; i < list.length; i++) born.push({ w, k, v: list[i], q: at[i], put });
