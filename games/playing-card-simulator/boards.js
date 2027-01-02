@@ -74,16 +74,16 @@ const BOARDS = [
   ['Travertine', 'Stone', 'stone', '#d3c2a2 #e6dac0 #a8926c #f2ead8', [3, 0, 0, 4], M_BRASS],
   ['Zen sand garden', 'Stone', 'sand', '#d9cdb4 #efe6d2 #55524c #b8aa8c', [0, 0, 0, 5], W_ASH],
 
-  ['Cognac leather', 'Leather', 'leather', '#8a4a20 #b06a34 #4a2410 #e0b27c', [5, 0, 0, 1], M_BRASS],
+  ['Cognac leather', 'Leather', 'leather', '#5f3820 #94603a #3a2012 #d8b48a', [5, 0, 0, 1], M_BRASS],
   ['Black leather', 'Leather', 'leather', '#17171a #2a2a2e #08080a #6a6a70', [5, 0, 0, 2], M_STEEL],
   ['Oxblood tufted', 'Leather', 'leather', '#561018 #7c1e28 #2c070c #c99a5a', [5, 1, 0, 3], W_WALNUT],
   ['Green writing desk', 'Leather', 'leather', '#15402f #205640 #0a241a #d6b25a', [6, 2, 0, 4], W_CHERRY],
-  ['Saddle stitch', 'Leather', 'leather', '#a8642c #c8874a #6a3812 #f0e0c0', [4, 3, 0, 5], W_WALNUT],
+  ['Saddle stitch', 'Leather', 'leather', '#7f5230 #b0794a #543018 #f0e0c0', [4, 3, 0, 5], W_WALNUT],
   ['Navy tufted', 'Leather', 'leather', '#16213f #26355c #0a1022 #b9c2d8', [5, 1, 0, 6], M_BRASS],
   ['Distressed hide', 'Leather', 'leather', '#6a4a32 #94704e #3a2517 #c0a080', [3, 0, 1, 7], W_WALNUT],
   ['Alligator', 'Leather', 'leather', '#20301f #3c5236 #0e160d #8aa070', [.9, 4, 0, 8], M_BRASS],
 
-  ['Natural linen', 'Fabric', 'weave', '#cdbfa0 #b3a27e #e6dcc4 #8a7a58', [0, 11, 0, 1], W_OAK],
+  ['Natural linen', 'Fabric', 'weave', '#a89a7c #d9cdb2 #e6dcc4 #8a7a58', [0, 11, 0, 1], W_OAK, 'wool'],
   ['Indigo denim', 'Fabric', 'weave', '#27406b #b9c6d8 #16263f #3d5c8c', [1, 12, 0, 2], W_ASH],
   ['Red tartan', 'Fabric', 'weave', '#9c1822 #10312a #f0c848 #14204a', [2, 9, 13, 3], W_WALNUT],
   ['Blue tartan', 'Fabric', 'weave', '#1c3566 #0f4a3c #e8e4d4 #a01c28', [2, 9, 15, 4], W_OAK],
@@ -166,7 +166,7 @@ vec3 timber(vec2 p,float s,vec3 A,vec3 C,float k,out float h){
 const GLSL_SURF = {
   felt: `float fi=0.;for(int i=0;i<5;i++){vec2 q=rt(float(i)*1.27+.4)*p;fi+=ns(q*vec2(4.,46.)+float(i)*19.);}fi/=5.;float pil=fb(p*9.);
    c=c1*(.66+.68*fi)*(.93+.14*pil);c=mix(c,c3,.22*ss(.45,.8,fb(p*.12)));c*=.96+.08*fb(p*.35);h=.016*fi+.006*pil;r=.96;
-   if(a.y>.5){float nap=fb(p*vec2(.07,.12)+fb(p*.09)*2.);c*=mix(.5,1.55,ss(.32,.68,nap));h+=.05*nap;r=.9;}
+   if(a.y>.5){float nap=fb(p*vec2(.07,.12)+fb(p*.09)*2.);c*=mix(.84,1.2,ss(.3,.7,nap));h+=.012*nap;r=.9;}
    if(a.x>.5&&a.x<1.5){vec2 g=p/vec2(9.,12.);g.x+=.5*mod(floor(g.y),2.);vec2 f=fract(g)-.5;f.y*=1.33;float t=atan(f.x,f.y),l=length(f);float m=ss(.02,-.01,l-(.2+.11*cos(4.*t)+.05*cos(8.*t)));m*=1.-ss(.012,-.006,abs(l-.14-.05*cos(4.*t))-.012);m+=ss(.02,-.01,abs(l-.47-.03*cos(6.*t))-.014);m+=ss(.01,-.01,l-.055);c=mix(c,c2*(.6+.8*fi),clamp(m,0.,1.)*.75);}
    if(a.x>1.5&&a.x<2.5){vec2 g=rt(.7854)*p/3.1;vec2 f=abs(fract(g)-.5);float e=min(.5-f.x,.5-f.y);c=mix(c,c2*(.6+.8*fi),.55*ss(.05,.02,e));vec2 q=(fract(g)-.5)*rt(-.7854)*4.4;float pk=mod(floor(g.x)+floor(g.y),2.);float d=pk<.5?abs(q.x)*1.35+abs(q.y)-.9:length(vec2(q.x,q.y+.12)-vec2(0.,sqrt(abs(q.x))*.62))-.66;c=mix(c,c2*(.6+.8*fi),.6*ss(.06,-.04,d));}
    if(a.x>2.5&&a.x<3.5){float d=rr(p-tb.xy,tb.zw-(a.z>0.?a.z:2.3),a.w>0.?a.w:10.);float m=max(ln(d,.13),ln(d+.75,.045));c=mix(c,c2*(.55+.75*fi),m*.8);}
@@ -190,7 +190,7 @@ const GLSL_SURF = {
    vec3 A=c1,C=c2;if(a.x>2.5&&t>.5){A=c3;C=c4;}c=timber(q,id*9.+a.w,A,C,.5,h);c*=.82+.36*id;c=mix(c,(a.x>2.5?c1:c3)*.4,g);h-=.06*g;r=mix(.6,.28,a.z)+.08*ns(p*3.);r=mix(r,.9,g);`,
   marble: `vec2 q=p*a.x+a.w*13.;vec2 w=vec2(fb(q+1.7),fb(q+9.2)),w2=vec2(fb(q*1.3+3.*w+4.),fb(q*1.3+3.*w+8.));float cl=fb(q+3.2*w2);c=mix(c1,c2,ss(.3,.75,cl));
    float v1=abs(fb(q*1.15+2.7*w)-.5)*2.,v2=abs(fb(q*2.3+2.2*w2+5.)-.5)*2.,v3=abs(fb(q*5.+3.*w2+11.)-.5)*2.;float n=ss(.25,.7,fb(q*.9+21.));
-   float e=pow(1.-min(1.,v1*a.y*.8),2.6)*(.35+.65*n)+.6*pow(1.-min(1.,v2*a.y*1.3),3.)*n+.35*pow(1.-min(1.,v3*a.y*1.5),3.)*n;c=mix(c,c3,clamp(e*a.z,0.,.95));
+   float e=pow(1.-min(1.,v1*a.y*.8),2.6)*(.35+.65*n)+.6*pow(1.-min(1.,v2*a.y*1.3),3.)*n+.35*pow(1.-min(1.,v3*a.y*1.5),3.)*n;c=mix(c,mix(c3,c2,.25+.5*fb(q*3.+7.)),clamp(e*a.z*.8*ss(.28,.62,fb(q*1.7+52.)),0.,.86));
    float g=pow(1.-min(1.,abs(fb(q*1.5+2.4*w+31.)-.5)*a.y*2.4),3.);c=mix(c,c4,g*.75*ss(.4,.6,fb(q+40.)));c*=.97+.05*ns(p*9.);h=0.;r=.13+.05*cl;`,
   granite: `float k=a.x;vec4 v=vo(p*k*.55),u=vo(p*k*1.7+3.),z=vo(p*k*4.+9.);c=mix(c1,c2,v.z*.8+.2*fb(p*.4));
    if(a.y>.5){c=mix(c,c4,step(.72,v.w)*.8*ss(.02,.2,v.y-v.x));c=mix(c,c3,step(.62,u.z)*ss(.0,.14,u.y-u.x)*.9);c=mix(c,c4,step(.84,z.z)*.7);c=mix(c,c3,step(.86,z.w)*.7);c*=.8+.35*ns(p*k*6.);}
@@ -210,7 +210,8 @@ const GLSL_SURF = {
    if(a.y>1.5&&a.y<2.5){float d=rr(p-tb.xy,tb.zw-3.4,7.);vec2 k=vec2(atan(p.y-tb.y,p.x-tb.x)*40.,d);float o=ss(.32,.2,abs(abs(fract(k.x*.5)-.5)*1.6+abs(d+1.1)*.9-.45)-.1)*step(-2.,d)*step(d,-.2);float m=max(max(ln(d,.09),ln(d+2.2,.09)),o);c=mix(c,c4,m*.9);r=mix(r,.3,m);}
    if(a.y>2.5&&al<.5){vec2 g=p/vec2(22.,30.);vec2 f=abs(fract(g+.5)-.5)*vec2(22.,30.);float d=min(f.x,f.y);h-=.25*ss(.16,.0,d);c*=.55+.45*ss(0.,.22,d);float al2=f.x<f.y?p.y:p.x;float st=ln(d-.55,.05)*ss(.34,.3,abs(fract(al2*1.9)-.5));c=mix(c,c4,st);h+=.07*st;}
    if(a.z>.5){c=mix(c,c4,ss(.52,.8,fb(p*.5+7.))*.4);c=mix(c,c3,ss(.55,.8,fb(p*.17+2.))*.55);float s=ss(.02,.0,abs(fb(p*vec2(.15,.6)+11.)-.47));c=mix(c,c4,s*.3);}`,
-  weave: `float k=a.y;vec2 u=p*k;vec2 i=floor(u),f=fract(u)-.5;float over;if(a.x<.5)over=mod(i.x+i.y,2.);else if(a.x<1.5)over=step(mod(i.x+i.y,4.),2.5);else if(a.x<4.5)over=step(mod(i.x+i.y,4.),1.5);else{float z=mod(floor(i.x/8.),2.);over=step(mod(z<.5?i.x+i.y:-i.x+i.y+1.,4.),1.5);}
+  weave: `if(pm.x>.5){vec3 q=pho(p,a.w);float l=dot(q,vec3(.3,.5,.2));c=mix(c1,c2,clamp(.56+.5*(l-1.)*pa.a+.35*(fb(p*.25)-.5),0.,1.))*(.9+.2*ns(p*vec2(24.,26.)));h=.004*ns(p*30.);r=.95;return;}
+   float k=a.y;vec2 u=p*k;vec2 i=floor(u),f=fract(u)-.5;float over;if(a.x<.5)over=mod(i.x+i.y,2.);else if(a.x<1.5)over=step(mod(i.x+i.y,4.),2.5);else if(a.x<4.5)over=step(mod(i.x+i.y,4.),1.5);else{float z=mod(floor(i.x/8.),2.);over=step(mod(z<.5?i.x+i.y:-i.x+i.y+1.,4.),1.5);}
    float tw=sqrt(max(0.,1.-3.2*f.x*f.x)),th=sqrt(max(0.,1.-3.2*f.y*f.y));float H=over>.5?tw*(.75+.25*cos(f.y*3.1)):th*(.75+.25*cos(f.x*3.1));
    vec3 A=c1,C=c2;if(a.x<.5){A=mix(c1,c2,h1(vec2(i.x,1.))*.7);C=mix(c1,c3,h1(vec2(i.y,2.))*.7);}
    else if(a.x<1.5){A=mix(c1,c4,h1(vec2(i.x,3.))*.8);A=mix(A,c3,ss(.5,.8,fb(p*.2))*.35);C=c2;}
@@ -257,7 +258,7 @@ const HOUSE = (() => {
     klondike: 'Casino green', golf: 'Golden oak', freecell: 'Card room blue', acesup: 'Mahogany', spider: 'Burgundy lounge', yukon: 'Reclaimed barn wood', thieves: 'Charcoal', scorpion: 'Black leather', bakers: 'Butcher block', canfield: 'Green damask', eightoff: 'Teal tournament', castle: 'Poured concrete', calc: 'Green writing desk', simon: 'Natural linen',
     gin: 'Walnut slab', oldmaid: 'Golden oak', gofish: 'Whitewashed pine', war: 'Charcoal', colorrush: 'Ash grey boards', crazy8: 'Card room blue', snap: 'Golden oak', memory: 'Natural linen', hilo: 'Burgundy lounge', accordion: 'American cherry', pyramid: 'Smoked oak', tripeaks: 'Walnut herringbone', clock: 'Mahogany', hearts: 'Casino green', cheat: 'Cognac leather', thirty1: 'Speed cloth', beggar: 'Reclaimed barn wood', slapjack: 'Red speed cloth', sevens: 'Royal purple',
     blackjack: 'Casino green', slots: 'Crimson velvet', holdem: 'Casino green', omaha: 'Card room blue', draw: 'Burgundy lounge', stud: 'Charcoal', vpoker: 'Black velvet', baccarat: 'Casino green', tcpoker: 'Burgundy lounge', caribbean: 'Teal tournament', letitride: 'Royal purple', casinowar: 'Red speed cloth', reddog: 'Burgundy lounge', deuces: 'Midnight velvet', roulette: 'Casino green', bigsix: 'Card room blue', keno: 'Charcoal', bingo: 'Golden oak', scratch: 'Poured concrete', mcard: 'Natural linen', mhilo: 'Burgundy lounge',
-    yacht: 'Golden oak', farkle: 'Walnut slab', pig: 'Butcher block', shutbox: 'Smoked oak', liars: 'Reclaimed barn wood', scc: 'Walnut slab', pokerd: 'Casino green', bunco: 'Cognac leather', beetle: 'Golden oak', mexico: 'Burgundy lounge', lcr: 'Card room blue', skunk: 'Casino green', golfd: 'Smoked oak', qwixx: 'Golden oak', ludo: 'Walnut slab', threes: 'Charcoal', chicago: 'Mahogany', dwar: 'Smoked oak', ceelo: 'Burgundy lounge', dmerge: 'Walnut slab', tenzi: 'Golden oak', knuckle: 'Reclaimed barn wood', dbingo: 'Casino green', dice21: 'Card room blue', fifteens: 'American cherry', craps: 'Casino green', sicbo: 'Burgundy lounge',
-    snakes: 'Golden oak', tycoon: 'Mahogany', ttt: 'Golden oak', uttt: 'Ash grey boards', c4: 'Golden oak', reversi: 'Walnut slab', gomoku: 'Smoked oak', dots: 'Walnut slab', mancala: 'Natural linen', morris: 'Golden oak', hex: 'Mahogany', break: 'Green writing desk', fox: 'Golden oak', nim: 'Smoked oak', konane: 'Reclaimed barn wood', pentago: 'Golden oak', chess: 'Mahogany', checkers: 'Golden oak', chinese: 'Walnut slab'
+    yacht: 'Golden oak', farkle: 'Casino green', pig: 'Butcher block', shutbox: 'Smoked oak', liars: 'Reclaimed barn wood', scc: 'Card room blue', pokerd: 'Casino green', bunco: 'Casino green', beetle: 'Golden oak', mexico: 'Burgundy lounge', lcr: 'Card room blue', skunk: 'Burgundy lounge', golfd: 'Smoked oak', qwixx: 'Golden oak', ludo: 'Smoked oak', threes: 'Charcoal', chicago: 'Charcoal', dwar: 'Smoked oak', ceelo: 'Burgundy lounge', dmerge: 'Golden oak', tenzi: 'Golden oak', knuckle: 'Smoked oak', dbingo: 'Casino green', dice21: 'Card room blue', fifteens: 'Casino green', craps: 'Casino green', sicbo: 'Burgundy lounge',
+    snakes: 'Golden oak', tycoon: 'Golden oak', ttt: 'Golden oak', uttt: 'Ash grey boards', c4: 'Golden oak', reversi: 'Golden oak', gomoku: 'Smoked oak', dots: 'Natural linen', mancala: 'Natural linen', morris: 'Natural linen', hex: 'Natural linen', break: 'Smoked oak', fox: 'Smoked oak', nim: 'Natural linen', konane: 'Reclaimed barn wood', pentago: 'Golden oak', chess: 'Walnut herringbone', checkers: 'Golden oak', chinese: 'Mahogany'
   }, o = {}; for (const k in T) { const b = BOARDS.find(b => b.n === T[k]); if (b) o[k] = b.id; else console.warn('no table', T[k]); } return o;
 })();

@@ -6,7 +6,7 @@ function makeDice(E) {
   const T3 = E.THREE, PI = Math.PI, MAX = 120, COLS = 6, ROWS = 4, V = E.V, Q = E.Q, list = [], group = new T3.Group(); let time = 0, ready = null;
   /* value v faces up when the die is turned by TURN[v]; opposite sides add up to 7 */
   const TURN = [null, new T3.Quaternion(), Q(E.AX, -PI / 2), Q(E.AZ, PI / 2), Q(E.AZ, -PI / 2), Q(E.AX, PI / 2), Q(E.AX, PI)], SIDE = [3, 4, 1, 6, 2, 5];
-  const INK = [.07, .06, .055], BODY = { white: [.93, .915, .87], red: [.66, .025, .06], hid: [.23, .1, .46], q0: [.8, .07, .11], q1: [.93, .62, .05], q2: [.07, .5, .2], q3: [.08, .27, .72], num: [.9, .5, .06] };
+  const INK = [.07, .06, .055], BODY = { white: [.93, .915, .87], ruby: [.62, .012, .035], red: [.66, .025, .06], hid: [.23, .1, .46], q0: [.8, .07, .11], q1: [.93, .62, .05], q2: [.07, .5, .2], q3: [.08, .27, .72], num: [.9, .5, .06] };
   const SPOT = [[], [5], [1, 9], [1, 5, 9], [1, 3, 7, 9], [1, 3, 5, 7, 9], [1, 3, 4, 6, 7, 9]];
 
   /* atlas: red = how much ink, green and blue = the slope of the sunken surface */
@@ -36,7 +36,9 @@ function makeDice(E) {
 vec3 cellAt(float x,float y){vec2 u=vec2(x+clamp(vD.x,.01,.99),${ROWS}.-1.-y+clamp(vD.y,.01,.99))/vec2(${COLS}.,${ROWS}.);return texture2D(dTex,u).rgb;}`)
         .replace('#include <color_fragment>', '#include <color_fragment>\nfloat sd=floor(vS+.5),kd=floor(vK+.5);dK=kd<-.5?vec3(0.,.5,.5):kd<1.5?cellAt(sd-1.,kd):kd<2.5?cellAt(sd-1.,2.):kd<3.5?cellAt(sd>5.5?5.:sd-1.,2.):cellAt(kd-10.,3.);if(kd>1.5&&kd<2.5&&sd>5.5)dK=cellAt(3.,2.);diffuseColor.rgb=mix(vC,vI,smoothstep(.25,.7,dK.r));')
         .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nvec2 sl=(dK.gb-.50196)*2.6;normal=normalize(normal+vT*sl.x+vB*sl.y);')
-        .replace('#include <clearcoat_normal_fragment_maps>', 'clearcoatNormal=normal;');
+        .replace('#include <clearcoat_normal_fragment_maps>', 'clearcoatNormal=normal;')
+        /* clear plastic: light goes in and glows at the edges and on the far side */
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nif(vC.r>.5&&vC.r<.64&&vC.g<.02){vec2 e=abs(vD-.5)*2.;float rim=pow(max(e.x,e.y),5.),deep=.5+.5*dot(normalize(vec3(.4,-.7,.3)),normal);totalEmissiveRadiance+=vec3(.62,.012,.03)*(.16+.5*rim+.34*deep)*(1.-smoothstep(.25,.7,dK.r));}');
     };
     m.customProgramCacheKey = () => 'die'; body = new T3.InstancedMesh(g, m, MAX); body.castShadow = body.receiveShadow = true; body.frustumCulled = false;
     const sg = new T3.PlaneGeometry(3, 3); sg.rotateX(-PI / 2); glow = at(MAX, 4); ao = at(MAX, 1); sg.setAttribute('glow', glow); sg.setAttribute('ao', ao);
@@ -48,7 +50,7 @@ vec3 cellAt(float x,float y){vec2 u=vec2(x+clamp(vD.x,.01,.99),${ROWS}.-1.-y+cla
   const reach = q => { const { x, y, z, w } = q, a = Math.abs(2 * (x * y + w * z)), b = Math.abs(1 - 2 * (x * x + z * z)), c = Math.abs(2 * (y * z - w * x)); return (a + b + c - .22 * (a + b + c - 1)) / 2; };
   const hop = t => t < .5 ? 4 * t * (.5 - t) * 4 * 1 : t < .76 ? (t - .5) * (.76 - t) * 4 / .0676 * .3 : t < .9 ? (t - .76) * (.9 - t) * 4 / .0196 * .09 : 0;
   const quatFor = o => tq.setFromAxisAngle(E.AY, o.yaw).multiply(TURN[o.v || 1]).clone();
-  function draw() { body.count = shade.count = list.length; list.forEach((o, i) => { M.compose(tmp.copy(o.p), o.q, one.setScalar(o.s)); body.setMatrixAt(i, M); const h = Math.max(0, o.p.y - o.s * .5 - o.base), ground = Math.max(o.base, o.top || 0), f = Math.max(0, 1 - h / (o.s * 1.6)); M.compose(tmp.set(o.p.x, .002 + ground, o.p.z), tq.setFromAxisAngle(E.AY, o.yaw), one.setScalar(o.s)); shade.setMatrixAt(i, M); const c = BODY[o.col] || BODY.white, d = o.dim; colour.setXYZ(i, c[0] * d, c[1] * d, c[2] * d); kind.setX(i, o.kind); const w = o.col === 'red' || o.col === 'hid' ? [.95, .93, .88] : INK; ink.setXYZ(i, w[0], w[1], w[2]); ao.setX(i, .6 * f * f); glow.setXYZW(i, ...(o.held || o.lit ? [1, .83, .3, .95 * f] : [0, 0, 0, 0])); }); for (const a of [colour, kind, ink, ao, glow, body.instanceMatrix, shade.instanceMatrix]) a.needsUpdate = true; E.dirty(); }
+  function draw() { body.count = shade.count = list.length; list.forEach((o, i) => { M.compose(tmp.copy(o.p), o.q, one.setScalar(o.s)); body.setMatrixAt(i, M); const h = Math.max(0, o.p.y - o.s * .5 - o.base), ground = Math.max(o.base, o.top || 0), f = Math.max(0, 1 - h / (o.s * 1.6)); M.compose(tmp.set(o.p.x, .002 + ground, o.p.z), tq.setFromAxisAngle(E.AY, o.yaw), one.setScalar(o.s)); shade.setMatrixAt(i, M); const c = BODY[o.col] || BODY.white, d = o.dim; colour.setXYZ(i, c[0] * d, c[1] * d, c[2] * d); kind.setX(i, o.kind); const w = o.col === 'red' || o.col === 'hid' || o.col === 'ruby' ? [.95, .93, .88] : INK; ink.setXYZ(i, w[0], w[1], w[2]); ao.setX(i, .6 * f * f); glow.setXYZW(i, ...(o.held || o.lit ? [1, .83, .3, .95 * f] : [0, 0, 0, 0])); }); for (const a of [colour, kind, ink, ao, glow, body.instanceMatrix, shade.instanceMatrix]) a.needsUpdate = true; E.dirty(); }
 
   /* a die that is no longer needed slides off the near edge of the page */
   function bye(o) { const e = E.stageEdge() + 6; o.bye = true; o.held = false; o.roll = { kind: 'set', t0: time + Math.abs(o.p.x) * 4, dur: 420, from: o.p.clone(), q: o.q.clone(), s: o.s, arc: 0 }; o.x = o.p.x < 0 ? -e : e; }

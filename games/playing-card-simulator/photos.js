@@ -19,7 +19,7 @@ const photoLib = (() => {
   const shade = (h, k) => '#' + hex(h).map(v => Math.round(cl(v * k) * 255).toString(16).padStart(2, '0')).join('');
   /* wood on a canvas: a piece of the photograph with the grain along x (or y), fine fibres on top. size: units a tile covers */
   function wood(c, x, y, w, h, a, b, R, up, size = 1) {
-    const q = hex(a), lum = q[0] * .3 + q[1] * .59 + q[2] * .11, k = lum < .3 ? 'veneer' : lum > .66 ? 'ash' : 'oak', t = tile(k, shade(a, lum < .3 ? .66 : .8), shade(b, lum < .3 ? 1.42 : 1.14)); if (!t) return false; const u = (k === 'oak' ? 860 : 430) * size / t.width;
+    const q = hex(a), lum = q[0] * .3 + q[1] * .59 + q[2] * .11, k = lum < .3 ? 'veneer' : lum > .66 ? 'ash' : 'oak', t = tile(k, shade(a, lum < .3 ? .66 : .8), shade(b, lum < .3 ? 1.42 : 1.14)); if (!t) return false; const u = (k === 'oak' ? 620 : 340) * size / t.width;
     c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); const p = c.createPattern(t, 'repeat'); c.save(); c.translate(x + R() * 900, y + R() * 900); if (up) c.rotate(Math.PI / 2); c.scale(u, u); c.fillStyle = p; c.fillRect(-4000, -4000, 8000, 8000); c.restore();
     /* light and dark bands, so that the repeat does not show */
     const L = up ? w : h, W = up ? h : w; c.translate(x, y); if (up) { c.translate(w, 0); c.rotate(Math.PI / 2); } for (let i = 0, n = Math.max(3, Math.round(L / 90)); i < n; i++) { const v = R() * L, s = 20 + R() * 70, g = c.createLinearGradient(0, v - s, 0, v + s), o = .05 + R() * .09, z = R() > .5 ? '26,10,2' : '255,226,180'; g.addColorStop(0, `rgba(${z},0)`); g.addColorStop(.5, `rgba(${z},${o})`); g.addColorStop(1, `rgba(${z},0)`); c.fillStyle = g; c.fillRect(0, v - s, W, s * 2); }
