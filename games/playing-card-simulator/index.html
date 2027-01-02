@@ -24,7 +24,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="../shared/stamp.js" data-updated="2027-01-02 02:21 ET" defer></script>
+<script src="../shared/stamp.js" data-updated="2027-01-02 02:35 ET" defer></script>
 </head>
 <body>
 <style>
@@ -56,7 +56,7 @@ h1{margin:0;font-size:25px;line-height:1.05;font-weight:700}
 <header id="top">
   <div id="what"><h1 id="title">Playing card simulator</h1><p id="status" aria-live="polite"></p><p id="hint">Tap a card to flip or draw it. Drag to move it. Double-tap for the close-up.</p><div id="play" hidden></div></div>
   <div id="cells" hidden></div>
-  <div id="tools"><button id="leave" title="Back to the deck" hidden>Leave</button><button id="opengames" class="main" aria-expanded="false" aria-controls="games">Games</button><button id="openroom" title="Lantern Street Card Room: poker, tournaments, slots and dice tables">Poker<span> room</span></button><button id="opendecks" aria-expanded="false" aria-controls="picker">Decks</button><button id="opentables" aria-expanded="false" aria-controls="picker">Tables</button><button id="openset" aria-expanded="false" aria-controls="settings">Setup</button><button id="viewset" title="Change where you look from" hidden>View</button></div>
+  <div id="tools"><button id="leave" title="Back to the deck" hidden>Leave</button><button id="opengames" class="main" aria-expanded="false" aria-controls="games">Games</button><button id="openroom" class="baize" title="Lantern Street Card Room: poker, tournaments, slots and dice tables">Poker room</button><div class="dd"><button id="lookmenu" aria-expanded="false" aria-haspopup="true">Look</button><div class="dm" hidden><button id="opendecks" aria-expanded="false" aria-controls="picker">Decks</button><button id="opentables" aria-expanded="false" aria-controls="picker">Tables</button><button id="viewset" title="Change where you look from" hidden>View</button></div></div><button id="openset" aria-expanded="false" aria-controls="settings" aria-label="Settings and card animations" title="Settings and card animations"><svg viewBox="-12 -12 24 24" aria-hidden="true"><g fill="currentColor"><path d="M-2.3-11.4H2.3L3-6.6H-3Z" transform="rotate(0)"/><path d="M-2.3-11.4H2.3L3-6.6H-3Z" transform="rotate(45)"/><path d="M-2.3-11.4H2.3L3-6.6H-3Z" transform="rotate(90)"/><path d="M-2.3-11.4H2.3L3-6.6H-3Z" transform="rotate(135)"/><path d="M-2.3-11.4H2.3L3-6.6H-3Z" transform="rotate(180)"/><path d="M-2.3-11.4H2.3L3-6.6H-3Z" transform="rotate(225)"/><path d="M-2.3-11.4H2.3L3-6.6H-3Z" transform="rotate(270)"/><path d="M-2.3-11.4H2.3L3-6.6H-3Z" transform="rotate(315)"/></g><circle r="6.1" fill="none" stroke="currentColor" stroke-width="4.4"/></svg></button></div>
 </header>
 
 <style>
@@ -92,7 +92,8 @@ h1{margin:0;font-size:25px;line-height:1.05;font-weight:700}
 #settings small{font-size:14px;display:block;color:#5a544b}#gfxrow{display:block}#gfxrow select{margin:4px 0 7px}#gfxnote:empty{display:none}#gfxnote{margin-bottom:8px}#gfxhelp{min-height:38px;padding:0 14px;margin:0 0 10px;font-size:15px;font-weight:600;border:1.5px solid var(--ink)}#gfxhelp[hidden]{display:none}
 #neworder{background:var(--ink);color:var(--card);font-weight:600}
 </style>
-<section id="settings" aria-label="Table setup" hidden>
+<section id="settings" aria-label="Settings and card animations" hidden>
+  <div id="anim"><h3>Card animations</h3><div id="tabs" role="group" aria-label="Kinds of animation"></div><div id="acts"></div><div id="utils"></div></div>
   <div class="cnt"><label><span>Decks in play</span><input type="range" id="count" min="1" max="20" step="1"></label><output id="countout" for="count"></output></div>
   <fieldset id="backset"><legend>Classic card back</legend><div class="sw" id="backs"></div></fieldset>
   <div class="two"><label><span>Hands</span><select id="hands"></select></label><label><span>Cards each</span><select id="each"></select></label></div>
@@ -106,29 +107,10 @@ h1{margin:0;font-size:25px;line-height:1.05;font-weight:700}
 </section>
 
 <style>
-#dock{position:fixed;left:0;right:0;bottom:0;padding:10px max(14px,calc(50vw - 640px)) 16px;display:grid;grid-template:"tabs utils" auto "acts acts" auto/auto minmax(0,1fr);gap:10px 24px;justify-content:space-between;pointer-events:none}
-#dock button,#play button{pointer-events:auto;padding:0 16px;font-weight:600;font-size:17px;white-space:nowrap}
-#utils button,#acts button,#play button{box-shadow:0 2px 0 #b9b4a6,0 6px 14px rgba(0,0,0,.35)}
-#tabs{grid-area:tabs;justify-self:start;display:flex;background:rgba(0,0,0,.5);border-radius:var(--r);padding:4px;pointer-events:auto}
-#tabs button{background:none;color:var(--card);flex:1 1 auto;min-width:92px}
-#tabs button[aria-pressed=true]{background:var(--red);color:#fff}
-#utils{grid-area:utils;justify-self:end;display:flex;gap:8px;align-items:center}
-#acts{grid-area:acts;display:flex;flex-wrap:wrap;justify-content:center;gap:9px 8px}
-#acts button{flex:1 1 104px;max-width:170px}
-#play{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;text-shadow:none}
-#play button.main{background:var(--red);color:#fff;box-shadow:0 2px 0 #7d0718,0 6px 14px rgba(0,0,0,.35)}
-#utils button:active,#acts button:active,#play button:active,header button:active{transform:translateY(2px);box-shadow:0 0 0 #b9b4a6,0 2px 6px rgba(0,0,0,.4)}
-@media(hover:hover){#utils button:hover,#acts button:hover{background:#fff}#tabs button:not([aria-pressed=true]):hover{background:rgba(255,255,255,.16)}}
-@media(max-width:1180px){#acts button{flex-basis:96px;padding:0 6px}}
-@media(min-width:1021px){#acts{display:grid;grid-template-columns:repeat(var(--n,10),minmax(0,1fr));justify-content:center}#acts button{max-width:none;padding:0 4px}}
-@media(max-width:1020px) and (min-width:701px){#acts button{min-height:40px!important}}
-@media(max-width:1020px){#acts{min-height:97px;align-content:flex-end}#acts button{flex:0 1 calc(14.28% - 8px);padding:0}#dock{gap:10px}#tabs button{min-width:0;padding:0 13px}#utils button{padding:0 13px}#dock button{font-size:16px}}
-@media(max-width:700px){#dock{grid-template:"tabs" auto "acts" auto "utils" auto/minmax(0,1fr);gap:9px;padding:8px 10px 12px;justify-content:stretch}#tabs,#utils{justify-self:stretch}#tabs button{padding:0 4px}#utils button{flex:1;padding:0 6px}#acts{min-height:0;display:grid;grid-template-rows:44px 44px;grid-auto-flow:column;grid-auto-columns:104px;justify-content:start;gap:8px 7px;margin:0 -10px;padding:0 10px 5px;overflow-x:auto;scrollbar-width:none;pointer-events:auto;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}#acts::-webkit-scrollbar{display:none}#acts.end{-webkit-mask:none;mask:none}#acts button{padding:0}h1{font-size:22px}#hint{font-size:14px}header{flex-direction:column;gap:9px;padding:12px 12px}#tools{order:-1;width:100%}#tools button{flex:1;padding:0}}
+#dock{position:fixed;left:0;right:0;bottom:0}
+#play{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;text-shadow:none}#play button{pointer-events:auto;padding:0 16px;font-size:17px;white-space:nowrap}
+@media(max-width:700px){h1{font-size:22px}#hint{font-size:14px}header{flex-direction:column;gap:9px;padding:12px 12px}#tools{order:-1;width:100%}#play{width:calc(100vw - 32px)}}
 @media(max-height:460px){#hint{display:none}}
-/* on a wide screen the hint stands between the tabs and the buttons, clear of the cards */
-@media(min-width:1021px){#hint{position:fixed;left:calc(50% + 38px);bottom:calc(97px + var(--more,0px));margin:0;transform:translate(-50%,50%);width:max-content;max-width:calc(min(100vw,1308px) - 730px);text-align:center;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.7)}}
-@media(min-width:1021px){#play{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + var(--more,0px));margin:0;flex-wrap:nowrap}}
-@media(max-width:700px){#play{width:calc(100vw - 32px)}}
 #lens{position:fixed;left:0;right:0;bottom:0;padding:14px 16px 18px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;pointer-events:none;text-shadow:0 1px 3px #000;background:linear-gradient(transparent,rgba(0,0,0,.72) 45%)}
 #lens p{flex:1 0 100%;margin:0 0 4px;text-align:center;font-size:18px}
 #lens button{pointer-events:auto;padding:0 18px;font-weight:600;text-shadow:none}
@@ -174,11 +156,12 @@ h1{margin:0;font-size:25px;line-height:1.05;font-weight:700}
 #acts button{animation:inup .26s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*18ms)}#gamelist>*{animation:inup .24s cubic-bezier(.2,.8,.2,1) backwards}
 #tabs button,#pickgrid button,#tools button,.tile,.dots button{transition:background-color .16s,color .16s}
 </style>
+<link rel="stylesheet" href="ui.css">
 <nav id="gamebar" aria-label="Game actions" hidden></nav>
 <div id="tip" role="status" hidden></div>
 <div id="card" role="dialog" hidden></div>
 <section id="games" aria-labelledby="gametitle" hidden><div id="gamehead"><button id="gameback" hidden>Back</button><h2 id="gametitle"></h2><button id="gameclose">Close</button></div><div id="gamelist"></div></section>
-<nav id="dock" aria-label="Deck actions"><div id="tabs" role="group" aria-label="Kinds of move"></div><div id="utils"></div><div id="acts"></div></nav>
+<nav id="dock" aria-label="Games"><div id="cats"></div></nav>
 <div id="lens" hidden><p id="lenstext" aria-live="polite"></p><button id="prev">Previous</button><button id="turn">Flip</button><button id="next">Next</button><button id="done">Back to table</button></div>
 <div id="wait"><span id="waittext">Printing the deck</span><progress id="bar" max="54" value="0"></progress></div>
 <div id="plain" role="status" hidden><span>3D graphics are off in this browser, so the table is drawn in a simpler way.</span><button id="plainhow">How to turn them on</button><button id="plainshut">Close</button></div>
