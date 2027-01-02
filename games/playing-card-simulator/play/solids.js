@@ -21,7 +21,7 @@ const SO = (() => {
   /* a pressed key goes down and comes up again */
   addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('button'); if (!b) return; lastTap = b; window.insideAsk && window.insideAsk(); }, true); addEventListener('pointerup', () => { if (lastTap) setTimeout(() => { lastTap = null; window.insideAsk && window.insideAsk(); }, 90); }, true);
   /* the page measures its table as if nothing were enlarged, so a board keeps its size from one move to the next */
-  const field = document.getElementById('table'); if (field) { Object.defineProperty(field, 'clientWidth', { get: () => innerWidth }); Object.defineProperty(field, 'clientHeight', { get: () => innerHeight }); }
+  const field = document.getElementById('table'); if (field && !document.getElementById('cv')) { Object.defineProperty(field, 'clientWidth', { get: () => innerWidth }); Object.defineProperty(field, 'clientHeight', { get: () => innerHeight }); }
   const shape = () => { document.body.classList.add('sol'); document.body.classList.toggle('wide', innerWidth > innerHeight * 1.15); }; shape(); addEventListener('resize', shape);
   return api;
 })();

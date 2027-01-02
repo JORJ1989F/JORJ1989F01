@@ -3,7 +3,9 @@
    PlaySomething! Beta and tells the table (stage.js, in the parent) what changed. */
 (() => {
   const P = window.parent, go = P.playing || {}, $ = i => document.getElementById(i);
-  window.__cur = go.id; document.documentElement.dataset.g = go.id || ''; if (go.adv) window.__ADV = go.adv; if (go.auto && !go.rand) window.__AUTOPLAY = true; if (go.rand) window.__RANDMODE = true;
+  window.__cur = go.id; document.documentElement.dataset.g = go.id || ''; if (go.adv) window.__ADV = go.adv; /* board games for two: against the computer, or the second player sits at the same device */
+  const foe = !go.pair || go.adv || go.rand ? null : go.here ? ['two', 'pvp'] : go.auto ? ['cpu'] : null;
+  if (go.auto && !go.rand && !foe) window.__AUTOPLAY = true; if (go.rand) window.__RANDMODE = true;
   const tell = (name, ...a) => { try { return P.stage && P.stage[name] && P.stage[name](...a); } catch (e) { console.error(e); } };
   window.__advWin = () => tell('won');
   /* a big casino win also plays a win effect, but only the chip goal finishes those levels */
@@ -67,7 +69,10 @@
     document.addEventListener('pointerdown', () => tell('touched'), true);
     document.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') tell('hover', e.target.closest ? e.target.closest('.card,.cd,.pc,.uc') : null); }, { passive: true });
     document.addEventListener('contextmenu', e => e.preventDefault());
-    if ((go.auto || go.rand) && open()) { window.__rnd(); const b = $('mStart'); if (b) b.click(); }
+    /* two devices: the code is made, or typed in, in the app's own panel */
+    document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.seg[data-k="opp"] button[data-v="net"]'); if (!b) return; e.preventDefault(); e.stopPropagation(); P.gamesPanel.friends(go.id); }, true);
+    if (window.DUO) DUO.start();
+    else if ((go.auto || go.rand || go.here) && open()) { window.__rnd(); for (const v of foe || []) { const b = document.querySelector(`#menu .seg[data-k="opp"] button[data-v="${v}"]`); if (b) { b.click(); break; } } const b = $('mStart'); if (b) b.click(); }
     tell('ready', window); ask();
   };
   window.insideAsk = ask; window.insideRefit = () => { fresh = true; ask(); };

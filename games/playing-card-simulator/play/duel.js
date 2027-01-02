@@ -59,7 +59,8 @@ var cv,cx,SCALE=1,DPR=1,thinkTO=0,sx=0;
 function snd(n){}
 B.snd=snd;
 function pvp(){return ST.opp==='pvp'}
-function cpuTurn(){return !pvp()&&B.s&&B.s.turn!==B.hs}
+function net(){return ST.opp==='net'}
+function cpuTurn(){return !pvp()&&!net()&&B.s&&B.s.turn!==B.hs}
 function opt(k){return ST['o_'+k]}
 B.opt=opt;
 function names(){return TD.names()}
@@ -67,25 +68,27 @@ function hud(){TD.hud()}
 function fit(){TD.fit()}
 function loadTally(){try{var a=JSON.parse(localStorage.getItem('bg.'+GKEY)||'null');if(a)B.tally=a}catch(e){}}
 function saveTally(){try{localStorage.setItem('bg.'+GKEY,JSON.stringify(B.tally))}catch(e){}}
-function sv(){try{if(B.over||!B.s){localStorage.removeItem('bgs.'+GKEY);return}var o={};(GAME.opts||[]).forEach(function(d){o[d.k]=ST['o_'+d.k]});localStorage.setItem('bgs.'+GKEY,JSON.stringify({s:B.s,hs:B.hs,mv:B.movesN,gn:B.gn,hist:B.hist.slice(-30),lm:B.lastM,o:o,opp:ST.opp}))}catch(e){}}
+function sv(){if(net())return;try{if(B.over||!B.s){localStorage.removeItem('bgs.'+GKEY);return}var o={};(GAME.opts||[]).forEach(function(d){o[d.k]=ST['o_'+d.k]});localStorage.setItem('bgs.'+GKEY,JSON.stringify({s:B.s,hs:B.hs,mv:B.movesN,gn:B.gn,hist:B.hist.slice(-30),lm:B.lastM,o:o,opp:ST.opp}))}catch(e){}}
 function ld(){try{var a=JSON.parse(localStorage.getItem('bgs.'+GKEY)||'null');if(!a||!a.s||GAME.over(a.s))return false;for(var k in a.o)ST['o_'+k]=a.o[k];ST.opp=a.opp;B.s=a.s;B.hs=a.hs;B.movesN=a.mv;B.gn=a.gn;B.hist=a.hist||[];B.lastM=a.lm;B.state='play';return true}catch(e){return false}}
 function theme(){}
 function opts(){var o={};(GAME.opts||[]).forEach(function(d){o[d.k]=ST['o_'+d.k]});return o}
-B.newGame=function(){closeMenu();closeModal();clearTimeout(thinkTO);B.busy=false;B.gn++;
-  if(!pvp()){B.hs=ST.first==='cpu'?1:ST.first==='alt'?(B.gn%2?0:1):0}else B.hs=0;
+B.newGame=function(){if(window.DUO&&net()){DUO.again();return}B.fresh()};
+B.fresh=function(){closeMenu();closeModal();clearTimeout(thinkTO);B.busy=false;B.gn++;
+  if(net());else if(!pvp()){B.hs=ST.first==='cpu'?1:ST.first==='alt'?(B.gn%2?0:1):0}else B.hs=0;
   B.s=GAME.init(opts());B.hist=[];B.redo=[];B.pend=null;B.wp=null;B.parts=[];B.ui={};B.over=null;theme();B.movesN=0;B.hintM=null;B.lastM=null;B.state='play';B.lastT=B.t;sv();hud();maybeCpu()};
 B.legalDots=function(){return (ST.hints!==false&&GAME.legal&&!B.over&&!B.busy&&(pvp()||B.s.turn===B.hs))?GAME.legal(B.s,B.ui):[]};
-function apply(m,sound){B.redo=[];B.pend=null;B.hist.push({s:B.s,ui:B.ui,mv:B.lastM,n:B.movesN});var prev=B.s;B.s=GAME.play(B.s,m);TD.played(prev,m,B.s);B.ui={};B.lastM=m;B.hintM=null;B.movesN++;B.lastT=B.t;snd(sound||(GAME.capture&&GAME.capture(prev,B.s)?'cap':'put'));
+function apply(m,sound){B.redo=[];B.pend=null;B.hist.push({s:B.s,ui:B.ui,mv:B.lastM,n:B.movesN});var prev=B.s;B.s=GAME.play(B.s,m);TD.played(prev,m,B.s);B.ui={};B.lastM=m;B.hintM=null;B.movesN++;B.lastT=B.t;if(net()&&window.DUO)DUO.sent(prev,m);snd(sound||(GAME.capture&&GAME.capture(prev,B.s)?'cap':'put'));
   var r=GAME.over(B.s);if(r){B.over=r;B.state='over';sv();hud();endGame(r);return}sv();hud();maybeCpu()}
 function endGame(r){if(r.w>=0)B.tally.w[r.w]++;else B.tally.d++;var humanWon=!pvp()&&r.w===B.hs;B.tally.n=(B.tally.n||0)+1;B.tally.mv=(B.tally.mv||0)+B.movesN;if(!pvp()){if(humanWon){B.tally.st=(B.tally.st||0)+1;B.tally.bs=Math.max(B.tally.bs||0,B.tally.st)}else if(r.w>=0)B.tally.st=0}saveTally();
-  var title=r.w<0?'🤝 Draw!':(pvp()?'🏆 '+GAME.sides[r.w]+' wins!':(humanWon?'🏆 You win!':'😬 Computer wins'));
+  var title=r.w<0?'🤝 Draw!':(pvp()?'🏆 '+GAME.sides[r.w]+' wins!':(humanWon?'🏆 You win!':net()?'Your friend wins':'😬 Computer wins'));
   setTimeout(function(){modal(title,(r.msg?r.msg.replace(/ \u2014 /g,', ').replace(/(\d+)\s*[\u2013-]\s*(\d+)/,'$1 to $2')+'<br>':'')+names()[0]+' '+B.tally.w[0]+', '+names()[1]+' '+B.tally.w[1]+(B.tally.d?', draws '+B.tally.d:''),[{l:'Rematch ▶',p:1,f:B.newGame},{l:'Look at the board',f:function(){}},{l:'Menu',f:openMenu}])},TD.wait(1500))}
 function maybeCpu(){if(B.over||!cpuTurn())return;B.busy=true;hud();var lvl=+ST.lvl||2,ms=[120,550,1400][lvl-1]*(+ST.pace||1);
   thinkTO=setTimeout(function(){B.pickMove(B.s,ms,lvl===1?.45:0,function(m){B.busy=false;if(m!==null&&m!==undefined&&!B.over)apply(m);else hud()})},TD.wait(350))}
 B.apply=apply;
-B.undo=function(){if(GAME.noUndo){toast('No undo in this game');return}if(B.busy||!B.hist.length||modalOpen)return;do{var h=B.hist.pop();B.redo.push({s:B.s,ui:B.ui,mv:B.lastM,n:B.movesN});B.s=h.s;B.ui=h.ui;B.lastM=h.mv;B.movesN=h.n}while(B.hist.length&&!pvp()&&B.s.turn!==B.hs);B.over=null;B.state='play';B.hintM=null;B.pend=null;sv();hud();snd('pick')};
-B.redoM=function(){if(GAME.noUndo||B.busy||!B.redo.length||modalOpen)return;var n=pvp()?1:2,r=null;while(n-->0&&B.redo.length){r=B.redo.pop();B.hist.push({s:B.s,ui:B.ui,mv:B.lastM,n:B.movesN});B.s=r.s;B.lastM=r.mv;B.movesN=r.n}B.ui={};hud();sv();snd('pick');maybeCpu()};
-B.resign=function(){if(B.over||B.state!=='play')return;closeMenu();var w=pvp()?1-B.s.turn:1-B.hs;B.over={w:w,msg:'Resigned'};B.state='over';sv();hud();endGame(B.over)};
+B.undo=function(){if(net()){toast('No undo on two devices');return}if(GAME.noUndo){toast('No undo in this game');return}if(B.busy||!B.hist.length||modalOpen)return;do{var h=B.hist.pop();B.redo.push({s:B.s,ui:B.ui,mv:B.lastM,n:B.movesN});B.s=h.s;B.ui=h.ui;B.lastM=h.mv;B.movesN=h.n}while(B.hist.length&&!pvp()&&B.s.turn!==B.hs);B.over=null;B.state='play';B.hintM=null;B.pend=null;sv();hud();snd('pick')};
+B.redoM=function(){if(net()||GAME.noUndo||B.busy||!B.redo.length||modalOpen)return;var n=pvp()?1:2,r=null;while(n-->0&&B.redo.length){r=B.redo.pop();B.hist.push({s:B.s,ui:B.ui,mv:B.lastM,n:B.movesN});B.s=r.s;B.lastM=r.mv;B.movesN=r.n}B.ui={};hud();sv();snd('pick');maybeCpu()};
+B.giveUp=function(side){B.over={w:1-side,msg:side===B.hs?'You resigned':'Your friend resigned'};B.state='over';hud();endGame(B.over)};
+B.resign=function(){if(B.over||B.state!=='play')return;closeMenu();if(net()&&window.DUO){DUO.resign();return}var w=pvp()?1-B.s.turn:1-B.hs;B.over={w:w,msg:'Resigned'};B.state='over';sv();hud();endGame(B.over)};
 B.hint=function(){if(GAME.noUndo){toast('No hints in this game');return}if(B.busy||B.over||(!pvp()&&B.s.turn!==B.hs))return;B.busy=true;hud();toast('Thinking of a hint…');B.pickMove(B.s,650,0,function(m){B.busy=false;B.hintM=m;hud()})};
 /* ---------- MCTS ---------- */
 B.pickMove=function(s0,ms,randP,cb){var G=GAME,mv=G.moves(s0);if(!mv.length){cb(null);return}if(G.simple){cb(G.simple(s0,ST.lvl||2));return}if(mv.length===1){cb(mv[0]);return}
@@ -111,8 +114,8 @@ function onTap(e){if(B.state!=='play'||menuOpen||modalOpen||B.busy||B.over)retur
 /* ---------- menu ---------- */
 function openMenu(){menuOpen=true;var g=GAME,h='<div class="mscroll"><h1>'+g.emoji+' '+g.name+'</h1><p class="tag">'+g.tag+'</p>';
   if(B.state==='play')h+='<div class="seg" style="margin-bottom:8px"><button id="mResume" class="sel">▶ Resume game</button><button id="mResign">🏳 Resign</button></div>';
-  h+=seg('opp','Opponent','Play the computer, or pass the device to a friend',[['cpu','🤖 Computer'],['pvp','👥 2 players']]);
-  if(!pvp())h+=seg('lvl','Computer level','Thinks longer on Hard',[[1,'Easy'],[2,'Medium'],[3,'Hard']])+seg('first','Who moves first','Alternate swaps sides every game',[['me','Me'],['cpu','Computer'],['alt','Alternate']]);
+  h+=seg('opp','Opponent','Play the computer, or pass the device to a friend',[['cpu','Computer'],['pvp','2 players here'],['net','Two devices']]);
+  if(!pvp()&&!net())h+=seg('lvl','Computer level','Thinks longer on Hard',[[1,'Easy'],[2,'Medium'],[3,'Hard']])+seg('first','Who moves first','Alternate swaps sides every game',[['me','Me'],['cpu','Computer'],['alt','Alternate']]);
   (g.opts||[]).forEach(function(d){h+=seg('o_'+d.k,d.l,d.h||'',d.v)});
   h+=seg('confirm','Confirm moves','Tap twice to play, so a slip does not count',[[false,'Off'],[true,'On']])+(GAME.simple?'':seg('clock','Move timer','Auto-plays when time runs out',[[0,'Off'],[20,'20s'],[45,'45s'],[90,'90s']]))+(pvp()?'':seg('pace','Computer pace','Quick or deep-thinking',[[.5,'Quick'],[1,'Normal'],[2,'Deep']]))+seg('theme','Board tint','Colour mood',[['classic','Classic'],['warm','Warm'],['cool','Cool'],['mono','Mono'],['night','Night']])+(GAME.simple?'':seg('wpbar','Win-chance bar','Shows who is ahead after the computer thinks',[[false,'Off'],[true,'On']]))+seg('hints','Show possible moves','Marks where you can play',[[true,'On'],[false,'Off']]);
   h+='<div class="stats"><b>🏆 Scoreboard</b><span>'+names()[0]+' '+B.tally.w[0]+'</span><span>'+names()[1]+' '+B.tally.w[1]+'</span><span>Draws '+B.tally.d+'</span><span>Games '+(B.tally.n||0)+'</span><span>Streak '+(B.tally.st||0)+' (best '+(B.tally.bs||0)+')</span><span>Avg moves '+(B.tally.n?Math.round(B.tally.mv/B.tally.n):0)+'</span><button id="mReset" style="margin-left:auto">Reset</button></div>';
@@ -202,14 +205,14 @@ function pt(e){var x=(e.clientX-bx)/(P[2]*K1),y=(e.clientY-by)/(P[2]*K1);if(turn
 function px(x,y){return [bx+X(x)*P[2]*K1,by+Y(y)*P[2]*K1]}
 
 /* ---- words ---- */
-function names(){var s=GAME.sides;return pvp()?[s[0],s[1]]:B.hs===0?['You','Computer']:['Computer','You']}
+function names(){var s=GAME.sides,c=ST.opp==='net'?'Friend':'Computer';return pvp()?[s[0],s[1]]:B.hs===0?['You',c]:[c,'You']}
 function set(e,h){if(e.__h!==h){e.__h=h;e.innerHTML=h}}
 function hud(){if(!B.s||!built)return;var s=B.s,n=names(),on=B.state==='play'&&!B.over,f=pvp()?0:B.hs,c=function(p){return '<div class="cell"><small>'+(on&&s.turn===p?'\u25b8 ':'')+n[p]+'</small><b>'+B.tally.w[p]+(B.tally.w[p]===1?' win':' wins')+'</b></div>'};
   set($('hud'),c(f)+'<div class="cell"><small>Move</small><b>'+(B.movesN+(on?1:0))+'</b></div>'+c(1-f));
   var mine=on&&!B.busy&&(pvp()||s.turn===B.hs),b=function(i,off){var e=$(i);if(e&&e.disabled!==off)e.disabled=off};b('bUndo',!B.hist.length||B.busy);b('bRedo',!B.redo.length||B.busy);b('bHint',!mine);if(A.buttons)A.buttons(mine);words()}
 function words(){var s=B.s,n=names(),o=B.over,t,p,x=A.score?A.score(s):null,pc;
-  if(B.state==='menu')t='';else if(o)t=(o.w<0?'A draw':pvp()?GAME.sides[o.w]+' wins':o.w===B.hs?'You win':'The computer wins')+(o.msg?'. '+o.msg.replace(/ \u2014 /g,', ').replace(/(\d+)\s*[\u2013-]\s*(\d+)/,'$1 to $2').replace(/[!.]$/,''):'');
-  else t=(B.busy&&(pvp()||s.turn===B.hs)?'Looking for a good move':pvp()?GAME.sides[s.turn]+', your turn':s.turn===B.hs?'Your turn':'The computer is thinking')+'. '+A.tip(s,B.ui);set($('kmsg'),t);
+  if(B.state==='menu')t='';else if(o)t=(o.w<0?'A draw':pvp()?GAME.sides[o.w]+' wins':o.w===B.hs?'You win':ST.opp==='net'?'Your friend wins':'The computer wins')+(o.msg?'. '+o.msg.replace(/ \u2014 /g,', ').replace(/(\d+)\s*[\u2013-]\s*(\d+)/,'$1 to $2').replace(/[!.]$/,''):'');
+  else t=(B.busy&&(pvp()||s.turn===B.hs)?'Looking for a good move':pvp()?GAME.sides[s.turn]+', your turn':s.turn===B.hs?'Your turn':ST.opp==='net'?'It is your friend\u2019s turn':'The computer is thinking')+'. '+A.tip(s,B.ui);set($('kmsg'),t);
   for(p=0;p<2;p++){var e=$('pl'+p),side=GAME.sides[p],cl='pl'+(B.state==='play'&&!o&&s.turn===p?' now':'')+(o&&o.w===p?' won':'');if(e.className!==cl)e.className=cl;if(e.__c!==p){e.__c=p;e.style.setProperty('--c',A.col[p])}var w1=[pvp()?(B.tally.w[p]===1?'1 win':B.tally.w[p]+' wins'):/^Player/.test(side)?'':side,A.note?A.note(s,p):''].filter(Boolean).join(', ');set(e.children[0],n[p]+(w1?'<span>'+w1+'</span>':''));set(e.children[1],x?String(x[p]):'')}
   var w=$('wpb'),h=!(ST.wpbar&&B.wp!==null&&!GAME.simple&&B.state!=='menu');if(w.hidden!==h)w.hidden=h;if(!h){var me=low(),a=me?1-B.wp:B.wp;pc=Math.round(a*100);set(w.children[1],n[me]+' '+pc+'%');set(w.children[2],n[1-me]+' '+(100-pc)+'%');w.style.setProperty('--a',A.col[me]);w.style.setProperty('--b',A.col[1-me]);w.children[0].style.width=pc+'%'}}
 

@@ -1,0 +1,10 @@
+/* The arcade games: the screen lies in its frame on the table, the pads lie unseen on the stick and the buttons. */
+body.arc #table,body.arc.fit #table{left:var(--sx)!important;top:var(--sy)!important;width:var(--sw)!important;height:var(--sh)!important;transform:none!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;border-radius:5px!important;background:#07060a!important}
+body.arc.flat #table{visibility:visible!important}
+body.arc>#ctl{visibility:visible!important;opacity:1!important;width:100%!important;height:100%!important;overflow:visible!important;pointer-events:none!important;display:block!important;background:none!important}
+body.arc>#ctl .mid{display:none!important}
+body.arc>#ctl .dpad,body.arc>#ctl .act{opacity:0!important;pointer-events:auto!important;touch-action:none}
+body.arc>#ctl .acts{position:static!important;display:block!important}
+/* light falling on the glass */
+body.arc #table:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:linear-gradient(118deg,rgba(255,255,255,.055),rgba(255,255,255,.012) 24%,rgba(255,255,255,0) 24.4%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.8),inset 0 6px 22px rgba(0,0,0,.55)}
+body.arc #cv{position:relative!important;left:auto!important;top:auto!important;opacity:1!important;background:transparent!important;flex:none}

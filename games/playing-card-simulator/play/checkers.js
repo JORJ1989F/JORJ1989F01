@@ -220,19 +220,20 @@ function render(){
 }
 function mine(){if(ST.opp==='cpu')return turn===(ST.side|0);if(ST.opp==='net')return turn===NET.side;return true}
 function newGame(){
+  if(ST.opp==='net'&&window.DUO&&!DUO.far){DUO.again();return}
   closeModal();R=rules(ST.mode);B=newBoard();turn=(ST.first|0);sel=null;seqs=[];prefix=[];over=false;busy=false;last=null;hist=[];
   $('table').querySelectorAll('.pcs').forEach(function(e){e.remove()});els={};var s=$('sqs');if(s)s.remove();
   render();if(ST.opp==='cpu'&&turn!==(ST.side|0))cpuTurn();
 }
 function finish(title,sub){over=true;busy=false;render();$('msg').textContent=title;setTimeout(function(){modal(title,sub,[{l:'Play again',p:true,f:newGame},{l:'Menu',f:openMenu}])},TT.wait(1400))}
 function resultFor(winner,why){
-  var y=ST.opp==='cpu'?(winner===(ST.side|0)):null;
+  var y=ST.opp==='cpu'?(winner===(ST.side|0)):ST.opp==='net'?winner===NET.side:null;
   if(y===true)finish('You win! 🎉',why);else if(y===false)finish('You lose',why);else finish((winner===0?'Player 1':'Player 2')+' wins! 🏆',why);
 }
 function commit(m,remote){
   hist.push({b:B.map(function(r){return r.map(function(p){return p?{s:p.s,k:p.k,id:p.id}:null})}),t:turn,last:last});
   var u=doMove(B,m);last=[m.from].concat(m.path);sel=null;seqs=[];prefix=[];
-  if(ST.opp==='net'&&!remote)netSend({from:m.from,path:m.path});
+  if(ST.opp==='net'&&!remote&&window.DUO)DUO.sent(null,m);
   if(window.__sfx&&window.__sfx.flick)window.__sfx.flick();
   var mover=turn;turn=1-turn;
   if(R.race&&u.crowned){render();resultFor(mover,'Crowned a king first!');return}
@@ -269,7 +270,7 @@ $('bHint').onclick=function(){
   TT.hint([m.from].concat(m.path.slice(-1)));
 };
 function buildOpts(){
-  $('opts').innerHTML=modeList(MODES)+'<h2>Opponent</h2>'+seg('opp','Play against','The computer, or a friend on this device',[['cpu','Computer'],['two','2 players']])+seg('lvl','Computer level','',[[1,'Easy'],[2,'Medium'],[3,'Hard']])+seg('side','You play','Against the computer',[[0,'Red'],[1,'Black']])+seg('first','Who moves first','',[[0,'Red'],[1,'Black']])+
+  $('opts').innerHTML=modeList(MODES)+'<h2>Opponent</h2>'+seg('opp','Play against','The computer, or a friend on this device',[['cpu','Computer'],['two','2 players here'],['net','Two devices']])+seg('lvl','Computer level','',[[1,'Easy'],[2,'Medium'],[3,'Hard']])+seg('side','You play','Against the computer',[[0,'Red'],[1,'Black']])+seg('first','Who moves first','',[[0,'Red'],[1,'Black']])+
   '<h2>Rules</h2>'+seg('force','Forced captures','On: you must jump when you can. Off: any legal move',[['off','Off'],['on','On']])+seg('fly','Flying kings','Kings slide any distance',[['mode','By mode'],['on','On'],['off','Off']])+seg('back','Men capture backward','',[['mode','By mode'],['on','On'],['off','Off']])+seg('maj','Must take most pieces','Only when captures are forced',[['mode','By mode'],['on','On'],['off','Off']])+
   '<h2>Display &amp; play</h2>'+seg('hl','Show moves','Glow movable pieces and targets',[[true,'On'],[false,'Off']])+seg('last','Show last move','',[[true,'On'],[false,'Off']])+seg('theme','Board colours','',[['wood','Wood'],['green','Green'],['blue','Blue'],['gray','Gray'],['rose','Rose'],['night','Night']])+seg('think','Computer speed','Thinking pause',[[150,'Fast'],[380,'Normal'],[900,'Slow']])+seg('undo','Undo','',[[true,'On'],[false,'Off']])+
   '';
@@ -301,7 +302,7 @@ restore:function(r){B=r.b;turn=r.t;last=r.last;hist=r.h;sel=null;seqs=[];prefix=
 flip:function(){BXF=!BXF;if(B)rebuild()},
 fmt:function(m){return sq(m.from)+(m.caps&&m.caps.length?'x':'-')+sq(m.path[m.path.length-1])},
 wrap:function(fn){var o=window.commit;window.commit=function(m,remote){try{fn(m)}catch(e){}return o.apply(this,arguments)}},
-resign:function(){if(!B||over)return;if(ST.opp==='cpu')resultFor(1-(ST.side|0),'You resigned.');else resultFor(1-turn,'Resigned.')},
+resign:function(){if(!B||over)return;if(ST.opp==='net'&&window.DUO){DUO.resign();return}if(ST.opp==='cpu')resultFor(1-(ST.side|0),'You resigned.');else resultFor(1-turn,'Resigned.')},
 serialize:function(){if(!B||over||ST.opp==='net')return null;return {B:B,turn:turn,hist:hist.slice(-40),last:last,S:{mode:ST.mode,opp:ST.opp,side:ST.side,first:ST.first,force:ST.force,fly:ST.fly,back:ST.back,maj:ST.maj}}},
 load:function(d){Object.assign(ST,d.S);saveST();closeModal();R=rules(ST.mode);B=d.B;turn=d.turn;hist=d.hist||[];last=d.last;sel=null;seqs=[];prefix=[];over=false;busy=false;var s=$('sqs');if(s)s.remove();rebuild();cpuNext()}}})();
 
@@ -389,9 +390,9 @@ function look(quiet){if(!B||!R)return;if(!D.fit(1,true,1))return;var n=R.n,M=.45
   if(!over&&mine()&&!busy){if(sel){D.mark('s',X(sel[1]),Y(sel[0]),r*1.2);prefix.slice(1).forEach(function(q){D.mark('p',X(q[1]),Y(q[0]),Q*.3)});if(ST.hl){var t={};seqs.forEach(function(m){var q=m.path[prefix.length];if(q&&!t[q]){t[q]=1;D.mark('d',X(q[1]),Y(q[0]),Q*.15)}})}}else if(ST.hl){var o={};genMoves(B,turn).forEach(function(m){if(o[m.from])return;o[m.from]=1;D.mark('o',X(m.from[1]),Y(m.from[0]),r*1.17)})}}
   if(D.hinted)D.hinted.forEach(function(q){D.mark('g',X(q[1]),Y(q[0]),Q*.985,Q*.985)});
   var x={};if(f)x.u=1;if(over&&win!==null)x.e=[win?0:2];D.send({t:'checkers',n:n,g:[D.rd(M),D.rd(M),D.rd(Q)],cols:TH2[ST.theme]||TH2.wood},1,x);top()}
-function top(){var me=flipped()?1:0,cpu=ST.opp==='cpu',cnt=[0,0],kg=[0,0];B.forEach(function(r){r.forEach(function(p){if(p){cnt[p.s]++;if(p.k)kg[p.s]++}})});var nm=function(s){return cpu?s===(ST.side|0)?'You':'Computer':s?'Black':'Red'},ms=over?[]:genMoves(B,turn),must=ms.length&&ms[0].caps.length&&(R.force||R.mis);
+function top(){var me=flipped()?1:0,cpu=ST.opp!=='two',sd=ST.opp==='net'?NET.side:ST.side|0,cnt=[0,0],kg=[0,0];B.forEach(function(r){r.forEach(function(p){if(p){cnt[p.s]++;if(p.k)kg[p.s]++}})});var nm=function(s){return cpu?s===sd?'You':ST.opp==='net'?'Friend':'Computer':s?'Black':'Red'},ms=over?[]:genMoves(B,turn),must=ms.length&&ms[0].caps.length&&(R.force||R.mis);
   D.players([1-me,me].map(function(s){return{n:nm(s),t:(cpu?s?'Black':'Red':'')+(kg[s]?(cpu?', ':'')+kg[s]+(kg[s]===1?' king':' kings'):''),c:s?'#1b1b1e':'#c0121f',on:!over&&turn===s,won:over&&win===s,me:s===me,e:cnt[s]}}));
-  D.hud([['Mode',(MODES.filter(function(m){return m[0]===ST.mode})[0]||['','Checkers'])[1]],['Move',Math.floor(hist.length/2)+1],['Time',D.clock()]]);if(!over)D.say((cpu?turn===(ST.side|0)?'Your move':'The computer is thinking':nm(turn)+' to move')+(must&&mine()?'. You must capture':''))}
+  D.hud([['Mode',(MODES.filter(function(m){return m[0]===ST.mode})[0]||['','Checkers'])[1]],['Move',Math.floor(hist.length/2)+1],['Time',D.clock()]]);if(!over)D.say((cpu?turn===sd?'Your move':ST.opp==='net'?'It is your friend\u2019s turn':'The computer is thinking':nm(turn)+' to move')+(must&&mine()?'. You must capture':''))}
 window.geom=function geom(){var a=window.geom.at||{x:0,y:0,cs:40,sz:40*(R?R.n:8)};return a};
 var f0=window.resultFor;window.resultFor=function(w){win=w;return f0.apply(this,arguments)};var n0=window.newGame;window.newGame=function(){win=null;last=null;return n0.apply(this,arguments)};
 var r0=window.render;window.render=function(){look.pre=true;if(B&&R&&D.fit(1,true,1)){var g=D.geo(),n=R.n,M=.45/(n+.9),Q=1/(n+.9);window.geom.at={x:g[0]+M*g[2],y:g[1]+M*g[2],cs:Q*g[2],sz:n*Q*g[2]}}r0.apply(this,arguments);look()};

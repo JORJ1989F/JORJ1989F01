@@ -100,14 +100,17 @@ var G=null,sel=-1,reach=null,over=false,busy=false,cvs=null,cx=null,lastPath=nul
 function players(){var m=ST.mode;return m==='three'?[0,2,4]:m==='four'?[1,2,4,5]:m==='six'?[0,1,2,3,4,5]:[0,3]}
 function nMarb(p){var m=ST.mode;return m==='sprint'?6:m==='quick'?3:m==='race5'?10:10}
 function newGame(){
+  if(ST.opp==='net'&&window.DUO&&!DUO.far){DUO.again();return}
   closeModal();var ps=players(),own=new Array(H.length).fill(-1);
   G={ps:ps,own:own,turn:0,cnt:ps.map(function(c){return ST.mode==='sprint'?6:ST.mode==='quick'?3:10}),human:[]};
   ps.forEach(function(c,pi){var n=G.cnt[pi];if(ST.mode==='under'&&pi!==humanIdx())n=7;G.cnt[pi]=n;CORN[c].slice(0,n).forEach(function(i){own[i]=pi})});
   if(ST.mode==='walls'){var ctr=[[0,8],[2,8],[-2,8],[1,7],[-1,9]];ctr.forEach(function(t){own[HM[t[0]+','+t[1]]]=99})}
   sel=-1;reach=null;over=false;busy=false;lastPath=null;hist=[];
   G.target=ps.map(function(c){return (c+3)%6});
-  sizeC();draw();if(!isHuman(G.turn))cpuTurn();
+  sizeC();draw();if(robot())cpuTurn();
 }
+/* with two devices the colours without a player are moved by the one that made the code */
+function robot(){return ST.opp==='net'?G.turn>1&&!!window.DUO&&DUO.host:!isHuman(G.turn)}
 function humanIdx(){return ST.opp==='cpu'?(ST.side|0)%players().length:0}
 function isHuman(pi){if(ST.opp==='two')return pi<2;if(ST.opp==='net')return pi===NET.side;return pi===humanIdx()}
 function mine(){return isHuman(G.turn)}
@@ -148,14 +151,14 @@ function cpuPick(pi){
 }
 function doMv(m,remote){
   hist.push({own:G.own.slice(),turn:G.turn});var pi=G.turn;G.own[m.f]=-1;G.own[m.t]=pi;lastPath=m.p;sel=-1;reach=null;
-  if(ST.opp==='net'&&!remote)netSend({f:m.f,t:m.t});
+  if(ST.opp==='net'&&!remote&&window.DUO)DUO.sent(null,m);
   if(window.__sfx&&window.__sfx.flick)window.__sfx.flick();
-  if(atGoal(pi)){over=true;draw();var hu=ST.opp==='cpu'?isHuman(pi):null;
+  if(atGoal(pi)){over=true;draw();var hu=ST.opp==='two'?null:isHuman(pi);
     var title=hu===true?'You win! 🎉':hu===false?'You lose':(ST.opp==='cpu'?'':(pi===0?'Player 1':'Player 2'))+' wins! 🏆';
     if(ST.opp!=='cpu'&&G.ps.length>2&&!isHuman(pi))title=CN[G.ps[pi]]+' wins!';
     setTimeout(function(){modal(title,CN[G.ps[pi]]+' filled the goal corner.',[{l:'Play again',p:true,f:newGame},{l:'Menu',f:openMenu}])},TT.wait(1500));return}
   G.turn=(pi+1)%G.ps.length;draw();
-  if(!isHuman(G.turn))cpuTurn();
+  if(robot())cpuTurn();
 }
 function cpuTurn(){busy=true;draw();setTimeout(function(){if(over)return;var pi=G.turn,m=cpuPick(pi);busy=false;if(m)doMv(m);else{G.turn=(pi+1)%G.ps.length;draw();if(!isHuman(G.turn))cpuTurn()}},TT.wait(420))}
 function draw(){}
@@ -169,7 +172,7 @@ $('table').addEventListener('click',function(e){
 $('bUndo').onclick=function(){if(!hist.length||busy||modalOpen||NET.on)return;var n=1;if(ST.opp==='cpu'){while(hist.length>1&&!isHuman(hist[hist.length-1].turn))hist.pop();n=1}var h=hist.pop();G.own=h.own;G.turn=h.turn;over=false;sel=-1;reach=null;lastPath=null;draw()};
 $('bHint').onclick=function(){if(!G||over||busy||!mine())return;var t=G.turn,m=cpuPick(t);G.turn=t;if(!m)return;sel=m.f;reach={};reach[m.t]=m.p;draw();toast('Move the selected marble to the white dot')};
 function buildOpts(){
-  $('opts').innerHTML=modeList(MODES)+'<h2>Opponent</h2>'+seg('opp','Play against','The computer, or a friend on this device',[['cpu','Computer'],['two','2 players']])+seg('lvl','Computer level','',[[1,'Easy'],[2,'Medium'],[3,'Hard']])+'<h2>Display</h2>'+
+  $('opts').innerHTML=modeList(MODES)+'<h2>Opponent</h2>'+seg('opp','Play against','The computer, or a friend on this device',[['cpu','Computer'],['two','2 players here'],['net','Two devices']])+seg('lvl','Computer level','',[[1,'Easy'],[2,'Medium'],[3,'Hard']])+'<h2>Display</h2>'+
   '<p class="tag" style="margin-top:8px">In 2-player modes you play red at the bottom. In 3, 4 and 6-player modes extra colours are played by the computer (or your friend in “2 players”).</p>';
   netUI();
 }
@@ -188,7 +191,7 @@ buildOpts();
 
 if(location.hash==='#test')window.__T={get G(){return G},H:H,CORN:CORN,newGame:newGame,allMoves:allMoves,cpuPick:cpuPick,doMv:doMv,get over(){return over},MODES:MODES,moves:moves};
 (function(){var BXF=false,_fv=window.flipV;window.flipV=function(){return BXF?!_fv():_fv()};
-function cpuNext(){if(!over&&!isHuman(G.turn))cpuTurn()}
+function cpuNext(){if(!over&&robot())cpuTurn()}
 window.BXA={name:'chinese',moves:function(){return hist.length},active:function(){return !!G&&!over},myTurn:function(){return !!G&&!over&&!busy&&mine()},canUndo:function(){return !NET.on},cpuMode:function(){return ST.opp==='cpu'},modeName:function(){return String(ST.mode)},
 material:function(){if(!G)return '';var p=G.ps.map(function(){return 0});G.own.forEach(function(o,i){if(o>=0&&o<99&&H[i].c===G.target[o])p[o]++});if(ST.opp==='cpu'){var h=humanIdx();return '🎯 '+p[h]+'/'+G.cnt[h]}return '🎯 '+p[0]+'/'+G.cnt[0]+' · '+p[1]+'/'+G.cnt[1]},
 snap:function(){return {own:G.own.slice(),turn:G.turn,h:hist.slice(),lp:lastPath}},
@@ -196,7 +199,7 @@ restore:function(r){G.own=r.own;G.turn=r.turn;hist=r.h;lastPath=r.lp;over=false;
 flip:function(){BXF=!BXF;if(G)draw()},
 fmt:function(m){return m.p&&m.p.length>2?'jump×'+(m.p.length-1):'step'},
 wrap:function(fn){var o=window.doMv;window.doMv=function(m,remote){try{fn(m)}catch(e){}return o.apply(this,arguments)}},
-resign:function(){if(!G||over)return;over=true;draw();var cpu=ST.opp==='cpu';modal(cpu?'You lose':(G.turn===0?'Player 2':'Player 1')+' wins! 🏆','Resigned.',[{l:'Play again',p:true,f:newGame},{l:'Menu',f:openMenu}])},
+resign:function(){if(!G||over)return;if(ST.opp==='net'&&window.DUO){DUO.resign();return}over=true;draw();var cpu=ST.opp==='cpu';modal(cpu?'You lose':(G.turn===0?'Player 2':'Player 1')+' wins! 🏆','Resigned.',[{l:'Play again',p:true,f:newGame},{l:'Menu',f:openMenu}])},
 serialize:function(){if(!G||over||ST.opp==='net')return null;return {G:G,hist:hist.slice(-40),lp:lastPath,T:{mode:ST.mode,opp:ST.opp,side:ST.side}}},
 load:function(d){Object.assign(ST,d.T);saveST();closeModal();G=d.G;hist=d.hist||[];lastPath=d.lp;over=false;busy=false;sel=-1;reach=null;sizeC();draw();cpuNext()}}})();
 
@@ -279,8 +282,8 @@ function look(quiet){if(!G)return;if(!D.fit(1,false,Math.max(1,G.ps.length-1)))r
   if(sel>=0)D.mark('s',XY[sel][0],XY[sel][1],r*1.2);if(reach)for(var j in reach)D.mark('d',XY[j][0],XY[j][1],r*.6);if(lp&&lp.length>1)D.mark('l',XY[lp[0]][0],XY[lp[0]][1],r*.8),D.mark('l',XY[m.t][0],XY[m.t][1],r*1.2);
   var x={};if(f)x.u=1;if(over&&win!==null)x.e=[INK[G.ps[win]]];D.send(star(),1,x);top()}
 function inGoal(p){var n=0;CORN[G.target[p]].forEach(function(i){if(G.own[i]===p)n++});return n}
-function top(){var cpu=ST.opp==='cpu',hm=cpu?humanIdx():0,nm=function(p){return cpu?p===hm?'You':'Computer':p<2?'Player '+(p+1):'Computer'},l=G.ps.map(function(c,p){return{n:nm(p),t:CN[c],c:COL[c],on:!over&&G.turn===p,won:over&&win===p,me:p===hm,e:inGoal(p)+'/'+G.cnt[p]}});D.players(l.filter(function(p){return !p.me}).concat(l.filter(function(p){return p.me})));
-  D.hud([['Mode',(MODES.filter(function(m){return m[0]===ST.mode})[0]||['','Chinese Checkers'])[1]],['Move',Math.floor(hist.length/G.ps.length)+1],['Time',D.clock()]]);if(!over)D.say(mine()&&!busy?(cpu?'Your move':nm(G.turn)+', your move')+(sel>=0?', tap a marked hole':', tap a marble'):CN[G.ps[G.turn]]+' is thinking')}
+function top(){var cpu=ST.opp!=='two',hm=ST.opp==='net'?NET.side:cpu?humanIdx():0,nm=function(p){return cpu?p===hm?'You':ST.opp==='net'&&p<2?'Friend':'Computer':p<2?'Player '+(p+1):'Computer'},l=G.ps.map(function(c,p){return{n:nm(p),t:CN[c],c:COL[c],on:!over&&G.turn===p,won:over&&win===p,me:p===hm,e:inGoal(p)+'/'+G.cnt[p]}});D.players(l.filter(function(p){return !p.me}).concat(l.filter(function(p){return p.me})));
+  D.hud([['Mode',(MODES.filter(function(m){return m[0]===ST.mode})[0]||['','Chinese Checkers'])[1]],['Move',Math.floor(hist.length/G.ps.length)+1],['Time',D.clock()]]);if(!over)D.say(mine()&&!busy?(cpu?'Your move':nm(G.turn)+', your move')+(sel>=0?', tap a marked hole':', tap a marble'):ST.opp==='net'&&G.turn<2?'It is your friend\u2019s turn':CN[G.ps[G.turn]]+' is thinking')}
 window.sizeC=function(){if(!cvs){cvs=document.createElement('canvas');cvs.id='cv';cvs.width=cvs.height=8;$('table').appendChild(cvs)}cx={}};
 window.pt=function(h){var f=flipV();return {x:G.ox+(f?1:-1)*h.x*G.u,y:G.oy+(f?8-h.r:h.r-8)*1.7320508*G.u}};
 window.draw=function(){if(!G)return;var b=$('bUndo'),o=!hist.length||busy;if(b.disabled!==o)b.disabled=o;look()};
