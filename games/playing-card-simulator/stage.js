@@ -31,7 +31,7 @@ const stage = (() => {
   function look() {
     const cam = E.camera, [w, h] = E.size, s = Math.sin(geo.p), c = Math.cos(geo.p), to = { p: E.V(geo.cx, s * geo.D, geo.cz + c * geo.D), t: E.V(geo.cx, 0, geo.cz), oy: geo.oy }; let f = to;
     if (tween) { const e = E.io(Math.min(1, tween.u)); f = { p: tween.p.clone().lerp(to.p, e), t: tween.t.clone().lerp(to.t, e), oy: tween.oy + (to.oy - tween.oy) * e }; }
-    cam.position.copy(f.p); cam.lookAt(f.t); cam.setViewOffset(w, h, 0, f.oy, w, h); cam.updateMatrixWorld(); pin();
+    cam.position.copy(f.p); cam.lookAt(f.t); cam.near = Math.max(3, (f.p.y - 15) * .75); cam.setViewOffset(w, h, 0, f.oy, w, h); cam.updateMatrixWorld(); pin();
   }
   /* lay the page on the table: the camera's own matrix, written as a CSS transform */
   function pin() {
@@ -197,7 +197,7 @@ const stage = (() => {
   }
   function print(holes, out) { const ink = inkNow();
     const list = holes.filter(h => h[4] === '' || !out.some(d => Math.abs(d.x - h[0]) < 3 && Math.abs(d.y - h[1]) < 3)).concat(holes.filter(h => h[4] !== '' && out.some(d => Math.abs(d.x - h[0]) < 3 && Math.abs(d.y - h[1]) < 3)).map(h => [h[0], h[1], h[2], h[3], '', h[5]])), sig = geo.w + 'x' + geo.h + 'x' + geo.k.toFixed(5) + JSON.stringify(ink) + JSON.stringify(list.map(h => h.map(v => typeof v === 'number' ? Math.round(v) : v))); if (sig === placeSig) return; placeSig = sig;
-    if (!sheet) { const cv = document.createElement('canvas'); sheet = new T3.Mesh(new T3.PlaneGeometry(1, 1), new T3.MeshStandardMaterial({ transparent: true, depthWrite: false, roughness: .95, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); sheet.rotation.x = -PI / 2; sheet.receiveShadow = true; sheet.renderOrder = -1; sheet.cv = cv; E.scene.add(sheet); }
+    if (!sheet) { const cv = document.createElement('canvas'); sheet = new T3.Mesh(new T3.PlaneGeometry(1, 1), new T3.MeshStandardMaterial({ transparent: !!E.soft, blending: E.soft ? T3.NormalBlending : T3.CustomBlending, blendSrc: T3.SrcAlphaFactor, blendDst: T3.OneMinusSrcAlphaFactor, depthWrite: false, roughness: .95, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 })); sheet.rotation.x = -PI / 2; sheet.receiveShadow = true; sheet.renderOrder = -1; sheet.cv = cv; E.scene.add(sheet); }
     const q = Math.min(E.maxTex, E.touch ? 2048 : 4096) / Math.max(geo.w, geo.h), cv = sheet.cv; cv.width = Math.round(geo.w * q); cv.height = Math.round(geo.h * q); const c = cv.getContext('2d'); c.scale(q, q); c.lineJoin = 'round'; c.textAlign = 'center'; c.textBaseline = 'middle'; if (ink.length) inkOn(c, ink, cv.width, cv.height);
     for (const [x, y, w, h, t, hint] of list) {
       const r = w * .055; c.strokeStyle = hint ? 'rgba(157,247,182,.95)' : 'rgba(255,251,238,.5)'; c.lineWidth = Math.max(1, w * .022) * (hint ? 2 : 1); c.beginPath(); c.roundRect(x - w / 2 + 1.5, y - h / 2 + 1.5, w - 3, h - 3, r); c.fillStyle = 'rgba(0,0,0,.09)'; c.fill(); c.stroke();

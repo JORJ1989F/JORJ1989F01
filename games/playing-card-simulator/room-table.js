@@ -76,7 +76,7 @@ function makeRoomTable(E) {
     if (o.tray) tray(g, 0, cz - Z + 1.02, .58);
     }
     const fl = mesh(new T3.PlaneGeometry(240, 240).rotateX(-PI / 2), new T3.MeshStandardMaterial({ map: tex(carpet(K.floor), [17, 17]), roughness: 1, envMapIntensity: .25 }), false); fl.position.set(0, -7.5, cz);
-    if (!ok()) { drop(g); return; } const old = grp; grp = g; E.scene.add(g); E.hideTable(true); if (old) drop(old); E.dirty();
+    if (!ok()) { drop(g); return; } const old = grp; grp = g; g.renderOrder = -3; E.scene.add(g); E.hideTable(true); if (old) drop(old); E.dirty();
   }
   function drop(g) { E.scene.remove(g); g.traverse(m => { if (m.geometry) m.geometry.dispose(); if (m.own) { m.own.A.dispose(); m.own.N.dispose(); } if (m.material) { const t = m.material; if (t.map && t.map.isCanvasTexture) t.map.dispose(); t.dispose(); } }); }
   return {
