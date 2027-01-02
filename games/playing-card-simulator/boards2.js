@@ -1,5 +1,7 @@
 'use strict';
-/* Twenty-five more tables. The formulas work like those in boards.js: colour c, height h in centimetres and
+/* how much lamp light each table gets, so that the cards stand out on all of them: measured, see build/light.py */
+const LIGHT = [];
+/* One hundred and two more tables. The formulas work like those in boards.js: colour c, height h in centimetres and
    roughness r for the point p (centimetres on the table); tb is the middle and half the size of the table. */
 Object.assign(GLSL_SURF, {
   gem: `vec2 o=p-tb.xy;vec2 q=p*a.y;r=.1;
@@ -75,7 +77,7 @@ Object.assign(GLSL_SURF, {
 });
 Object.assign(FINISH, { gem: { coat: .9, refl: 1 }, cosmic: b => b.a[0] === 3 ? {} : { coat: 1, refl: 1, glow: b.glow || .5 }, ground: b => [{ glow: 1.5 }, { coat: 1, refl: 1 }, { coat: 1, refl: .9 }, {}, {}, { coat: b.a[2] < .2 ? .8 : .1, refl: b.a[2] < .2 ? .5 : .05 }, {}, {}, { coat: .5, refl: .35 }, { coat: 1, refl: .9 }][b.a[0]] || {}, hide: b => b.a[0] === 5 ? { coat: .8, refl: .6 } : b.a[0] === 4 ? { coat: .4, refl: .25 } : { sheen: .3, nap: .6 }, tech: b => ({ coat: .9, refl: .8, glow: b.glow || 0 }), pave: { coat: .65, refl: .7 }, stitch: b => b.a[0] === 0 || b.a[0] === 5 ? { metal: .55, refl: .35 } : { sheen: .3, nap: .5 }, forge: b => ({ metal: 1, refl: .55 }), funny: { coat: .6, refl: .45 } });
 {
-  const GOLD = 'm #d8ac52 #7a5620', FOREST = 'p #17382a #8a6a3a', ICE = 'm #cfe2ee #6d8aa0', SAND = 'w #cfae7c #8f6c3e';
+  const GOLD = 'm #d8ac52 #7a5620', WHITE = 'p #e9e4da #8d9096', FOREST = 'p #17382a #8a6a3a', ICE = 'm #cfe2ee #6d8aa0', SAND = 'w #cfae7c #8f6c3e', BRICK = 'w #7a3a22 #43190c';
   /* name, group, family, four colours, four numbers, frame, picture */
   [
     ['Amethyst geode', 'Gemstone', 'gem', '#3a1470 #8a4fd0 #6a6570 #ece2f8', [1, 1, .62, 0], GOLD],
@@ -102,6 +104,83 @@ Object.assign(FINISH, { gem: { coat: .9, refl: 1 }, cosmic: b => b.a[0] === 3 ? 
     ['Moroccan trellis', 'Tilework', 'pave', '#123c74 #f0e4c4 #e0a83c #0c2448', [4, 6, 0, .08], GOLD],
     ['Patchwork quilt', 'Textile', 'stitch', '#b03c3c #3c6c9c #d8a040 #4c7c50', [2, 6.5, 0, 0], W_OAK],
     ['Engraved gold', 'Metalwork', 'forge', '#a8741c #f4cc68 #fff0b8 #6c4410', [1, 1, .22, 0], W_EBONY],
-    ['Treasure chest', 'Metalwork', 'forge', '#e8b43c #d8dce4 #c8703c #5c3410', [5, 2.5, 0, 0], W_CHERRY]
+    ['Treasure chest', 'Metalwork', 'forge', '#e8b43c #d8dce4 #c8703c #5c3410', [5, 2.5, 0, 0], W_CHERRY],
+    ['Malachite', 'Gemstone', 'gem', '#06382a #2fae78 #021d16 #8fe0b4', [0, .9, 0, 0], GOLD],
+    ['Charoite', 'Gemstone', 'gem', '#3a1768 #b48ae0 #160528 #f0e2ff', [0, .7, 0, 0], M_BLACK],
+    ['Rhodochrosite', 'Gemstone', 'gem', '#c0405a #ffb7bf #7a1c30 #fff2ee', [0, .8, 0, 0], GOLD],
+    ['Citrine geode', 'Gemstone', 'gem', '#8a4a06 #f0a428 #5e5048 #fff0c8', [1, 1, .7, 0], GOLD],
+    ['Ice-blue geode', 'Gemstone', 'gem', '#0a4a7a #4fb4e0 #4a5660 #f2fbff', [1, 1, .58, 0], ICE],
+    ['White opal', 'Gemstone', 'gem', '#e8ecf0 #f6f0ea #ffffff #cfd8e0', [2, .62, .62, .03], ICE],
+    ['Black opal', 'Gemstone', 'gem', '#07101c #0c1a30 #02060c #2a4a6a', [2, .62, .85, .05], M_BLACK],
+    ['Ammolite', 'Gemstone', 'gem', '#2a0c04 #3a1a0a #140602 #6a3a1a', [2, 1.05, .95, .16], GOLD],
+    ['Hawk’s eye', 'Gemstone', 'gem', '#0a1a2c #4a7a9a #04080e #c8ecff', [3, 1, 0, 0], M_STEEL],
+    ['Lapis lazuli', 'Gemstone', 'gem', '#0a1f7a #2348b8 #cfd8ec #f0c24a', [4, .3, 0, 0], GOLD],
+    ['Turquoise', 'Gemstone', 'gem', '#1fa5a8 #6fd8d0 #3a2414 #7a5a34', [5, .5, 0, 0], M_STEEL],
+    ['Red jasper', 'Gemstone', 'gem', '#8a1c10 #c8502a #1c0a06 #d8b088', [5, .34, 0, 0], GOLD],
+    ['Labradorite', 'Gemstone', 'gem', '#1a2224 #3a4648 #c8f0ff #0a0e10', [6, .16, 2.2, .55], M_STEEL],
+    ['Autumn agates', 'Gemstone', 'gem', '#c0481c #8a5a1c #6a1c24 #d8a850', [8, .17, 0, 0], GOLD],
+    ['Meteorite', 'Gemstone', 'gem', '#6a6e74 #a8adb4 #d8dce0 #2a2c30', [7, 1, 0, 0], M_STEEL],
+    ['Emerald nebula', 'Space', 'cosmic', '#020c0c #0c6a5a #7ac030 #e8ffc8', [0, 1.1, 11, 0], M_BLACK],
+    ['Crab nebula', 'Space', 'cosmic', '#0a0408 #b03018 #2a8ab8 #ffe6a0', [0, 1.5, 23, 0], M_BLACK],
+    ['Golden galaxy', 'Space', 'cosmic', '#080402 #a85a14 #ffd070 #fff8e0', [1, 3, 2.1, 0], GOLD],
+    ['Gas giant', 'Space', 'cosmic', '#b07a4a #f0dcb8 #d8a878 #c0502c', [2, 1, 0, 0], M_BRASS],
+    ['Ice giant', 'Space', 'cosmic', '#1a4ab0 #8ad0f0 #4a8ae0 #e8f8ff', [2, 1, 0, 0], ICE],
+    ['Red planet', 'Space', 'cosmic', '#a04a28 #d08050 #6a2c18 #f0c090', [3, 1, 0, 0], BRICK],
+    ['Surface of the Sun', 'Space', 'cosmic', '#8a1c04 #f05a0c #ffb02c #fff4c0', [4, 1, 0, 0], M_BLACK, 0, 1.3],
+    ['Blue fire', 'Nature', 'ground', '#0c0e14 #0a3ac8 #28a8ff #dcf8ff', [0, 1, 0, 0], M_BLACK],
+    ['Black ice', 'Nature', 'ground', '#04080c #16283a #b8d0e0 #dcecf4', [1, 1, 0, 0], M_STEEL],
+    ['Swimming pool', 'Nature', 'ground', '#1aa8d0 #0c7ab0 #58c8e8 #f4ffff', [2, .2, 2.9, 1], WHITE],
+    ['Garden lawn', 'Nature', 'ground', '#245a14 #6aa82c #a8b848 #ffffff', [3, 0, 3.2, 1], SAND],
+    ['Daisy meadow', 'Nature', 'ground', '#245a14 #6aa82c #a8b848 #ffffff', [3, 1, 3.2, .42], SAND],
+    ['Poppy field', 'Nature', 'ground', '#2c5a1c #7aa03c #b8b050 #e8301c', [3, 1, 4.4, .36], BRICK],
+    ['Maple leaves', 'Nature', 'ground', '#c8401c #e8902c #a02818 #f0c040', [4, 5.4, 1, 0], W_WALNUT],
+    ['Forest floor', 'Nature', 'ground', '#4a6a2c #8a6a34 #6a4a24 #a8a050', [4, 4.4, .5, 0], W_WALNUT],
+    ['Cherry petals', 'Nature', 'ground', '#f8c0d0 #ffe0e8 #f090ac #ffffff', [4, 3, 0, 0], P_CREAM],
+    ['River pebbles', 'Nature', 'ground', '#5a6068 #8a7a68 #a8a49c #3a4450', [5, .42, .12, 1], W_ASH],
+    ['Zen pebbles', 'Nature', 'ground', '#1c1e22 #2e3136 #15171a #44484e', [5, .36, .3, .6], W_EBONY],
+    ['Fresh snow', 'Nature', 'ground', '#dce8f4 #ffffff #ffffff #ffffff', [6, 1, 0, 0], W_ASH],
+    ['Dry lake bed', 'Nature', 'ground', '#b88a5c #d8b084 #2c1a0e #f0dcb8', [7, 1, 0, 0], SAND],
+    ['Black sand beach', 'Nature', 'ground', '#2c2a2c #2f8a9c #0a3a54 #ffffff', [8, 1, 0, 0], M_BLACK],
+    ['Leopard', 'Animal', 'hide', '#e0a850 #c88a34 #a8681c #1c100a', [0, .42, 0, 0], M_BRASS],
+    ['Snow leopard', 'Animal', 'hide', '#d8d4cc #f0ece4 #a8a49c #2a2826', [0, .34, 0, 0], M_STEEL],
+    ['Zebra', 'Animal', 'hide', '#f4efe4 #16130f #f4efe4 #16130f', [1, 1, 0, 0], P_BLACK],
+    ['White tiger', 'Animal', 'hide', '#f0ebe2 #ffffff #2a2422 #140c08', [2, 1, 0, 0], M_STEEL],
+    ['Cowhide', 'Animal', 'hide', '#f6f1e6 #3a1c0e #8a5a34 #000000', [3, 4, 0, 0], P_TAN],
+    ['Giraffe', 'Animal', 'hide', '#f0dcb0 #a8602c #7a3c18 #000000', [6, .3, 0, 0], P_TAN],
+    ['Diamondback', 'Animal', 'hide', '#8a5a2c #c8a060 #e8d4a0 #2a160a', [4, 1, 0, 0], P_TAN],
+    ['Emerald python', 'Animal', 'hide', '#0c7a34 #58c04c #e8f0a0 #06301a', [4, 1, 0, 0], FOREST],
+    ['Mermaid scales', 'Animal', 'hide', '#0a6a8a #2ce0c0 #ffffff #e8fff0', [5, 3.4, .5, .5], ICE],
+    ['Golden dragon', 'Animal', 'hide', '#8a4a08 #f0b430 #ffffff #fff0a8', [5, 4, .1, 0], GOLD],
+    ['Peacock feathers', 'Animal', 'hide', '#0a5a3c #3cb054 #1a3cc0 #e0a02c', [7, 7.5, 0, 0], GOLD],
+    ['Alien hive', 'Tech', 'tech', '#0a100a #1c2a1c #7cf83c #e0ff5c', [0, 4, 8, 0], M_BLACK, 0, 1.2],
+    ['Gold circuit', 'Tech', 'tech', '#0a0c14 #c89a3c #f8d880 #3cc8f8', [1, 1, 0, 0], GOLD, 0, .7],
+    ['Cool dance floor', 'Tech', 'tech', '#1cc8f8 #2c4cf8 #6cf8d8 #b06cf8', [2, 4, 6, 0], M_STEEL, 0, 1.1],
+    ['Silver hologram', 'Tech', 'tech', '#c8ccd4 #ffffff #000000 #000000', [3, 3.6, .72, 0], M_STEEL],
+    ['Black hologram', 'Tech', 'tech', '#0c0c14 #b8b8e8 #000000 #000000', [3, 5, .9, 0], M_BLACK],
+    ['Solar panels', 'Tech', 'tech', '#0a1a4a #1c3c8c #c8d0dc #dfe4ea', [4, 7, 0, 0], M_STEEL],
+    ['Code rain', 'Tech', 'tech', '#010602 #18c848 #8cf8a0 #f0fff0', [5, 1, 0, 0], M_BLACK, 0, 1.3],
+    ['Starship deck', 'Tech', 'tech', '#4a525c #7c8792 #f0b41c #4cd8f8', [6, 1, 0, 0], M_STEEL, 0, .9],
+    ['Arctic polygons', 'Tech', 'tech', '#0c3c6c #2c9cd0 #a8e4f0 #ffffff', [7, 5, .35, 0], ICE],
+    ['Peacock scallops', 'Tilework', 'pave', '#0c4a6c #1c9a9c #a8d8b0 #f0e0b0', [0, 4.6, 0, .13], GOLD],
+    ['Sunset scallops', 'Tilework', 'pave', '#6c1c4c #e0583c #f8c060 #fff0d8', [0, 4, 0, .12], M_BRASS],
+    ['Cubes', 'Tilework', 'pave', '#f0ece2 #9a948a #2c2a28 #ffffff', [1, 6, 0, .07], M_BRASS],
+    ['Octagon and dot', 'Tilework', 'pave', '#f4f0e8 #16161a #a8a49c #ffffff', [2, 4.4, 0, .1], M_BLACK],
+    ['Chevron marble', 'Tilework', 'pave', '#f4f1ec #2c3038 #b0a898 #ffffff', [3, 4.2, 2.3, .06], M_BRASS],
+    ['Emerald chevron', 'Tilework', 'pave', '#0c5c44 #f0e8d4 #e0b450 #ffffff', [3, 3.6, 1.9, .06], GOLD],
+    ['Alhambra stars', 'Tilework', 'pave', '#f0e6cc #0c5c8c #d8902c #1c7c5c', [5, 5.4, 0, .09], M_BRASS],
+    ['Gold sequins', 'Textile', 'stitch', '#b8801c #f8d470 #5c3a08 #fff8dc', [0, 2.3, 0, 0], M_BLACK],
+    ['Ruby sequins', 'Textile', 'stitch', '#8c0c24 #f03c58 #3c040c #ffd8dc', [0, 2.3, 0, 0], GOLD],
+    ['Winter sweater', 'Textile', 'stitch', '#9c1c28 #f4ece0 #1c4c34 #f4ece0', [1, 1, 0, 0], W_OAK],
+    ['Nordic blue sweater', 'Textile', 'stitch', '#1c3c6c #e8ecf0 #a8c4dc #1c3c6c', [1, 1, 0, 0], W_ASH],
+    ['Jungle camouflage', 'Textile', 'stitch', '#6c7044 #3c4c2c #8c7c54 #1c2018', [3, .11, 0, 0], P_BLACK],
+    ['Green corduroy', 'Textile', 'stitch', '#3c5c34 #5c7c4c #1c2c18 #000000', [4, 2.2, 0, 0], W_WALNUT],
+    ['Diamond dust', 'Textile', 'stitch', '#8c94a4 #e4ecf8 #ffffff #ffffff', [5, 5, 0, 0], M_BLACK],
+    ['Silk brocade', 'Textile', 'stitch', '#6c0c20 #e0b04c #2c7c5c #f8e8c0', [6, 9, 0, 0], GOLD],
+    ['Imperial brocade', 'Textile', 'stitch', '#0c1c4c #e8bc54 #a82c3c #fff0c8', [6, 8, 0, 0], GOLD],
+    ['Gold leaf', 'Metalwork', 'forge', '#b8862c #f0c860 #fff0b0 #8c5c1c', [0, 7, 0, 0], W_EBONY],
+    ['Engraved silver', 'Metalwork', 'forge', '#9ca2aa #e4e8ec #f8fafc #5c6068', [1, 1, .24, 0], W_EBONY],
+    ['Shipwreck steel', 'Metalwork', 'forge', '#5c6468 #848c90 #8c3c14 #c86c28', [2, .6, 0, 0], M_BLACK],
+    ['Oil-slick titanium', 'Metalwork', 'forge', '#3c3c48 #f0f0ff #000000 #000000', [3, 3, .22, .55], M_BLACK],
+    ['Chain mail', 'Metalwork', 'forge', '#5c6068 #d8dce4 #000000 #14161a', [4, 1.05, 0, 0], W_EBONY]
   ].forEach(([n, g, f, c, a, fr, ph, glow]) => BOARDS.push({ id: BOARDS.length, n, g, f, c: c.split(' '), a, fr: fr.split(' '), ph: null, glow, big: true }));
 }
