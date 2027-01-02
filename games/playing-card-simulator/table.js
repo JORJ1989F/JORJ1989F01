@@ -321,6 +321,8 @@ function burst(freq, q, len, vol, type = 'bandpass', at = 0, sweep = 1) {
   if (!AC || !set.sound || AC.state !== 'running') return; const t = AC.currentTime + at, s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); s.buffer = noise; f.type = type; f.frequency.setValueAtTime(freq, t); f.frequency.exponentialRampToValueAtTime(freq * sweep, t + len); f.Q.value = q;
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + Math.min(.002, len / 4)); g.gain.exponentialRampToValueAtTime(.0001, t + len); s.connect(f).connect(g).connect(master); s.start(t, rnd(.7), len + .02);
 }
+/* a bell: a tone with a few overtones that dies away */
+function tone(f, len = .5, vol = .2, at = 0, type = 'sine') { if (!AC || !set.sound || AC.state !== 'running') return; const t = AC.currentTime + at; for (const [k, v] of type === 'sine' ? [[1, 1], [2.01, .42], [3.02, .2], [5.4, .07]] : [[1, 1]]) { const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = f * k; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * v, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + len / Math.sqrt(k)); o.connect(g).connect(master); o.start(t); o.stop(t + len + .02); } }
 const flick = (v = 1) => { burst(rnd(2600, 4200), 1.1, rnd(.02, .035), .5 * v); burst(rnd(500, 800), 1, .03, .3 * v); };
 const slide = (len = .25, v = 1) => burst(rnd(3200, 4200), .6, len, .16 * v, 'bandpass', 0, .55);
 const thud = (v = 1) => { burst(260, .7, .09, 1.1 * v, 'lowpass'); burst(1800, .8, .03, .3 * v); };
@@ -860,13 +862,13 @@ function corner() {
 setInterval(corner, 700); addEventListener('resize', () => setTimeout(corner, 60)); setTimeout(corner, 0);
 const ABOVE = PI / 2 - 1e-4, cam = { auto: 1, over: null, h: 0, yaw: 0, pitch: ABOVE, zoom: 1, y: 0, p: ABOVE, z: 1, dist: 50, ease: 260, tz: 0, off: 0, oy: 0 }; let size = [0, 0], dockH = 110;
 function fit() {
-  const w = innerWidth, h = innerHeight, a = w / h; size = [w, h]; camera.aspect = a; VW = a > 1.2 ? 21 : a > .85 ? 16.5 : 11.8; VD = a > 1.2 ? 12 : a > .85 ? 13 : 17; if (stage.on) { stage.fit(w, h); resolution(true); dirty = true; checkTable(); return; }
+  const w = innerWidth, h = innerHeight, a = w / h; size = [w, h]; if (other) { other.fit(w, h, ...other.room()); resolution(true); dirty = true; return; } camera.aspect = a; VW = a > 1.2 ? 21 : a > .85 ? 16.5 : 11.8; VD = a > 1.2 ? 12 : a > .85 ? 13 : 17; if (stage.on) { stage.fit(w, h); resolution(true); dirty = true; checkTable(); return; }
   const t = Math.tan(camera.fov * PI / 360); cam.dist = Math.max((VW + .8) / (t * a) * 1.1, VD * .93 / t); cam.bias = (VW > 15 ? 1.7 : 1) - (set.decks > 1 ? 2.3 : 0); if (!$('dock').hidden) dockH = $('dock').offsetHeight; const top = VW > 15 ? 46 : 150, room = Math.max(h * .4, h - dockH - top); cam.dist = Math.max(cam.dist, VD * .98 / t * h / room) * (set.decks > 1 ? 1.14 : 1); cam.oy = (dockH - top) / 2; camera.setViewOffset(w, h, 0, cam.oy + cam.off, w, h); camera.updateProjectionMatrix(); resolution(true); dirty = true; checkTable();
 }
 function checkTable() { if (!started) return; const q = tableSize(); if (q.x !== TB.x || q.z0 !== TB.z0 || q.z1 !== TB.z1) { clearTimeout(refit); refit = setTimeout(() => applyBoard(set.board).then(() => { if (stage.on) fit(); }), 120); } }
 let started = false, refit = 0;
 let sheen = -1; function gloss(p) { const g = 1 - smooth(1, 1.5, p); if (Math.abs(g - sheen) < .01) return; sheen = g; for (const m of [mats.back, ...mats.face]) { m.clearcoat = .05 + .27 * g; m.specularIntensity = .28 + .72 * g; m.envMapIntensity = .2 + .14 * g; } }
-function look() { gloss(stage.on ? stage.geo.p : cam.p); if (stage.on) return stage.look(); const d = cam.dist / cam.z, c = Math.cos(cam.p), tz = cam.bias + cam.tz; if (camera.view && Math.abs(camera.view.offsetY - cam.oy - cam.off) > .01) camera.setViewOffset(size[0], size[1], 0, cam.oy + cam.off, size[0], size[1]); camera.position.set(Math.sin(cam.y) * c * d, Math.sin(cam.p) * d + cam.h, Math.cos(cam.y) * c * d + tz); camera.lookAt(0, cam.h, tz); camera.updateMatrixWorld(); if (dim.visible) { dim.quaternion.copy(camera.quaternion); dim.position.copy(camera.position).addScaledVector(tmp.set(0, 0, -1).applyQuaternion(camera.quaternion), Math.min(cam.dist * .62, 30)); } }
+function look() { if (other) return other.look(); gloss(stage.on ? stage.geo.p : cam.p); if (stage.on) return stage.look(); const d = cam.dist / cam.z, c = Math.cos(cam.p), tz = cam.bias + cam.tz; if (camera.view && Math.abs(camera.view.offsetY - cam.oy - cam.off) > .01) camera.setViewOffset(size[0], size[1], 0, cam.oy + cam.off, size[0], size[1]); camera.position.set(Math.sin(cam.y) * c * d, Math.sin(cam.p) * d + cam.h, Math.cos(cam.y) * c * d + tz); camera.lookAt(0, cam.h, tz); camera.updateMatrixWorld(); if (dim.visible) { dim.quaternion.copy(camera.quaternion); dim.position.copy(camera.position).addScaledVector(tmp.set(0, 0, -1).applyQuaternion(camera.quaternion), Math.min(cam.dist * .62, 30)); } }
 
 /* stills are drawn at full 4K; while things move the size adapts to the graphics card */
 let ratio = 0, moving = 0, ceiling = 9, samples = [], slow = 0;
@@ -1041,17 +1043,19 @@ $('neworder').onclick = () => { tuneShow(false); act(newDeck); };
 
 /* ---------- frame loop ---------- */
 let last = 0, calmFor = 0, sharp = false;
-function paint() { if (gone || covered) return; const m = kMirror > 0 && !insp && L.mirror; if (m) { renderMirror(); renderer.shadowMap.autoUpdate = false; } renderer.render(scene, camera); renderer.shadowMap.autoUpdate = true; }
+/* the slot machines have a room of their own; while one is open, it is drawn instead of the table */
+let other = null, lamps = false;
+function paint() { if (gone || covered) return; if (other) { renderer.render(other.scene, other.camera); return; } const m = kMirror > 0 && !insp && L.mirror; if (m) { renderMirror(); renderer.shadowMap.autoUpdate = false; } renderer.render(scene, camera); renderer.shadowMap.autoUpdate = true; }
 function frame(ts) {
   requestAnimationFrame(frame); const raw = ts - last, dt = Math.min(raw, 50); last = ts; now += dt;
   for (const a of [...anims]) { if (now < a.t) continue; const u = Math.min(1, (now - a.t) / a.dur); a.fn(u); if (u === 1) { anims.delete(a); a.r(); } }
-  if (wave) waveTick(dt); stage.tick(dt); if (drag && drag.on && drag.c) drag.run ? klCarry(dt) : carry(dt);
+  if (other) { const q = other.tick(dt); if (q === 2) dirty = true; else if (q === 1) lamps = true; } else stage.tick(dt); if (wave) waveTick(dt); if (drag && drag.on && drag.c) drag.run ? klCarry(dt) : carry(dt);
   for (const c of cards) { const t = c.hot ? 1 : 0; if (Math.abs(t - c.h) > .004) { c.h = lerp(c.h, t, 1 - Math.exp(-dt / 60)); if (Math.abs(t - c.h) <= .004) c.h = t; apply(c); } }
   for (const [a, b, k] of [['y', cam.over ? cam.over.y : cam.yaw, cam.ease], ['p', cam.over ? cam.over.p : cam.pitch, cam.ease], ['h', cam.lift || 0, 260], ['z', cam.zoom * cam.auto, cam.ease], ['tz', 0, 240], ['off', 0, 240]]) { const d = b - cam[a]; if (Math.abs(d) > .0006) { cam[a] += d * (1 - Math.exp(-dt / k)); if (Math.abs(b - cam[a]) <= .0006) cam[a] = b; dirty = true; } }
   if (dirty) {
     dirty = false; calmFor = 0; sharp = false; resolution(false); look(); paint();
     samples.push(raw); if (samples.length >= 14) { const avg = samples.sort((a, b) => a - b)[7]; samples = []; if (gl && avg > 80 && moving <= .8 && !document.hidden && ++slow === 6 && !gpu.pick) remember({ top: Math.max(1, LEVELS.indexOf(L) - 1) }); const low = gl ? .8 : .5; if (avg > (gl ? 27 : 42) && moving > low) { moving = Math.max(low, moving * .78); ceiling = moving; } else if (avg < (gl ? 17.6 : 24) && moving < Math.min(ceiling, fullRatio())) moving = Math.min(moving * 1.2, fullRatio()); }
-  } else if (!sharp && (calmFor += dt) > (L === LEVELS[3] ? 120 : gl ? 240 : 420)) { sharp = true; samples = []; resolution(true); look(); paint(); }
+  } else if (lamps && sharp) { lamps = false; paint(); } else if (!sharp && (calmFor += dt) > (L === LEVELS[3] ? 120 : gl ? 240 : 420)) { sharp = true; samples = []; resolution(true); look(); paint(); }
 }
 
 /* ---------- open the deck ---------- */
@@ -1073,7 +1077,7 @@ function opening() {
 /* what stage.js and games-menu.js need from the table */
 const engine = {
   THREE, scene, camera, cam, TB, T, GAP, W, H, V, Q, AX, AY, AZ, UP, DOWN, io, out, clamp, rnd, copy, run, pause, apply, clearFace, pools, wake, flick, slide, thud, tock(v) { burst(rnd(1500, 2300), 3, .018, .5 * v); burst(rnd(380, 520), 1.2, .05, .7 * v, 'lowpass'); }, whirr(v) { burst(700 + 500 * v, 1.3, .09, .1 * v); }, maxTex: Math.min(maxTex, L.print), touch: touch || !gl, soft: !gl, calm, fit, snapshot, paintDeck, set,
-  get cards() { return cards; }, get size() { return size; }, dirty() { dirty = true; }, pulse(v) { pulse.value = v; }, stock: stockCards,
+  get cards() { return cards; }, get size() { return size; }, dirty() { dirty = true; }, still() { if (sharp) lamps = true; else dirty = true; }, get renderer() { return renderer; }, burst, tone, get other() { return other; }, set other(v) { other = v; fit(); dirty = true; }, pulse(v) { pulse.value = v; }, stock: stockCards,
   enter() { endGames(); marks([]); loose = []; deck = []; shoe = []; dealt = null; if (hover) { hover.hot = false; hover = null; } for (const c of cards) { c.on = false; c.hot = false; c.h = 0; apply(c); } },
   /* the cards lying on the table, as another game can take them over */
   onTable() { return [...deck.slice(-54), ...loose].slice(-54).filter(c => c.on).map(c => ({ pose: copy(c.pose), sc: c.sc || 1, id: c.id, up: isUp(c) })); },
@@ -1088,7 +1092,7 @@ function celebrate(style, live) {
 async function boot(saved) {
   try { await Promise.race([Promise.all([document.fonts.load('600 100px Rokkitt', 'A10JQK'), document.fonts.load('600 18px Rokkitt')]), new Promise(r => setTimeout(r, 2500))]); } catch (e) { }
   stockCards(set.decks); await paintDeck(n => { $('bar').value = n; $('waittext').textContent = `Printing card ${n} of 54`; }); $('waittext').textContent = 'Setting the table'; fit(); await applyBoard(set.board); started = true;
-  const known = s => s && s.v === 1 && Array.isArray(s.deck) && (s.n || 1) === set.decks && [...s.deck, ...(s.shoe || []), ...s.loose.map(a => a[0])].every(i => cards[i]), s = known(saved) ? saved : opening(); restore(s); look(); $('wait').hidden = true; stage.init(engine); cardRoom.init(engine); gamesMenu(engine, { closePicker: () => { if (picking) openPicker(picking); }, tuneShow }); if (saved && saved.play) stage.open(saved.play); else unfold([]); addEventListener('resize', () => { fit(); edge(); }); edge(); last = performance.now(); requestAnimationFrame(frame); gl ? steady(making) : watch3d();
+  const known = s => s && s.v === 1 && Array.isArray(s.deck) && (s.n || 1) === set.decks && [...s.deck, ...(s.shoe || []), ...s.loose.map(a => a[0])].every(i => cards[i]), s = known(saved) ? saved : opening(); restore(s); look(); $('wait').hidden = true; stage.init(engine); cardRoom.init(engine); slotPlay.init(engine); gamesMenu(engine, { closePicker: () => { if (picking) openPicker(picking); }, tuneShow }); if (saved && saved.play) stage.open(saved.play); else unfold([]); addEventListener('resize', () => { fit(); edge(); }); edge(); last = performance.now(); requestAnimationFrame(frame); gl ? steady(making) : watch3d();
   try { window.claude?.hot?.snapshot(snapshot); } catch (e) { }
   window.cardTable = { choose, pools, act: n => act(ACTS.find(a => a[0] === n)[1]), idle: () => !busy && !anims.size, lens: id => openLens(cards[id]), tap: id => act(() => kl ? klTap(cards[id]) : pyTap(cards[id])), press: t => [...$('play').children].find(b => b.textContent === t).click(), state: snapshot };
 }
@@ -1101,6 +1105,7 @@ async function rebuild(text, delay = 60, asked = false) {
   const me = ++making, mine = () => me === making; gone = covered = true; $('wait').hidden = false; $('bar').hidden = true; $('waittext').textContent = text; if (insp) closeLens(); fadeEnd();
   try { renderer.dispose(); } catch (e) { } drop3d(gl); await pause(delay); if (!mine()) return; freshCanvas(); if (asked) drops = []; const g = drops.length > 2 && performance.now() - drops[drops.length - 1] < 60000 ? null : await open3d(); if (!g) await needSoft(); if (!mine()) return;
   gl = g; L = LEVELS[gl ? levelNow() : 0]; if (gl) remember({ open: 1 }); for (const m of [...table.children]) { table.remove(m); m.geometry.dispose(); m.material.dispose(); } if (boardTex) { boardTex.A.dispose(); boardTex.N.dispose(); boardTex = null; } makeRenderer(); shadowSize(); engine.maxTex = Math.min(maxTex, L.print); engine.touch = touch || !gl; engine.soft = !gl;
+  if (other) other.lost();
   for (const k in railCache) { const r = railCache[k]; delete railCache[k]; r.A.dispose(); r.N.dispose(); } for (const k in markTex) markTex[k].needsUpdate = true;
   $('bar').hidden = false; $('bar').value = 0; $('waittext').textContent = text; await paintDeck(n => { $('bar').value = n; }); if (!mine()) return; if (stage.special) await stage.reprint(); if (!mine()) return;
   await applyBoard(set.board); if (!mine() || gone) return; ratio = moving = 0; ceiling = 9; samples = []; sheen = -1; covered = false; fit(); look(); dirty = true; paint(); $('wait').hidden = true; gl ? steady(me) : watch3d(); tellLevel();
