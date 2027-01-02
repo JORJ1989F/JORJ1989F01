@@ -226,3 +226,7 @@ body.memlab .cd{display:inline-flex;flex-direction:column;width:var(--w);height:
 @media(max-aspect-ratio:5/4){#dw .pl{font-size:17px;padding:2px 9px 2px 15px}#dw .pl b span{font-size:13px}#dw .pl em{font-size:22px}#pitn b{font-size:15px}}
 /* Chess, Checkers, Chinese Checkers: the page's own squares take the taps, unseen */
 .trio #board{position:absolute!important;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);opacity:0!important;z-index:2}.trio .sq,.trio .q{cursor:pointer;min-width:0;min-height:0;overflow:hidden}.trio #sqs{opacity:0!important;border:0!important;margin:0!important;z-index:2}.trio .pcs{position:absolute;left:0;top:0;opacity:0!important;z-index:3;cursor:pointer;border-radius:50%}.trio #dw .pl{min-height:0}
+
+/* notes on the felt beside the cards: scores, the hours of a clock, how many redeals are left */
+#table>.lab.big{position:absolute!important;transform:translate(-50%,-50%);white-space:nowrap;text-align:center;pointer-events:none;color:rgba(255,246,214,.92)!important;letter-spacing:0!important}
+#table>.badge.low{transform:translateX(-50%);white-space:nowrap}

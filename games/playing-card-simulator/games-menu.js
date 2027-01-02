@@ -113,8 +113,18 @@ function gamesMenu(E, ui) {
       turn(a, b, t, f) { x.save(); x.translate(a, b); x.rotate(t); f(); x.restore(); }
     }; x.save(); x.translate(w / 2, 75); BOARDS2[id](k); x.restore();
   }
+  /* a solitaire as it is dealt, very small */
+  function layoutThumb(x, W, m) {
+    const H = 150, cw = Math.min((W - 18) / (m.w + (m.w - 1) * .1), (H - 16) / (1.4 * (m.h + (m.h - 1) * .07)), 26), ch = cw * 1.4, x0 = (W - cw * (m.w + (m.w - 1) * .1)) / 2, y0 = Math.max(8, (H - ch * (m.h + (m.h - 1) * .07)) / 2), ink = ['#17120e', '#c4122b', '#17120e', '#c4122b'];
+    for (const [px, py, dir, room, list, bare] of m.p) {
+      const X = x0 + px * cw * 1.1, Y = y0 + py * ch * 1.07, a = list ? list.split(' ').map(Number) : []; if (!a.length) { if (!bare) { x.strokeStyle = 'rgba(255,251,238,.4)'; x.lineWidth = 1; x.strokeRect(X + .5, Y + .5, cw - 1, ch - 1); } continue; }
+      const step = dir === 'd' ? Math.min(ch * .3, a.length > 1 ? ((room ? room * ch * 1.07 : H - 6 - Y) - ch) / (a.length - 1) : 0) : dir === 'r' ? Math.min(cw * .5, a.length > 1 ? (room * cw * 1.1 - cw) / (a.length - 1) : 0) : 0;
+      a.forEach((f, i) => { const u = X + (dir === 'r' ? i * step : 0), v = Y + (dir === 'd' ? i * step : 0); x.fillStyle = f < 0 ? '#8f1f2c' : '#fbf6ea'; x.strokeStyle = 'rgba(0,0,0,.45)'; x.lineWidth = .7; x.beginPath(); x.roundRect(u, v, cw, ch, cw * .08); x.fill(); x.stroke(); if (f < 0) { x.strokeStyle = 'rgba(255,240,220,.75)'; x.strokeRect(u + cw * .14, v + cw * .14, cw * .72, ch - cw * .28); return; } const s = f / 13 | 0, r = f % 13, t = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'][r]; x.fillStyle = ink[s]; x.textAlign = 'left'; x.textBaseline = 'top'; x.font = `700 ${cw * .46}px Rokkitt,Georgia,serif`; x.fillText(t, u + cw * .1, v + cw * .05); x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `${cw * .62}px Georgia,serif`; x.fillText('\u2660\u2665\u2663\u2666'[s] + '\ufe0e', u + cw * .55, v + ch * .66); });
+    }
+  }
   const thumbs = {};
   function thumb(cv, id) {
+    const gm = GAMES.find(g => g.id === id); if (gm && gm.mini) { const x = cv.getContext('2d'), k = cv.height / 150; x.setTransform(k, 0, 0, k, 0, 0); x.clearRect(0, 0, 400, 200); return layoutThumb(x, cv.width / k, gm.mini); }
     if (BOARDS2[id]) { const x = cv.getContext('2d'), k = cv.height / 150; x.setTransform(k, 0, 0, k, 0, 0); x.clearRect(0, 0, 400, 200); return boardThumb(x, cv.width / k, id); }
     if (PIECES.has(id)) { const x = cv.getContext('2d'), k = cv.height / 150; x.setTransform(k, 0, 0, k, 0, 0); x.clearRect(0, 0, 400, 200); return pieceThumb(x, cv.width / k, id); }
     if (ROLLS[id]) { const x = cv.getContext('2d'), k = cv.height / 150; x.setTransform(k, 0, 0, k, 0, 0); x.clearRect(0, 0, 400, 200); return diceThumb(x, cv.width / k, ROLLS[id]); }
@@ -126,10 +136,12 @@ function gamesMenu(E, ui) {
   const facts = g => [g.boards && plural(g.boards, 'board'), g.modes.length > 1 && plural(g.modes.length, 'mode'), g.ways && plural(g.ways.reduce((n, w) => n * w[1].length, 1), 'way') + ' to play', g.adv && (A.advOf(g.id) ? '2 adventures' : 'Adventure')].filter(Boolean).join(', ');
 
   function home() {
-    const last = load('games-last', null), lastGame = GAMES.find(g => g.id === last), list = SECTIONS.flatMap(s => { const gs = GAMES.filter(g => g.sec === s), h = el('h3', '', `${TITLE[s]} `), grid = el('div', 'tiles'); h.append(el('i', '', gs.length)); grid.append(...gs.map(g => { const b = el('button', 'tile'); b.append(picture(g.id), el('b', '', g.n), el('small', '', facts(g) || g.who.split(',')[0])); b.onclick = () => sheet(g); return b; })); return [h, grid]; });
+    const last = load('games-last', null), lastGame = GAMES.find(g => g.id === last), list = SECTIONS.flatMap(s => { const gs = GAMES.filter(g => g.sec === s), h = el('h3', '', `${TITLE[s]} `), grid = el('div', 'tiles'); h.append(el('i', '', gs.length)); grid.append(...gs.map(g => { const b = el('button', 'tile'); b.append(picture(g.id), el('b', '', g.n), el('small', '', facts(g) || g.who.split(',')[0])); b.game = g; b.onclick = () => sheet(g); return b; })); return [h, grid]; });
     const go = el('div', 'quick'), r = el('button', 'main', 'Surprise me'), code = el('button', '', 'Enter a level code'); r.onclick = () => { const g = GAMES[Math.random() * GAMES.length | 0]; play(g, { rand: true }); }; code.onclick = enterCode; go.append(r, code); if (lastGame) { const q = el('button', '', `Play ${lastGame.n} again`); q.onclick = () => sheet(lastGame); go.append(q); }
     const room = el('button', 'roomtile'), rt = el('span'); rt.append(el('b', '', 'Lantern Street Card Room'), el('small', '', `${RoomWorld.crowd().toLocaleString('en-US')} players at poker tables, tournaments and slot machines. Play money, all computer players.`)); room.append(rt, el('em', '', 'Open')); room.onclick = () => { toggle(false); roomLobby.open('home'); };
-    show(`${GAMES.length} games`, null, room, go, ...list); fill();
+    const find = el('input', 'find'), jump = el('div', 'jump'); find.type = 'search'; find.placeholder = 'Find a game'; find.setAttribute('aria-label', 'Find a game'); const heads = list.filter(e => e.tagName === 'H3'); heads.forEach(h => { const b = el('button', '', h.firstChild.data.trim()); b.onclick = () => h.scrollIntoView({ behavior: E.calm ? 'auto' : 'smooth', block: 'start' }); jump.append(b); });
+    find.oninput = () => { const q = find.value.trim().toLowerCase(); room.hidden = go.hidden = jump.hidden = !!q; for (const h of heads) { const grid = h.nextSibling; let n = 0; [...grid.children].forEach(b => { const g = b.game, ok = !q || (g.n + ' ' + g.t).toLowerCase().includes(q); b.hidden = !ok; if (ok) n++; }); h.hidden = grid.hidden = !n; } };
+    show(`${GAMES.length} games`, null, find, room, go, jump, ...list); fill();
   }
   function play(g, how = {}) { store('games-last', g.id); toggle(false); stage.open(g.id, how); }
 
@@ -139,7 +151,7 @@ function gamesMenu(E, ui) {
     b('Play now', () => play(g, { auto: true }), 1); b(g.modes.length > 1 || g.boards ? 'Choose mode and board' : 'Rules and options', () => play(g)); b('Random game', () => play(g, { rand: true }));
     if (A.advOf(g.id)) { b('Adventure 1', () => road(g, g.id)); b('Adventure 2', () => road(g, g.id + '_2')); } if (g.tour) b('Board Tour', () => tour(g));
     const how = el('details'), sum = el('summary', '', 'How to play'); how.open = true; how.append(sum, el('p', '', g.how), el('p', 'facts', g.deck)); const kids = [top, act, how];
-    if (g.modes.length > 1) { const d = el('details'), dl = el('dl'); d.append(el('summary', '', `${g.modes.length} modes`)); for (const [n, t] of g.modes) dl.append(el('dt', '', n), el('dd', '', t)); d.append(dl); kids.push(d); } if (g.ways) { const d = el('details'), dl = el('dl'); d.open = true; d.append(el('summary', '', 'Ways to play')); for (const [n, v] of g.ways) dl.append(el('dt', '', n), el('dd', '', v.join(', '))); d.append(dl); kids.push(d); } if (g.adv === 1) kids.push(el('p', 'facts', 'This game has its own 30-level adventure with move limits. Open it from the game\u2019s menu.'));
+    if (g.modes.length > 1) { const d = el('details'), dl = el('dl'); d.append(el('summary', '', `${g.modes.length} modes`)); for (const [n, t] of g.modes) dl.append(el('dt', '', n), el('dd', '', t)); d.append(dl); kids.push(d); } if (g.ways) { const d = el('details'), dl = el('dl'); d.open = true; d.append(el('summary', '', 'Ways to play')); for (const [n, v] of g.ways) dl.append(el('dt', '', n), el('dd', '', v.join(', '))); d.append(dl); kids.push(d); } if (g.adv === 1) kids.push(el('p', 'facts', 'This game has its own 30-level adventure. Open it from the game\u2019s menu.'));
     show(g.n, home, ...kids); fill();
   }
 

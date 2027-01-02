@@ -25,7 +25,7 @@
   /* ---- plain words: the app has no picture icons ---- */
   const ICON = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{2604}\u{2607}-\u{265F}\u{2667}-\u{26FF}\u{2700}-\u{2712}\u{2717}-\u{27BF}\u{2B00}-\u{2BFF}\u{2300}-\u{23FF}\u{25A0}-\u{25B7}\u{25B9}-\u{25FF}\u{21C4}\u{21BA}\u{21BB}\u{21B6}\u{2934}\u{FE0F}\u{200D}\u{20E3}]/gu;
   const clean = t => t.replace(/[0-9]\uFE0F?\u20E3/g, '').replace(/\u2764\uFE0F?/g, '\u2665').replace(ICON, '').replace(/\bYou (re-roll|roll|score|stay|lose|win|reach|keep|open|think|move|bank|hold|pass|take|play|draw|finish|challenge|bid|bring|call|raise|check|fold|bet|post|show|act|ante|complete)(e?s)\b/g, 'You $1').replace(/\bYou is\b/g, 'You are').replace(/\bYou has\b/g, 'You have').replace(/ {2,}/g, ' ');
-  const plain = root => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { if (n.parentElement.closest('.cd,.uc,.card,.pc')) continue; const v = clean(n.data); if (v !== n.data) n.data = /^\s/.test(n.data) && n.previousSibling ? ' ' + v.trimStart() : v.trimStart(); } };
+  const plain = root => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { if (n.parentElement.closest('.cd,.uc,.card,.pc')) continue; const v = clean(n.data); if (/^\s*[\u21bb\u21ba]\s*$/.test(n.data) && n.parentElement.classList.contains('slot')) n.parentElement.dataset.again = '1'; if (v !== n.data) n.data = /^\s/.test(n.data) && n.previousSibling ? ' ' + v.trimStart() : v.trimStart(); } };
   window.insideClean = clean;
 
   /* ---- small layouts are enlarged until they fill the table ---- */
