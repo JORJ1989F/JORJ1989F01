@@ -24,7 +24,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="../shared/stamp.js" data-updated="2027-01-01 21:25 ET" defer></script>
+<script src="../shared/stamp.js" data-updated="2027-01-01 21:33 ET" defer></script>
 </head>
 <body>
 <style>
@@ -120,12 +120,14 @@ h1{margin:0;font-size:25px;line-height:1.05;font-weight:700}
 #utils button:active,#acts button:active,#play button:active,header button:active{transform:translateY(2px);box-shadow:0 0 0 #b9b4a6,0 2px 6px rgba(0,0,0,.4)}
 @media(hover:hover){#utils button:hover,#acts button:hover{background:#fff}#tabs button:not([aria-pressed=true]):hover{background:rgba(255,255,255,.16)}}
 @media(max-width:1180px){#acts button{flex-basis:96px;padding:0 6px}}
-@media(max-width:1020px){#acts{min-height:97px;align-content:flex-end}#acts button{flex:0 1 calc(16.66% - 8px);padding:0}#dock{gap:10px}#tabs button{min-width:0;padding:0 13px}#utils button{padding:0 13px}#dock button{font-size:16px}}
+@media(min-width:1021px){#acts{display:grid;grid-template-columns:repeat(var(--n,10),minmax(0,1fr));justify-content:center}#acts button{max-width:none;padding:0 4px}}
+@media(max-width:1020px) and (min-width:701px){#acts button{min-height:40px!important}}
+@media(max-width:1020px){#acts{min-height:97px;align-content:flex-end}#acts button{flex:0 1 calc(14.28% - 8px);padding:0}#dock{gap:10px}#tabs button{min-width:0;padding:0 13px}#utils button{padding:0 13px}#dock button{font-size:16px}}
 @media(max-width:700px){#dock{grid-template:"tabs" auto "acts" auto "utils" auto/minmax(0,1fr);gap:9px;padding:8px 10px 12px;justify-content:stretch}#tabs,#utils{justify-self:stretch}#tabs button{padding:0 4px}#utils button{flex:1;padding:0 6px}#acts{min-height:0;display:grid;grid-template-rows:44px 44px;grid-auto-flow:column;grid-auto-columns:104px;justify-content:start;gap:8px 7px;margin:0 -10px;padding:0 10px 5px;overflow-x:auto;scrollbar-width:none;pointer-events:auto;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}#acts::-webkit-scrollbar{display:none}#acts.end{-webkit-mask:none;mask:none}#acts button{padding:0}h1{font-size:22px}#hint{font-size:14px}header{flex-direction:column;gap:9px;padding:12px 12px}#tools{order:-1;width:100%}#tools button{flex:1;padding:0}}
 @media(max-height:460px){#hint{display:none}}
 /* on a wide screen the hint stands between the tabs and the buttons, clear of the cards */
-@media(min-width:1021px){#hint{position:fixed;left:calc(50% + 38px);bottom:97px;margin:0;transform:translate(-50%,50%);width:max-content;max-width:calc(min(100vw,1308px) - 730px);text-align:center;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.7)}}
-@media(min-width:1021px){#play{position:fixed;left:50%;transform:translateX(-50%);bottom:74px;margin:0;flex-wrap:nowrap}}
+@media(min-width:1021px){#hint{position:fixed;left:calc(50% + 38px);bottom:calc(97px + var(--more,0px));margin:0;transform:translate(-50%,50%);width:max-content;max-width:calc(min(100vw,1308px) - 730px);text-align:center;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.7)}}
+@media(min-width:1021px){#play{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + var(--more,0px));margin:0;flex-wrap:nowrap}}
 @media(max-width:700px){#play{width:calc(100vw - 32px)}}
 #lens{position:fixed;left:0;right:0;bottom:0;padding:14px 16px 18px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;pointer-events:none;text-shadow:0 1px 3px #000;background:linear-gradient(transparent,rgba(0,0,0,.72) 45%)}
 #lens p{flex:1 0 100%;margin:0 0 4px;text-align:center;font-size:18px}
