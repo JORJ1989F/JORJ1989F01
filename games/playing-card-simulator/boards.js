@@ -24,30 +24,30 @@ const BOARDS = [
   ['Emerald velvet', 'Felt', 'felt', '#07563c #d8b46a #03291c #ffffff', [0, 1, 0, 0], M_BRASS],
   ['Midnight velvet', 'Felt', 'felt', '#141c4e #b9c2e8 #090d2a #ffffff', [0, 1, 0, 0], P_NAVY],
 
-  ['Walnut slab', 'Wood', 'wood', '#4a2b17 #7d5130 #000000 #000000', [0, .34, .5, 1], EDGE],
-  ['Black walnut planks', 'Wood', 'wood', '#33200f #6a4527 #000000 #000000', [13, .42, .4, 2], W_WALNUT],
-  ['Golden oak', 'Wood', 'wood', '#a06a2e #d2a262 #000000 #000000', [14, .5, .4, 3], W_OAK],
-  ['Smoked oak', 'Wood', 'wood', '#4b3826 #7e6446 #000000 #000000', [14, .5, .15, 4], W_WALNUT],
-  ['Mahogany', 'Wood', 'wood', '#561a0d #96401f #000000 #000000', [0, .28, .9, 5], W_CHERRY],
-  ['American cherry', 'Wood', 'wood', '#8a4520 #bf7843 #000000 #000000', [16, .3, .6, 6], W_CHERRY],
-  ['Birdseye maple', 'Wood', 'wood', '#cfa46c #ecd0a0 #7c5428 #000000', [0, .22, .7, 7], W_ASH],
+  ['Walnut slab', 'Wood', 'wood', '#3a2013 #7a5034 #000000 #000000', [0, .34, .5, 1], EDGE, 'veneer'],
+  ['Black walnut planks', 'Wood', 'wood', '#2a190e #664329 #000000 #000000', [13, .42, .4, 2], W_WALNUT, 'veneer'],
+  ['Golden oak', 'Wood', 'wood', '#8d5c2a #cf9a58 #000000 #000000', [0, .5, .45, 3], W_OAK, 'oak'],
+  ['Smoked oak', 'Wood', 'wood', '#3a2a1b #7b6041 #000000 #000000', [14, .5, .2, 4], W_WALNUT, 'oak'],
+  ['Mahogany', 'Wood', 'wood', '#3b150d #85402a #000000 #000000', [0, .28, .8, 5], W_CHERRY, 'veneer'],
+  ['American cherry', 'Wood', 'wood', '#7c3c1c #bb7441 #000000 #000000', [16, .3, .6, 6], W_CHERRY, 'ash'],
+  ['Birdseye maple', 'Wood', 'wood', '#c99c62 #ecd0a0 #8c6434 #000000', [0, .22, .7, 7], W_ASH, 'ash'],
   ['Macassar ebony', 'Wood', 'wood', '#17100c #6b4a32 #000000 #000000', [0, .95, .9, 8], W_EBONY],
-  ['Zebrawood', 'Wood', 'wood', '#4b2c14 #d3a566 #000000 #000000', [0, 1.25, .5, 9], W_WALNUT],
-  ['Teak deck', 'Wood', 'wood', '#9a6230 #c48d52 #17120d #000000', [7, .5, .1, 10], M_BRASS],
-  ['Rosewood', 'Wood', 'wood', '#2e0f0b #7c3626 #000000 #000000', [0, .6, .95, 11], W_EBONY],
-  ['Reclaimed barn wood', 'Wood', 'wood', '#6e6459 #a3988a #3b332b #000000', [15, .6, 0, 12], W_ASH],
-  ['Whitewashed pine', 'Wood', 'wood', '#c9bda8 #eee7da #a08a6a #000000', [14, .3, 0, 13], W_ASH],
-  ['Cedar', 'Wood', 'wood', '#9a4f2c #cf8a5c #000000 #000000', [12, .36, .2, 14], W_CHERRY],
-  ['Ash grey boards', 'Wood', 'wood', '#85817a #b9b5ac #000000 #000000', [18, .55, .25, 15], M_STEEL],
+  ['Zebrawood', 'Wood', 'wood', '#5a3718 #cfa066 #000000 #000000', [0, 1.25, .5, 9], W_WALNUT, 'ash'],
+  ['Teak deck', 'Wood', 'wood', '#85512a #c18a52 #17120d #000000', [7, .5, .1, 10], M_BRASS, 'veneer'],
+  ['Rosewood', 'Wood', 'wood', '#260d09 #74352a #000000 #000000', [0, .6, .9, 11], W_EBONY, 'veneer'],
+  ['Reclaimed barn wood', 'Wood', 'wood', '#1a1511 #a89a88 #3b332b #000000', [0, .6, 0, 21], W_ASH, 'barn'],
+  ['Whitewashed pine', 'Wood', 'wood', '#c0b39d #efe8dc #a08a6a #000000', [14, .3, 0, 13], W_ASH, 'pale'],
+  ['Cedar', 'Wood', 'wood', '#8a4324 #cc8757 #000000 #000000', [12, .36, .25, 14], W_CHERRY, 'oak'],
+  ['Ash grey boards', 'Wood', 'wood', '#767269 #bdb9af #000000 #000000', [18, .55, .25, 15], M_STEEL, 'pale'],
   ['Charred timber', 'Wood', 'wood', '#0d0c0c #2f2c2b #000000 #000000', [13, .7, .2, 16], M_BLACK],
 
-  ['Oak herringbone', 'Parquet', 'parquet', '#9a6a34 #cfa066 #6b4520 #000000', [0, 5, .5, 1], W_OAK],
-  ['Walnut herringbone', 'Parquet', 'parquet', '#3a2212 #74492a #1d1008 #000000', [0, 5, .7, 2], W_WALNUT],
-  ['Basket weave', 'Parquet', 'parquet', '#8a5428 #c08a50 #4a2a12 #000000', [1, 12, .5, 3], W_CHERRY],
-  ['Butcher block', 'Parquet', 'parquet', '#b07c42 #dcb37a #6b4520 #000000', [2, 4.4, .35, 4], EDGE],
+  ['Oak herringbone', 'Parquet', 'parquet', '#8a5c2b #cf9f64 #6b4520 #000000', [0, 5, .5, 1], W_OAK, 'ash'],
+  ['Walnut herringbone', 'Parquet', 'parquet', '#301b0e #70472a #1d1008 #000000', [0, 5, .7, 2], W_WALNUT, 'veneer'],
+  ['Basket weave', 'Parquet', 'parquet', '#7c4922 #bd864d #4a2a12 #000000', [1, 12, .5, 3], W_CHERRY, 'ash'],
+  ['Butcher block', 'Parquet', 'parquet', '#a8753d #dcb37a #6b4520 #000000', [2, 4.4, .35, 4], EDGE, 'oak'],
   ['End grain', 'Parquet', 'parquet', '#8d5a2c #cb9a5e #4a2c14 #000000', [5, 5.5, .35, 5], EDGE],
-  ['Chessboard', 'Parquet', 'parquet', '#3a2012 #6a3f22 #d9b27a #f0d4a4', [3, 7, .9, 6], W_WALNUT],
-  ['Inlaid diamonds', 'Parquet', 'parquet', '#6a3218 #a55a30 #2a160c #d8b070', [4, 12, .9, 7], W_EBONY],
+  ['Chessboard', 'Parquet', 'parquet', '#341b0f #6a3f22 #d4ac72 #f0d4a4', [3, 7, .9, 6], W_WALNUT, 'ash'],
+  ['Inlaid diamonds', 'Parquet', 'parquet', '#5f2c15 #a2572e #2a160c #d8b070', [4, 12, .9, 7], W_EBONY, 'veneer'],
 
   ['Carrara', 'Marble', 'marble', '#f1f1ef #dcdfe1 #8b9196 #8b9196', [.045, 5, .75, 1], EDGE],
   ['Calacatta gold', 'Marble', 'marble', '#f5f2ec #e6e0d4 #8a8c8e #b98a3c', [.04, 4, .7, 2], M_BRASS],
@@ -69,7 +69,7 @@ const BOARDS = [
   ['Venetian terrazzo', 'Stone', 'terrazzo', '#e9e2d6 #b5533c #3f5d55 #d8a24a', [.62, 0, 0, 1], EDGE],
   ['Midnight terrazzo', 'Stone', 'terrazzo', '#23262b #d9d4c8 #b98a4a #6f8a96', [.7, 0, 0, 2], M_BRASS],
   ['Slate', 'Stone', 'stone', '#2b3136 #454d53 #5d666c #1b2023', [0, 0, 0, 1], W_WALNUT],
-  ['Poured concrete', 'Stone', 'stone', '#8c8c88 #a9a9a4 #6d6d69 #c4c4bf', [1, 0, 0, 2], M_STEEL],
+  ['Poured concrete', 'Stone', 'stone', '#7c7c78 #b1b1ab #6d6d69 #c4c4bf', [1, 0, 0, 2], M_STEEL, 'concrete'],
   ['Sandstone', 'Stone', 'stone', '#c29a66 #dcbc8c #9a6f42 #ecd6ae', [2, 0, 0, 3], W_OAK],
   ['Travertine', 'Stone', 'stone', '#d3c2a2 #e6dac0 #a8926c #f2ead8', [3, 0, 0, 4], M_BRASS],
   ['Zen sand garden', 'Stone', 'sand', '#d9cdb4 #efe6d2 #55524c #b8aa8c', [0, 0, 0, 5], W_ASH],
@@ -108,8 +108,8 @@ const BOARDS = [
   ['Emerald subway', 'Tile', 'tile', '#0f5a41 #17795a #d8d2c2 #083626', [4, 5, 0, 5], M_BRASS],
   ['Penny rounds', 'Tile', 'tile', '#1b2a4a #32507e #d9d6cc #0e1830', [5, 2.2, 0, 6], M_STEEL],
 
-  ['Blue river table', 'Resin', 'river', '#5a3319 #a8713f #0c4f8c #4fc3e8', [0, 0, 0, 1], EDGE],
-  ['Emerald river table', 'Resin', 'river', '#3d2414 #80522f #05513c #4fd6a0', [0, 0, 0, 2], EDGE],
+  ['Blue river table', 'Resin', 'river', '#4c2a14 #a56d3c #0c4f8c #4fc3e8', [0, 0, 0, 1], EDGE, 'oak'],
+  ['Emerald river table', 'Resin', 'river', '#342011 #7e502d #05513c #4fd6a0', [0, 0, 0, 2], EDGE, 'veneer'],
   ['Mother of pearl', 'Resin', 'resin', '#e9e4ea #c8e4e4 #f0cfdc #d4d0f0', [0, 0, 0, 3], M_BRASS],
   ['Deep space', 'Resin', 'resin', '#07060f #3a1c6c #1b5a9c #f2a8d8', [1, 0, 0, 4], M_BLACK],
   ['Blue agate', 'Resin', 'resin', '#0f3e7c #7fb6de #f3f6f8 #0a1f46', [2, 0, 0, 5], M_BRASS],
@@ -125,10 +125,10 @@ const BOARDS = [
   ['Vegas Gold', 'PlaySomething', 'felt', '#9a7020 #c4963a #5c3f0a #ffffff', [1, 0, 0, 0], M_BRASS],
   ['Purple Haze', 'PlaySomething', 'felt', '#6a35ac #b48ae0 #3a1873 #ffffff', [0, 1, 0, 0], P_BLACK],
   ['Ocean Teal', 'PlaySomething', 'felt', '#15868c #1d9aa0 #0b5560 #ffffff', [2, 0, 0, 0], P_CREAM],
-  ['Wood Grain', 'PlaySomething', 'wood', '#6e451c #a8743a #000000 #000000', [12, .5, .55, 17], W_WALNUT],
+  ['Wood Grain', 'PlaySomething', 'wood', '#5f3a17 #a87440 #000000 #000000', [12, .5, .55, 17], W_WALNUT, 'oak'],
   ['Neon Grid', 'PlaySomething', 'felt', '#0c1338 #25d8f0 #060a22 #ffffff', [5, 0, 0, 0], M_BLACK],
   ['Sunset Lounge', 'PlaySomething', 'felt', '#e8733c #a83358 #34143f #ffffff', [6, 0, 0, 0], P_BLACK]
-].map(([n, g, f, c, a, fr], id) => ({ id, n, g, f, c: c.split(' '), a, fr: fr.split(' ') }));
+].map(([n, g, f, c, a, fr, ph], id) => ({ id, n, g, f, c: c.split(' '), a, fr: fr.split(' '), ph: ph || (f === 'leather' && a[1] < 4 ? 'leather' : null) }));
 
 /* how each family takes light: coat = lacquer, refl = mirror strength, sheen = cloth nap, metal */
 const FINISH = {
@@ -139,6 +139,7 @@ const finishOf = b => { const f = FINISH[b.f]; return Object.assign({ coat: 0, r
 
 const GLSL_BASE = `precision highp float;
 uniform vec3 c1,c2,c3,c4;uniform vec4 a,tb;uniform float px;uniform vec4 reg;varying vec2 vU;
+uniform sampler2D tC,tN;uniform vec4 pm,pa;vec2 gN=vec2(0.);
 float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 vec2 h2(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.xx+q.yz)*q.zy);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+1.),f.x),f.y);}
@@ -148,8 +149,17 @@ vec4 vo(vec2 p){vec2 n=floor(p),f=fract(p);float d1=9.,d2=9.;vec2 id=vec2(0);for
 float ss(float a,float b,float x){return smoothstep(a,b,x);}
 float ln(float d,float w){return 1.-smoothstep(w,w+px*1.6,abs(d));}
 float rr(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+/* a photographed surface. pm: used at all, centimetres and pixels of a tile, strength of its slopes; pa: its mean colour and contrast */
+float lodP(){return max(0.,log2(px*pm.z/pm.y)-.4);}
+vec3 tx(vec2 u){return textureLod(tC,u,lodP()).rgb;}
+vec2 tn(vec2 u){return textureLod(tN,u,lodP()).rg*2.-1.;}
+/* two pieces of it blend slowly into each other, so that no repeat shows. Gives the colour over its mean */
+vec3 pho(vec2 p,float s){vec2 o=vec2(h1(vec2(s*7.1,3.7)),h1(vec2(s*5.3,9.1)))*9.,u=p/pm.y+o,v=vec2(.37-u.x*.93,u.y*.93+.31);float m=ss(.4,.6,fb(p*vec2(.04,.07)+s*3.+5.));if(pm.w>0.)gN+=mix(tn(u),tn(v)*vec2(-1.,1.),m)*pm.w;return mix(tx(u),tx(v),m)/pa.rgb;}
 /* timber: growth rings bent by slow noise, fine fibres, open pores; grain runs along x */
-vec3 timber(vec2 p,float s,vec3 A,vec3 C,float k,out float h){p+=vec2(s*37.3,s*91.7);float w=fb(p*vec2(.03,.11))*7.+fb(p*vec2(.1,.7))*.8,q=(p.y*.55+w)*k*1.7,f=fract(q),rg=ss(0.,.74,f)*(1.-ss(.88,1.,f));
+vec3 timber(vec2 p,float s,vec3 A,vec3 C,float k,out float h){
+ if(pm.x>.5){vec3 q=pho(p,s);float l=dot(q,vec3(.3,.5,.2)),fi=ns(p*vec2(1.1,38.)+s)*.5+ns(p*vec2(2.6,97.))*.5,po=ss(.68,.93,ns(p*vec2(1.3,46.)+7.))*ss(.35,.75,ns(p*vec2(.5,9.)+s));
+  float x=(l-1.)*pa.a+(fi-.5)*.42+(fb(p*vec2(.03,.17)+s*11.)-.5)*.75;vec3 c=mix(A,C,clamp(.5+.5*x,0.,1.))*mix(vec3(1.),q/max(l,.05),.5);c*=1.-.13*po;h=-.0012*po+.0012*fi;return c;}
+ p+=vec2(s*37.3,s*91.7);float w=fb(p*vec2(.03,.11))*7.+fb(p*vec2(.1,.7))*.8,q=(p.y*.55+w)*k*1.7,f=fract(q),rg=ss(0.,.74,f)*(1.-ss(.88,1.,f));
  float fi=ns(p*vec2(.9,31.))*.5+ns(p*vec2(2.1,83.))*.5,po=ss(.66,.92,ns(p*vec2(1.2,42.)+7.))*ss(.35,.75,ns(p*vec2(.45,8.)));
  vec3 c=mix(C,A,rg*.72+.28*fb(p*vec2(.05,.6)));c*=.82+.34*fi;c*=1.-.5*po;c*=.84+.32*fb(p*vec2(.06,.14)+3.);h=-.012*po+.004*fi;return c;}
 `;
@@ -159,7 +169,7 @@ const GLSL_SURF = {
    if(a.y>.5){float nap=fb(p*vec2(.07,.12)+fb(p*.09)*2.);c*=mix(.5,1.55,ss(.32,.68,nap));h+=.05*nap;r=.9;}
    if(a.x>.5&&a.x<1.5){vec2 g=p/vec2(9.,12.);g.x+=.5*mod(floor(g.y),2.);vec2 f=fract(g)-.5;f.y*=1.33;float t=atan(f.x,f.y),l=length(f);float m=ss(.02,-.01,l-(.2+.11*cos(4.*t)+.05*cos(8.*t)));m*=1.-ss(.012,-.006,abs(l-.14-.05*cos(4.*t))-.012);m+=ss(.02,-.01,abs(l-.47-.03*cos(6.*t))-.014);m+=ss(.01,-.01,l-.055);c=mix(c,c2*(.6+.8*fi),clamp(m,0.,1.)*.75);}
    if(a.x>1.5&&a.x<2.5){vec2 g=rt(.7854)*p/3.1;vec2 f=abs(fract(g)-.5);float e=min(.5-f.x,.5-f.y);c=mix(c,c2*(.6+.8*fi),.55*ss(.05,.02,e));vec2 q=(fract(g)-.5)*rt(-.7854)*4.4;float pk=mod(floor(g.x)+floor(g.y),2.);float d=pk<.5?abs(q.x)*1.35+abs(q.y)-.9:length(vec2(q.x,q.y+.12)-vec2(0.,sqrt(abs(q.x))*.62))-.66;c=mix(c,c2*(.6+.8*fi),.6*ss(.06,-.04,d));}
-   if(a.x>2.5&&a.x<3.5){float d=rr(p-tb.xy,tb.zw-2.3,10.);float m=max(ln(d,.13),ln(d+.75,.045));c=mix(c,c2*(.55+.75*fi),m*.8);}
+   if(a.x>2.5&&a.x<3.5){float d=rr(p-tb.xy,tb.zw-(a.z>0.?a.z:2.3),a.w>0.?a.w:10.);float m=max(ln(d,.13),ln(d+.75,.045));c=mix(c,c2*(.55+.75*fi),m*.8);}
    if(a.x>4.5&&a.x<5.5){vec2 f=fract(p/3.6);f=min(f,1.-f)*3.6;float d=min(f.x,f.y),e=exp(-d*d*130.);c=mix(c,c2*1.15,clamp(e,0.,1.));c+=c2*(.22*exp(-d*3.2));}
    if(a.x>5.5){vec2 q=(p-tb.xy)/tb.zw;float d=length((q-vec2(0.,-.35))*vec2(.8,1.));vec3 k=mix(mix(c1,c2,ss(.05,.8,d)),c3,ss(.55,1.45,d));c=k*(.62+.72*fi)*(.95+.1*pil);}
    if(a.x>3.5&&a.x<4.5){float q=abs(fract(p.x/5.2)-.5);c=mix(c,c2*(.5+1.*fi),ss(.24,.25,q));c=mix(c,c2*1.35*(.6+.8*fi),ln((q-.25)*5.2,.05)*.6);}`,
@@ -168,7 +178,7 @@ const GLSL_SURF = {
    if(a.w>6.5&&a.w<7.5){vec4 v=vo(p*vec2(.55,.9));float e=ss(.2,.02,v.x)*step(.45,v.z);c=mix(c,c3,e*.65);c*=1.+.12*ss(.34,.2,v.x)*step(.45,v.z);}
    if(a.w>11.5&&a.w<12.5){c=mix(c,c3,ss(.52,.75,fb(p*vec2(.12,1.9)))*.7);h-=.05*ss(.55,.8,fb(p*vec2(.1,2.4)));vec4 v=vo(p*.045+3.);float k=v.x/.045;c=mix(c,c3*.4,ss(1.5,.6,k)*step(.6,v.z));}
    if(a.w>12.5&&a.w<13.5)c=mix(c,c3*c,ss(.55,.8,fb(p*vec2(.08,1.6)))*.5);
-   if(a.w>15.5){vec2 q=p*vec2(.42,.55);vec4 v=vo(q);float k=ss(0.,.07,v.y-v.x);c*=.35+.65*k;c+=vec3(.05)*ns(p*3.)*k;h-=.1*(1.-k);}
+   if(a.w>15.5&&a.w<16.5){vec2 q=p*vec2(.42,.55);vec4 v=vo(q);float k=ss(0.,.07,v.y-v.x);c*=.35+.65*k;c+=vec3(.05)*ns(p*3.)*k;h-=.1*(1.-k);}
    vec3 gc=a.w>9.5&&a.w<10.5?c3:c*.16;c=mix(c,gc,gap);h-=.12*gap+.03*bw;r=mix(.62,.3,a.z)+.1*ns(p*3.);r=mix(r,.95,gap);`,
   parquet: `float w=a.y,g=0.;vec2 q=p;float id=0.,t=0.;
    if(a.x<.5){float L=5.;vec2 u=rt(.7854)*p/w;vec2 i=floor(u);float k=mod(i.x-i.y,L*2.);if(k<0.)k+=L*2.;vec2 st;if(k<L){st=vec2(i.x-k,i.y);q=vec2(u.x-st.x,u.y-st.y);t=0.;}else{float m=k-L;st=vec2(i.x,i.y-(L-1.-m));q=vec2(u.y-st.y,u.x-st.x);t=1.;}id=h1(st+t*31.);vec2 e=min(q,vec2(L,1.)-q)*w;g=ss(.07,.02,min(e.x,e.y));q*=w;}
@@ -188,11 +198,13 @@ const GLSL_SURF = {
   terrazzo: `c=c1*(.93+.1*ns(p*14.)+.05*fb(p*.3));for(int i=0;i<3;i++){float s=a.x*(1.+float(i)*1.25);vec2 q=p*s+float(i)*19.;q+=.25*vec2(ns(q*2.),ns(q*2.+5.));vec4 v=vo(q);float d=v.y-v.x-(.16+.1*v.w);if(v.z>.38&&d>0.){vec3 k=v.w<.3?c2:v.w<.55?c3:v.w<.78?c4:mix(c1,vec3(1.),.5)*.9;c=mix(c,k*(.8+.3*fb(p*2.+v.z*9.)),ss(0.,.03,d));}}h=0.;r=.24;`,
   stone: `float f=fb(p*.14),g=fb(p*1.1);h=0.;
    if(a.x<.5){float l=fb(p*vec2(.07,.05)+fb(p*.1)*2.5)*9.,s=fract(l);h=.18*(floor(l)+ss(.0,.14,s))+.05*g+.02*ns(p*9.);c=mix(c1,c2,fract(floor(l)*.37));c=mix(c,c3,ss(.5,.9,g)*.5);c*=.75+.45*ns(p*vec2(3.,11.))*ns(p*17.)+.2*ss(0.,.1,s);c=mix(c,c4,ss(.1,.0,s)*.6);r=.78;}
+   else if(a.x<1.5&&pm.x>.5){vec3 q=pho(p,a.w);float l=dot(q,vec3(.3,.5,.2));c=mix(c1,c2,clamp(.5+.5*(l-1.)*pa.a+.6*(f-.5),0.,1.));c=mix(c,c3,ss(.5,.75,fb(p*.06+5.))*.35);c*=.95+.1*ns(p*24.);r=.7-.12*f;}
    else if(a.x<1.5){c=mix(c1,c2,f*1.1);c=mix(c,c3,ss(.5,.75,fb(p*.06+5.))*.6);c*=.93+.13*ns(p*20.)*g*2.;vec4 v=vo(p*1.3);float pit=ss(.13,.05,v.x)*step(.86,v.z);c*=1.-.55*pit;h=.02*g-.1*pit;float cr=ln(p.y-7.+fb(vec2(p.x*.3,1.))*1.2,.02);c*=1.-.35*cr;h-=.05*cr;r=.72-.15*f;}
    else if(a.x<2.5){float b=p.y*.35+fb(p*vec2(.03,.1))*6.;c=mix(c1,c2,ss(.2,.8,fb(vec2(b,p.x*.01)*2.)));c=mix(c,c3,ss(.55,.9,ns(vec2(b*3.,1.)))*.6);c*=.78+.4*ns(p*24.);h=.03*ns(p*16.)+.03*ns(vec2(b*3.,1.));r=.9;}
    else{float b=p.y*.4+fb(p*vec2(.02,.12))*5.;c=mix(c1,c2,ns(vec2(b*1.4,0.)));c=mix(c,c4,ss(.6,.9,ns(vec2(b*3.1,4.)))*.7);float pit=ss(.6,.75,fb(vec2(p.x*.5,b*5.)))*ss(.5,.8,ns(vec2(b*2.,9.)));c=mix(c,c3*.75,pit);h=-.1*pit;c*=.94+.1*ns(p*15.);r=mix(.28,.9,pit);}`,
   sand: `vec2 s1=vec2(-19.,-9.),s2=vec2(18.,10.5);float d1=length((p-s1)*vec2(.8,1.))-3.2+fb(p*.5)*.8,d2=length((p-s2)*vec2(1.,.85))-2.4+fb(p*.6+4.)*.7;float d=min(d1,d2);float u=d<7.?d:p.y+2.*sin(p.x*.05);h=.11*sin(u*5.2)*ss(-.1,.3,d);float gr=ns(p*26.)*.6+ns(p*52.)*.4;c=mix(c1,c2,.5+.5*sin(u*5.2+.9))*(.72+.5*gr);c=mix(c,c4,ss(.8,1.,h1(floor(p*38.)))*.5);if(d<0.){c=mix(c3,c3*1.7,fb(p*1.6))*(.8+.4*ns(p*9.));h=.6*sqrt(-d)+.06*fb(p*2.);}c*=.45+.55*ss(0.,.7,abs(d));r=.95;`,
-  leather: `float al=step(3.5,a.y);vec2 q=p*a.x+.35*vec2(ns(p*a.x),ns(p*a.x+9.));vec4 v=vo(q);float e=ss(.0,al>.5?.16:.3,v.y-v.x);h=(al>.5?.09:.014)*e+.004*ns(p*22.);c=mix(c3,mix(c1,c2,.2*v.z+.5*fb(p*.35)),(al>.5?.35:.62)+(al>.5?.65:.38)*e);c*=.86+.26*fb(p*.9);float cr=ss(.03,.0,abs(fb(p*.22)-.5))*.5;c*=1.-.3*cr;h-=.03*cr;r=.42+.18*(1.-e);
+  leather: `float al=step(3.5,a.y);if(pm.x>.5&&al<.5){vec3 q=pho(p,a.w);float l=dot(q,vec3(.3,.5,.2));c=mix(c1,c2,clamp(.42+.5*(l-1.)*pa.a+.5*(fb(p*.3)-.5),0.,1.))*mix(vec3(1.),clamp(q/max(l,.05),.7,1.4),.35);float cr=ss(.03,.0,abs(fb(p*.2)-.5))*.4*a.z;c*=1.-.3*cr;h=-.02*cr;r=.5-.1*clamp(l-1.,-.6,.6);}else{
+   vec2 q=p*a.x+.35*vec2(ns(p*a.x),ns(p*a.x+9.));vec4 v=vo(q);float e=ss(.0,al>.5?.16:.3,v.y-v.x);h=(al>.5?.09:.014)*e+.004*ns(p*22.);c=mix(c3,mix(c1,c2,.2*v.z+.5*fb(p*.35)),(al>.5?.35:.62)+(al>.5?.65:.38)*e);c*=.86+.26*fb(p*.9);float cr=ss(.03,.0,abs(fb(p*.22)-.5))*.5;c*=1.-.3*cr;h-=.03*cr;r=.42+.18*(1.-e);}
    if(al>.5){vec4 z=vo(p*5.);c*=.85+.3*ss(0.,.3,z.y-z.x);}
    if(a.y>.5&&a.y<1.5){vec2 u=rt(.7854)*(p/vec2(7.,9.));vec2 f=abs(fract(u)-.5);float b=length(.5-f),dm=clamp(cos(f.x*3.1416)*cos(f.y*3.1416),0.,1.);float pf=pow(dm,.36),an=atan(.5-f.y,.5-f.x);float pl=sin(an*22.+fb(p*.7)*5.)*ss(.42,.1,b)*ss(.06,.14,b);h+=1.35*pf+.035*pl;c*=.42+.66*pf;c*=1.+.07*pl;float bt=ss(.1,.085,b);h+=.5*bt*(1.-b*6.);c=mix(c,mix(c1,c2,.6),bt);}
    if(a.y>1.5&&a.y<2.5){float d=rr(p-tb.xy,tb.zw-3.4,7.);vec2 k=vec2(atan(p.y-tb.y,p.x-tb.x)*40.,d);float o=ss(.32,.2,abs(abs(fract(k.x*.5)-.5)*1.6+abs(d+1.1)*.9-.45)-.1)*step(-2.,d)*step(d,-.2);float m=max(max(ln(d,.09),ln(d+2.2,.09)),o);c=mix(c,c4,m*.9);r=mix(r,.3,m);}
@@ -238,3 +250,14 @@ const GLSL_SURF = {
    else if(a.x<1.5){float w=a.y;float i=floor(p.y/w);float o=h1(vec2(i,2.))*40.;float f=fract(p.y/w)-.5;float s=mod(p.x+o,24.+8.*h1(vec2(i,5.)));float fi=ns(vec2(p.x*.5,p.y*34.))*.6+ns(vec2(p.x*1.4,p.y*80.))*.4;c=mix(c1,c2,.35*h1(vec2(i,1.))+.65*fi);float nd=ss(.55,.0,abs(s-3.));c=mix(c,c3,nd*.6);c=mix(c,c4,ss(.16,.0,abs(s-3.7))*.6);float e=ss(.5,.47,abs(f));c*=.35+.65*e;h=.05*sqrt(max(0.,1.-3.6*f*f))+.05*nd*e;r=.42;}
    else{float mw=36.;float mx=mod(p.x+18.,mw);float b=ss(1.9,1.85,min(mx,mw-mx));float y=p.y*4.6;float f=fract(y)-.5;float st=ns(vec2(p.x*1.1+floor(y)*3.7,floor(y)));float tk=ss(.1,.0,abs(fract(p.x*.55+.25*mod(floor(y),2.))-.5))*.5;c=mix(c1,c2,st)*(.62+.45*sqrt(max(0.,1.-3.4*f*f)))*(.85+.25*ns(p*vec2(3.,40.)));c*=1.-.3*tk;h=.03*sqrt(max(0.,1.-3.4*f*f));if(b>.5){vec2 u=p*9.;float k=mod(floor(u.x)+floor(u.y),2.);c=c3*(.7+.45*k);vec2 g=fract(vec2(mx<5.?mx:mx-mw,p.y)/vec2(3.8,3.8)+.5)-.5;float dd=abs(abs(g.x)+abs(g.y)-.3);c=mix(c,c4*.7,ss(.05,.03,dd)*.8);h=.06+.01*k;}r=.85;}`
 };
+
+/* every game has a table that suits it; the player can choose another one for each game */
+const HOUSE = (() => {
+  const T = {
+    klondike: 'Casino green', golf: 'Golden oak', freecell: 'Card room blue', acesup: 'Mahogany', spider: 'Burgundy lounge', yukon: 'Reclaimed barn wood', thieves: 'Charcoal', scorpion: 'Black leather', bakers: 'Butcher block', canfield: 'Green damask', eightoff: 'Teal tournament', castle: 'Poured concrete', calc: 'Green writing desk', simon: 'Natural linen',
+    gin: 'Walnut slab', oldmaid: 'Golden oak', gofish: 'Whitewashed pine', war: 'Charcoal', colorrush: 'Ash grey boards', crazy8: 'Card room blue', snap: 'Golden oak', memory: 'Natural linen', hilo: 'Burgundy lounge', accordion: 'American cherry', pyramid: 'Smoked oak', tripeaks: 'Walnut herringbone', clock: 'Mahogany', hearts: 'Casino green', cheat: 'Cognac leather', thirty1: 'Speed cloth', beggar: 'Reclaimed barn wood', slapjack: 'Red speed cloth', sevens: 'Royal purple',
+    blackjack: 'Casino green', slots: 'Crimson velvet', holdem: 'Casino green', omaha: 'Card room blue', draw: 'Burgundy lounge', stud: 'Charcoal', vpoker: 'Black velvet', baccarat: 'Casino green', tcpoker: 'Burgundy lounge', caribbean: 'Teal tournament', letitride: 'Royal purple', casinowar: 'Red speed cloth', reddog: 'Burgundy lounge', deuces: 'Midnight velvet', roulette: 'Casino green', bigsix: 'Card room blue', keno: 'Charcoal', bingo: 'Golden oak', scratch: 'Poured concrete', mcard: 'Natural linen', mhilo: 'Burgundy lounge',
+    yacht: 'Golden oak', farkle: 'Walnut slab', pig: 'Butcher block', shutbox: 'Smoked oak', liars: 'Reclaimed barn wood', scc: 'Walnut slab', pokerd: 'Casino green', bunco: 'Cognac leather', beetle: 'Golden oak', mexico: 'Burgundy lounge', lcr: 'Card room blue', skunk: 'Casino green', golfd: 'Smoked oak', qwixx: 'Golden oak', ludo: 'Walnut slab', threes: 'Charcoal', chicago: 'Mahogany', dwar: 'Smoked oak', ceelo: 'Burgundy lounge', dmerge: 'Walnut slab', tenzi: 'Golden oak', knuckle: 'Reclaimed barn wood', dbingo: 'Casino green', dice21: 'Card room blue', fifteens: 'American cherry', craps: 'Casino green', sicbo: 'Burgundy lounge',
+    snakes: 'Golden oak', tycoon: 'Mahogany', ttt: 'Golden oak', uttt: 'Ash grey boards', c4: 'Golden oak', reversi: 'Walnut slab', gomoku: 'Smoked oak', dots: 'Walnut slab', mancala: 'Natural linen', morris: 'Golden oak', hex: 'Mahogany', break: 'Green writing desk', fox: 'Golden oak', nim: 'Smoked oak', konane: 'Reclaimed barn wood', pentago: 'Golden oak', chess: 'Mahogany', checkers: 'Golden oak', chinese: 'Walnut slab'
+  }, o = {}; for (const k in T) { const b = BOARDS.find(b => b.n === T[k]); if (b) o[k] = b.id; else console.warn('no table', T[k]); } return o;
+})();

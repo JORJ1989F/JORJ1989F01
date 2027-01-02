@@ -4,7 +4,7 @@
 function setPieces(E, H) {
   const { canvas, tex, seeded, mesh, font, fit, slab, finish, TH, now, lerp, scribe, toolsSync, marksSync, toolsTick } = H, T3 = E.THREE, PI = Math.PI, V = (x, y, z) => new T3.Vector3(x, y, z);
   const FELT = ['#6b1420', '#17315c', '#1d5a38', '#24272d', '#4b2a66'], BEAD = [0xb5101f, 0x1b4ba6, 0xe2a518, 0x1a7d3c], lathe = (l, n = 40) => new T3.LatheGeometry(l.map(p => new T3.Vector2(...p)), n), dispose = [];
-  const grain = (c, x, y, w, h, a, b, R, n) => { const g = c.createLinearGradient(0, y, 0, y + h); for (let i = 0; i <= 14; i++) g.addColorStop(i / 14, i & 1 ? a : b); c.fillStyle = g; c.fillRect(x, y, w, h); for (let i = 0; i < n; i++) { c.strokeStyle = i % 3 ? 'rgba(40,16,4,.14)' : 'rgba(255,214,160,.13)'; c.lineWidth = .5 + R() * 2; const q = y + R() * h, d = (R() - .5) * 14; c.beginPath(); c.moveTo(x, q); c.bezierCurveTo(x + w * .3, q + d, x + w * .7, q - d, x + w, q + d * .4); c.stroke(); } };
+  const grain = (c, x, y, w, h, a, b, R, n) => { if (photoLib.wood(c, x, y, w, h, a, b, R)) return; const g = c.createLinearGradient(0, y, 0, y + h); for (let i = 0; i <= 14; i++) g.addColorStop(i / 14, i & 1 ? a : b); c.fillStyle = g; c.fillRect(x, y, w, h); for (let i = 0; i < n; i++) { c.strokeStyle = i % 3 ? 'rgba(40,16,4,.14)' : 'rgba(255,214,160,.13)'; c.lineWidth = .5 + R() * 2; const q = y + R() * h, d = (R() - .5) * 14; c.beginPath(); c.moveTo(x, q); c.bezierCurveTo(x + w * .3, q + d, x + w * .7, q - d, x + w, q + d * .4); c.stroke(); } };
   const px = (w, max = 1536) => Math.max(256, Math.min(E.maxTex, Math.round((E.touch ? .66 : 1) * max * Math.min(1, w * 1.15))));
 
   /* ---------- a leather tray: a padded, stitched rim around a cloth floor ---------- */
