@@ -32,7 +32,7 @@ const TR = (() => {
   const friend = (S, a, b) => S.teams && a % 2 === b % 2 || !!(S.g.allies && S.g.allies(S, a, b)), aim = (S, s) => S.g.aim ? S.g.aim(S, s) : 'take', cheap = (S, u) => val(S, u) * 3 + pow(S, u) + (suit(S, u) === S.trump ? 20 : 0), hate = (S, u) => S.g.hate ? S.g.hate(S, u) : pow(S, u);
   /* a quick choice by rule of thumb: used inside the many trial games */
   function quick(S, s) {
-    const l = legal(S, s); if (l.length === 1) return l[0]; if (!S.trick.length && S.g.lead) { const u = S.g.lead(S, s, l); if (u !== undefined) return u; } const duck = aim(S, s) === 'duck', tr = S.trump, left = unseen(S, s);
+    const l = legal(S, s); if (l.length === 1) return l[0]; if (!S.trick.length && S.g.lead) { const u = S.g.lead(S, s, l); if (u !== undefined) return u; } if (S.g.free && S.g.free(S)) return loose(S, s, l); const duck = aim(S, s) === 'duck', tr = S.trump, left = unseen(S, s);
     if (!S.trick.length) { if (duck) return C.least(l, u => pow(S, u) + (S.g.hate ? hate(S, u) : 0) * .2); const win = l.filter(u => suit(S, u) !== tr && boss(S, s, u, left)); if (win.length && (tr < 0 || C.rnd(S) < .75)) return C.best(win, u => val(S, u) * 2 + pow(S, u)); const t = l.filter(u => suit(S, u) === tr); if (t.length > 2 && t.length * 1.4 > S.hands[s].length * .6) return C.best(t, u => pow(S, u)); const by = C.group(l.filter(u => suit(S, u) !== tr), u => suit(S, u)); if (!by.size) return C.least(l, u => cheap(S, u)); let a = null; for (const q of by.values()) if (!a || q.length > a.length) a = q; return C.least(a, u => cheap(S, u)); }
     const w = top(S), win = l.filter(u => beats(S, u, w[1])), lose = l.filter(u => !beats(S, u, w[1])), last = S.trick.length === players(S) - 1, fol = suit(S, l[0]) === led(S);
     if (duck) { if (!fol) return C.best(l, u => hate(S, u)); if (lose.length) return C.best(lose, u => hate(S, u)); return last ? C.best(l, u => pow(S, u)) : C.least(l, u => pow(S, u)); }
@@ -40,6 +40,8 @@ const TR = (() => {
     const pot = C.sum(S.trick.map(t => val(S, t[1]))); if (!win.length) return C.least(l, u => cheap(S, u)); if (last) { const q = C.best(win, u => S.g.val ? val(S, u) * 2 - pow(S, u) * .5 - (suit(S, u) === tr ? 12 : 0) : -cheap(S, u)); return S.g.val && !S.g.beat && pot + val(S, q) < 3 && suit(S, q) === tr && lose.length ? C.least(lose, u => cheap(S, u)) : q; }
     if (pal && !fol) return C.least(lose.length ? lose : l, u => cheap(S, u)); const sure = win.filter(u => boss(S, s, u, left)); if (sure.length) return C.least(sure, u => cheap(S, u)); if (!fol) return pot > 2 || !S.g.val ? C.least(win, u => cheap(S, u)) : C.least(lose.length ? lose : win, u => cheap(S, u)); return S.trick.length >= 2 || !lose.length ? C.best(win, u => pow(S, u) - val(S, u) * .5) : C.least(lose, u => cheap(S, u));
   }
+  /* games where nobody has to follow suit: take what is worth it, give away what is not */
+  function loose(S, s, l) { const tr = S.trump, c = u => val(S, u) * 2 + pow(S, u) * .4 + (suit(S, u) === tr ? 9 : 0); if (!S.trick.length) return C.least(l, c); const w = top(S), pot = C.sum(S.trick.map(t => val(S, t[1]))), win = l.filter(u => beats(S, u, w[1])), last = S.trick.length === players(S) - 1, low = C.least(l, c); if (friend(S, w[0], s)) return last || suit(S, w[1]) === tr ? C.best(l, u => val(S, u) - (suit(S, u) === tr ? 12 : 0)) : low; if (!win.length) return low; const same = win.filter(u => suit(S, u) !== tr), t = win.filter(u => suit(S, u) === tr); if (same.length && (last || pot > 3)) return C.best(same, u => val(S, u)); if (t.length && pot > 7) return C.least(t, c); return val(S, low) > 3 && win.length && pot + val(S, low) > 7 ? C.least(win, c) : low; }
   /* deal the cards that s cannot see again, in a way that fits what everybody has shown */
   function imagine(S, s) {
     const X = C.clone(S), free = []; X.fast = true; X.seed = C.rnd(S) * 2 ** 31 | 0; const hid = []; X.hands.forEach((h, i) => { if (i !== s && !X.open['s' + i] && !(X.g.sees && X.g.sees(X, s, i))) { hid.push(i); free.push(...h); } }); const piles = Object.keys(X.piles).filter(k => X.piles[k].length && !(X.g.shown || []).includes(k)); for (const k of piles) free.push(...X.piles[k].filter(u => !X.open[u])); const fixed = S.g.knows ? S.g.knows(S) : [];
@@ -65,10 +67,10 @@ const TR = (() => {
 
   function add(id, g) {
     const G = C.add(id, { n: 4, size: S => 52 / S.n | 0, start(S) { if (g.first) g.first(S); deal(S); }, kind: 'trick', ...g,
-      moves(S) { return S.phase === 'play' ? legal(S, S.turn).map(c => ({ k: 'play', c: [c] })) : g.bids(S); },
+      moves(S) { return S.phase === 'play' ? [...legal(S, S.turn).map(c => ({ k: 'play', c: [c] })), ...(g.extra ? g.extra(S) : [])] : g.bids(S); },
       apply(S, m) { if (S.phase === 'play' && m.k === 'play') play(S, m.c[0]); else g.onBid(S, m); },
-      ai(S) { const s = S.turn; if (S.phase !== 'play') return g.bidAI(S); const c = think(S, s); return { k: 'play', c: [c], why: S.fast ? '' : why(S, s, c) }; },
-      check(S, m) { if (S.phase === 'play' && !legal(S, S.turn).includes(m.c[0])) throw Error('not allowed: ' + C.short(m.c[0])); },
+      ai(S) { const s = S.turn; if (S.phase !== 'play') return g.bidAI(S); if (g.pre) { const m = g.pre(S); if (m) return m; } const c = think(S, s); return { k: 'play', c: [c], why: S.fast ? '' : why(S, s, c) }; },
+      check(S, m) { if (S.phase === 'play' && m.k === 'play' && !legal(S, S.turn).includes(m.c[0])) throw Error('not allowed: ' + C.short(m.c[0])); },
       why(S, u) { if (S.phase !== 'play' || !S.hands[S.turn].includes(u)) return ''; const L = led(S); return !S.trick.length ? g.leadWhy || 'You can\u2019t lead this card yet' : suit(S, u) !== L && S.hands[S.turn].some(q => suit(S, q) === L) ? `You have to follow suit: ${SUIT[L]}` : 'You have to play a higher card or a trump if you can'; },
       fx: { ...fx, ...(g.fx || {}) } }); return G;
   }
@@ -76,5 +78,16 @@ const TR = (() => {
   function strength(S, h, tr) { let t = 0; const by = C.group(h, u => suit(S, u)); for (const [x, l] of by) { const p = l.map(hi).sort((a, b) => b - a), n = p.length; if (x === tr) { p.forEach((v, i) => { t += v === 14 ? 1 : v === 13 ? n > 1 ? .95 : .7 : v === 12 ? n > 2 ? .8 : .4 : i >= 3 ? .8 : v > 9 && n > 3 ? .5 : .12; }); } else { if (p[0] === 14) t += n > 7 ? .5 : .95; if (p.includes(13)) t += n > 1 && n < 6 ? p[0] === 14 ? .8 : .62 : .25; if (p.includes(12) && n > 2 && n < 6) t += p[0] === 14 || p.includes(13) ? .45 : .22; } } if (tr >= 0) { const k = (by.get(tr) || []).length; for (let x = 0; x < 4; x++) if (x !== tr) { const n = (by.get(x) || []).length; if (n === 0) t += Math.min(k, 2) * .6; else if (n === 1 && k) t += .45; } } return t; }
   const hcp = h => C.sum(h.map(u => Math.max(0, hi(u) - 10)));
   return { add, legal, play, deal, think, quick, why, suit, pow, val, led, beats, top, nx, on, players, strength, hcp, suitName, S1, fx, unseen, boss, imagine, playOut };
+})();
+/* words and tables that all the trick games share */
+(() => {
+  const C = CT, T = TR, { su, hi, SUIT, SYM, NUM, list } = C;
+  const nm = (S, s) => (S.names || C.NAMES)[s], side = (S, t) => S.teams ? t ? 'Iris and Ruth' : 'You and Theo' : nm(S, t), tr = (S, t = S.trump) => t < 0 ? 'None' : SYM[t], sgn = n => (n > 0 ? '+' : n < 0 ? '\u2212' : '') + Math.abs(n), cap = t => t[0].toUpperCase() + t.slice(1), winner = S => S.score.indexOf(S.g.low ? Math.min(...S.score) : Math.max(...S.score)), tied = S => S.score.filter(v => v === S.score[winner(S)]).length > 1;
+  /* the end of a deal: show the table; the game is over when somebody has reached the goal and nobody shares the lead */
+  function close(S, cols, rows, o = {}) { const end = o.end !== undefined ? o.end : Math.max(...S.score) >= S.o.goal && !tied(S); C.tally(S, o.title || `Deal ${S.hand}`, cols, rows, end ? 'over' : 'deal', { last: end, text: o.text, say: o.say || o.text || '', wide: o.wide }); }
+  const over = S => { const w = winner(S), me = S.teams ? 0 : 0; if (tied(S)) return C.finish(S, null, `Both sides have ${S.score[w]} points.`); const o = S.score.filter((_, i) => i !== w); C.finish(S, w === me, `${w === 0 ? S.teams ? 'You and Theo win' : 'You win' : S.teams ? 'Iris and Ruth win' : nm(S, w) + ' wins'} with ${S.score[w]} points${o.length === 1 ? ` to ${o[0]}` : ''}.`); };
+  const hudTeams = S => S.teams ? [['You + Theo', S.score[0]], ['Iris + Ruth', S.score[1]]] : S.n > 4 ? [['You', S.score[0]], ['Best other', Math.max(...S.score.slice(1))]] : S.score.map((v, i) => [nm(S, i), v]);
+  const strong = (S, h, t) => { const a = h.filter(u => hi(u) === 14 && su(u) !== t).map(C.name), k = h.filter(u => hi(u) === 13 && su(u) !== t && h.filter(q => su(q) === su(u)).length > 1).map(C.name), n = h.filter(u => su(u) === t).length; return list([...a, ...k].slice(0, 3).concat(n > 2 && t >= 0 ? [`${NUM[n]} trumps`] : [])); };
+  Object.assign(T, { nm, side, tr, sgn, cap, close, over, hudTeams, strong, winner, tied });
 })();
 if (typeof module !== 'undefined') module.exports = TR; if (typeof window !== 'undefined') window.TR = TR;

@@ -3,9 +3,9 @@
 <head><script src="../shared/screen.js" data-game="playing-card-simulator"></script>
 <meta charset="utf-8">
 <title>Playing card simulator</title>
-<meta name="claude:search" content="A realistic 3D game table with 323 games and a play-money card room. 68 solitaires: Klondike, FreeCell, Spider and more. Mahjong, Sudoku, 2048, Minesweeper. Word games, math, quizzes, memory, reflex and arcade games, each with its own 3D set. Chess, checkers and 15 more board games on one device or two. Poker lobby with tournaments against computer players, slot machines, craps and sic bo tables. Blackjack, roulette, hearts, Yacht. 1,193 boards, adventure levels, 101 card decks and 111 tables. Or shuffle, fan and deal up to 20 decks.">
+<meta name="claude:search" content="A realistic 3D game table with 333 games and a play-money card room. 68 solitaires: Klondike, FreeCell, Spider and more. Mahjong, Sudoku, 2048, Minesweeper. Word games, math, quizzes, memory, reflex and arcade games, each with its own 3D set. Chess, checkers and 15 more board games on one device or two. Poker lobby with tournaments against computer players, slot machines, craps and sic bo tables. Blackjack, roulette, hearts, Yacht. 1,237 boards, adventure levels, 101 card decks and 111 tables. Or shuffle, fan and deal up to 20 decks.">
 <!-- Produced by Jack Orville Rose Jr -->
-<meta name="description" content="A card table that looks real, with 323 games, 101 decks, a poker room with a live lobby and eight 3D slot machines.">
+<meta name="description" content="A card table that looks real, with 333 games, 101 decks, a poker room with a live lobby and eight 3D slot machines.">
 <meta name="author" content="Produced by Jack Orville Rose Jr">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d5a3f'/%3E%3Crect x='8' y='4' width='16' height='24' rx='2' fill='%23fdfcf7'/%3E%3Cpath d='M16 9l4.5 7-4.5 7-4.5-7z' fill='%23c4122b'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,7 +24,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="../shared/stamp.js" data-updated="2027-01-02 02:03 ET" defer></script>
+<script src="../shared/stamp.js" data-updated="2027-01-02 02:12 ET" defer></script>
 </head>
 <body>
 <style>
@@ -36,7 +36,7 @@ h1{margin:0;font-size:25px;line-height:1.05;font-weight:700}
 #hint{margin:2px 0 0;font-size:15px;opacity:.85;max-width:44em}
 #tools{display:flex;gap:8px;flex:none}#tools button{white-space:nowrap;flex:none}
 #tools button{pointer-events:auto;padding:0 18px;font-weight:600;box-shadow:0 2px 0 #b9b4a6,0 6px 14px rgba(0,0,0,.35)}
-#tools button.main{background:var(--red);color:#fff;box-shadow:0 2px 0 #7d0718,0 6px 14px rgba(0,0,0,.35)}
+#openroom{background:#155a41!important;color:#f6f0e0!important;box-shadow:0 2px 0 #0a3324,0 6px 14px rgba(0,0,0,.35)!important}@media(max-width:1320px){.playing #openroom{display:none}}@media(max-width:700px){#tools button{padding:0 11px}#openroom span{display:none}}#tools button.main{background:var(--red);color:#fff;box-shadow:0 2px 0 #7d0718,0 6px 14px rgba(0,0,0,.35)}
 #field{position:fixed;inset:0;overflow:hidden;pointer-events:none;transition:background-color .18s}#field.flat{background-color:rgba(6,4,3,.5)}
 #field iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:auto;background:transparent;color-scheme:light}
 #cells{display:flex;gap:1px;flex:0 1 auto;justify-content:center;background:rgba(253,252,247,.22);text-shadow:none}
@@ -56,12 +56,12 @@ h1{margin:0;font-size:25px;line-height:1.05;font-weight:700}
 <header id="top">
   <div id="what"><h1 id="title">Playing card simulator</h1><p id="status" aria-live="polite"></p><p id="hint">Tap a card to flip or draw it. Drag to move it. Double-tap for the close-up.</p><div id="play" hidden></div></div>
   <div id="cells" hidden></div>
-  <div id="tools"><button id="leave" title="Back to the deck" hidden>Leave</button><button id="opengames" class="main" aria-expanded="false" aria-controls="games">Games</button><button id="opendecks" aria-expanded="false" aria-controls="picker">Decks</button><button id="opentables" aria-expanded="false" aria-controls="picker">Tables</button><button id="openset" aria-expanded="false" aria-controls="settings">Setup</button><button id="viewset" title="Change where you look from" hidden>View</button></div>
+  <div id="tools"><button id="leave" title="Back to the deck" hidden>Leave</button><button id="opengames" class="main" aria-expanded="false" aria-controls="games">Games</button><button id="openroom" title="Lantern Street Card Room: poker, tournaments, slots and dice tables">Poker<span> room</span></button><button id="opendecks" aria-expanded="false" aria-controls="picker">Decks</button><button id="opentables" aria-expanded="false" aria-controls="picker">Tables</button><button id="openset" aria-expanded="false" aria-controls="settings">Setup</button><button id="viewset" title="Change where you look from" hidden>View</button></div>
 </header>
 
 <style>
 #picker{position:fixed;right:0;top:0;bottom:0;width:min(470px,100vw);background:var(--card);color:var(--ink);box-shadow:-12px 0 40px rgba(0,0,0,.5);display:flex;flex-direction:column;z-index:4}
-#pickhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 16px;border-bottom:2px solid var(--ink)}
+#pickhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:calc(14px + var(--panely,0px)) 16px 14px;border-bottom:2px solid var(--ink)}
 #picktitle{flex:1 1 auto;margin:0;font-size:25px;line-height:1.05}
 #pickgroup{border:1.5px solid var(--ink);padding:0 10px;font-size:16px}
 #pickclose{background:var(--ink);color:var(--card);padding:0 18px;font-weight:600}
@@ -76,7 +76,7 @@ h1{margin:0;font-size:25px;line-height:1.05;font-weight:700}
 <section id="picker" aria-labelledby="picktitle" hidden><div id="pickhead"><h2 id="picktitle"></h2><select id="pickgroup" aria-label="Material"></select><button id="pickclose">Close</button></div><div id="pickgrid"></div></section>
 
 <style>
-#settings{position:fixed;right:16px;top:70px;z-index:5;width:min(310px,calc(100vw - 32px));max-height:calc(100% - 90px);overflow:auto;background:var(--card);color:var(--ink);border-radius:0;padding:20px;box-shadow:0 14px 40px rgba(0,0,0,.5);display:grid;gap:14px;z-index:3}
+#settings{position:fixed;right:16px;top:calc(70px + var(--cornery,0px));z-index:5;width:min(310px,calc(100vw - 32px));max-height:calc(100% - 90px - var(--cornery,0px));overflow:auto;background:var(--card);color:var(--ink);border-radius:0;padding:20px;box-shadow:0 14px 40px rgba(0,0,0,.5);display:grid;gap:14px;z-index:3}
 #settings fieldset{border:0;margin:0;padding:0}
 #settings legend,#settings label>span{font-weight:600;padding:0}
 .sw{display:flex;gap:16px;margin-top:6px}
@@ -146,7 +146,7 @@ h1{margin:0;font-size:25px;line-height:1.05;font-weight:700}
 #card{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(430px,calc(100vw - 28px));max-height:92vh;overflow:auto;background:var(--card);color:var(--ink);padding:24px;box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 0 100vmax rgba(6,4,3,.5);z-index:4;text-align:center}
 #card h2{margin:0;font-size:32px;line-height:1.05}#card p{margin:8px 0 14px}
 #games{position:fixed;right:0;top:0;bottom:0;width:min(560px,100vw);background:var(--card);color:var(--ink);box-shadow:-12px 0 40px rgba(0,0,0,.5);display:flex;flex-direction:column;z-index:4}
-#gamehead{display:flex;gap:10px;align-items:center;padding:14px 16px;border-bottom:2px solid var(--ink)}#gametitle{flex:1;margin:0;font-size:25px;line-height:1.05}
+#gamehead{display:flex;gap:10px;align-items:center;padding:calc(14px + var(--panely,0px)) 16px 14px;border-bottom:2px solid var(--ink)}#gametitle{flex:1;margin:0;font-size:25px;line-height:1.05}
 #gamehead button{background:var(--ink);color:var(--card);padding:0 18px;font-weight:600}#gameback{background:#eee9dc!important;color:var(--ink)!important}
 #gamelist{flex:1;overflow:auto;padding:14px 16px 28px}
 #gamelist h3{margin:22px 0 9px;font-size:22px;line-height:1.1}#gamelist h3 i{font-style:normal;font-weight:500;color:#5a544b}

@@ -2,13 +2,7 @@
 /* Trick games 1 to 10: Spades, Whist, Euchre, Mini Bridge, Oh Hell, Knockout Whist, German Whist, Call Break, Pitch, Napoleon */
 (() => {
   const C = CT, T = TR, { su, rk, hi, sum, after, SUIT, SYM, NUM, many, list } = C;
-  const nm = (S, s) => (S.names || C.NAMES)[s], side = (S, t) => S.teams ? t ? 'Iris and Ruth' : 'You and Theo' : nm(S, t), tr = (S, t = S.trump) => t < 0 ? 'None' : SYM[t], sgn = n => (n > 0 ? '+' : n < 0 ? '\u2212' : '') + Math.abs(n), cap = t => t[0].toUpperCase() + t.slice(1), winner = S => S.score.indexOf(S.g.low ? Math.min(...S.score) : Math.max(...S.score)), tied = S => S.score.filter(v => v === S.score[winner(S)]).length > 1;
-  /* the end of a deal: show the table; the game is over when somebody has reached the goal and nobody shares the lead */
-  function close(S, cols, rows, o = {}) { const end = o.end !== undefined ? o.end : Math.max(...S.score) >= S.o.goal && !tied(S); C.tally(S, o.title || `Deal ${S.hand}`, cols, rows, end ? 'over' : 'deal', { last: end, text: o.text, say: o.say || o.text || '', wide: o.wide }); }
-  const over = S => { const w = winner(S), me = S.teams ? 0 : 0; if (tied(S)) return C.finish(S, null, `Both sides have ${S.score[w]} points.`); const o = S.score.filter((_, i) => i !== w); C.finish(S, w === me, `${w === 0 ? S.teams ? 'You and Theo win' : 'You win' : S.teams ? 'Iris and Ruth win' : nm(S, w) + ' wins'} with ${S.score[w]} points${o.length === 1 ? ` to ${o[0]}` : ''}.`); };
-  const hudTeams = S => S.teams ? [['You + Theo', S.score[0]], ['Iris + Ruth', S.score[1]]] : S.n > 4 ? [['You', S.score[0]], ['Best other', Math.max(...S.score.slice(1))]] : S.score.map((v, i) => [nm(S, i), v]);
-  const strong = (S, h, t) => { const a = h.filter(u => hi(u) === 14 && su(u) !== t).map(C.name), k = h.filter(u => hi(u) === 13 && su(u) !== t && h.filter(q => su(q) === su(u)).length > 1).map(C.name), n = h.filter(u => su(u) === t).length; return list([...a, ...k].slice(0, 3).concat(n > 2 && t >= 0 ? [`${NUM[n]} trumps`] : [])); };
-  Object.assign(T, { nm, side, tr, sgn, cap, close, over, hudTeams, strong, winner, tied });
+  const { nm, side, tr, sgn, cap, close, over, hudTeams, strong, winner, tied } = T;
 
   /* ---------- Spades ---------- */
   const bidRow = (lo, top, zero) => Array.from({ length: top - lo + 1 }, (_, i) => ({ k: 'bid', v: lo + i, t: lo + i ? String(lo + i) : zero }));

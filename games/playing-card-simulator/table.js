@@ -986,7 +986,7 @@ async function closeLens() {
 const shell = (() => { try { return parent !== window && parent.__screenShell || null; } catch (e) { return null; } })();
 function corner() {
   let w = 0; try { const c = shell && shell.doc.body.classList.contains('whole') && shell.doc.getElementById('corner'); if (c) w = Math.ceil(c.offsetWidth * (innerWidth / parent.innerWidth || 1)); } catch (e) { } const s = document.documentElement.style, was = s.getPropertyValue('--cornerx') + s.getPropertyValue('--cornery'), wide = innerWidth > 1240, top = $('top'), a = w && wide ? w + 14 + 'px' : '0px', b = w && !wide ? '46px' : '0px';
-  if (s.getPropertyValue('--cornerx') !== a) s.setProperty('--cornerx', a); if (s.getPropertyValue('--cornery') !== b) s.setProperty('--cornery', b); const u = top && !top.hidden ? Math.round(top.getBoundingClientRect().bottom + 6) + 'px' : '60px'; if (s.getPropertyValue('--under') !== u) s.setProperty('--under', u); if (was !== a + b && started) fit();
+  const pan = w ? '42px' : '0px'; if (s.getPropertyValue('--panely') !== pan) s.setProperty('--panely', pan); if (s.getPropertyValue('--cornerx') !== a) s.setProperty('--cornerx', a); if (s.getPropertyValue('--cornery') !== b) s.setProperty('--cornery', b); const u = top && !top.hidden ? Math.round(top.getBoundingClientRect().bottom + 6) + 'px' : '60px'; if (s.getPropertyValue('--under') !== u) s.setProperty('--under', u); if (was !== a + b && started) fit();
 }
 setInterval(corner, 700); addEventListener('resize', () => setTimeout(corner, 60)); setTimeout(corner, 0);
 const ABOVE = PI / 2 - 1e-4, cam = { auto: 1, over: null, h: 0, yaw: 0, pitch: ABOVE, zoom: 1, y: 0, p: ABOVE, z: 1, dist: 50, ease: 260, tz: 0, off: 0, oy: 0 }; let size = [0, 0], dockH = 110;
