@@ -2,3 +2,7 @@ The pictures in this folder are photographs of real surfaces from Poly Haven (ht
 (https://ambientcg.com), released under CC0 1.0 Universal (public domain), reduced in size:
 https://creativecommons.org/publicdomain/zero/1.0/
 Credit is not required. It is given here with thanks.
+
+mj-faces.webp: the mahjong tile faces were drawn for PlaySomething Beta. Their Chinese characters are set in LXGW WenKai TC,
+copyright LXGW and the LXGW WenKai project authors, under the SIL Open Font License 1.1.
+menu-*.webp: pictures of this simulator's own games.

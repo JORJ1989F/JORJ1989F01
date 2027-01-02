@@ -32,6 +32,8 @@
   let zoom = 1, fits = false; const field = () => $('felt') || $('table');
   const setZ = z => { zoom = z; document.documentElement.style.setProperty('--z', z.toFixed(4)); };
   const spills = t => {
+    /* the trays and boards around solid pieces need room as well */
+    if (document.body.classList.contains('sol')) { const b = t.getBoundingClientRect(), m = document.body.classList.contains('peg') ? b.height * .125 : 21; for (const e of t.children) { if (e.id === 'kmsg' || e.id === 'ctl' || e.id === 'msg') continue; const r = e.getBoundingClientRect(); if (r.width > 2 && (r.left < b.left + m || r.right > b.right - m || r.top < b.top + m || r.bottom > b.bottom - m)) return true; } return false; }
     if (t.scrollHeight > t.clientHeight + 1 || t.scrollWidth > t.clientWidth + 1) return true;
     /* at the poker tables your own hand must fit between the edges */
     if (t.id !== 'table') { const c = t.querySelectorAll('#me .pc'), a = c[0], z = c[c.length - 1]; return !!a && a.offsetTop === z.offsetTop && z.offsetLeft + z.offsetWidth - a.offsetLeft > t.clientWidth - 8; }
@@ -46,7 +48,7 @@
     if (!fresh && !spills(t)) return; let lo = .4, hi = fresh ? ($('felt') ? innerWidth < innerHeight ? 1.45 : 1.75 : 2.3) : zoom; for (let i = 0; i < 9; i++) { const m = (lo + hi) / 2; setZ(m); if (spills(t)) hi = m; else lo = m; } setZ(lo);
   }
 
-  const OVER = ['menu', 'picker', 'modal', 'd5', 'qp', 'sp', 'lpbox', 'pxsh'], open = () => OVER.some(i => { const e = $(i); return e && e.classList.contains('on'); });
+  const OVER = ['menu', 'picker', 'modal', 'd5', 'qp', 'sp', 'lpbox', 'pxsh', 'tsx', 'jxx'], open = () => OVER.some(i => { const e = $(i); return e && e.classList.contains('on'); });
   let was = null, due = false, fresh = true;
   function report() {
     due = false; const flat = open(); if (flat !== was) { if (was && !flat) fresh = true; was = flat; document.body.classList.toggle('flat', flat); }
@@ -56,6 +58,7 @@
   const ask = () => { if (!due) { due = true; requestAnimationFrame(report); } };
   const look = new MutationObserver(ask);
   window.insideReady = () => {
+    if (window.solidHook) window.solidHook(go.id);
     fits = !!go.fit; document.body.classList.toggle('fit', fits);
     look.observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'style', 'disabled'] });
     addEventListener('resize', () => { fresh = true; ask(); });

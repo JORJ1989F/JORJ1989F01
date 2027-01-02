@@ -1,0 +1,33 @@
+/* Pages whose boxes are solid things on the table. The boxes stay in the page, unseen, to be tapped. */
+body.sol #table *{animation:none!important;transition:none!important}
+body.sol #table [data-a],body.sol #table .tl,body.sol #table .dpad button,body.sol #table .kp button,body.sol #table .kb button,body.sol #table .tg>*{opacity:0!important}
+body.sol #table>div{background:none!important;border-color:transparent!important;box-shadow:none!important}
+body.sol #table,body.sol #table *{outline:0!important}
+body.sol #table{text-shadow:0 1px 3px rgba(0,0,0,.7)}
+body.sol.wide.fit #table{flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:40px!important}
+body.sol.wide .dpad{display:grid!important;grid-template-columns:repeat(3,46px);gap:7px!important;margin:0!important;max-width:none!important}body.sol.wide .dpad button{width:46px!important;height:46px!important}
+body.sol.wide #table>div+div{margin-top:0!important}
+/* puzzles */
+body.code #table span,body.code #table i{opacity:0!important}body.code #table>div>div{background:none!important}body.code.wide #table>div:last-child{max-width:104px}body.code #table>div:first-child{width:auto!important;padding:0 14px}
+body.flood.wide #table>div:last-child{display:grid!important;grid-template-columns:1fr 1fr;gap:14px!important}body.flood.wide #table>div:last-child button{width:52px!important;height:52px!important}
+body.maze #table>div:first-child>*,body.soko #table>div:first-child>*{opacity:0!important}
+body.m24.wide.fit #table{flex-direction:column!important;gap:26px!important}body.m24.wide #table>div{max-width:none!important;gap:18px!important}
+body.hanoi #table>div{max-width:none!important;width:auto!important;gap:26px!important}body.water.wide #table>div{gap:24px 16px!important;max-width:none!important}
+body.nono #ng>div:not(.tl){color:#fbeed2;position:relative}
+body.sky #table>div:first-child>div:not(.tl){color:#ffe2a0!important}
+/* Mahjong, Sudoku, Word Search */
+body.sol.mahjong .t{opacity:0!important;animation:none!important}body.sol.mahjong .t .f{transform:none!important;animation:none!important}
+#pickbar,#nlk:not(.on),#prog,#coord,#wsbar,#wprog{position:absolute!important;height:0!important;padding:0!important;overflow:hidden!important;opacity:0;pointer-events:none}
+body.sudoku #bwrap,body.sudoku2 #bwrap{position:absolute!important;inset:14px!important;display:flex!important;align-items:center;justify-content:center}
+body.sol #board{background:none!important;border-color:transparent!important;box-shadow:none!important}body.sol #board .c,body.sol #board .q,body.sol #pad button,body.sol #nums button,body.sol #nlk button{opacity:0!important;animation:none!important}
+body.sol #pad{background:none!important;border:0!important;box-shadow:none!important;gap:8px!important}
+body.sudoku.wide #bwrap{right:200px!important}body.sudoku.wide #pad{left:auto!important;right:-190px!important;top:50%!important;transform:translateY(-50%)}body.sudoku:not(.wide) #pad{left:50%!important;top:auto!important;bottom:0!important;transform:translateX(-50%)}
+body.sudoku:not(.wide) #bwrap{align-items:flex-start;padding-top:12px}
+body.sudoku2.wide #bwrap{right:200px!important}body.sudoku2.wide #nums{position:absolute!important;right:40px;top:50%;transform:translateY(-50%);width:160px;display:grid!important;grid-template-columns:repeat(3,48px);gap:8px;padding:0}body.sudoku2.wide #nums button{height:48px!important}body.sudoku2:not(.wide) #bwrap{bottom:120px!important}body.sudoku2:not(.wide) #nums{position:absolute!important;left:8px;right:8px;bottom:16px}
+body.sol #gbox{background:none!important;box-shadow:none!important}body.sol #gbox *{opacity:0!important;animation:none!important}
+body.wordsearch #gwrap{position:absolute!important;inset:22px!important}body.wordsearch.wide #gwrap{right:36%!important}
+body.wordsearch #wl{position:absolute!important;left:22px;right:22px;bottom:20px;max-height:26%!important;overflow:auto;color:#231812}body.wordsearch.wide #wl{left:66%;right:34px;bottom:auto;top:50%;transform:translateY(-50%);max-height:82%!important;display:grid!important;grid-template-columns:1fr 1fr;gap:3px 12px;padding:8px 6px}body.wordsearch:not(.wide) #gwrap{bottom:32%!important}
+body.wordsearch #wl .w{background:none!important;color:#231812!important;padding:1px 4px!important;font-size:16px!important;font-weight:600!important;letter-spacing:.03em!important;text-shadow:none!important;text-align:left}body.wordsearch #wl .w.f{color:#9a8f80!important}body.wordsearch #wl .w.pk{background:#ffd34d!important}
+body.jewel #bwrap,body.jewel.j3 #game #bwrap:not(#_):not(#x){position:absolute!important;inset:24px 0!important;width:auto!important;height:auto!important;margin:0!important}
+body.jewel #goals:not(#_):not(#x){position:absolute!important;left:12px;top:30px;width:170px!important;flex-direction:column;align-items:flex-start;gap:8px;margin:0!important;padding:0!important}body.jewel:not(.wide) #goals:not(#_):not(#x){left:0;top:0;width:100%!important;flex-direction:row;justify-content:center}body.jewel #selbar,body.jewel #jxprog,body.jewel #jxcm,body.jewel #jxfv,body.jewel .fm,body.jewel #game:after,body.jewel #game:before,body.jewel #bwrap:before,body.jewel #bwrap:after{display:none!important}
+body.sol.jewel #bd{background:none!important}
