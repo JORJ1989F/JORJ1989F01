@@ -11,7 +11,7 @@ function makeProps(E) {
   const fit = (c, t, size, max, face = '700') => { c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `${face} ${size}px Rokkitt,Georgia,serif`; const w = c.measureText(t).width; if (w > max) c.font = `${face} ${size * max / w}px Rokkitt,Georgia,serif`; };
 
   /* ---------- chips ---------- */
-  const TAG = { k1: ['#8d9aa3', '1\u00a2'], k5: ['#b3402a', '5\u00a2'], k25: ['#2f7d5b', '25\u00a2'], k100: ['#e9e4d6', '$1'], k500: ['#c01526', '$5'], k2500: ['#14703f', '$25'], k10000: ['#17161a', '$100'], k50000: ['#5b2a86', '$500'], k100000: ['#c8961e', '$1K'], k500000: ['#8a3a12', '$5K'], k2500000: ['#1d4fa8', '$25K'], t5: ['#e9e4d6', '5'], t25: ['#14703f', '25'], t100: ['#17161a', '100'], t500: ['#5b2a86', '500'], t1000: ['#c8961e', '1K'], t5000: ['#c01526', '5K'], t25000: ['#1d4fa8', '25K'], t100000: ['#8a3a12', '100K'], t500000: ['#3c8a8a', '500K'], d1: ['#f6f2e6', 'D'] };
+  const TAG = { k1: ['#8d9aa3', '1\u00a2'], k5: ['#b3402a', '5\u00a2'], k25: ['#2f7d5b', '25\u00a2'], k100: ['#e9e4d6', '$1'], k500: ['#c01526', '$5'], k2500: ['#14703f', '$25'], k10000: ['#17161a', '$100'], k50000: ['#5b2a86', '$500'], k100000: ['#c8961e', '$1K'], k500000: ['#8a3a12', '$5K'], k2500000: ['#1d4fa8', '$25K'], t5: ['#e9e4d6', '5'], t25: ['#14703f', '25'], t100: ['#17161a', '100'], t500: ['#5b2a86', '500'], t1000: ['#c8961e', '1K'], t5000: ['#c01526', '5K'], t25000: ['#1d4fa8', '25K'], t100000: ['#8a3a12', '100K'], t500000: ['#3c8a8a', '500K'], d1: ['#f6f2e6', 'D'], d2: ['#f6f2e6', 'ON'], d3: ['#17161a', 'OFF'] };
   const CHIP = { 1: '#e9e4d6', 5: '#c01526', 10: '#1d4fa8', 25: '#14703f', 50: '#d9701c', 100: '#17161a', 500: '#5b2a86', 1000: '#c8961e' }, MAXC = 480, THICK = .17, chips = []; let cm = null, cw = null, cCol, cInk, cCell, cGlow, cLab;
   function buildChips() {
     cLab = labels(8, 8, 128, (c, k, px) => { fit(c, k, px * .5, px * .82); c.fillStyle = '#fff'; c.fillText(k, 0, px * .03); });
@@ -58,7 +58,7 @@ function makeProps(E) {
   }
   function chipsDraw() {
     cm.count = cw.count = Math.min(MAXC, chips.length);
-    chips.forEach((c, i) => { if (i >= MAXC) return; M.compose(tmp.copy(c.p), q1.setFromAxisAngle(E.AY, c.yaw), one.setScalar(c.s)); cm.setMatrixAt(i, M); const tag = TAG[c.v], col = rgb(tag ? tag[0] : CHIP[c.v] || '#c8961e'), pale = c.v === 1 || c.v === 'k100' || c.v === 't5' || c.v === 'd1'; cCol.setXYZ(i, ...col); cInk.setXYZ(i, ...(pale ? rgb('#2c5c9a') : rgb('#f6f0e0'))); cCell.setX(i, cLab.get(tag ? tag[1] : c.v >= 1000 && c.v % 1000 === 0 ? c.v / 1000 + 'K' : String(c.v))); const f = Math.max(0, 1 - (c.p.y - THICK * c.s / 2) / (c.s * 1.2)); M.compose(tmp.set(c.p.x, .004, c.p.z), q1.identity(), one.setScalar(c.s)); cw.setMatrixAt(i, c.low || c.a ? M : Z); cGlow.setXY(i, .62 * f, c.sel && !(c.a && c.a.gone) ? .9 : 0); });
+    chips.forEach((c, i) => { if (i >= MAXC) return; M.compose(tmp.copy(c.p), q1.setFromAxisAngle(E.AY, c.yaw), one.setScalar(c.s)); cm.setMatrixAt(i, M); const tag = TAG[c.v], col = rgb(tag ? tag[0] : CHIP[c.v] || '#c8961e'), pale = c.v === 1 || c.v === 'k100' || c.v === 't5' || c.v === 'd1' || c.v === 'd2'; cCol.setXYZ(i, ...col); cInk.setXYZ(i, ...(pale ? rgb('#2c5c9a') : rgb('#f6f0e0'))); cCell.setX(i, cLab.get(tag ? tag[1] : c.v >= 1000 && c.v % 1000 === 0 ? c.v / 1000 + 'K' : String(c.v))); const f = Math.max(0, 1 - (c.p.y - THICK * c.s / 2) / (c.s * 1.2)); M.compose(tmp.set(c.p.x, .004, c.p.z), q1.identity(), one.setScalar(c.s)); cw.setMatrixAt(i, c.low || c.a ? M : Z); cGlow.setXY(i, .62 * f, c.sel && !(c.a && c.a.gone) ? .9 : 0); });
     for (const a of [cm.instanceMatrix, cw.instanceMatrix, cCol, cInk, cCell, cGlow]) a.needsUpdate = true; E.dirty();
   }
   function chipsTick() {
@@ -157,10 +157,34 @@ function makeProps(E) {
   function sixDraw() { const r = sw, a = r.a; if (a) { const u = E.clamp((time - a.t0) / a.T, 0, 1), e = 1 - Math.pow(1 - u, 2.9); r.rho = lerp(a.from, a.to, e); const n = Math.floor(r.rho / SG + .5); if (n !== a.last) { a.last = n; E.tock(.3); r.kick = time; } if (u === 1) { r.a = null; r.rho %= TAU; } } r.rotor.rotation.y = -r.rho; const f = r.rho / SG + .5, x = f - Math.floor(f), spd = a ? 1 - E.clamp((time - a.t0) / a.T, 0, 1) : 0; r.flap.rotation.y = -(x > .78 ? (x - .78) / .22 * .34 : 0) - spd * .16; E.dirty(); }
 
   /* ---------- follow the page ---------- */
+  /* ---------- a glass dome in a steel ring; the dice are shaken under it ---------- */
+  let dome = null; function domeSync(w) {
+    if (!w) { if (dome && dome.visible) { dome.visible = false; E.dirty(); } return; }
+    if (!dome) {
+      dome = new T3.Group(); const add = (g, m, cast) => { const o = new T3.Mesh(g, m); o.castShadow = !!cast; o.receiveShadow = true; dome.add(o); return o; }, lath = l => new T3.LatheGeometry(l.map(p => new T3.Vector2(...p)), 96);
+      add(lath([[.9, .012], [0, .012]]), new T3.MeshStandardMaterial({ color: '#16171a', roughness: .85 })); add(lath([[1.04, 0], [1.03, .06], [1, .11], [.95, .125], [.9, .11], [.87, .07], [.86, 0]]), new T3.MeshStandardMaterial({ color: '#d9b25c', metalness: 1, roughness: .2, envMapIntensity: 1.25 }), true);
+      const arc = []; for (let i = 28; i >= 0; i--) { const q = i / 28 * PI / 2; arc.push([Math.sin(q) * .89, .1 + Math.cos(q) * .8]); } const g = add(lath(arc), new T3.MeshPhysicalMaterial({ color: '#ffffff', transparent: true, opacity: .1, roughness: .03, metalness: 0, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 1.7, depthWrite: false })); g.renderOrder = 5;
+      const rim = add(lath(arc), new T3.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: 'varying vec3 vN;varying vec3 vE;void main(){vec4 p=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vE=normalize(-p.xyz);gl_Position=projectionMatrix*p;}', fragmentShader: 'varying vec3 vN;varying vec3 vE;void main(){float f=1.-abs(dot(normalize(vN),normalize(vE)));float a=pow(f,3.2)*.62+smoothstep(.965,.985,dot(normalize(vN),normalize(vec3(-.42,.5,.76))))*.5;gl_FragColor=vec4(.93,.97,1.,a);}' })); rim.renderOrder = 6; rim.receiveShadow = false; E.scene.add(dome);
+    }
+    dome.visible = true; dome.position.set(w.x, 0, w.z); dome.scale.setScalar(w.s / 1.04); E.dirty();
+  }
+
+  /* ---------- the puck of the craps table: white side ON, black side OFF ---------- */
+  let puck = null; function puckSync(w) {
+    if (!w) { if (puck && puck.g.visible) { puck.g.visible = false; E.dirty(); } return; }
+    if (!puck) {
+      const face = (t, bg, fg) => { const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'); x.fillStyle = bg; x.fillRect(0, 0, 512, 512); x.strokeStyle = fg; x.lineWidth = 12; x.beginPath(); x.arc(256, 256, 214, 0, 7); x.stroke(); x.fillStyle = fg; x.font = `700 ${t.length > 2 ? 190 : 232}px Rokkitt,Georgia,serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, 256, 272); const m = new T3.CanvasTexture(c); m.colorSpace = T3.SRGBColorSpace; m.anisotropy = 8; return m; }, mat = (m, c) => new T3.MeshPhysicalMaterial({ map: m, color: c || '#ffffff', roughness: .32, clearcoat: .8, clearcoatRoughness: .12 });
+      const g = new T3.Group(), on = new T3.Mesh(new T3.CylinderGeometry(1, 1, .34, 72), [mat(null, '#e9e4d6'), mat(face('ON', '#f7f3e8', '#15130f')), mat(face('OFF', '#131215', '#f4efe2'))]); on.castShadow = on.receiveShadow = true; on.rotation.order = 'YXZ'; g.add(on); E.scene.add(g); puck = { g, on, a: null, side: w.on, p: V(w.x, 0, w.z) }; g.position.copy(puck.p); on.rotation.set(w.on ? 0 : PI, PI / 2, 0);
+    }
+    const first = !puck.g.visible, to = V(w.x, 0, w.z); puck.g.visible = true; puck.g.scale.setScalar(w.s); if (first) { puck.g.position.copy(to); puck.p.copy(to); puck.side = w.on; puck.a = null; puckSet(w.on ? 0 : 1, 0); E.dirty(); } else if (to.distanceTo(puck.p) > .05 || puck.side !== w.on) { puck.a = { t0: time, from: puck.g.position.clone(), to, f: puck.side ? 0 : 1, e: w.on ? 0 : 1 }; puck.p.copy(to); puck.side = w.on; }
+  }
+  function puckSet(turn, up) { puck.on.rotation.set(0, turn > .5 ? PI / 2 : PI / 2, turn * PI); puck.on.position.y = .17 + up; }
+  function puckTick() { const a = puck.a, t = Math.min(1, (time - a.t0) / (E.calm ? 1 : 620)), e = E.io(t); puck.g.position.lerpVectors(a.from, a.to, e); puckSet(a.f + (a.e - a.f) * e, Math.sin(PI * t) * (a.f !== a.e ? 2.4 : .9)); if (t >= 1) { puck.a = null; E.tock(.5); } E.dirty(); }
+
   return {
-    sync(w) { chipsSync(w.chips, w.hint, w.win); ballsSync(w.balls); rouletteSync(w.roulette); sixSync(w.six); },
-    tick(dt) { time += dt; if (cm) chipsTick(); if (bm) ballsTick(); if (rw && rw.a && rw.g.visible) rouletteDraw(); if (sw && sw.a && sw.g.visible) sixDraw(); },
-    clear(softly) { if (rw) rw.g.visible = false; if (sw) sw.g.visible = false; if (softly && !E.calm) { if (cm) chipsSync([], 'me'); if (bm) ballsSync([]); } else { chips.length = balls.length = 0; stacks.clear(); if (cm) chipsDraw(); if (bm) ballsDraw(); } E.dirty(); },
+    sync(w) { chipsSync(w.chips, w.hint, w.win); ballsSync(w.balls); rouletteSync(w.roulette); sixSync(w.six); domeSync(w.dome); puckSync(w.puck); },
+    tick(dt) { time += dt; if (cm) chipsTick(); if (puck && puck.a) puckTick(); if (bm) ballsTick(); if (rw && rw.a && rw.g.visible) rouletteDraw(); if (sw && sw.a && sw.g.visible) sixDraw(); },
+    clear(softly) { if (dome) dome.visible = false; if (puck) { puck.g.visible = false; puck.a = null; } if (rw) rw.g.visible = false; if (sw) sw.g.visible = false; if (softly && !E.calm) { if (cm) chipsSync([], 'me'); if (bm) ballsSync([]); } else { chips.length = balls.length = 0; stacks.clear(); if (cm) chipsDraw(); if (bm) ballsDraw(); } E.dirty(); },
     get state() { return { chips: chips.filter(c => !(c.a && c.a.gone)).length, balls: balls.filter(b => !b.bye).map(b => b.w.t), roulette: rw && rw.g.visible ? { n: rw.n, spinning: !!rw.a } : null, six: sw && sw.g.visible ? { pos: sw.pos, spinning: !!sw.a, at: ((Math.round(-sw.rho / SG) % 54) + 54) % 54 } : null }; }
   };
 }

@@ -1,0 +1,8 @@
+/* The dice tables of the card room. Chips, dice and the printed layout are drawn by the 3D table. */
+.area{cursor:pointer;transition:box-shadow .15s}.area.lit{box-shadow:inset 0 0 0 2.5px #ffd34d,inset 0 0 22px rgba(255,211,77,.42)}.area.shut{cursor:default}
+@media(hover:hover){.area:not(.shut):hover{box-shadow:inset 0 0 0 1.5px rgba(255,226,140,.9);background:rgba(255,236,170,.08)}}
+.pick{cursor:pointer}
+.amt3{text-align:center;pointer-events:none;white-space:nowrap}.amt3 span{display:inline-block;font-weight:700;font-size:12.5px;line-height:14px;padding:0 4px;color:#fffaf0;background:rgba(10,8,6,.72)}.amt3.win span{background:#1f7a45;color:#fff;font-size:13.5px;line-height:15px;animation:talk .2s ease-out}
+.call{text-align:center;pointer-events:none}.call span{display:inline-flex;align-items:center;gap:10px;background:rgba(16,10,8,.9);box-shadow:0 0 0 1px #d8ac53,0 8px 24px rgba(0,0,0,.6);color:#fdf6e2;font-weight:600;font-size:19px;line-height:30px;padding:2px 14px 2px 4px;white-space:nowrap;animation:talk .2s ease-out}.call b{background:#c3131f;color:#fff;font-size:21px;line-height:28px;min-width:34px;padding:0 6px;text-align:center}
+.pl.lost b.said{color:#ff9d8c}.pl.won b.said{color:#a8f0bf}
+@media(max-aspect-ratio:1/1){.pl{padding:2px 2px 0 25px}.pl s{left:1px;width:22px;height:22px;margin-top:-11px;font-size:12.5px;line-height:22px}.pl b,.pl b.lg{font-size:11.5px;line-height:13px}.pl em{font-size:12px;line-height:13px}.pl.me b{font-size:13px}.pl.me em{font-size:13.5px}.call span{font-size:16px}.amt3 span{font-size:11px;line-height:12px;padding:0 3px}}
