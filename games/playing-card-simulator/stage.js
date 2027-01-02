@@ -53,12 +53,20 @@ const stage = (() => {
   }
   function take() { const c = spare.pop(); if (!c) return null; c.on = true; c.key = c.el = c.at = null; c.up = false; c.dim = 1; c.glow = null; c.h = 0; c.hot = c.held = false; c.rock = 0; return c; }
   function free(c) { setFace(c, -1); c.on = false; c.k++; c.glow = null; c.hot = false; E.apply(c); spare.push(c); }
+  /* a card on its way. Over a distance it is thrown: it climbs with the leading edge up, bends in the air, drifts a little
+     to one side, touches the cloth after four fifths of the time and slides out to its place. Turned over on the spot it
+     rolls across its long edge and springs flat. */
   function go(c, to, { delay = 0, dur = 360, arc = 0, spin = 0, bend = 0, ease = E.io, then } = {}) {
-    const k = ++c.k; let f = null; c.to = to;
+    const k = ++c.k; let f = null, dx = 0, dz = 0, len = 0, fly = false, side = 0, ax = null, over = false; c.to = to;
     E.run(dur, u => {
-      if (c.k !== k) return; if (!f) { f = E.copy(c.pose); f.sc = c.sc; } if (u === 1) c.to = null; const e = ease(u), s = Math.sin(PI * u), P = c.pose;
-      P.p.lerpVectors(f.p, to.p, e); P.p.y += arc * s; P.q.slerpQuaternions(f.q, to.q, e); if (spin) P.q.premultiply(E.Q(E.AY, spin * 2 * PI * (1 - E.out(u)))); c.sc = f.sc + (to.sc - f.sc) * e;
-      for (let i = 0; i < 3; i++) { P.bx[i] = i ? bend * s : 0; P.by[i] = 0; } const up = arc > .2 * c.sc ? Math.abs(2 * u - 1) ** 2 : 1, a = u < .5 ? f.ao : to.ao; P.ao[0] = a[0] * up; P.ao[1] = a[1]; E.apply(c); if (u === 1 && then) then();
+      if (c.k !== k) return; if (!f) { f = E.copy(c.pose); f.sc = c.sc; dx = to.p.x - f.p.x; dz = to.p.z - f.p.z; len = Math.hypot(dx, dz); fly = len > 1.6 * to.sc * E.W * .35 && arc > .2 * to.sc; side = (c.uid * 7919 % 13) / 6 - 1; ax = len > .01 ? E.V(dz / len, 0, -dx / len) : E.AX; over = Math.abs(f.q.dot(to.q)) < .72; }
+      if (u === 1) c.to = null; const P = c.pose, touch = .8, air = fly ? Math.min(1, u / touch) : u, e = fly ? 1 - Math.pow(1 - u, 2.7) : ease(u), s = Math.sin(PI * air), sc2 = c.sc = f.sc + (to.sc - f.sc) * e;
+      P.p.lerpVectors(f.p, to.p, e); if (fly) { const q = Math.sin(PI * e) * len * .03 * side / len; P.p.x -= dz * q; P.p.z += dx * q; }
+      const turn = over ? fly ? E.io(Math.min(1, air * 1.06)) : e : e; P.q.slerpQuaternions(f.q, to.q, turn); if (spin) P.q.premultiply(E.Q(E.AY, spin * 2 * PI * (1 - E.out(u))));
+      /* rolling over its long edge the card stands on that edge; thrown, the front edge rides up */
+      P.p.y += fly ? arc * s * (1 - .25 * (1 - air)) : over ? Math.max(arc, E.W * .5 * sc2) * Math.abs(Math.sin(PI * turn)) : arc * s; if (fly && !over) P.q.premultiply(E.Q(ax, (.2 + .05 * side) * s * (1 - u * .4)));
+      const wob = fly ? s + .32 * Math.sin(u * 19) * (1 - u) : over ? Math.sin(PI * turn) * 1.7 - .35 * Math.sin(PI * 3 * u) * (1 - u) : s, b = bend * wob + (fly && u > touch ? bend * .5 * Math.sin(PI * (u - touch) / (1 - touch)) : 0);
+      for (let i = 0; i < 3; i++) { P.bx[i] = i ? b * (fly ? .8 : 1) : 0; P.by[i] = i && fly ? b * .55 : 0; } const hi = Math.max(0, P.p.y - to.p.y) / sc2, a = u < .5 ? f.ao : to.ao, up = arc > .2 * sc2 || over ? Math.exp(-hi * 1.5) * (u < .12 ? 1 - u * 4 : Math.min(1, .5 + u * .5)) : 1; P.ao[0] = a[0] * up; P.ao[1] = a[1] + Math.min(.6, hi * .2); if (u === 1) { P.ao[0] = to.ao[0]; P.ao[1] = to.ao[1]; for (let i = 0; i < 3; i++) P.bx[i] = P.by[i] = 0; P.p.copy(to.p); P.q.copy(to.q); } E.apply(c); if (u === 1 && then) then();
     }, delay);
   }
   const X = x => geo.cx + (x - geo.w / 2) * geo.k, Z = y => geo.cz + (y - geo.h / 2) * geo.k;
@@ -97,10 +105,20 @@ const stage = (() => {
   function poker(el, x, y) { const v = n => el.style.getPropertyValue(n), at = (s, W) => /v[wh]/.test(s) ? parseFloat(s) / 100 * W : parseFloat(s) || 0; return [x + at(v('--tx'), geo.w) - el.offsetWidth * zoom / 2, y + at(v('--ty'), geo.h) - el.offsetHeight * zoom / 2, parseFloat(v('--r')) || 0, v('--s') === '' ? 1 : +v('--s')]; }
 
   /* ---------- match what the page shows to the cards on the table, then move only what changed ---------- */
+  /* ---------- shuffled before every game ---------- */
+  let decks = null, mixing = false, mixed = false, skipMix = false; const CARDY = new Set(['blackjack', 'holdem', 'omaha', 'draw', 'stud', 'vpoker', 'baccarat', 'tcpoker', 'caribbean', 'letitride', 'casinowar', 'reddog', 'deuces', 'mhilo', 'mcard']), wantsMix = g => !E.calm && !E.soft && E.set.shuffle !== false && (g.sec === 'Solitaire' || g.sec === 'Card Games' || CARDY.has(g.id));
+  addEventListener('pointerdown', e => { if (mixing && !(e.target.closest && e.target.closest('header,#gamebar,#games,#picker,#settings'))) skipMix = true; }, true);
+  async function mix(me, n = 52) {
+    if (!decks) decks = makeShuffles(E); mixing = true; skipMix = false; for (const c of live) { c.glow = null; c.held = c.rolling = false; if (!c.at || !c.at.ghost) c.at = { ghost: true, x: 0, y: 0, w: 0, key: null, rot: 0, lift: 0, dim: 1 }; c.el = null; c.dim = 1; }
+    while (live.length > 54) { const c = live.pop(); free(c); } while (live.length < n) { const c = take(); if (!c) break; c.sc = .9; const P = { p: E.V(-6 + c.jit[0] * 60 + (live.length % 9 - 4) * .5, 2 + live.length * .03, E.TB.z0 - 8), q: E.DOWN.clone(), bx: [0, 0, 0], by: [0, 0, 0], ao: [0, 1] }; c.pose = P; c.face = -1; c.up = false; c.at = { ghost: true, x: 0, y: 0, w: 0, key: null, up: false, rot: 0, lift: 0, dim: 1 }; live.push(c); }
+    const half = geo.w / 2 * geo.k, sc = E.clamp(half / 17, .55, 1.45), list = [...live]; await decks.play(list, sc, { x: geo.cx, z: geo.cz }, () => skipMix || me !== page, () => { for (const c of list) { if (c.id >= 0) setFace(c, -1); c.face = -1; c.up = false; } }); if (me !== page) { mixing = false; return; }
+    list.forEach((c, i) => { c.at.n = i; c.at.up = false; }); mixing = false; mixed = true;
+  }
   function cardsNow() {
-    for (const c of live) if (c.at.ghost) { c.at.x = (c.pose.p.x - geo.cx) / geo.k + geo.w / 2; c.at.y = (c.pose.p.z - geo.cz) / geo.k + geo.h / 2; c.at.w = c.sc * E.W / geo.k; }
+    if (mixing) return;
+    for (const c of live) if (c.at.ghost) { const n0 = c.at.n; c.at.x = (c.pose.p.x - geo.cx) / geo.k + geo.w / 2; c.at.y = (c.pose.p.z - geo.cz) / geo.k + geo.h / 2; c.at.w = c.sc * E.W / geo.k; }
     const gs = [geo.w, geo.h, geo.k.toFixed(5)].join(), shifted = gs !== geoSig; geoSig = gs;
-    const { out, holes } = scan(), first = !live.length, deal = fresh || first; fresh = false; print(holes, out); if (!out.length && !live.length) return;
+    const { out, holes } = scan(), first = !live.length, deal = fresh || first; if (fresh && !first && !mixed && game.sec === 'Solitaire' && wantsMix(game) && out.length > 20) { const me = page; print(holes, out); mix(me, Math.min(52, out.length)).then(() => { if (me === page && win) { fresh = true; cardsNow(); } }); return; } mixed = false; fresh = false; print(holes, out); if (!out.length && !live.length) return;
     const left = new Set(live), todo = new Set(out), pair = (d, c) => { d.c = c; left.delete(c); todo.delete(d); }, dist = (d, c) => Math.hypot(d.x - c.at.x, d.y - c.at.y);
     const best = (d, ok) => { let b = null, bs = 1e9; for (const c of left) { if (!ok(c)) continue; const s = dist(d, c) - c.at.n * .01; if (s < bs) { bs = s; b = c; } } return b; };
     const held = new Map(), nodes = new Map(); for (const c of live) { if (c.at.key) held.set(c.at.key, c); if (c.el) nodes.set(c.el, c); }
@@ -128,9 +146,9 @@ const stage = (() => {
       if (d.shake && !c.rock) { c.rock = 1; const k = ++c.k, x = to.p.x; E.run(320, u => { if (c.k !== k) return; c.pose.p.x = x + Math.sin(u * PI * 5) * .28 * sc * (1 - u); E.apply(c); }); } else if (!d.shake) c.rock = 0;
       if (same && !turned && !born) { if (key >= 0 && c.id !== key) { setFace(c, key); E.apply(c); } continue; }
       const len = Math.hypot(c.pose.p.x - to.p.x, c.pose.p.z - to.p.z) / sc, wait = d.wait || (deal && !d.under && !d.same && (born || len > 1) ? order++ * (out.length > 60 ? 16 : 26) : 0), flying = len > 2.2 || born, lift = turned || stop ? E.W * .56 * sc : 0;
-      if (key >= 0 && d.up) setFace(c, key); const arc = Math.max(lift, flying ? (.9 + Math.min(3, len * .09)) * sc : 0), dur = born ? 430 : flying ? Math.min(560, 270 + len * 11) : turned ? 330 : 170;
-      go(c, to, { delay: wait, dur, arc, bend: flying || turned ? (d.up ? .02 : -.02) / sc : 0, ease: flying && !turned ? E.out : E.io, then: key < 0 ? () => { if (c.face < 0) setFace(c, -1); } : key >= 0 && !d.up ? () => setFace(c, key) : null });
-      if (flying) { moved++; far = Math.max(far, len); if (moved <= (deal ? 30 : 4)) setTimeout(() => E.flick(deal ? .35 : .6), wait + dur * .78); } else if (turned && flips++ < 3) setTimeout(() => E.flick(.7), wait + 60);
+      if (key >= 0 && d.up) setFace(c, key); const arc = Math.max(lift, flying ? (.9 + Math.min(3, len * .09)) * sc : 0), dur = born ? 520 : flying ? Math.min(680, 320 + len * 13) : turned ? 380 : 210;
+      go(c, to, { delay: wait, dur, arc, bend: flying || turned ? (d.up ? .03 : -.03) / sc : 0, ease: flying && !turned ? E.out : E.io, then: key < 0 ? () => { if (c.face < 0) setFace(c, -1); } : key >= 0 && !d.up ? () => setFace(c, key) : null });
+      if (flying) { moved++; far = Math.max(far, len); if (moved <= (deal ? 30 : 4)) setTimeout(() => E.flick(deal ? .35 : .6), wait + dur * .8); } else if (turned && flips++ < 3) setTimeout(() => E.flick(.7), wait + 60);
     }
     if (moved && far > 6) E.slide(.18, deal ? .7 : 1); if (moved > 4 && !deal) E.slide(.35);
     /* cards the page no longer shows are swept off to the dealer's side */
@@ -254,6 +272,7 @@ const stage = (() => {
     if (!on) { saved = E.snapshot(); const cam = E.camera, t = E.V(0, E.cam.h, E.cam.bias); tween = { u: 0, p: cam.position.clone(), t, oy: cam.view ? cam.view.offsetY : 0 }; if (E.soft) tween = null; on = true; E.enter(); document.body.classList.add('playing'); $('dock').hidden = $('hint').hidden = true; $('gamebar').hidden = $('cells').hidden = $('leave').hidden = $('viewset').hidden = false; }
     if (dice) dice.clear(true); if (props) props.clear(true); if (men) men.clear(); if (solid) solid.clear(); if (blocks) blocks.clear(); fresh2 = true; solidSig = ''; before = false; sweep(); E.stock(id === 'spider' || id === 'blackjack' ? 8 : id === 'colorrush' ? 4 : 2); live = []; used = Array.from({ length: 54 }, () => new Set()); spare = [...E.cards].reverse(); for (const c of spare) { c.on = false; c.id = -1; c.sc = 1; c.glow = c.to = null; c.h = 0; c.hot = false; c.k++; E.apply(c); } if (!E.calm) adopt(lie); pulses = false; barSig = barShape = hudSig = placeSig = dropOpen = ''; if (sheet) sheet.visible = false; $('gamebar').replaceChildren(); $('cells').replaceChildren(); $('status').textContent = ''; $('title').textContent = g.n; $('tip').hidden = true; fresh = true; flat = true; hot = null;
     if (frame) frame.remove(); frame = win = doc = null; E.fit(); if (four) { four = false; E.fourColour(false); } if (kind !== special) { if (live.length) { clearOff(live); await E.pause(700); if (me !== page) return; } $('tip').textContent = kind === 'jumbo' ? 'Opening the table' : 'Printing the cards'; $('tip').hidden = false; await pack(kind); if (me !== page) return; $('tip').hidden = true; }
+    mixed = mixing = false; if (!how.duo && !how.adv && id !== 'room' && id !== 'pit' && id !== 'colorrush' && id !== 'memory' && wantsMix(g)) { $('status').textContent = 'Shuffling'; await mix(me); if (me !== page) return; mixed = true; $('status').textContent = ''; }
     frame = document.createElement('iframe'); frame.title = g.n; frame.setAttribute('allow', 'clipboard-write'); $('field').hidden = false; $('field').append(frame); win = doc = null; E.fit();
     window.playing = { id, fit: g.fit, auto: how.auto, rand: how.rand, watch: how.watch, here: how.here, pair: gamesPanel.pairs.includes(id), adv: adv ? adv.data : null, duo: how.duo ? { role: duo.role } : null }; const d = frame.contentDocument; d.open(); d.write(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${g.n}</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@500;600;700&display=swap">${[...g.css, 'inside', 'ui'].map(f => `<link rel="stylesheet" href="play/${f}.css">`).join('')}<style>:root{color-scheme:light}</style></head><body class="${g.id}${g.sec === 'Memory Lab' ? ' memlab' : ''}">${BODIES[g.body]}${['inside', ...[].concat(g.kit || []), g.file || g.id, ...(g.after || []), ...(gamesPanel.pairs.includes(g.id) ? ['duo'] : [])].map(f => `<script src='play/${f}.js'><\/script>`).join('')}<script>insideReady()<\/script></body></html>`); d.close();
     setTimeout(() => { if (me === page && !win) { $('tip').textContent = 'This game did not load. Check your connection, then choose it again.'; $('tip').hidden = false; } }, 15000); E.dirty();

@@ -1,6 +1,6 @@
 'use strict';
 /* how much lamp light each table gets, so that the cards stand out on all of them: measured, see build/light.py */
-const LIGHT = [];
+const LIGHT = {5: 0.87, 12: 1.8, 15: 1.38, 17: 1.12, 22: 0.91, 23: 1.06, 26: 1.1, 28: 0.89, 31: 1.46, 39: 0.63, 40: 0.62, 41: 1.31, 46: 0.75, 47: 1.23, 51: 1.2, 60: 0.72, 61: 0.73, 63: 1.66, 64: 1.17, 67: 1.4, 74: 0.93, 79: 0.89, 82: 0.96, 85: 1.37, 86: 0.67, 88: 0.74, 94: 0.65, 95: 1.22, 97: 0.91, 104: 1.3, 123: 0.96, 127: 1.03, 141: 0.73, 150: 0.96, 160: 0.71, 166: 0.88, 168: 1.34, 169: 0.56, 173: 0.87, 175: 0.77, 186: 0.9, 191: 0.89, 195: 0.69, 208: 0.93, 209: 0.79};
 /* One hundred and two more tables. The formulas work like those in boards.js: colour c, height h in centimetres and
    roughness r for the point p (centimetres on the table); tb is the middle and half the size of the table. */
 Object.assign(GLSL_SURF, {

@@ -25,7 +25,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="../shared/stamp.js" data-updated="2027-01-02 02:56 ET" defer></script>
+<script src="../shared/stamp.js" data-updated="2027-01-02 03:02 ET" defer></script>
 </head>
 <body>
 <style>
@@ -101,6 +101,7 @@ h1{margin:0;font-size:25px;line-height:1.05;font-weight:700}
   <div>
     <label id="gfxrow"><span>Graphics</span><select id="gfx"></select></label><small id="res"></small><small id="gfxnote"></small><button id="gfxhelp" hidden>How to turn them on</button>
     <label class="chk"><input type="checkbox" id="own"><span>A table to suit each game</span></label>
+    <label class="chk"><input type="checkbox" id="shuffle"><span>Shuffle before each game</span></label>
     <label class="chk"><input type="checkbox" id="sound"><span>Card sounds</span></label>
     <label class="chk"><input type="checkbox" id="jokers"><span>Add two jokers</span></label>
   </div>
@@ -205,6 +206,7 @@ h1{margin:0;font-size:25px;line-height:1.05;font-weight:700}
 <script src="b3.js"></script>
 <script src="room-table.js"></script>
 <script src="duo.js"></script>
+<script src="shuffles.js"></script>
 <script src="stage.js"></script>
 <script src="dice-rules.js"></script>
 <script src="room-rules.js"></script>

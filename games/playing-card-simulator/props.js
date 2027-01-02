@@ -62,7 +62,7 @@ function makeProps(E) {
     for (const a of [cm.instanceMatrix, cw.instanceMatrix, cCol, cInk, cCell, cGlow]) a.needsUpdate = true; E.dirty();
   }
   function chipsTick() {
-    let busy = false; for (const c of chips) { const a = c.a; if (!a) continue; busy = true; const t = E.clamp((time - a.t0) / a.dur, 0, 1), e = E.out(t); c.p.lerpVectors(a.from, a.to, e); c.p.y += Math.sin(PI * t) * a.arc; c.yaw = lerp(a.y0, a.y1, e); c.s = lerp(a.s0, a.s1, e); if (t === 1) { c.a = null; if (a.gone) c.dead = true; else if (c.land) { c.land = false; E.tock(.5); } } }
+    let busy = false; for (const c of chips) { const a = c.a; if (!a) continue; busy = true; const t = E.clamp((time - a.t0) / a.dur, 0, 1), fall = Math.min(1, t / .8), e = 1 - Math.pow(1 - t, 2.5); c.p.lerpVectors(a.from, a.to, e); c.p.y += t < .8 ? Math.sin(PI * fall) * a.arc : Math.sin(PI * (t - .8) / .2) * a.arc * .09; c.yaw = lerp(a.y0, a.y1, e); c.s = lerp(a.s0, a.s1, e); if (t === 1) { c.a = null; if (a.gone) c.dead = true; else if (c.land) { c.land = false; E.tock(.5); } } }
     if (busy) { for (let i = chips.length - 1; i >= 0; i--) if (chips[i].dead) chips.splice(i, 1); chipsDraw(); }
   }
 
